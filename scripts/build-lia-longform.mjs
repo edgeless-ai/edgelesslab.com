@@ -238,7 +238,9 @@ if (!source) {
   const appendixHtml = markdown.renderer.render(appendix, markdown.options, env);
   headings.push({ id: "endnotes", label: "Endnotes", level: 2 }, { id: "appendix-a", label: "Appendix A · LIA v0.1, short form", level: 2 });
 
-  const layout = await readFile(new URL("lia-longform.html", import.meta.url), "utf8");
+  const recordLinks = '<li><a href="/lia/record/">Excavation record</a></li><li><a href="/lia/changes/">Changes</a></li>';
+  const layout = (await readFile(new URL("lia-longform.html", import.meta.url), "utf8"))
+    .replace('<li><a href="/lia/">LIA index</a></li>', '<li><a href="/lia/">LIA index</a></li>' + recordLinks);
   const title = escape(manuscript.title);
   const values = {
     title,
@@ -265,6 +267,6 @@ if (!source) {
   const marker = '<section class="index" data-lia-index>';
   if (!landing.includes(marker)) throw new Error("LIA landing page index is missing");
   const preview = `<section class="longform" aria-label="Long-form field note"><a href="/lia/read/"><span class="label">Long-form field note / ${values.readingTime} / ${values.wordsLabel} words</span><span class="longform-title">Read the long-form edition</span><span class="longform-deck">${manuscript.subtitle}</span></a></section>`;
-  if (!landing.includes('href="/lia/read/"')) await writeFile(landingPath, landing.replace(marker, preview + marker));
+  if (!landing.includes('aria-label="Long-form field note"')) await writeFile(landingPath, landing.replace(marker, preview + marker));
   console.log(`LIA longform: ${words.toLocaleString("en-US")} main-text words, ${minutes} min at 240 wpm, ${headings.length} contents links, ${notes.size} endnotes, ${figureCount} figures, ${plates.length} manifest plates (${hero ? "1 hero, " : ""}${plateHeadings} headings)`);
 }

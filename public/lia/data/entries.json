@@ -1,0 +1,71 @@
+[
+  {
+    "lia_version": "0.1",
+    "id": "lia-implicit-code-invariants-001",
+    "claim": "Implicit invariants in a bounded software repository can be reconstructed from existing code and tested by formal proof or counterexample.",
+    "corpus": "Suggested corpus: a software repository with a pinned revision, specifications and execution assumptions. No repository has yet been selected or excavated for this entry.",
+    "cutoff": "Unknown; no historical replay or frozen corpus has been performed.",
+    "latency_class": "inferential",
+    "sources": [
+      {
+        "reference": "https://x.com/poteto/status/2126754224843473374",
+        "evidence": "Item 4 suggests: ‘find all implicit invariants, formally prove them or find counterexamples’. This is a suggested investigation, not a report of a completed proof.",
+        "available_at": "Unknown; the source publication date has not been independently verified. Recorded here on 2026-11-29; that is not the source publication date."
+      }
+    ],
+    "inference": "Code paths, types and constraints can imply invariants that are not explicitly stated. Extract a precise candidate invariant and its assumptions from a pinned corpus; a sound formal proof validates that invariant within those assumptions, while a valid counterexample rejects it. The suggestion alone establishes neither an invariant nor its validity.",
+    "alternatives": [
+      "The invariant is already explicit in tests, specifications, comments or prior analysis.",
+      "An apparent invariant is an accidental property of sampled executions, not all permitted executions."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "Not performed. Search the selected repository, specifications, issue history and relevant prior work before claiming novelty. The source suggestion is not evidence of novelty.",
+    "status": "candidate",
+    "validation": "No invariant extraction, proof, model checking or counterexample search has been performed for this entry.",
+    "limitations": [
+      "No pinned code corpus, formal semantics or historical cutoff is yet defined.",
+      "Source publication date is unverified.",
+      "‘All’ invariants requires a bounded property language and completeness criterion; none is specified.",
+      "An empty contradictory-evidence list records no collected evidence, not absence of contradictions."
+    ],
+    "next_test": "Pin a repository revision and cutoff, define semantics and a bounded property language, extract one implicit invariant, check prior articulation, and publish a reproducible formal proof or executable counterexample with its assumptions.",
+    "date_added": "2026-11-29",
+    "type": "example",
+    "title": "Implicit code invariants: prove or refute",
+    "note": "A worked framing of a suggested excavation, not a completed discovery. Append a new ID referencing this ID when evidence or status changes."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-platos-key-dark-memories-001",
+    "claim": "Cross-model alignment may recover facts encoded in a recipient model that it fails to recall under ordinary prompting.",
+    "corpus": "Hazy Research's Plato's Key report: frozen language models, factual-recall tasks and donor-to-recipient hidden-state interventions. This entry records the published report, not an independent reproduction.",
+    "cutoff": "2026-11-25: publication of the source report. No frozen historical replay has been performed for this entry.",
+    "latency_class": "representational",
+    "sources": [
+      {
+        "reference": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+        "evidence": "The report calls stored-but-unrecalled facts ‘dark memories’ and reports recovering 18% (267) using rotated donor keys, against controls no higher than 1.1%.",
+        "available_at": "2026-11-25, as dated by the source report."
+      }
+    ],
+    "inference": "The trained model is the artifact. If independent checks establish that a fact was already encoded in the recipient, recovering it through a changed representation is representational excavation. A donor intervention can also supply information, so improved recall alone does not distinguish excavation from transfer.",
+    "alternatives": [
+      "The donor key supplies information absent from the recipient rather than eliciting recipient knowledge.",
+      "The intervention changes answer selection without establishing the origin of the recovered information."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "These are already published findings, not discoveries made by this record. No independent priority search or claim of LIA novelty is made.",
+    "status": "candidate",
+    "validation": "Published source results are recorded here; the excavation-versus-transfer interpretation has not been independently validated. Linked experiment t_c6fa0500 is pending; keep this entry candidate until it reports, then append a new entry for any revised assessment.",
+    "limitations": [
+      "No independent reproduction has been performed for this entry.",
+      "Recoverability checks do not by themselves exclude donor-information transfer.",
+      "No inference about shared brain–transformer geometry follows from this entry."
+    ],
+    "next_test": "Experiment t_c6fa0500: compare facts with and without independent evidence of recipient knowledge; include wrong-fact donor keys and matched controls. Test whether donor keys work equally on facts the recipient never knew. Report excavation and transfer separately; append a new ID for the result.",
+    "date_added": "2026-11-29",
+    "type": "example",
+    "title": "Plato's Key: dark memories and rotated donor keys",
+    "note": "Facts stored but unrecalled are a candidate for representational excavation. The source reports 18% recovery with rotated donor keys; independent discrimination between eliciting recipient knowledge and supplying donor information remains the next test. Linked experiment: t_c6fa0500."
+  }
+]

@@ -114,6 +114,8 @@ CANONICAL_DEFINITION = "Latent Information Archaeology is the systematic identif
 
 
 def page(title, description, path, body):
+    if path in {'/lia/', '/lia/record/', '/lia/changes/'}:
+        body = '<nav class="license" aria-label="LIA editions and record"><a href="/lia/read/">Long-form</a><a href="/lia/record/">Excavation record</a><a href="/lia/changes/">Changes</a></nav>' + body
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Edgeless Lab</title><meta name="description" content="{html.escape(description)}"><link rel="canonical" href="https://edgelesslab.com{path}"><meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(description)}"><meta property="og:url" content="https://edgelesslab.com{path}"><meta property="og:image" content="https://edgelesslab.com/lia/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Latent Information Archaeology: finding in the intersections"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://edgelesslab.com/lia/og-image.png">{FONTS}<style>{CSS}</style></head>
 <body><a class="skip" href="#main-content">Skip to content</a><header class="masthead"><div class="bar"><a class="wordmark" href="/">Edgeless Lab<span>/ Latent Information Archaeology</span></a><nav aria-label="Main navigation"><a href="/field-notes/">Field Notes</a><a href="/lia/"{' aria-current="page"' if path == '/lia/' else ''}>LIA</a><a href="/blog/">Blog</a><a href="https://shop.edgelesslab.com">Shop</a></nav></div></header><main id="main-content" tabindex="-1">{body}</main><footer><div class="bar"><span>Edgeless Lab / public research studio</span><div><a href="/lia/">LIA index</a><a href="/field-notes/">Field Notes</a><a href="/about/">About</a></div></div></footer></body></html>'''
@@ -150,3 +152,6 @@ def build():
 
 if __name__ == '__main__':
     build()
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(ROOT / 'scripts/build-lia-record.py')], check=True)

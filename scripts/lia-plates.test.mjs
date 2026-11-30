@@ -68,6 +68,12 @@ test('manifests render a hero and ordered plates after the first block under a h
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /4 manifest plates \(1 hero, 2 headings\)/);
     const html = readFileSync(join(f.out, 'lia/read/index.html'), 'utf8');
+    assert.match(html, /href="\/lia\/record\/"/);
+    assert.match(html, /href="\/lia\/changes\/"/);
+    const landing = readFileSync(join(f.out, 'lia/index.html'), 'utf8');
+    assert.match(landing, /aria-label="Long-form field note"/);
+    assert.match(landing, /href="\/lia\/record\/"/);
+    assert.match(landing, /href="\/lia\/changes\/"/);
     const at = needle => { const index = html.indexOf(needle); assert.ok(index >= 0, `missing ${needle}`); return index; };
     // Hero sits under the title block, before the reading layout.
     assert.ok(at('</header>\n    <figure class="hero-plate" id="plate-i0">') < at('<div class="reader-layout shell">'));

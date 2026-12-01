@@ -1,10 +1,11 @@
 {
+  "repository": "https://github.com/thedavidmurray/latent-information-archaeology",
   "public_commit": "69d79914832d1d2a4d417ea51501505414dfc161",
   "site_commit": "9b236b75ac1a269a43eb47745c7d149b762f6517",
-  "entries_source": "record/entries.json",
-  "entries_match_public_commit": true,
+  "entries_source": "Site append of Error Diffusion revival from the approved R1 record-graph-input.json; first two entries retained from public_commit.",
+  "entries_match_public_commit": false,
   "sha256": {
-    "entries.json": "af7b4af494821729e62a0339aad534e3e6e4391d06edbcc8aa8f49a7a24b5269",
+    "entries.json": "9270bdb517ad637fc7faa5409e77fcbfa77ea61debfc79e4d101c17e68deb74f",
     "revisions.json": "a1c1f4266239bbd4cc6f6428c1b0cafc8db82afd8d7f6649f958105684df3dc6"
   },
   "generator_sha256": "f0a3b14d8c85c5d87a90e87a8e8bd58463c7bfb5a8b85b6f0393de72915198a5"

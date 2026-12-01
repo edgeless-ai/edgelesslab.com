@@ -67,5 +67,44 @@
     "type": "example",
     "title": "Plato's Key: dark memories and rotated donor keys",
     "note": "Facts stored but unrecalled are a candidate for representational excavation. The source reports 18% recovery with rotated donor keys; independent discrimination between eliciting recipient knowledge and supplying donor information remains the next test. Linked experiment: t_c6fa0500."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-error-diffusion-revival-001",
+    "type": "example",
+    "title": "Error Diffusion revival",
+    "latency_class": "archival, contextual",
+    "status": "candidate",
+    "claim": "Kaneko’s 1999 learning rule survived in a Japanese-language account without an accompanying paper or code. Diffusing Blame reports scaling the recovered rule to 96.7% accuracy on MNIST and 61.7% on CIFAR-10.",
+    "sources": [
+      {
+        "reference": "https://x.com/_yutaroyamada/status/2127197104619794654",
+        "evidence": "Account of the Japanese-language rule and the revival.",
+        "available_at": "Unknown; source availability date has not been independently verified."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2610.18933",
+        "evidence": "Diffusing Blame, ALIFE 2026. Source for the reported scaling results.",
+        "available_at": "Unknown; source availability date has not been independently verified."
+      }
+    ],
+    "novelty_check": "Earlier reconstructions include a 2024 Qiita account and arXiv:2504.14814. The candidate contribution is scaling the rule to these benchmarks.",
+    "next_test": "Compare the ALIFE update rule with Kaneko’s 1999 description.",
+    "corpus": "Kaneko’s 1999 Japanese-language account, the earlier reconstructions noted below, and Diffusing Blame (arXiv:2610.18933). This entry records a reported revival, not an independent reproduction.",
+    "cutoff": "No frozen historical replay has been performed; availability of the original account has not been independently verified.",
+    "inference": "Recovering an older rule across a language and disciplinary boundary is a candidate archival and contextual excavation. The reported benchmark scaling is distinct from first reconstruction of the rule.",
+    "alternatives": [
+      "Earlier reconstructions already made the rule accessible; the contribution may be scaling rather than recovery.",
+      "The benchmark implementation may differ materially from the 1999 rule."
+    ],
+    "contradictory_evidence": [],
+    "validation": "Reported results only; neither equivalence to the 1999 rule nor benchmark performance has been independently reproduced for this record.",
+    "limitations": [
+      "Source publication and availability dates have not been independently verified.",
+      "No independent reproduction or rule-equivalence check has been performed.",
+      "An empty contradictory-evidence list does not establish absence of contradictions."
+    ],
+    "date_added": "2026-11-30",
+    "note": "Candidate entry #3, transcribed from the approved R1 record input. Earlier reconstructions include Qiita (2024) and https://arxiv.org/abs/2504.14814. Reported scaling is not a claim of first reconstruction. Append a new ID for revised evidence or status."
   }
 ]

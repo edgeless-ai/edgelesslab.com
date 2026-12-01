@@ -1,12 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIA public source</title><meta name="robots" content="noindex"></head><body><p><a id="destination" href="https://github.com/thedavidmurray/latent-information-archaeology">Continue to the public source repository</a></p><script>
-const root = 'https://github.com/thedavidmurray/latent-information-archaeology';
-const params = new URLSearchParams(location.search);
-const commit = params.get('commit');
-let target = root;
-if (commit && /^[a-f0-9]{40}$/.test(commit)) target += '/commit/' + commit;
-else if (params.get('view') === 'submit') target += '/issues/new?template=submit-excavation.yml';
-else if (params.get('view') === 'record') target += '/tree/main/record';
-document.getElementById('destination').href = target;
-location.replace(target);
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIA public source</title><meta name="robots" content="noindex"></head><body><p><a id="destination" href="/lia/founding-text/LIA.md">Download the pinned public source Markdown</a></p><script>
+(async () => {
+  // Repository routing is data, not public-facing attribution. Use the same
+  // pinned manifest as the record; no live API lookup or embedded identity.
+  const response = await fetch('/lia/data/provenance.json');
+  if (!response.ok) return;
+  const provenance = await response.json();
+  const repository = new URL(provenance.repository);
+  if (repository.protocol !== 'https:' || repository.hostname !== 'github.com') return;
+  const params = new URLSearchParams(location.search);
+  const commit = params.get('commit');
+  let target = repository.href.replace(/\/$/, '');
+  if (commit && /^[a-f0-9]{40}$/.test(commit)) target += '/commit/' + commit;
+  else if (params.get('view') === 'submit') target += '/issues/new?template=submit-excavation.yml';
+  else if (params.get('view') === 'record') target += '/tree/main/record';
+  document.getElementById('destination').href = target;
+  location.replace(target);
+})().catch(() => { /* The local Markdown link remains usable offline. */ });
 </script></body></html>

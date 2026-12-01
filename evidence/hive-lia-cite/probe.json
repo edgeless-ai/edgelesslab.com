@@ -1,0 +1,105 @@
+{
+  "base": "https://edgelesslab.com",
+  "routes": [
+    {
+      "href": "/lia/building-an-instrument-that-can-say-no/",
+      "status": 200
+    },
+    {
+      "href": "/lia/founding-text/",
+      "status": 200
+    },
+    {
+      "href": "/creative-demos/code-as-a-field-of-relation/",
+      "status": 200
+    },
+    {
+      "href": "/creative-demos/the-rule-and-the-machine/",
+      "status": 200
+    }
+  ],
+  "citations": [
+    {
+      "href": "https://arxiv.org/abs/1901.00555",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/1901.00555"
+    },
+    {
+      "href": "https://soas-repository.worktribe.com/output/377701",
+      "status": 403,
+      "finalUrl": "https://soas-repository.worktribe.com/output/377701",
+      "browserRecheck": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://soas-repository.worktribe.com/output/377701",
+        "title": "Individuality and Identity in Cuneiform: Personalising Writing Practices in the Neo-Sumerian (Ur III) and Old Assyrian Periods"
+      }
+    },
+    {
+      "href": "https://eprints.soton.ac.uk/459924/1/229515.pdf",
+      "status": 401,
+      "finalUrl": "https://eprints.soton.ac.uk/459924/1/229515.pdf",
+      "browserRecheck": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://eprints.soton.ac.uk/id/eprint/459924/1/229515.pdf",
+        "title": ""
+      }
+    },
+    {
+      "href": "https://xtf.lib.virginia.edu/xtf/view?docId=StudiesInBiblio%2FuvaBook%2Ftei%2Fsibv020.xml;chunk.id=vol020.12;toc.depth=1;toc.id=;brand=default",
+      "status": 202,
+      "finalUrl": "https://xtf.lib.virginia.edu/xtf/view?docId=StudiesInBiblio%2FuvaBook%2Ftei%2Fsibv020.xml;chunk.id=vol020.12;toc.depth=1;toc.id=;brand=default"
+    },
+    {
+      "href": "https://doi.org/10.1609/icwsm.v11i1.14870",
+      "status": 200,
+      "finalUrl": "https://ojs.aaai.org/index.php/ICWSM/article/view/14870"
+    },
+    {
+      "href": "https://researchfragments.blogspot.com/2011/10/shape-of-incunable-survival.html",
+      "status": 200,
+      "finalUrl": "https://researchfragments.blogspot.com/2011/10/shape-of-incunable-survival.html"
+    },
+    {
+      "href": "https://doi.org/10.1093/llc/fqac037",
+      "status": 403,
+      "finalUrl": "https://academic.oup.com/dsh/article/38/1/1/6644524",
+      "browserRecheck": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://academic.oup.com/dsh/article/38/1/1/6644524",
+        "title": "Bias and representativeness in digitized newspaper collections: Introducing the environmental scan | Digital Scholarship in the Humanities | Oxford Academic"
+      }
+    },
+    {
+      "href": "https://dhq.digitalhumanities.org/vol/10/4/000268/000268.html",
+      "status": 200,
+      "finalUrl": "https://dhq.digitalhumanities.org/vol/10/4/000268/000268.html"
+    },
+    {
+      "href": "https://petsymposium.org/popets/2021/popets-2021-0080.php",
+      "status": 200,
+      "finalUrl": "https://petsymposium.org/popets/2021/popets-2021-0080.php"
+    },
+    {
+      "href": "https://git-scm.com/docs/git-blame",
+      "status": 200,
+      "finalUrl": "https://git-scm.com/docs/git-blame"
+    },
+    {
+      "href": "https://arxiv.org/abs/1308.6101",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/1308.6101"
+    }
+  ],
+  "screenshots": [
+    "lia-375.png",
+    "lia-1440.png",
+    "field-note-375.png",
+    "field-note-1440.png"
+  ],
+  "errors": [
+    "Index must contain exactly three cleared artifacts"
+  ]
+}

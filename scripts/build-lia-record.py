@@ -74,13 +74,34 @@ def render_changes(revisions):
     return shell('LIA changes', '/lia/changes/', body + '</section>')
 
 
+def refresh(public_repo):
+    """Export the public snapshot and retain routing from its actual Git origin.
+
+    Older public exporters omit repository. Do not patch the vendored generator
+    or guess an owner from the checkout directory or a stale site manifest.
+    """
+    origin = subprocess.check_output(
+        ['git', '-C', str(public_repo), 'remote', 'get-url', 'origin'], text=True
+    ).strip()
+    import re
+    match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?', origin)
+    if not match:
+        raise ValueError('Public origin must identify a GitHub repository')
+    repository = 'https://github.com/' + match[1]
+    subprocess.run(['python3', str(public_repo / 'scripts/record.py'), '--site-repo', str(ROOT), '--export', str(DATA)], check=True)
+    shutil.copyfile(public_repo / 'scripts/record.py', ROOT / 'scripts/lia-record-schema.py')
+    manifest_path = DATA / 'provenance.json'
+    manifest = json.loads(manifest_path.read_text())
+    manifest['repository'] = repository
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--refresh', type=pathlib.Path)
     args = parser.parse_args()
     if args.refresh:
-        subprocess.run(['python3', str(args.refresh / 'scripts/record.py'), '--site-repo', str(ROOT), '--export', str(DATA)], check=True)
-        shutil.copyfile(args.refresh / 'scripts/record.py', ROOT / 'scripts/lia-record-schema.py')
+        refresh(args.refresh)
     provenance = json.loads((DATA / 'provenance.json').read_text())
     for name, digest in provenance['sha256'].items():
         if hashlib.sha256((DATA / name).read_bytes()).hexdigest() != digest:

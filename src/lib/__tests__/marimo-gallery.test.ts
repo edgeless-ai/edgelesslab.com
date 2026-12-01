@@ -12,6 +12,23 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
+    const slug = "2611.37727-docling-snapshot-frontier";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "A benchmark frontier is only as stable as its snapshot",
+      category: "AI evaluation",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["document-ai", "benchmarks", "pareto-frontier", "reproducibility", "artifact-custody"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "5f32f3abdd9daa8a8c8b1ba60aa74143f84d2041e88dd8cffeb8dfa0a6efc2fa",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified RefusalBench calibration with its exact approved bundle", () => {
     const slug = "2605.21545-refusalbench-calibration";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);

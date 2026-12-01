@@ -1,0 +1,14 @@
+{
+  "slug": "2611.37727-docling-snapshot-frontier",
+  "title": "A benchmark frontier is only as stable as its snapshot",
+  "description": "Switch between Granite Docling V2's published nine- and ten-benchmark score surfaces and see how an accuracy admission floor changes the fastest eligible parser.",
+  "category": "AI evaluation",
+  "tags": [
+    "document-ai",
+    "benchmarks",
+    "pareto-frontier",
+    "reproducibility",
+    "artifact-custody"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2611.37727-docling-snapshot-frontier/"
+}

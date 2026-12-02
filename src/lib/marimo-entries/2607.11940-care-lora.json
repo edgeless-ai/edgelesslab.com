@@ -1,0 +1,14 @@
+{
+  "slug": "2607.11940-care-lora",
+  "title": "CARE-LoRA: memory saved versus signal retained",
+  "description": "Vary adapter rank and inspect CARE-LoRA's exact activation-storage ratio alongside reconstructable signal in a seeded mechanism illustration.",
+  "category": "Research",
+  "tags": [
+    "lora",
+    "peft",
+    "activation-memory",
+    "low-rank",
+    "synthetic-mechanism"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2607.11940-care-lora/"
+}

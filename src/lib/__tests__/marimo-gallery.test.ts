@@ -12,6 +12,23 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("pins the exact live-witnessed CARE-LoRA mechanism bundle", () => {
+    const slug = "2607.11940-care-lora";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "CARE-LoRA: memory saved versus signal retained",
+      category: "Research",
+      description: "Vary adapter rank and inspect CARE-LoRA's exact activation-storage ratio alongside reconstructable signal in a seeded mechanism illustration.",
+      tags: ["lora", "peft", "activation-memory", "low-rank", "synthetic-mechanism"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 760, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "47f06c9e1fe493bc4b3c5bc8ebae5b8adb2f80bd74260aff1bf9d4596734c814",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);

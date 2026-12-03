@@ -48,10 +48,6 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
-
-    }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
-  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);

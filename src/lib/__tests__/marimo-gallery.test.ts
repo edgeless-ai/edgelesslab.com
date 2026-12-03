@@ -29,6 +29,29 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers live-verified skill interaction review surface with exact frozen bundle", () => {
+    const slug = "2609.30383-skill-interaction-surface";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Skill Interaction Review Surface",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["agent-security", "skill-systems", "interaction-testing", "combinatorics"],
+    });
+    expect(entry?.description).toContain("without exposing attack payloads");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "2cf251d3fa97ce4579b95056b76e8e8f4cfe8508ab53312f650254a81f702c2c",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);

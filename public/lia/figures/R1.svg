@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="817" viewBox="0 0 1080 817" role="img" aria-labelledby="R1-title R1-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="934" viewBox="0 0 1080 934" role="img" aria-labelledby="R1-title R1-desc">
 <title id="R1-title">The LIA record graph</title>
-<desc id="R1-desc">Implicit code invariants: prove or refute (example, candidate) connects to Inferential. Plato's Key: dark memories and rotated donor keys (example, candidate) connects to Representational. Error Diffusion revival (example, candidate) connects to Archival and Contextual. Empty classes: Relational. Lovecraft (1928) is linked to Relational as lineage. Swanson (1986) is linked to Relational as lineage. Experiment t_c6fa0500, Plato’s Key: excavation vs transfer, attaches to Plato's Key: dark memories and rotated donor keys.</desc>
+<desc id="R1-desc">Implicit code invariants: prove or refute (example, candidate) connects to Inferential. Plato's Key: dark memories and rotated donor keys (example, candidate) connects to Representational. Error Diffusion revival (example, candidate) connects to Archival and Contextual. Sugar rationing: a policy record becomes a natural experiment (example, candidate) connects to Contextual and Inferential. Empty classes: Relational. Lovecraft (1928) is linked to Relational as lineage. Swanson (1986) is linked to Relational as lineage. Experiment t_c6fa0500, Plato’s Key: excavation vs transfer, attaches to Plato's Key: dark memories and rotated donor keys.</desc>
 <style><![CDATA[
 @font-face{font-family:'Boska';font-weight:400;font-style:normal;src:url("data:font/woff2;base64,d09GMgABAAAAACZEAA4AAAAAVmgAACXuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGi4buRocgnQG\
 YABEEQgK4xzOHgE2AiQDhA4LghwABCAFgiwHIBvZSbOjFWwcIGBoLURRpknDiaJS80ryf0puyBCo\
@@ -738,20 +738,22 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 .s{font-family:Boska, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;font-weight:400}.sm{font-family:Boska, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;font-weight:500}.mo{font-family:'JetBrains Mono', Menlo, Consolas, monospace;font-weight:400}text{font-kerning:normal;font-variant-numeric:lining-nums;text-rendering:geometricPrecision}
 ]]></style>
 <defs></defs>
-<rect x="0" y="0" width="1080" height="817" fill="#f3eddd"/><rect x="16" y="16" width="1048" height="785" fill="none" stroke="#0c0a08" stroke-width="1.2"/><rect x="22" y="22" width="1036" height="773" fill="none" stroke="#0c0a08" stroke-width="0.4"/>
+<rect x="0" y="0" width="1080" height="934" fill="#f3eddd"/><rect x="16" y="16" width="1048" height="902" fill="none" stroke="#0c0a08" stroke-width="1.2"/><rect x="22" y="22" width="1036" height="890" fill="none" stroke="#0c0a08" stroke-width="0.4"/>
 <text x="50" y="58" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">FIG. R1</text>
 <text x="1030" y="58" class="mo" font-size="11" fill="#56524a" text-anchor="end" letter-spacing="0.08em">EXCAVATION RECORD</text>
 <line x1="50" y1="68" x2="1030" y2="68" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
 <line x1="50" y1="71.5" x2="1030" y2="71.5" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
 <text x="50" y="116" class="sm" font-size="34" fill="#0c0a08">The LIA record graph</text>
-<text x="50" y="148" class="s" font-size="17" fill="#0c0a08">3 record entries  ·  4 class links</text>
+<text x="50" y="148" class="s" font-size="17" fill="#0c0a08">4 record entries  ·  6 class links</text>
 <text x="50" y="186" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">ENTRIES</text>
 <text x="744" y="186" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">LATENCY CLASSES</text>
 <g id="edges">
-<path d="M502 238 C615.36 238 625.64 372.5 742 372.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-implicit-code-invariants-001" data-class="inferential"/>
-<path d="M502 327 C615.36 327 625.64 514.0 742 514.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-platos-key-dark-memories-001" data-class="representational"/>
+<path d="M502 238 C615.36 238 625.64 431.0 742 431.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-implicit-code-invariants-001" data-class="inferential"/>
+<path d="M502 327 C615.36 327 625.64 631.0 742 631.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-platos-key-dark-memories-001" data-class="representational"/>
 <path d="M502 492 C615.36 492 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="archival"/>
-<path d="M502 492 C615.36 492 625.64 443.25 742 443.25" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="contextual"/>
+<path d="M502 492 C615.36 492 625.64 531.0 742 531.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="contextual"/>
+<path d="M502 581 C615.36 581 625.64 531.0 742 531.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="contextual"/>
+<path d="M502 581 C615.36 581 625.64 431.0 742 431.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="inferential"/>
 </g>
 <g id="classes">
 <g data-id="archival">
@@ -760,40 +762,40 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 <text x="765" y="251" class="mo" font-size="11" fill="#1a6847">1 entry</text>
 </g>
 <g data-id="relational">
-<circle cx="749" cy="301.75" r="6.5" fill="#f3eddd" stroke="#56524a" stroke-width="1.1"/>
-<text x="765" y="305.75" class="sm" font-size="26" fill="#56524a">Relational</text>
-<text x="765" y="321.75" class="mo" font-size="11" fill="#56524a">0 entries</text>
+<circle cx="749" cy="331" r="6.5" fill="#f3eddd" stroke="#56524a" stroke-width="1.1"/>
+<text x="765" y="335" class="sm" font-size="26" fill="#56524a">Relational</text>
+<text x="765" y="351" class="mo" font-size="11" fill="#56524a">0 entries</text>
 </g>
 <g data-id="inferential">
-<circle cx="749" cy="372.5" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="376.5" class="sm" font-size="26" fill="#1a6847">Inferential</text>
-<text x="765" y="392.5" class="mo" font-size="11" fill="#1a6847">1 entry</text>
+<circle cx="749" cy="431" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="435" class="sm" font-size="26" fill="#1a6847">Inferential</text>
+<text x="765" y="451" class="mo" font-size="11" fill="#1a6847">2 entries</text>
 </g>
 <g data-id="contextual">
-<circle cx="749" cy="443.25" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="447.25" class="sm" font-size="26" fill="#1a6847">Contextual</text>
-<text x="765" y="463.25" class="mo" font-size="11" fill="#1a6847">1 entry</text>
+<circle cx="749" cy="531" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="535" class="sm" font-size="26" fill="#1a6847">Contextual</text>
+<text x="765" y="551" class="mo" font-size="11" fill="#1a6847">2 entries</text>
 </g>
 <g data-id="representational">
-<circle cx="749" cy="514" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="518" class="sm" font-size="26" fill="#1a6847">Representational</text>
-<text x="765" y="534" class="mo" font-size="11" fill="#1a6847">1 entry</text>
+<circle cx="749" cy="631" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="635" class="sm" font-size="26" fill="#1a6847">Representational</text>
+<text x="765" y="651" class="mo" font-size="11" fill="#1a6847">1 entry</text>
 </g>
 </g>
-<line x1="50" y1="556" x2="1030" y2="556" stroke="#0c0a08" stroke-width="0.65" stroke-linecap="butt"/>
-<text x="50" y="582" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">INTELLECTUAL LINEAGE</text>
+<line x1="50" y1="673" x2="1030" y2="673" stroke="#0c0a08" stroke-width="0.65" stroke-linecap="butt"/>
+<text x="50" y="699" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">INTELLECTUAL LINEAGE</text>
 <g id="lineage">
 <g data-id="lovecraft-1928">
-<path d="M749 307.75 V326.75 H1038 V613 H53.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="lovecraft-1928" data-class="relational"/>
-<circle cx="53" cy="613" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
-<text x="50" y="638" class="sm" font-size="23" fill="#0c0a08">Lovecraft 1928</text>
-<text x="50" y="663" class="s" font-size="20" fill="#0c0a08">The Call of Cthulhu</text>
+<path d="M749 337.0 V356.0 H1038 V730 H53.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="lovecraft-1928" data-class="relational"/>
+<circle cx="53" cy="730" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
+<text x="50" y="755" class="sm" font-size="23" fill="#0c0a08">Lovecraft 1928</text>
+<text x="50" y="780" class="s" font-size="20" fill="#0c0a08">The Call of Cthulhu</text>
 </g>
 <g data-id="swanson-1986">
-<path d="M749 307.75 V326.75 H1038 V613 H543.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="swanson-1986" data-class="relational"/>
-<circle cx="543" cy="613" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
-<text x="540" y="638" class="sm" font-size="23" fill="#0c0a08">Swanson 1986</text>
-<text x="540" y="663" class="s" font-size="20" fill="#0c0a08">Undiscovered public knowledge</text>
+<path d="M749 337.0 V356.0 H1038 V730 H543.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="swanson-1986" data-class="relational"/>
+<circle cx="543" cy="730" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
+<text x="540" y="755" class="sm" font-size="23" fill="#0c0a08">Swanson 1986</text>
+<text x="540" y="780" class="s" font-size="20" fill="#0c0a08">Undiscovered public knowledge</text>
 </g>
 </g>
 <g id="entries">
@@ -825,6 +827,16 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 <rect x="488.8" y="488.8" width="6.4" height="6.4" fill="#0c0a08" stroke="#0c0a08" stroke-width="0.6"/>
 <line x1="50" y1="535" x2="502" y2="535" stroke="#d4cab4" stroke-width="0.7" stroke-linecap="butt"/>
 </g>
+<g data-id="lia-sugar-rationing-natural-experiment-001" data-status="candidate" data-type="example">
+<text x="50" y="563" class="mo" font-size="11" fill="#0c0a08">#4</text>
+<text x="72.2" y="563" class="mo" font-size="11" fill="#56524a">lia-sugar-rationing-natural-experiment-001</text>
+<text x="50" y="587" class="sm" font-size="24" fill="#0c0a08">Sugar rationing: a policy record becomes</text>
+<text x="50" y="615" class="sm" font-size="24" fill="#0c0a08">a natural experiment</text>
+<text x="50" y="638" class="mo" font-size="11" fill="#56524a">example  ·  candidate</text>
+<circle cx="492" cy="581" r="10" fill="#f3eddd" stroke="#0c0a08" stroke-width="1.5"/>
+<rect x="488.8" y="577.8" width="6.4" height="6.4" fill="#0c0a08" stroke="#0c0a08" stroke-width="0.6"/>
+<line x1="50" y1="652" x2="502" y2="652" stroke="#d4cab4" stroke-width="0.7" stroke-linecap="butt"/>
+</g>
 </g>
 <g id="experiments">
 <g data-id="t_c6fa0500">
@@ -835,9 +847,9 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 <text x="63" y="432" class="s" font-size="16" fill="#0c0a08">Plato’s Key: excavation vs transfer</text>
 </g>
 </g>
-<line x1="50" y1="701" x2="1030" y2="701" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
-<line x1="50" y1="704.5" x2="1030" y2="704.5" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
-<text x="50" y="735" class="s" font-size="15" fill="#0c0a08">Inner shapes mark entry types. Outer rings mark status. Dashed lines trace intellectual lineage.</text>
-<text x="50" y="767" class="mo" font-size="11" fill="#56524a">Sources: LIA excavation record and lineage references</text>
-<text x="1030" y="767" class="mo" font-size="11" fill="#56524a" text-anchor="end">Latent Information Archaeology</text>
+<line x1="50" y1="818" x2="1030" y2="818" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
+<line x1="50" y1="821.5" x2="1030" y2="821.5" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
+<text x="50" y="852" class="s" font-size="15" fill="#0c0a08">Inner shapes mark entry types. Outer rings mark status. Dashed lines trace intellectual lineage.</text>
+<text x="50" y="884" class="mo" font-size="11" fill="#56524a">Sources: LIA excavation record and lineage references</text>
+<text x="1030" y="884" class="mo" font-size="11" fill="#56524a" text-anchor="end">Latent Information Archaeology</text>
 </svg>

@@ -6,11 +6,13 @@ import { createHash } from 'node:crypto';
 const read = p => readFileSync(p, 'utf8');
 const entries = JSON.parse(read('public/lia/data/entries.json'));
 
-test('entry #3 is the only append; earlier two entries retain exact content and formatting', () => {
+test('original two entries and Error Diffusion retain their original content and formatting', () => {
   const original = JSON.stringify(entries.slice(0, 2), null, 2) + '\n';
   assert.equal(createHash('sha256').update(original).digest('hex'), 'af7b4af494821729e62a0339aad534e3e6e4391d06edbcc8aa8f49a7a24b5269');
   assert.ok(read('public/lia/data/entries.json').startsWith(original.trimEnd().slice(0, -1).trimEnd()));
-  assert.equal(entries.length, 3);
+  const r1 = JSON.stringify(entries.slice(0, 3), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(r1).digest('hex'), '9270bdb517ad637fc7faa5409e77fcbfa77ea61debfc79e4d101c17e68deb74f');
+  assert.ok(read('public/lia/data/entries.json').startsWith(r1.trimEnd().slice(0, -1).trimEnd()));
   const added = entries[2];
   assert.equal(added.id, 'lia-error-diffusion-revival-001');
   assert.equal(added.title, 'Error Diffusion revival');
@@ -20,6 +22,23 @@ test('entry #3 is the only append; earlier two entries retain exact content and 
   assert.match(added.novelty_check, /2024.*2504\.14814/);
   assert.match(added.next_test, /1999/);
   assert.doesNotMatch(JSON.stringify(entries), /Lovecraft/i);
+});
+
+test('sugar-rationing intake #5 is the only new record, with candidate scope and discriminating tests', () => {
+  assert.equal(entries.length, 4);
+  const added = entries[3];
+  assert.equal(added.id, 'lia-sugar-rationing-natural-experiment-001');
+  assert.equal(added.type, 'example');
+  assert.equal(added.status, 'candidate');
+  assert.equal(added.latency_class, 'contextual, inferential');
+  assert.match(added.claim, /64,761.*36–69%/);
+  assert.match(added.sources[0].reference, /10\.1073\/pnas\.2610287123$/);
+  assert.match(added.next_test, /1952.*1955.*smoking.*negative controls.*outside UK Biobank/);
+  assert.match(added.validation, /have not been performed/);
+  assert.match(added.novelty_check, /already published findings/);
+  assert.match(added.limitations.join(' '), /lung cancer.*0\.59.*smoking/);
+  assert.match(added.contradictory_evidence.join(' '), /early-onset.*mortality/);
+  assert.match(added.note, /#4 remains intellectual lineage only/);
 });
 
 test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {

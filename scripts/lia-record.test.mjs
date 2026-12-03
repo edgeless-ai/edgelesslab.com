@@ -3,6 +3,83 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
+
+// Exercise the real exporter (which omits repository), refresh adapter and
+// browser helper together. All writes stay inside a disposable fixture.
+test('refresh preserves source, submission, record and commit routing from the real origin', async () => {
+  const manifest = JSON.parse(run(['-c', `
+import contextlib, importlib.util, io, json, pathlib, shutil, subprocess, tempfile
+root = pathlib.Path.cwd()
+s = importlib.util.spec_from_file_location('builder', root / 'scripts/build-lia-record.py')
+m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+with tempfile.TemporaryDirectory() as folder:
+    base = pathlib.Path(folder)
+    public = base / 'public'; public.mkdir()
+    site = base / 'site'; site.mkdir()
+    def git(repo, *args):
+        return subprocess.check_output(['git', '-C', str(repo), *args], text=True).strip()
+    for repo in [public, site]:
+        git(repo, 'init', '-q')
+        git(repo, 'config', 'user.name', 'Fixture')
+        git(repo, 'config', 'user.email', 'fixture@example.test')
+        (repo / 'LIA.md').write_text('Version 0.1 · November 25, 2026\\n')
+        git(repo, 'add', '.'); git(repo, 'commit', '-qm', 'fixture')
+    (public / 'scripts').mkdir(); (public / 'record').mkdir()
+    shutil.copyfile(root / 'scripts/lia-record-schema.py', public / 'scripts/record.py')
+    shutil.copyfile(root / 'public/lia/data/entries.json', public / 'record/entries.json')
+    git(public, 'add', '.'); git(public, 'commit', '-qm', 'record')
+    (site / 'scripts').mkdir()
+    m.ROOT = site; m.DATA = site / 'public/lia/data'
+    for origin in ['https://github.com/fixture-owner/fixture-record.git', 'git@github.com:fixture-owner/fixture-record.git']:
+        if git(public, 'remote'):
+            git(public, 'remote', 'set-url', 'origin', origin)
+        else:
+            git(public, 'remote', 'add', 'origin', origin)
+        with contextlib.redirect_stdout(io.StringIO()):
+            # Capture the exporter's stdout separately from the JSON result.
+            original = m.subprocess.run
+            def quiet(*args, **kwargs):
+                kwargs.setdefault('stdout', subprocess.PIPE)
+                return original(*args, **kwargs)
+            m.subprocess.run = quiet
+            try: m.refresh(public)
+            finally: m.subprocess.run = original
+        manifest = json.loads((m.DATA / 'provenance.json').read_text())
+        assert manifest['repository'] == 'https://github.com/fixture-owner/fixture-record'
+        assert manifest['public_commit'] == git(public, 'rev-parse', 'HEAD')
+        assert manifest['entries_match_public_commit'] is True
+        assert (site / 'scripts/lia-record-schema.py').read_bytes() == (public / 'scripts/record.py').read_bytes()
+    before = (m.DATA / 'provenance.json').read_bytes()
+    git(public, 'remote', 'set-url', 'origin', 'https://example.test/not-github')
+    try: m.refresh(public)
+    except ValueError: pass
+    else: raise AssertionError('unknown origin accepted')
+    assert (m.DATA / 'provenance.json').read_bytes() == before
+    print(json.dumps(manifest))
+`]));
+  const script = read('public/lia/source/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const repository = manifest.repository;
+  for (const [query, suffix] of [
+    ['', ''], ['?view=submit', '/issues/new?template=submit-excavation.yml'],
+    ['?view=record', '/tree/main/record'],
+    ['?commit=' + manifest.public_commit, '/commit/' + manifest.public_commit],
+  ]) {
+    let target;
+    const link = {};
+    await runInNewContext(script, {
+      URL, URLSearchParams,
+      fetch: async path => {
+        assert.equal(path, '/lia/data/provenance.json');
+        return { ok: true, json: async () => manifest };
+      },
+      document: { getElementById: () => link },
+      location: { search: query, replace: value => { target = value; } },
+    });
+    assert.equal(target, repository + suffix);
+    assert.equal(link.href, target);
+  }
+});
 
 const read = path => readFileSync(path, 'utf8');
 const run = args => {

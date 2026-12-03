@@ -213,5 +213,17 @@
       "scripts/build-lia-longform.mjs"
     ],
     "tree": "b8925fc1c8a6eb6aed97a1156caf5776c214fcb0"
+  },
+  {
+    "id": "site-e57fa0bcaf67b4583a466514ac8208b70ef2d96b-reader",
+    "repository": "site",
+    "commit": "e57fa0bcaf67b4583a466514ac8208b70ef2d96b",
+    "date": "2026-11-29",
+    "edition": "reader",
+    "version": null,
+    "paths": [
+      "scripts/build-lia-longform.mjs"
+    ],
+    "tree": "d42b0f7a6be88baa6841e2674f35e9ac8d2882f2"
   }
 ]

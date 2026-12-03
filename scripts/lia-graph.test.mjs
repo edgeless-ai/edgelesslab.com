@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const read = p => readFileSync(p, 'utf8');
+const entries = JSON.parse(read('public/lia/data/entries.json'));
+
+test('entry #3 is the only append; earlier two entries retain exact content and formatting', () => {
+  const original = JSON.stringify(entries.slice(0, 2), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'af7b4af494821729e62a0339aad534e3e6e4391d06edbcc8aa8f49a7a24b5269');
+  assert.ok(read('public/lia/data/entries.json').startsWith(original.trimEnd().slice(0, -1).trimEnd()));
+  assert.equal(entries.length, 3);
+  const added = entries[2];
+  assert.equal(added.id, 'lia-error-diffusion-revival-001');
+  assert.equal(added.title, 'Error Diffusion revival');
+  assert.equal(added.status, 'candidate');
+  assert.equal(added.latency_class, 'archival, contextual');
+  assert.match(added.claim, /96\.7%.*61\.7%/);
+  assert.match(added.novelty_check, /2024.*2504\.14814/);
+  assert.match(added.next_test, /1999/);
+  assert.doesNotMatch(JSON.stringify(entries), /Lovecraft/i);
+});
+
+test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {
+  for (const fid of ['R1', 'R1-mobile']) {
+    const svg = read(`public/lia/figures/${fid}.svg`);
+    const edges = [...svg.matchAll(/data-entry="([^"]+)" data-class="([^"]+)"/g)].map(m => `${m[1]}:${m[2]}`).sort();
+    const expected = entries.flatMap(e => e.latency_class.split(', ').map(c => `${e.id}:${c}`)).sort();
+    assert.deepEqual(edges, expected);
+    for (const e of entries) assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    for (const c of ['archival','relational','inferential','contextual','representational']) assert.ok(svg.includes(`data-id="${c}"`));
+    assert.match(svg, /data-id="lovecraft-1928"/);
+    assert.match(svg, /data-id="swanson-1986"/);
+    assert.match(svg, /data-experiment="t_c6fa0500" data-entry="lia-platos-key-dark-memories-001"/);
+    assert.doesNotMatch(svg, /data-id="lovecraft-1928" data-status/);
+  }
+});
+
+test('landing and record provide responsive R1, contextual figure links and no private attribution', () => {
+  for (const file of readdirSync('public/lia', { recursive: true }).filter(n => n.endsWith('.html'))) assert.doesNotMatch(read(`public/lia/${file}`), /Murray|David|Originated/i, file);
+  for (const route of ['', 'record/']) {
+    const page = read(`public/lia/${route}index.html`);
+    assert.match(page, /<source media="\(max-width:600px\)" srcset="\/lia\/figures\/R1-mobile.svg">/);
+    assert.match(page, /src="\/lia\/figures\/R1.svg"/);
+    assert.doesNotMatch(page, /Murray|David|Originated/i);
+  }
+  const landing = read('public/lia/index.html');
+  for (const fid of ['F3','F5','F7']) {
+    assert.ok(landing.includes(`src="/lia/figures/${fid}.svg"`));
+    assert.ok(landing.includes(`href="/lia/read/#figure-${fid.toLowerCase()}"`));
+  }
+  for (const name of readdirSync('public/lia/figures').filter(n => /\.(svg|json)$/.test(n))) assert.doesNotMatch(read(`public/lia/figures/${name}`), /Murray|David|Originated/i);
+  assert.equal(createHash('sha256').update(readFileSync('content/lia/LIA.md')).digest('hex'), '78ef5ce9ddd3c7fbffa2288a00f3ea57ce410a750b7726a9ed7ca465ec5f8a4c');
+});

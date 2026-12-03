@@ -28,6 +28,7 @@ def load_module(name, path):
 
 
 sheet = load_module('lia_sheet', ROOT / 'scripts/build-lia.py')
+figures = load_module('lia_figures', ROOT / 'scripts/lia-figures.py')
 
 
 def text(value):
@@ -52,7 +53,7 @@ def render_record(entries):
     validator.validate_entries(entries)
     intro = '''<header class="note-header"><div class="label">LIA / public excavation register</div><h1>The excavation <em>record.</em></h1><p class="deck">Claims, evidence, tests and the next question. Candidate is a status, not a finding of truth or novelty.</p></header>
 <section class="intro reading"><h2>Read, challenge, extend</h2><p>Examples frame an excavation; counterfactuals ask what a frozen historical corpus could support; submissions bring new candidates; rediscoveries recover prior articulation. Validity and novelty are separate questions.</p><p>Entries are append-only. A correction or status change receives a new ID and names the superseded ID in its note; the earlier record remains visible. Empty evidence lists mean nothing has been recorded, not that a search found nothing.</p><p><a href="/lia/source/?view=submit">Submit an excavation / sighting</a> through the public repository’s issue form. No account here, backend or email is required. <a href="/lia/source/?view=record">Contribution instructions</a> · <a href="/lia/data/entries.json">Pinned JSON</a> · <a href="/lia/data/provenance.json">Snapshot provenance</a></p></section>'''
-    index = '<nav class="index" aria-label="Excavation index"><h2>Entries</h2><ul>' + ''.join(f'<li><span class="label">{text(e["date_added"])} / {text(e["type"])} / {text(e["status"])}</span><br><a href="#{text(e["id"])}">{text(e["title"])}</a><p>{text(e["note"])}</p></li>' for e in entries) + '</ul></nav>'
+    index = '<nav class="index" id="entries" aria-label="Excavation index"><h2>Entries</h2><ul>' + ''.join(f'<li><span class="label">{text(e["date_added"])} / {text(e["type"])} / {text(e["status"])}</span><br><a href="#{text(e["id"])}">{text(e["title"])}</a><p>{text(e["note"])}</p></li>' for e in entries) + '</ul></nav>'
     articles = ''
     for e in entries:
         articles += f'<article class="reading founding-text" id="{text(e["id"])}"><h2>{text(e["title"])}</h2><dl class="filing">'
@@ -60,7 +61,7 @@ def render_record(entries):
         for key in (k for k in validator.FIELDS if k not in {'type', 'date_added', 'title', 'note'}):
             articles += '<div><dt>' + text(key) + '</dt><dd>' + value_html(e[key]) + '</dd></div>'
         articles += '</dl></article>'
-    return shell('LIA excavation record', '/lia/record/', intro + index + articles)
+    return shell('LIA excavation record', '/lia/record/', intro + figures.record_graph() + index + articles)
 
 
 def render_changes(revisions):
@@ -73,13 +74,34 @@ def render_changes(revisions):
     return shell('LIA changes', '/lia/changes/', body + '</section>')
 
 
+def refresh(public_repo):
+    """Export the public snapshot and retain routing from its actual Git origin.
+
+    Older public exporters omit repository. Do not patch the vendored generator
+    or guess an owner from the checkout directory or a stale site manifest.
+    """
+    origin = subprocess.check_output(
+        ['git', '-C', str(public_repo), 'remote', 'get-url', 'origin'], text=True
+    ).strip()
+    import re
+    match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?', origin)
+    if not match:
+        raise ValueError('Public origin must identify a GitHub repository')
+    repository = 'https://github.com/' + match[1]
+    subprocess.run(['python3', str(public_repo / 'scripts/record.py'), '--site-repo', str(ROOT), '--export', str(DATA)], check=True)
+    shutil.copyfile(public_repo / 'scripts/record.py', ROOT / 'scripts/lia-record-schema.py')
+    manifest_path = DATA / 'provenance.json'
+    manifest = json.loads(manifest_path.read_text())
+    manifest['repository'] = repository
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--refresh', type=pathlib.Path)
     args = parser.parse_args()
     if args.refresh:
-        subprocess.run(['python3', str(args.refresh / 'scripts/record.py'), '--site-repo', str(ROOT), '--export', str(DATA)], check=True)
-        shutil.copyfile(args.refresh / 'scripts/record.py', ROOT / 'scripts/lia-record-schema.py')
+        refresh(args.refresh)
     provenance = json.loads((DATA / 'provenance.json').read_text())
     for name, digest in provenance['sha256'].items():
         if hashlib.sha256((DATA / name).read_bytes()).hexdigest() != digest:

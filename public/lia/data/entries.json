@@ -106,5 +106,64 @@
     ],
     "date_added": "2026-11-30",
     "note": "Candidate entry #3, transcribed from the approved R1 record input. Earlier reconstructions include Qiita (2024) and https://arxiv.org/abs/2504.14814. Reported scaling is not a claim of first reconstruction. Append a new ID for revised evidence or status."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-sugar-rationing-natural-experiment-001",
+    "type": "example",
+    "title": "Sugar rationing: a policy record becomes a natural experiment",
+    "latency_class": "contextual, inferential",
+    "status": "candidate",
+    "claim": "A published PNAS study joins the September 1953 end of UK sugar rationing to 64,761 UK Biobank participants born 1951–1956. It reports that longer early-life exposure to rationing is associated with 36–69% lower adult incidence of five cancers, longer leukocyte telomeres and lower sugar intake five decades later. This record treats the causal interpretation as a candidate, not an independently validated discovery.",
+    "corpus": "The UK sugar-rationing policy boundary (26 September 1953) and existing UK Biobank birth-cohort, dietary, biomarker and cancer-outcome records, as analyzed in PNAS doi:10.1073/pnas.2610287123. Earlier applications include Science (2024) for type 2 diabetes and hypertension and BMJ (2025) for cardiovascular outcomes. No participant-level data have been acquired or reanalyzed for this entry.",
+    "cutoff": "No frozen historical replay has been performed. The historical policy date is 26 September 1953; the later biobank and outcome records were not available at that boundary. The PNAS report was published online on 4 August 2026, as dated by PubMed.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1073/pnas.2610287123",
+        "evidence": "The PNAS abstract, also indexed as PMID 42550905, reports 64,761 participants and hazard ratios of 0.31 (liver/intrahepatic bile duct), 0.60 (rectum), 0.59 (lung), 0.48 (prostate) and 0.64 (breast), plus longer telomeres and lower later-life sugar intake. These are reported results, not a reproduction.",
+        "available_at": "2026-08-04 online publication, according to the PubMed record; issue date 2026-08-11."
+      },
+      {
+        "reference": "https://x.com/foundmyfitness/status/2127831851716817144",
+        "evidence": "Source sighting summarizing the sugar-rationing cancer study; it motivates this candidate framing rather than supplying independent validation.",
+        "available_at": "Unknown; post publication date has not been independently verified. The sighting was recorded on 2026-12-01, not asserted as the publication date."
+      },
+      {
+        "reference": "https://doi.org/10.1126/science.adn5421",
+        "evidence": "Earlier application of the rationing boundary to type 2 diabetes and hypertension, with negative controls, identified in the source intake and cited by the PNAS report. It is precedent for the design, not independent validation of the cancer findings.",
+        "available_at": "2024, as identified in the source intake and the PNAS reference list; precise first availability has not been independently verified for this entry."
+      },
+      {
+        "reference": "https://doi.org/10.1136/bmj-2024-083890",
+        "evidence": "Earlier application to cardiovascular outcomes, identified in the source intake and PNAS reference list (BMJ 391:e083890, 2025). It is a related application, not a cancer replication.",
+        "available_at": "2025, as identified in the source intake and the PNAS reference list; precise first availability has not been independently verified for this entry."
+      },
+      {
+        "reference": "https://www.ukbiobank.ac.uk/publications/sugar-rationing-during-the-first-1000-days-and-early-onset-cancer-a-natural-experiment/",
+        "evidence": "A separate early-onset-cancer analysis reports 63,819 participants, incidence HR 0.66, null herpes-zoster and cataract negative controls, and no significant difference in cancer-specific mortality. Its sample and endpoint differ from the PNAS study.",
+        "available_at": "Unknown; source publication date has not been independently verified for this entry."
+      }
+    ],
+    "inference": "A policy date recorded for food administration gains a new epidemiological role when joined to a biobank assembled decades later: contextual latency. Inferring a long-run exposure effect from the cohort contrast is inferential latency. The policy boundary supplies potential quasi-random variation, not literal random assignment; identifying a sugar-specific causal effect requires assumptions and falsification tests.",
+    "alternatives": [
+      "Birth-cohort differences in smoking, other food de-rationing, post-war conditions or cancer screening could explain part of the association.",
+      "Selection into UK Biobank or differential diagnosis could alter observed incidence without a corresponding mortality benefit.",
+      "Reported dietary and telomere associations may reflect correlated exposures rather than the proposed sugar-specific biological mechanism."
+    ],
+    "contradictory_evidence": [
+      "The separate early-onset analysis reports reduced incidence but no significant cancer-specific mortality difference. This limits a broad survival-benefit interpretation; it is not a direct refutation of the PNAS site-specific incidence estimates."
+    ],
+    "novelty_check": "These are already published findings, not a discovery made by this record. Natural experiments and the earlier Science (2024) and BMJ (2025) rationing analyses are precedents. No independent priority search or claim of LIA novelty is made.",
+    "validation": "PNAS and the separate early-onset abstracts were inspected; participant-level replication, causal-identification audit, placebo-cutoff tests and cancer-specific smoking controls have not been performed for this entry. The source reports are evidence of reported findings, not independent validation of the candidate causal interpretation.",
+    "limitations": [
+      "The lung cancer HR of 0.59 is particularly vulnerable to birth-cohort smoking differences; that explanation remains a hypothesis, not an established diagnosis.",
+      "The unchanged mortality result belongs to the separate early-onset analysis, not necessarily the five-site PNAS study.",
+      "UK Biobank selection, other contemporaneous policy changes and later screening differences limit causal generalization.",
+      "Longer telomeres and lower Granzyme B do not establish the proposed immune-surveillance mechanism.",
+      "There is no historical replay, new experiment or independent reproduction in this record."
+    ],
+    "next_test": "Run a placebo-cutoff event study using fake 1952 and 1955 rationing-end dates alongside the real September 1953 boundary; distinguish a discontinuity from smooth birth-cohort trends. Include smoking-linked and sugar-unrelated cancer negative controls and explicit smoking-cohort adjustment. Seek replication outside UK Biobank, and report incidence and mortality separately. Append a new ID for any revised evidence or status.",
+    "date_added": "2026-12-02",
+    "note": "Intake candidate #5; this is the fourth excavation record because intake #4 remains intellectual lineage only. An example of contextual and inferential excavation of existing records, not new scientific priority or a validated dietary recommendation. Append a new ID for revised evidence or status."
   }
 ]

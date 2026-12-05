@@ -41,14 +41,19 @@
   "dependencies": {
     "@chenglou/pretext": "^0.0.8",
     "@paper-design/shaders-react": "^0.0.76",
+    "@wterm/dom": "0.6.1",
+    "@wterm/ghostty": "0.6.1",
+    "@wterm/react": "0.6.1",
     "lucide-react": "^0.577.0",
     "motion": "^12.42.2",
+    "move-like-a-bug": "file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz",
     "next": "16.3.0",
     "posthog-js": "^1.363.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tldraw": "^3.15.6",
-    "tslib": "^2.4.0"
+    "tslib": "^2.4.0",
+    "tui": "0.2.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "16.3.0",

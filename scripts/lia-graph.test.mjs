@@ -66,6 +66,10 @@ test('intakes #6-#9 are the only new records, with their scoped statuses', () =>
   const cwc = byId['lia-constant-weight-code-improvements-001'];
   assert.match(cwc.claim, />= 641.*>= 305.*>= 240.*>= 122.*superseded/);
   assert.match(cwc.note, /not yet in the table/);
+  for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
+    assert.match(read(page), /9 record entries, 12 class links/);
+    assert.doesNotMatch(read(page), /\d+ candidates, \d+ class links/);
+  }
   const text = JSON.stringify(entries.slice(4)).replace(/https?:\/\/[^"\s]+/g, '');
   assert.doesNotMatch(text, /Stapleton|Echols|Roemmele|tokenbender|Brouwer|\bAllen\b|David/);
 });

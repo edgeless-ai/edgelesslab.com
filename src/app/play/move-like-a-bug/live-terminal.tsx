@@ -6,7 +6,8 @@ import "@wterm/react/css";
 import { GhosttyCore } from "@wterm/ghostty";
 import { Terminal, useTerminal } from "@wterm/react";
 import { useEffect, useRef, useState } from "react";
-import type { FromWorker, Phase, ToWorker } from "./protocol";
+import { createPortal } from "react-dom";
+import type { FromWorker, Locator, Phase, ToWorker } from "./protocol";
 
 const arrows = [["up", "↑", "A"], ["left", "←", "D"], ["down", "↓", "B"], ["right", "→", "C"]] as const;
 const statusText = {
@@ -28,6 +29,8 @@ function Round({ reopen }: { reopen: () => void }) {
   const grid = useRef({ columns: 80, rows: 24 });
   const repeat = useRef<ReturnType<typeof setInterval> | null>(null);
   const [phase, setPhase] = useState<Phase | "loading" | "quit" | "error">("loading");
+  const [surface, setSurface] = useState<HTMLElement | null>(null);
+  const [locator, setLocator] = useState<Locator | null>(null);
   const [core, setCore] = useState<GhosttyCore | null>(null);
   const [ready, setReady] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -76,6 +79,7 @@ function Round({ reopen }: { reopen: () => void }) {
     worker.current = instance;
     instance.onmessage = ({ data }: MessageEvent<FromWorker>) => {
       if (data.type === "write") write(data.data);
+      else if (data.type === "locator") setLocator(data.point);
       else if (data.type === "phase") setPhase(data.phase);
       else setPhase(data.type);
     };
@@ -107,11 +111,18 @@ function Round({ reopen }: { reopen: () => void }) {
         onResize={(columns, rows) => { grid.current = { columns, rows }; post({ type: "resize", columns, rows }); }}
         onReady={terminal => {
           grid.current = { columns: terminal.cols, rows: terminal.rows };
+          setSurface(terminal.element);
           const field = frame.current?.querySelector("textarea");
           if (field) { field.inputMode = "none"; field.blur(); }
           setReady(true);
         }}
         onError={() => setPhase("error")} />}
+      {surface && locator && active && phase === "playing" && createPortal(
+        <span className="play-locator" aria-hidden="true" style={{
+          left: `calc(var(--play-inset) + ${locator.x} * var(--term-cell-width))`,
+          top: `calc(var(--play-inset) + ${locator.y} * var(--term-row-height))`,
+          height: `calc(${locator.rows} * var(--term-row-height))`,
+        }} />, surface)}
       {(phase === "loading" || disconnected) && <div className="play-poster"><span>{statusText[phase]}</span></div>}
     </div>
     <div className="play-controls">

@@ -30,8 +30,8 @@ importers:
         specifier: ^12.42.2
         version: 12.42.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       move-like-a-bug:
-        specifier: file:public/play/move-like-a-bug/move-like-a-bug-0.2.0.tgz
-        version: file:public/play/move-like-a-bug/move-like-a-bug-0.2.0.tgz
+        specifier: file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz
+        version: file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz
       next:
         specifier: 16.3.0
         version: 16.3.0(@babel/core@7.29.7)(@playwright/test@1.61.1)(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -2957,9 +2957,9 @@ packages:
       react-dom:
         optional: true
 
-  move-like-a-bug@file:public/play/move-like-a-bug/move-like-a-bug-0.2.0.tgz:
-    resolution: {integrity: sha512-i59/ke/QFoiYE5gLyr7WkYCqIaR1k/wjlDxyNBZNzvVEKzJEh63TL9FneBLm4zfvcOipFGv13rBTKG71vg9ryQ==, tarball: file:public/play/move-like-a-bug/move-like-a-bug-0.2.0.tgz}
-    version: 0.2.0
+  move-like-a-bug@file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz:
+    resolution: {integrity: sha512-7Tj1OB/CuECaXhGxK5gIpK9SXRcWE3M4RzzNqp3MoETYOMFqWDrYKpYHjqAweyC5XwkCfqer6DZisxuiPpqD2A==, tarball: file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz}
+    version: 0.2.1
     engines: {node: '>=24'}
     hasBin: true
 
@@ -6715,7 +6715,7 @@ snapshots:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
-  move-like-a-bug@file:public/play/move-like-a-bug/move-like-a-bug-0.2.0.tgz:
+  move-like-a-bug@file:public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz:
     dependencies:
       tui: 0.2.0
 

@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 // NOTICE: Adapted from vercel-labs/tui, apps/docs/src/components/live-example/worker.ts
 // (Apache-2.0). Modified for pausing and resuming a single game. See tui-LICENSE.txt.
-import type { FromWorker, Grid, Phase, ToWorker } from "./protocol";
+import type { FromWorker, Grid, Locator, Phase, ToWorker } from "./protocol";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 const send = (message: FromWorker) => scope.postMessage(message);
@@ -47,6 +47,7 @@ async function start() {
   const session = createGame("offline", undefined, quit);
   let app: ReturnType<typeof runApp> | undefined;
   let elapsed = 0;
+  let locator: Locator | null = null;
   sync = () => {
     if (!active) {
       // Detach input and cancel tui's frame timer. Keep the colony and its simulation clock.
@@ -63,6 +64,11 @@ async function start() {
           elapsed = resumedAt + localTime;
           frame.time = elapsed;
           try { session.options.view(frame); } finally { frame.time = localTime; }
+          const point = session.playerLocator(frame.rect);
+          if (point?.x !== locator?.x || point?.y !== locator?.y || point?.rows !== locator?.rows) {
+            locator = point;
+            send({ type: "locator", point });
+          }
           if (phase !== session.game.phase) {
             phase = session.game.phase;
             send({ type: "phase", phase });

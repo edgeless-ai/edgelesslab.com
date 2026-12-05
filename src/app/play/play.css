@@ -11,9 +11,10 @@
 .play-card img { width: 12rem; max-width: 100%; height: auto; }
 .play-card div { flex: 1 1 14rem; }
 .play-card p, .play-guide p { margin: .6rem 0; }
-.play-screen { position: relative; height: clamp(23rem, 50vh, 32rem); overflow: hidden; background: #0d171a; border: 1px solid var(--border-focus); }
+.play-screen { position: relative; height: clamp(38rem, 68vh, 42rem); overflow: hidden; background: #0d171a; border: 1px solid var(--border-focus); }
 .play-screen:focus-within { outline: 2px solid var(--relay); outline-offset: 2px; }
-.play-screen .wterm { height: 100%; --term-font-family: Menlo, Consolas, monospace; --term-font-size: 15px; --term-row-height: 18px; --term-bg: #0d171a; border-radius: 0; padding: 6px; box-shadow: none; touch-action: manipulation; }
+.play-screen .wterm { height: 100%; --term-font-family: Menlo, Consolas, monospace; --term-font-size: 27px; --term-row-height: 27px; --play-inset: 4px; --term-bg: #0d171a; border-radius: 0; padding: var(--play-inset); box-shadow: none; touch-action: manipulation; }
+.play-locator { position: absolute; z-index: 3; width: calc(2 * var(--term-cell-width)); border: 2px solid #b6ebc9c9; border-radius: 45%; pointer-events: none; }
 .play-poster { position: absolute; inset: 0; display: grid; align-content: end; padding: 1rem; color: #fff; background: #0d171a url('/play/move-like-a-bug/colony.webp') center / contain no-repeat; }
 .play-poster span { background: #0d171a; padding: .45rem; justify-self: start; }
 .play-controls { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: .65rem 0; }
@@ -29,9 +30,18 @@
 .play-status { color: var(--text-secondary); font-size: .8rem; }
 .play-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--border-focus); padding-top: 1.4rem; }
 .play-guide code { display: block; overflow-wrap: anywhere; padding: .75rem; margin: .5rem 0; background: var(--bg-surface); border: 1px solid var(--border-focus); font-size: .85rem; }
+@media (min-width: 1000px) {
+  .play-shell:has(.play-screen) { padding-top: 5.5rem; }
+  .play-back { float: right; margin-top: 1.25rem; }
+  .play-pad { display: flex; }
+  .play-pad button:nth-child(2) { order: -1; }
+}
+@media (min-width: 641px) and (max-width: 999px) {
+  .play-screen .wterm { --term-font-size: 24px; }
+}
 @media (max-width: 640px) {
   .play-shell { width: calc(100% - 1.5rem); padding-top: 5rem; }
   .play-guide { grid-template-columns: 1fr; gap: 1.25rem; }
-  .play-screen { height: clamp(22rem, 95vw, 26rem); }
-  .play-screen .wterm { --term-font-size: 12px; --term-row-height: 15px; padding: 4px; }
+  .play-screen { margin-inline: -10px; height: clamp(29.5rem, 58svh, 32rem); }
+  .play-screen .wterm { --term-font-size: clamp(14px, 4.7vw, 20px); --term-row-height: 21px; --play-inset: 2px; }
 }

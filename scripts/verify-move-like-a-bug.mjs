@@ -38,14 +38,28 @@ async function verify(browser, width, height) {
     const page = await context.newPage();
     page.on("pageerror", error => console.error("Page error:", error.message));
     page.on("console", message => { if (message.type() === "error") console.error("Browser:", message.text()); });
+    page.on("response", response => {
+      if (response.status() >= 400) console.error(`HTTP ${response.status()}: ${new URL(response.url()).pathname}`);
+    });
     // Observe the real worker boundary so animation alone cannot pass the input/pause checks.
     await page.addInitScript(() => {
       const original = Worker.prototype.postMessage;
       window.gameInput = [];
       window.gameWrites = 0;
       Worker.prototype.postMessage = function(message, ...rest) {
+        if (message?.type === "start" || message?.type === "resize") {
+          window.gameGrid = { columns: message.columns, rows: message.rows };
+        }
         if (message?.type === "start") this.addEventListener("message", event => {
           if (event.data?.type === "write") window.gameWrites++;
+          if (event.data?.type === "locator") {
+            window.gameLocator = event.data.point;
+            if (event.data.point && !window.resumeRound) {
+              // Hold the first marked frame while the browser captures its one-second cue.
+              this.postMessage({ type: "active", active: false });
+              window.resumeRound = () => this.postMessage({ type: "active", active: true });
+            }
+          }
         });
         if (message?.type === "data") window.gameInput.push(message.data);
         return original.call(this, message, ...rest);
@@ -60,6 +74,9 @@ async function verify(browser, width, height) {
     const canvas = screen.locator(".term-gpu-canvas");
     await expect(screen).toHaveAttribute("data-phase", "title", { timeout: 30000 });
     await expect(canvas).toBeVisible();
+    const { columns, rows } = await page.evaluate(() => window.gameGrid);
+    const cellWidth = (await canvas.boundingBox()).width / columns;
+    assert(cellWidth >= (mobile ? 10.9 : 15.9), `cell width ${cellWidth}px at ${width}px`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "horizontal overflow");
     await page.getByRole("button", { name: "Start", exact: true }).click();
     await expect(screen).toHaveAttribute("data-phase", "handoff");
@@ -85,7 +102,27 @@ async function verify(browser, width, height) {
       await page.keyboard.press("1");
     }
     await expect(screen).toHaveAttribute("data-phase", "playing");
+    const locator = screen.locator(".play-locator");
+    await expect(locator).toBeVisible();
+    await expect.poll(() => page.evaluate(() => {
+      const board = document.querySelector(".term-gpu-canvas").getBoundingClientRect();
+      const ring = document.querySelector(".play-locator")?.getBoundingClientRect();
+      const point = window.gameLocator;
+      if (!ring || !point) return false;
+      const cell = board.width / window.gameGrid.columns;
+      const row = board.height / window.gameGrid.rows;
+      const centerX = board.left + (point.x + 1) * cell;
+      const centerY = board.top + (point.y + point.rows / 2) * row;
+      return Math.abs(ring.left + ring.width / 2 - centerX) < 2 &&
+        Math.abs(ring.top + ring.height / 2 - centerY) < 2;
+    }), { timeout: 1000 }).toBe(true);
+    const path = resolve(directory, `play-${width}.png`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const controls = await page.getByRole("group", { name: "Steer your ant" }).boundingBox();
+    assert(controls.y + controls.height <= height, "steering controls must fit below the board");
+    await page.screenshot({ path });
     const before = await pixels(canvas);
+    await page.evaluate(() => window.resumeRound());
     for (let i = 0; i < 4; i++) {
       if (mobile) await page.getByRole("button", { name: "Steer right" }).tap();
       else await page.keyboard.press("ArrowRight");
@@ -98,9 +135,15 @@ async function verify(browser, width, height) {
     const delta = changedPixels(before, after);
     const spread = variance(after);
     assert(spread > 0 && delta > 0 && changedPixels(selection, after) > 0, "interactive canvas pixels");
-    const path = resolve(directory, `play-${width}.png`);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path });
+    await expect(locator).toBeVisible();
+    await expect(locator).toBeHidden({ timeout: 2000 });
+    if (mobile) {
+      const bounds = await canvas.boundingBox();
+      await page.touchscreen.tap(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    } else {
+      await page.keyboard.press("ArrowLeft");
+    }
+    await expect(locator).toBeVisible();
     await page.evaluate(() => {
       // Even a short page must let the whole board leave a tall desktop viewport.
       document.body.style.paddingBottom = "110vh";
@@ -133,7 +176,7 @@ async function verify(browser, width, height) {
     await expect(page.getByRole("button", { name: "Restart" })).toBeVisible({ timeout: 34000 });
     await page.getByRole("button", { name: "Restart" }).click();
     await expect(screen).toHaveAttribute("data-phase", "handoff");
-    console.log(`${width}x${height}: WebGL variance=${spread.toFixed(2)}, changed pixels=${delta}, input/pause/resume/restart passed; ${path}`);
+    console.log(`${width}x${height}: grid=${columns}x${rows}, cell=${cellWidth.toFixed(2)}px, WebGL variance=${spread.toFixed(2)}, changed pixels=${delta}, input/locator/expiry/pause/resume/restart passed; ${path}`);
   } finally { await context.close(); }
 }
 

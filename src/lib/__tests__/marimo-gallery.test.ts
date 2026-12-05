@@ -48,6 +48,23 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+  it("registers live-verified language drift reward frontier with the exact frozen bundle", () => {
+    const slug = "2610.02015-language-drift-frontier";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Language Drift Reward Frontier",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["RLVR", "language-drift", "chain-of-thought", "monitorability", "KL-divergence"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "9e8437ffcf51e39c3acf22196f90971ac5e801b8e6aeb9df26087a82ac754ed1",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);

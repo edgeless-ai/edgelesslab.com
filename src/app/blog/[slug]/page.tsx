@@ -82,11 +82,14 @@ export default async function BlogPostPage({
           datePublished: post.date,
           dateModified: post.date,
           wordCount: parseInt(post.readTime) * 250,
-          author: {
-            "@type": "Person",
-            name: "David Murray",
-            url: "https://edgelesslab.com/about",
-          },
+          // LIA pieces carry no personal byline, matching the /lia/ section.
+          author: post.tags.includes("LIA")
+            ? { "@type": "Organization", name: "Edgeless Lab", url: "https://edgelesslab.com" }
+            : {
+                "@type": "Person",
+                name: "David Murray",
+                url: "https://edgelesslab.com/about",
+              },
           publisher: {
             "@type": "Organization",
             name: "Edgeless Lab",

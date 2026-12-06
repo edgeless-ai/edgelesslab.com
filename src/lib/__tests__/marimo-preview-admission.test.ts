@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { admitMarimoPreviews, MAX_MARIMO_PREVIEWS, type PreviewCandidate } from "../marimo-preview-admission";
+import { describe, expect, it, vi } from "vitest";
+import {
+  admitMarimoPreviews,
+  createMarimoPreviewAdmissionController,
+  MAX_MARIMO_PREVIEWS,
+  type PreviewCandidate,
+} from "../marimo-preview-admission";
 
 const row = (prefix: string, top: number, bottom: number): PreviewCandidate[] =>
   [0, 1, 2].map((i) => ({ id: `${prefix}${i}`, top, bottom, left: i * 400, right: (i + 1) * 400 }));
@@ -32,5 +37,85 @@ describe("gallery-wide notebook admission", () => {
   it("honors horizontal clipping at narrow widths", () => {
     expect(admitMarimoPreviews(row("mobile", 200, 400), 390, 844)).toEqual(["mobile0"]);
     expect(admitMarimoPreviews([], 390, 844)).toEqual([]);
+  });
+});
+
+describe("gallery admission lifecycle", () => {
+  it("releases departures immediately and admits replacements only after the settle delay", () => {
+    vi.useFakeTimers();
+    try {
+      let visible = new Set(["a", "b"]);
+      const changes: string[][] = [];
+      const controller = createMarimoPreviewAdmissionController({
+        select: () => [...visible],
+        onChange: (ids) => changes.push([...ids].sort()),
+        settleMs: 200,
+      });
+
+      controller.update();
+      vi.advanceTimersByTime(200);
+      expect(changes.at(-1)).toEqual(["a", "b"]);
+
+      visible = new Set(["b", "c"]);
+      controller.update();
+      expect(changes.at(-1)).toEqual(["b"]);
+
+      vi.advanceTimersByTime(199);
+      expect(changes.at(-1)).toEqual(["b"]);
+      vi.advanceTimersByTime(1);
+      expect(changes.at(-1)).toEqual(["b", "c"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("cancels a stale replacement when a departure races the settle timer", () => {
+    vi.useFakeTimers();
+    try {
+      let visible = new Set(["a", "b"]);
+      const changes: string[][] = [];
+      const controller = createMarimoPreviewAdmissionController({
+        select: () => [...visible],
+        onChange: (ids) => changes.push([...ids].sort()),
+        settleMs: 200,
+      });
+
+      controller.update();
+      vi.advanceTimersByTime(200);
+      visible = new Set(["b", "c"]);
+      controller.update();
+      vi.advanceTimersByTime(100);
+      visible = new Set(["c"]);
+      controller.update();
+      expect(changes.at(-1)).toEqual([]);
+
+      vi.advanceTimersByTime(200);
+      expect(changes.at(-1)).toEqual(["c"]);
+      expect(changes).not.toContainEqual(["b", "c"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not admit a replacement after the owner is destroyed", () => {
+    vi.useFakeTimers();
+    try {
+      let visible = new Set(["a"]);
+      const changes: string[][] = [];
+      const controller = createMarimoPreviewAdmissionController({
+        select: () => [...visible],
+        onChange: (ids) => changes.push([...ids].sort()),
+        settleMs: 200,
+      });
+
+      controller.update();
+      visible = new Set(["b"]);
+      controller.update();
+      controller.destroy();
+      vi.advanceTimersByTime(200);
+      expect(changes).not.toContainEqual(["b"]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

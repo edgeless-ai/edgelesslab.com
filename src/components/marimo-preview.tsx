@@ -1,7 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { admitMarimoPreviews, PREVIEW_SETTLE_MS } from "@/lib/marimo-preview-admission";
+import {
+  admitMarimoPreviews,
+  createMarimoPreviewAdmissionController,
+  PREVIEW_SETTLE_MS,
+} from "@/lib/marimo-preview-admission";
 
 const AdmittedPreviews = createContext<ReadonlySet<string>>(new Set());
 
@@ -9,38 +13,57 @@ const AdmittedPreviews = createContext<ReadonlySet<string>>(new Set());
 export function MarimoPreviewGallery({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [admitted, setAdmitted] = useState<ReadonlySet<string>>(new Set());
+  const controllerRef = useRef<ReturnType<typeof createMarimoPreviewAdmissionController> | null>(null);
+  const elementsRef = useRef<HTMLElement[]>([]);
 
   useEffect(() => {
-    const elements = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-marimo-preview]") ?? []);
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const select = () => admitMarimoPreviews(elements.map((el) => ({
-      id: el.dataset.marimoPreview!, ...el.getBoundingClientRect().toJSON(),
-    })), window.innerWidth, window.innerHeight);
-    const update = () => {
-      clearTimeout(timer);
-      const next = new Set(select());
-      // Release departures immediately; allow scrolling to settle before booting
-      // a replacement row's Pyodide runtimes. No offscreen preload admission.
-      setAdmitted((previous) => new Set([...previous].filter((id) => next.has(id))));
-      timer = setTimeout(() => setAdmitted(new Set(select())), PREVIEW_SETTLE_MS);
-    };
+    const elements = Array.from(
+      root.current?.querySelectorAll<HTMLElement>("[data-marimo-preview]") ?? []
+    );
+    elementsRef.current = elements;
+
+    const select = () =>
+      admitMarimoPreviews(
+        elementsRef.current.map((el) => ({
+          id: el.dataset.marimoPreview!,
+          ...el.getBoundingClientRect().toJSON(),
+        })),
+        window.innerWidth,
+        window.innerHeight
+      );
+
+    const controller = createMarimoPreviewAdmissionController({
+      select,
+      onChange: (ids) => setAdmitted(new Set(ids)),
+      settleMs: PREVIEW_SETTLE_MS,
+    });
+    controllerRef.current = controller;
+
+    const update = () => controller.update();
+
     const observer = new IntersectionObserver(update, { threshold: [0, 0.25, 0.5, 0.75, 1] });
     elements.forEach((el) => observer.observe(el));
-    // Fully visible rows can exchange center priority without crossing an
-    // observer threshold. Re-rank on scroll too, but only boot after settling.
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+
+    // Initial admission pass.
+    controller.update();
+
     return () => {
-      clearTimeout(timer);
+      controller.destroy();
       observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, []);
 
-  return <AdmittedPreviews.Provider value={admitted}>
-    <div ref={root} className="contents">{children}</div>
-  </AdmittedPreviews.Provider>;
+  return (
+    <AdmittedPreviews.Provider value={admitted}>
+      <div ref={root} className="contents">
+        {children}
+      </div>
+    </AdmittedPreviews.Provider>
+  );
 }
 
 /**

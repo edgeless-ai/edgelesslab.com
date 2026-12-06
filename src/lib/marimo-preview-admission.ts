@@ -10,6 +10,53 @@ export interface PreviewCandidate {
   right: number;
 }
 
+export interface PreviewAdmissionControllerOptions {
+  select: () => string[];
+  onChange: (ids: ReadonlySet<string>) => void;
+  settleMs: number;
+}
+
+/**
+ * Own gallery admission transitions so departures release immediately while a
+ * replacement waits for scrolling to settle. Each update cancels the prior
+ * pending replacement, preventing a stale timer from reviving departed rows.
+ */
+export function createMarimoPreviewAdmissionController({
+  select,
+  onChange,
+  settleMs,
+}: PreviewAdmissionControllerOptions) {
+  let admitted = new Set<string>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let destroyed = false;
+
+  const update = () => {
+    if (destroyed) return;
+    if (timer !== undefined) clearTimeout(timer);
+
+    const next = new Set(select());
+    admitted = new Set([...admitted].filter((id) => next.has(id)));
+    onChange(new Set(admitted));
+
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (destroyed) return;
+      const settled = new Set(select());
+      admitted = new Set([...admitted].filter((id) => settled.has(id)));
+      admitted = settled;
+      onChange(new Set(admitted));
+    }, settleMs);
+  };
+
+  const destroy = () => {
+    destroyed = true;
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+  };
+
+  return { update, destroy };
+}
+
 /** Prefer the most visible previews, then the row nearest the viewport center. */
 export function admitMarimoPreviews(
   candidates: PreviewCandidate[],

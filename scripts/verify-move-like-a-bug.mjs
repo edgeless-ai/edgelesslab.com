@@ -2,6 +2,9 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { chromium, expect } from "@playwright/test";
 
 const require = createRequire(import.meta.url);
@@ -180,7 +183,137 @@ async function verify(browser, width, height) {
   } finally { await context.close(); }
 }
 
+// Keep the original terminal/worker browser checks above intact. Use --classic
+// against an archived classic build; the current route intentionally uses SVG.
+async function verifyCrumbs(browser, width, height) {
+  const mobile = width < 600;
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile, colorScheme: 'dark' });
+  const errors = [];
+  try {
+    const page = await context.newPage();
+    page.on('pageerror', error => errors.push(error.message));
+    await page.clock.install();
+    await page.goto(new URL('/play/move-like-a-bug/', url).href, { waitUntil: 'networkidle' });
+    const reject = page.getByRole('button', { name: 'Reject analytics' });
+    if (await reject.isVisible()) await reject.click();
+    const game = page.getByRole('region', { name: 'Crumb run game' });
+    const board = game.locator('svg');
+    await board.scrollIntoViewIfNeeded();
+    await expect(game).toHaveAttribute('data-active', 'true');
+    await expect(game).toHaveAttribute('data-phase', 'title');
+    assert.equal(await game.locator('[data-ant]').count(), 31);
+    assert.equal(await game.locator('[data-player="true"]').count(), 1);
+    assert.equal(await game.locator('[data-crumb]').count(), 3);
+    const initial = await game.locator('[data-player="true"]').getAttribute('transform');
+    await page.clock.runFor(1500);
+    await expect(game).toHaveAttribute('data-tick', '0');
+    assert.equal(await game.locator('[data-player="true"]').getAttribute('transform'), initial);
+    await page.screenshot({ path: resolve(directory, `crumb-run-${width}-idle.png`) });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
+    assert((await board.boundingBox()).width >= (mobile ? 290 : 600), 'legible board width');
+    await page.getByRole('button', { name: 'Start crumb run' }).click();
+    await expect(game).toHaveAttribute('data-phase', 'playing');
+    await page.clock.runFor(250);
+    assert(Number(await game.getAttribute('data-tick')) > 0, 'real simulation ticking');
+    // Center the target below the site's sticky navigation before a real pointer event.
+    await game.locator('[data-crumb="0"]').evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const crumb = await game.locator('[data-crumb="0"]').boundingBox();
+    if (mobile) await page.touchscreen.tap(crumb.x + crumb.width/2, crumb.y + crumb.height/2);
+    else await page.mouse.click(crumb.x + crumb.width/2, crumb.y + crumb.height/2);
+    const destination = game.getByTestId('destination');
+    await expect(destination).toBeVisible();
+    const target = await destination.getAttribute('transform');
+    const tapPoint = target.match(/translate\(([-\d.]+) ([-\d.]+)\)/).slice(1).map(Number);
+    const crumbPoint = (await game.locator('[data-crumb="0"]').getAttribute('transform')).match(/translate\(([-\d.]+) ([-\d.]+)\)/).slice(1).map(Number);
+    assert(Math.hypot(tapPoint[0]-crumbPoint[0], tapPoint[1]-crumbPoint[1]) < 3, 'real pointer maps near intended crumb');
+    await page.keyboard.press('ArrowRight');
+    assert.notEqual(await destination.getAttribute('transform'), target, 'arrow changes destination');
+    await page.keyboard.press('w');
+    await expect(destination).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(destination).toHaveCount(0);
+    await page.getByRole('button', { name: 'Blend into trail' }).click();
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await expect(game).toHaveAttribute('data-active', 'false');
+    const paused = await game.getAttribute('data-tick');
+    await page.clock.runFor(1500);
+    assert.equal(await game.getAttribute('data-tick'), paused, 'explicit pause freezes game time');
+    await page.getByRole('button', { name: 'Resume', exact: true }).first().click();
+    await expect(game).toHaveAttribute('data-active', 'true');
+    await page.clock.runFor(250);
+    assert(Number(await game.getAttribute('data-tick')) > Number(paused));
+    await page.evaluate(() => { document.body.style.paddingBottom = '110vh'; window.scrollTo(0, document.body.scrollHeight); });
+    await expect(game).toHaveAttribute('data-active', 'false');
+    const offscreen = await game.getAttribute('data-tick');
+    await page.clock.runFor(1500);
+    assert.equal(await game.getAttribute('data-tick'), offscreen, 'offscreen freezes game time');
+    await board.scrollIntoViewIfNeeded();
+    await expect(game).toHaveAttribute('data-active', 'true');
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect(game).toHaveAttribute('data-active', 'false');
+    const hidden = await game.getAttribute('data-tick');
+    await page.clock.runFor(1500);
+    assert.equal(await game.getAttribute('data-tick'), hidden, 'hidden freezes game time');
+    await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+    await expect(game).toHaveAttribute('data-active', 'true');
+    await page.clock.runFor(1000);
+    const meter = game.getByRole('meter');
+    await expect(meter).toBeVisible();
+    const path = resolve(directory, `crumb-run-${width}.png`);
+    await page.screenshot({ path, fullPage: true });
+    // Advance only the real RAF loop; retain a first natural hunter miss and end frame.
+    for (let seconds = 0; seconds < 51 && await game.getAttribute('data-phase') === 'playing'; seconds++) {
+      await page.clock.runFor(1000);
+      if (await game.getByTestId('hunter-guess').count() === 1) {
+        await page.screenshot({ path: resolve(directory, `crumb-run-${width}-guess.png`) });
+      }
+    }
+    await expect(game).toHaveAttribute('data-phase', 'lost');
+    await page.screenshot({ path: resolve(directory, `crumb-run-${width}-end.png`) });
+    await expect(game.getByTestId('run-path')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Out of time|The hunter found you/ })).toBeVisible();
+    const seed = await game.getAttribute('data-seed');
+    await page.getByRole('button', { name: 'Replay same course' }).click();
+    await expect(game).toHaveAttribute('data-phase', 'playing');
+    await expect(game).toHaveAttribute('data-seed', seed);
+    assert(Number(await game.getAttribute('data-tick')) < 10, 'replay resets clock');
+    assert.equal(await game.locator('[data-crumb][data-got="true"]').count(), 0);
+    assert.equal(await game.getByTestId('hunter-guess').count(), 0);
+    assert.deepEqual(errors, [], 'browser exceptions');
+    console.log(`${width}x${height}: 31 ants, idle/start/tap/arrows/WASD/blend/pause/offscreen/hidden/loss/path/replay passed; ${path}`);
+  } finally { await context.close(); }
+}
+
+async function verifyClassicAssets() {
+  const path = 'public/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz';
+  const response = await fetch(new URL('/play/move-like-a-bug/move-like-a-bug-0.2.1.tgz', url));
+  assert.equal(response.status, 200, 'classic download HTTP');
+  const downloaded = Buffer.from(await response.arrayBuffer());
+  const local = await readFile(path);
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  assert.equal(hash(downloaded), hash(local), 'download is the unchanged classic tarball');
+  const manifest = JSON.parse(execFileSync('tar', ['-xOzf', path, 'package/package.json'], { encoding: 'utf8' }));
+  assert.equal(manifest.name, 'move-like-a-bug');
+  assert.equal(manifest.version, '0.2.1');
+  // Baseline SHA-256 values permit verification in shallow clones/source exports.
+  const classicHashes = {
+    'live-terminal.tsx': '67a8e74491e55776fa94103583a612556accbbc51b403b2ad1598a6e4a91d8a0',
+    'worker.ts': '05780005d911d6bdc1eb19e73dacfc7a4525ed72bde4612f16ea89056e54294f',
+    'protocol.ts': '0d986a957a4a8080a8861409d69690c5bce24debca84267c1ea7fe9c5215a273',
+    'browser-fs.ts': 'eb89a61c0b31decb343a4d01ca5d013bbae9656d45953308e9b976be3b4f26b2',
+  };
+  for (const [file, expected] of Object.entries(classicHashes)) {
+    assert.equal(hash(await readFile(`src/app/play/move-like-a-bug/${file}`)), expected, `${file} remains byte-identical to baseline`);
+  }
+  console.log('Classic tarball: HTTP 200, byte parity, package 0.2.1; legacy terminal/worker/protocol/fs preserved.');
+}
+
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL, args: ["--enable-unsafe-swiftshader"] });
 try {
-  await Promise.all([verify(browser, 390, 844), verify(browser, 1440, 900)]);
+  await verifyClassicAssets();
+  const run = process.argv.includes('--classic') ? verify : verifyCrumbs;
+  await Promise.all([run(browser, 390, 844), run(browser, 1440, 900)]);
 } finally { await browser.close(); }

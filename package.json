@@ -6,7 +6,8 @@
     "dev": "next dev",
 
     "prebuild": "node scripts/prepare-pen-plotter-fonts.mjs && ./scripts/preserve-standalone.sh save",
-    "build": "npm run test:lia && npm run test:marimo && npm run check:design-system && npm run test:font-preloads && npm run test:launch && npm run test:plotter && next build",
+    "test:bug": "node --test src/app/play/move-like-a-bug/engine.test.mjs",
+    "build": "npm run test:bug && npm run test:lia && npm run test:marimo && npm run check:design-system && npm run test:font-preloads && npm run test:launch && npm run test:plotter && next build",
     "test:lia": "node --test scripts/build-lia.test.mjs scripts/lia-definition.test.mjs scripts/lia-plates.test.mjs scripts/lia-record.test.mjs scripts/lia-graph.test.mjs",
     "build:lia-figures": "uv run --python 3.11 --with fonttools==4.61.1 --with brotli==1.2.0 --with playwright==1.56.0 python scripts/lia-graph/record/build_record_graph.py --output-dir public/lia/figures && uv run --python 3.11 --with fonttools==4.61.1 --with brotli==1.2.0 python scripts/lia-graph/record/verify_record_graph.py --output-dir public/lia/figures",
     "test:marimo": "npm run test:publication-push && vitest run src/lib/__tests__/marimo-gallery.test.ts src/lib/__tests__/marimo-publication.test.ts",

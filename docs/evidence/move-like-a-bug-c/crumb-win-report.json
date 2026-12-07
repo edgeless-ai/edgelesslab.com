@@ -1,0 +1,554 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "input": "touchscreen + real buttons",
+    "rounds": [
+      {
+        "seed": 1,
+        "strategy": "patientBot",
+        "offlinePrediction": {
+          "phase": "lost",
+          "tick": 520
+        },
+        "inputs": [
+          {
+            "tick": 40,
+            "target": {
+              "x": 15.396754429258149,
+              "y": 16.43556371228448
+            }
+          },
+          {
+            "tick": 113,
+            "target": {
+              "x": 39.065265260893725,
+              "y": 21.116013099407326
+            }
+          },
+          {
+            "tick": 460,
+            "target": {
+              "x": 70.80211139547413,
+              "y": 31.747337604391166
+            }
+          },
+          {
+            "tick": 483,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 62,
+            "collected": 1
+          },
+          {
+            "tick": 154,
+            "collected": 2
+          },
+          {
+            "tick": 483,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 140,
+            "shot": {
+              "at": {
+                "x": 52.46973979928476,
+                "y": 21.86494346096843
+              },
+              "hit": false,
+              "time": 7,
+              "ant": 12
+            }
+          },
+          {
+            "tick": 520,
+            "shot": {
+              "at": {
+                "x": 79.53142128364397,
+                "y": 23.310885696842025
+              },
+              "hit": true,
+              "time": 26,
+              "ant": 23
+            }
+          }
+        ],
+        "ticksCompared": 520,
+        "maxPositionError": 7.105427357601002e-15,
+        "phase": "lost",
+        "collected": 3,
+        "tick": 520,
+        "seconds": 26
+      },
+      {
+        "seed": 1369429082,
+        "strategy": "greedyBot",
+        "offlinePrediction": {
+          "phase": "lost",
+          "tick": 220
+        },
+        "inputs": [
+          {
+            "tick": 0,
+            "target": {
+              "x": 54.34433535871835,
+              "y": 17.015887030239764
+            }
+          },
+          {
+            "tick": 49,
+            "target": {
+              "x": 16.524924837309737,
+              "y": 19.352328596443964
+            }
+          },
+          {
+            "tick": 150,
+            "target": {
+              "x": 3.7029614284120758,
+              "y": 30.553795123922416
+            }
+          },
+          {
+            "tick": 195,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 49,
+            "collected": 1
+          },
+          {
+            "tick": 150,
+            "collected": 2
+          },
+          {
+            "tick": 195,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 220,
+            "shot": {
+              "at": {
+                "x": 9.959923379012814,
+                "y": 32.91464891542894
+              },
+              "hit": true,
+              "time": 11,
+              "ant": 12
+            }
+          }
+        ],
+        "ticksCompared": 220,
+        "maxPositionError": 7.32410687763558e-15,
+        "phase": "lost",
+        "collected": 3,
+        "tick": 220,
+        "seconds": 11
+      },
+      {
+        "seed": 2064773877,
+        "strategy": "patientBot",
+        "offlinePrediction": {
+          "phase": "lost",
+          "tick": 380
+        },
+        "inputs": [
+          {
+            "tick": 40,
+            "target": {
+              "x": 19.22345944108634,
+              "y": 33.98650702114763
+            }
+          },
+          {
+            "tick": 240,
+            "target": {
+              "x": 63.50920999461208,
+              "y": 16.820469297211748
+            }
+          },
+          {
+            "tick": 277,
+            "target": {
+              "x": 56.67437217975485,
+              "y": 32.8217720820986
+            }
+          },
+          {
+            "tick": 322,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 76,
+            "collected": 1
+          },
+          {
+            "tick": 277,
+            "collected": 2
+          },
+          {
+            "tick": 322,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 240,
+            "shot": {
+              "at": {
+                "x": 61.931528106286734,
+                "y": 7.519677519108663
+              },
+              "hit": false,
+              "time": 12,
+              "ant": 22
+            }
+          },
+          {
+            "tick": 380,
+            "shot": {
+              "at": {
+                "x": 73.6021717791583,
+                "y": 25.213468395110375
+              },
+              "hit": true,
+              "time": 19,
+              "ant": 19
+            }
+          }
+        ],
+        "ticksCompared": 380,
+        "maxPositionError": 7.105427357601002e-15,
+        "phase": "lost",
+        "collected": 3,
+        "tick": 380,
+        "seconds": 19
+      },
+      {
+        "seed": 3220829555,
+        "strategy": "patientBot",
+        "offlinePrediction": {
+          "phase": "won",
+          "tick": 803
+        },
+        "inputs": [
+          {
+            "tick": 40,
+            "target": {
+              "x": 63.005567353347246,
+              "y": 17.464879529229524
+            }
+          },
+          {
+            "tick": 221,
+            "target": {
+              "x": 34.97043109762258,
+              "y": 18.88768794618804
+            }
+          },
+          {
+            "tick": 520,
+            "target": {
+              "x": 15.84521484375,
+              "y": 18.176975644867998
+            }
+          },
+          {
+            "tick": 715,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 76,
+            "collected": 1
+          },
+          {
+            "tick": 253,
+            "collected": 2
+          },
+          {
+            "tick": 562,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 140,
+            "shot": {
+              "at": {
+                "x": 35.54030958362202,
+                "y": 29.076722533257087
+              },
+              "hit": false,
+              "time": 7,
+              "ant": 19
+            }
+          },
+          {
+            "tick": 780,
+            "shot": {
+              "at": {
+                "x": 10.952619086340423,
+                "y": 19.867325473704824
+              },
+              "hit": false,
+              "time": 39,
+              "ant": 28
+            }
+          }
+        ],
+        "ticksCompared": 803,
+        "maxPositionError": 2.864289338439558e-14,
+        "phase": "won",
+        "collected": 3,
+        "tick": 803,
+        "seconds": 40.150000000000006
+      }
+    ],
+    "screenshots": [
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-idle.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt1-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt1-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt1-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt1-lost.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt2-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt2-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt2-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt2-lost.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt3-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt3-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt3-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt3-lost.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt4-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt4-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt4-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-attempt4-won.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-new-course.png"
+    ],
+    "clock": "Playwright clock, fixed 50ms simulation ticks; not realtime",
+    "video": "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-raw.webm",
+    "newCourse": {
+      "oldSeed": 3220829555,
+      "newSeed": 3180886459,
+      "phase": "playing",
+      "tick": 0,
+      "collected": 0
+    },
+    "phoneRecording": {
+      "path": "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-390-15s.mp4",
+      "rawSeconds": 25.12,
+      "seconds": 15,
+      "width": 390,
+      "height": 844,
+      "label": "SIMULATED CLOCK - NOT REALTIME"
+    }
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "input": "mouse + real buttons",
+    "rounds": [
+      {
+        "seed": 1,
+        "strategy": "patientBot",
+        "offlinePrediction": {
+          "phase": "lost",
+          "tick": 520
+        },
+        "inputs": [
+          {
+            "tick": 40,
+            "target": {
+              "x": 15.396755942815467,
+              "y": 16.4355622886133
+            }
+          },
+          {
+            "tick": 113,
+            "target": {
+              "x": 39.06526666955103,
+              "y": 21.11601374755237
+            }
+          },
+          {
+            "tick": 460,
+            "target": {
+              "x": 70.80211243448379,
+              "y": 31.747334487925002
+            }
+          },
+          {
+            "tick": 483,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 62,
+            "collected": 1
+          },
+          {
+            "tick": 154,
+            "collected": 2
+          },
+          {
+            "tick": 483,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 140,
+            "shot": {
+              "at": {
+                "x": 52.46973979928476,
+                "y": 21.86494346096843
+              },
+              "hit": false,
+              "time": 7,
+              "ant": 12
+            }
+          },
+          {
+            "tick": 520,
+            "shot": {
+              "at": {
+                "x": 79.5314230161686,
+                "y": 23.31088371552652
+              },
+              "hit": true,
+              "time": 26,
+              "ant": 23
+            }
+          }
+        ],
+        "ticksCompared": 520,
+        "maxPositionError": 3.552713678800501e-15,
+        "phase": "lost",
+        "collected": 3,
+        "tick": 520,
+        "seconds": 26
+      },
+      {
+        "seed": 3484338217,
+        "strategy": "patientBot",
+        "offlinePrediction": {
+          "phase": "won",
+          "tick": 416
+        },
+        "inputs": [
+          {
+            "tick": 40,
+            "target": {
+              "x": 57.53442460072191,
+              "y": 17.62091782620305
+            }
+          },
+          {
+            "tick": 147,
+            "target": {
+              "x": 24.438194564626187,
+              "y": 16.810708775885598
+            }
+          },
+          {
+            "tick": 246,
+            "target": {
+              "x": 42.94364214547073,
+              "y": 2.540060096867027
+            }
+          },
+          {
+            "tick": 330,
+            "target": {
+              "x": 84,
+              "y": 18
+            }
+          }
+        ],
+        "collections": [
+          {
+            "tick": 61,
+            "collected": 1
+          },
+          {
+            "tick": 175,
+            "collected": 2
+          },
+          {
+            "tick": 272,
+            "collected": 3
+          }
+        ],
+        "guesses": [
+          {
+            "tick": 400,
+            "shot": {
+              "at": {
+                "x": 48.71982085449483,
+                "y": 29.733065157751387
+              },
+              "hit": false,
+              "time": 20,
+              "ant": 29
+            }
+          }
+        ],
+        "ticksCompared": 416,
+        "maxPositionError": 8.379058453350832e-15,
+        "phase": "won",
+        "collected": 3,
+        "tick": 416,
+        "seconds": 20.8
+      }
+    ],
+    "screenshots": [
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-idle.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt1-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt1-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt1-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt1-lost.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt2-playing-collected.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt2-exit-open.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt2-guess.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-attempt2-won.png",
+      "/Users/djm/.hermes/profiles/builder/cache/scratch/mlab-c-evidence/crumb-win-1440-new-course.png"
+    ],
+    "clock": "Playwright clock, fixed 50ms simulation ticks; not realtime",
+    "video": null,
+    "newCourse": {
+      "oldSeed": 3484338217,
+      "newSeed": 3147834569,
+      "phase": "playing",
+      "tick": 0,
+      "collected": 0
+    }
+  }
+]

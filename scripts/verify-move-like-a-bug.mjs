@@ -201,6 +201,15 @@ async function verifyCrumbs(browser, width, height) {
     await board.scrollIntoViewIfNeeded();
     await expect(game).toHaveAttribute('data-active', 'true');
     await expect(game).toHaveAttribute('data-phase', 'title');
+    const chill = game.getByRole('radio', { name: 'Chill' });
+    const hunter = game.getByRole('radio', { name: 'Hunter' });
+    await expect(chill).toBeChecked();
+    await expect(game.getByText('CRUMB RUN · CHILL')).toBeVisible();
+    await hunter.check();
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(hunter).toBeChecked();
+    await expect(game.getByText('CRUMB RUN · HUNTER')).toBeVisible();
+    await chill.check();
     assert.equal(await game.locator('[data-ant]').count(), 31);
     assert.equal(await game.locator('[data-player="true"]').count(), 1);
     assert.equal(await game.locator('[data-crumb]').count(), 3);
@@ -213,6 +222,7 @@ async function verifyCrumbs(browser, width, height) {
     assert((await board.boundingBox()).width >= (mobile ? 290 : 600), 'legible board width');
     await page.getByRole('button', { name: 'Start crumb run' }).click();
     await expect(game).toHaveAttribute('data-phase', 'playing');
+    await expect(game.getByText('CRUMB RUN · CHILL')).toBeVisible();
     await page.clock.runFor(250);
     assert(Number(await game.getAttribute('data-tick')) > 0, 'real simulation ticking');
     // Center the target below the site's sticky navigation before a real pointer event.

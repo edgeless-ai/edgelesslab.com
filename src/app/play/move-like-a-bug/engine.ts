@@ -5,6 +5,8 @@ export const SPEED = 7.5, TURN = 2.8, ACCELERATION = 8;
 export const DEADLINE = 50, SHOT_EVERY = 6, THRESHOLD = 2.5;
 export type Point = { x: number; y: number };
 export type Ant = Point & { heading: number; speed: number; lane: number; phase: number; wander: number };
+export type Mode = 'chill' | 'hunter';
+export const PICKUP_RADIUS = { chill: 4.5, hunter: 2.4 } as const;
 export type Phase = 'title' | 'playing' | 'won' | 'lost';
 export const EXIT: Point = { x: WIDTH, y: EXIT_Y };
 const corners = [[13,9],[34,9],[46,12],[60,10],[67,11],[71,15],[71,21],[65,25],[49,25],[39,29],[24,27],[14,26],[9,22],[8,16]];
@@ -60,7 +62,7 @@ function colony(seed: number): Ant[] {
 type Forager = { target: Point; back: number };
 export class CrumbRun {
   phase: Phase = 'title';
-  seed: number; random: () => number;
+  mode: Mode; seed: number; random: () => number;
   ants: Ant[] = []; player = 0; tick_ = 0;
   crumbs: (Point & { got: boolean })[] = [];
   foragers = new Map<number, Forager>(); nextWave = 2;
@@ -68,7 +70,7 @@ export class CrumbRun {
   shots: { at: Point; hit: boolean; time: number; ant: number }[] = [];
   scatterUntil = 0; scatter: number[] = [];
   target: Point | null = null; path: Point[] = []; outcome: '' | 'shot' | 'late' | 'escaped' = '';
-  constructor(seed: number) { this.seed = seed >>> 0; this.random = rng(this.seed); this.reset(); }
+  constructor(seed: number, mode: Mode = 'chill') { this.mode = mode; this.seed = seed >>> 0; this.random = rng(this.seed); this.reset(); }
   get time() { return this.tick_*TICK; }
   get collected() { return this.crumbs.filter(c => c.got).length; }
   get open() { return this.collected === 3; }
@@ -91,7 +93,11 @@ export class CrumbRun {
     this.scatterUntil = 0; this.scatter = []; this.target = null;
     this.path = [{ x: this.ants[this.player].x, y: this.ants[this.player].y }]; this.outcome = '';
   }
-  start() { if (this.phase === 'title') this.phase = 'playing'; }
+  start(mode: Mode = this.mode) {
+    if (this.phase !== 'title') return;
+    this.mode = mode;
+    this.phase = 'playing';
+  }
   replay() { this.reset(); this.start(); }
   restart(seed: number) { this.seed = seed >>> 0; this.replay(); }
   go(p: Point | null) {
@@ -124,15 +130,16 @@ export class CrumbRun {
     const exitTarget = this.target?.x === EXIT.x && this.target?.y === EXIT.y;
     if (this.target && dist(p,this.target)<1.2 && !exitTarget) this.target = null;
     advance(p,this.target ? toward(p,this.target) : this.scattered ? this.scatter[this.player] : trailHeading(p,t));
-    for (const c of this.crumbs) if (!c.got && dist(p,c)<2.4) {
+    for (const c of this.crumbs) if (!c.got && dist(p,c)<PICKUP_RADIUS[this.mode]) {
       c.got = true;
       if (this.target && dist(this.target,c)<3) this.target = null;
     }
     if (this.tick_%2 === 0) this.path.push({ x: p.x, y: p.y });
     // Time off trail, especially alone, raises heat. Foragers provide real local cover.
+    const trailGaps = this.ants.map(a => nearestTrail(a).gap);
     for (const [i,a] of this.ants.entries()) {
-      const gap = nearestTrail(a).gap-3;
-      const company = this.ants.some((b,j) => j!==i && dist(a,b)<9 && nearestTrail(b).gap>3);
+      const gap = trailGaps[i]-3;
+      const company = this.ants.some((b,j) => j!==i && trailGaps[j]>3 && dist(a,b)<9);
       this.heat[i] = this.heat[i]*Math.exp(-TICK/4)+(gap>0 && !this.scattered ? TICK*Math.min(gap,6)*0.35*(company ? 0.3 : 1.5) : 0);
     }
     if (this.aim<0 && t>=this.nextShot && this.shots.length<3) {
@@ -165,4 +172,19 @@ export function patientBot(l: CrumbRun) {
   const left = l.crumbs.filter(c => !c.got).sort((a,b) => dist(p,a)-dist(p,b));
   if (!left.length) { if (p.x>52 || l.time>42) l.go(EXIT); return; }
   if (l.cover && dist(p,left[0])<18 && l.aim<0) l.go(left[0]);
+}
+
+// No taps or steering: the player follows the trail for the whole round.
+export function idleBot() {}
+
+// A casual player checks the HUD twice a second and keeps walking between taps.
+export function casualBot(l: CrumbRun) {
+  if (l.tick_ % 10 !== 0) return;
+  if (l.open) { l.go(EXIT); return; }
+  if (l.suspicion > 0.7) { l.go(null); return; }
+  if (l.cover || l.suspicion < 0.4) {
+    const p = l.ants[l.player];
+    const nearest = l.crumbs.filter(c => !c.got).sort((a,b) => dist(p,a)-dist(p,b))[0];
+    l.go(nearest);
+  }
 }

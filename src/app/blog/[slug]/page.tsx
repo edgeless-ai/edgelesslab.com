@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogArticle } from "@/components/blog-article";
 import { RelatedPosts } from "@/components/related-posts";
 import { EtsyCallout } from "@/components/etsy-callout";
+import { DataStory } from "@/components/data-story";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -81,11 +82,14 @@ export default async function BlogPostPage({
           datePublished: post.date,
           dateModified: post.date,
           wordCount: parseInt(post.readTime) * 250,
-          author: {
-            "@type": "Person",
-            name: "David Murray",
-            url: "https://edgelesslab.com/about",
-          },
+          // LIA pieces carry no personal byline, matching the /lia/ section.
+          author: post.tags.includes("LIA")
+            ? { "@type": "Organization", name: "Edgeless Lab", url: "https://edgelesslab.com" }
+            : {
+                "@type": "Person",
+                name: "David Murray",
+                url: "https://edgelesslab.com/about",
+              },
           publisher: {
             "@type": "Organization",
             name: "Edgeless Lab",
@@ -177,6 +181,7 @@ export default async function BlogPostPage({
           </div>
 
           {/* Content */}
+          {post.dataStory && <DataStory config={post.dataStory} />}
           <BlogArticle
             html={html}
             editorial={post.editorial}

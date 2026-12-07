@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const read = p => readFileSync(p, 'utf8');
+const entries = JSON.parse(read('public/lia/data/entries.json'));
+
+test('original two entries and Error Diffusion retain their original content and formatting', () => {
+  const original = JSON.stringify(entries.slice(0, 2), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'af7b4af494821729e62a0339aad534e3e6e4391d06edbcc8aa8f49a7a24b5269');
+  assert.ok(read('public/lia/data/entries.json').startsWith(original.trimEnd().slice(0, -1).trimEnd()));
+  const r1 = JSON.stringify(entries.slice(0, 3), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(r1).digest('hex'), '9270bdb517ad637fc7faa5409e77fcbfa77ea61debfc79e4d101c17e68deb74f');
+  assert.ok(read('public/lia/data/entries.json').startsWith(r1.trimEnd().slice(0, -1).trimEnd()));
+  const added = entries[2];
+  assert.equal(added.id, 'lia-error-diffusion-revival-001');
+  assert.equal(added.title, 'Error Diffusion revival');
+  assert.equal(added.status, 'candidate');
+  assert.equal(added.latency_class, 'archival, contextual');
+  assert.match(added.claim, /96\.7%.*61\.7%/);
+  assert.match(added.novelty_check, /2024.*2504\.14814/);
+  assert.match(added.next_test, /1999/);
+  assert.doesNotMatch(JSON.stringify(entries), /Lovecraft/i);
+});
+
+test('sugar-rationing intake #5 retains its candidate scope and discriminating tests', () => {
+  const r5 = JSON.stringify(entries.slice(0, 4), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(r5).digest('hex'), '7aafc0ee9ff8cb4434544e7314880ef07b59b94fcffb3632869543ff4401e94c');
+  assert.ok(read('public/lia/data/entries.json').startsWith(r5.trimEnd().slice(0, -1).trimEnd()));
+  const added = entries[3];
+  assert.equal(added.id, 'lia-sugar-rationing-natural-experiment-001');
+  assert.equal(added.type, 'example');
+  assert.equal(added.status, 'candidate');
+  assert.equal(added.latency_class, 'contextual, inferential');
+  assert.match(added.claim, /64,761.*36–69%/);
+  assert.match(added.sources[0].reference, /10\.1073\/pnas\.2610287123$/);
+  assert.match(added.next_test, /1952.*1955.*smoking.*negative controls.*outside UK Biobank/);
+  assert.match(added.validation, /have not been performed/);
+  assert.match(added.novelty_check, /already published findings/);
+  assert.match(added.limitations.join(' '), /lung cancer.*0\.59.*smoking/);
+  assert.match(added.contradictory_evidence.join(' '), /early-onset.*mortality/);
+  assert.match(added.note, /#4 remains intellectual lineage only/);
+});
+
+test('intakes #6-#9 are the only new records, with their scoped statuses', () => {
+  assert.equal(entries.length, 9);
+  const byId = Object.fromEntries(entries.slice(4).map(e => [e.id, e]));
+  assert.deepEqual(entries.slice(4).map(e => [e.id, e.status]), [
+    ['lia-agent-constant-weight-code-633-001', 'validated'],
+    ['lia-chantless-capability-extraction-001', 'candidate'],
+    ['lia-schumann-spacecraft-generators-001', 'rejected'],
+    ['lia-schumann-health-coupling-001', 'unresolved'],
+    ['lia-constant-weight-code-improvements-001', 'validated'],
+  ]);
+  for (const e of entries.slice(4)) assert.equal(e.type, 'example');
+  const dot = byId['lia-agent-constant-weight-code-633-001'];
+  assert.match(dot.claim, /A\(32,12,15\) >= 633.*optimality is not claimed/);
+  assert.match(dot.validation, /200,028 pairs.*mutation control/);
+  const chant = byId['lia-chantless-capability-extraction-001'];
+  assert.match(chant.claim, /4,414.*20–27/);
+  assert.match(chant.validation, /self-reported/);
+  assert.match(chant.next_test, /random MLP rows/);
+  assert.match(byId['lia-schumann-spacecraft-generators-001'].note, /novelty.*authority/);
+  assert.match(byId['lia-schumann-health-coupling-001'].note, /unresolved, not rejected/);
+  const cwc = byId['lia-constant-weight-code-improvements-001'];
+  assert.match(cwc.claim, />= 641.*>= 305.*>= 240.*>= 122.*superseded/);
+  assert.match(cwc.note, /not yet in the table/);
+  for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
+    assert.match(read(page), /9 record entries, 12 class links/);
+    assert.doesNotMatch(read(page), /\d+ candidates, \d+ class links/);
+  }
+  const text = JSON.stringify(entries.slice(4)).replace(/https?:\/\/[^"\s]+/g, '');
+  assert.doesNotMatch(text, /Stapleton|Echols|Roemmele|tokenbender|Brouwer|\bAllen\b|David/);
+});
+
+test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {
+  for (const fid of ['R1', 'R1-mobile']) {
+    const svg = read(`public/lia/figures/${fid}.svg`);
+    const edges = [...svg.matchAll(/data-entry="([^"]+)" data-class="([^"]+)"/g)].map(m => `${m[1]}:${m[2]}`).sort();
+    const expected = entries.flatMap(e => e.latency_class.split(', ').map(c => `${e.id}:${c}`)).sort();
+    assert.deepEqual(edges, expected);
+    for (const e of entries) assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    for (const c of ['archival','relational','inferential','contextual','representational']) assert.ok(svg.includes(`data-id="${c}"`));
+    assert.match(svg, /data-id="lovecraft-1928"/);
+    assert.match(svg, /data-id="swanson-1986"/);
+    assert.match(svg, /data-experiment="t_c6fa0500" data-entry="lia-platos-key-dark-memories-001"/);
+    assert.doesNotMatch(svg, /data-id="lovecraft-1928" data-status/);
+  }
+});
+
+test('landing and record provide responsive R1, contextual figure links and no private attribution', () => {
+  for (const file of readdirSync('public/lia', { recursive: true }).filter(n => n.endsWith('.html'))) assert.doesNotMatch(read(`public/lia/${file}`), /Murray|David|Originated/i, file);
+  for (const route of ['', 'record/']) {
+    const page = read(`public/lia/${route}index.html`);
+    assert.match(page, /<source media="\(max-width:600px\)" srcset="\/lia\/figures\/R1-mobile.svg">/);
+    assert.match(page, /src="\/lia\/figures\/R1.svg"/);
+    assert.doesNotMatch(page, /Murray|David|Originated/i);
+  }
+  const landing = read('public/lia/index.html');
+  for (const fid of ['F3','F5','F7']) {
+    assert.ok(landing.includes(`src="/lia/figures/${fid}.svg"`));
+    assert.ok(landing.includes(`href="/lia/read/#figure-${fid.toLowerCase()}"`));
+  }
+  for (const name of readdirSync('public/lia/figures').filter(n => /\.(svg|json)$/.test(n))) assert.doesNotMatch(read(`public/lia/figures/${name}`), /Murray|David|Originated/i);
+  assert.equal(createHash('sha256').update(readFileSync('content/lia/LIA.md')).digest('hex'), '78ef5ce9ddd3c7fbffa2288a00f3ea57ce410a750b7726a9ed7ca465ec5f8a4c');
+});

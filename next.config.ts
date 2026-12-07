@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import bundleAnalyzer from "@next/bundle-analyzer";
+
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+  openAnalyzer: false,
+});
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -6,10 +12,13 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   turbopack: {
     root: process.cwd(),
+    resolveAlias: {
+      "node:fs": { browser: "./src/app/play/move-like-a-bug/browser-fs.ts" },
+    },
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "@chenglou/pretext"],
   },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

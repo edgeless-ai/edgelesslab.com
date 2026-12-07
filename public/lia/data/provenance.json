@@ -1,0 +1,12 @@
+{
+  "public_commit": "64ae6088d976562ebd78c930217c72c48c4ca8e3",
+  "site_commit": "e1b256db721c47086dab4a4c24477751d251dd44",
+  "entries_source": "record/entries.json",
+  "entries_match_public_commit": true,
+  "sha256": {
+    "entries.json": "80677038813044a1fb5f6dcbc0e743bb92f5fb3d50d1540df32fd542d0a0c025",
+    "revisions.json": "e6eceb03f15024c300abe1803db2c1360237d6a786990458aa222556be3889b7"
+  },
+  "generator_sha256": "f0a3b14d8c85c5d87a90e87a8e8bd58463c7bfb5a8b85b6f0393de72915198a5",
+  "repository": "https://github.com/thedavidmurray/latent-information-archaeology"
+}

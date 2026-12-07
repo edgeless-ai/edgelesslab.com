@@ -1,0 +1,12 @@
+{
+  "slug": "borwein-falsifier",
+  "title": "Borwein Falsifier Demo",
+  "description": "Adjust the last factor and tolerance to reveal Borwein & Borwein’s tiny n=7 deficit. Exact-formula teaching reproduction of the support threshold and first correction—not numerical quadrature or a new proof.",
+  "category": "Research",
+  "tags": [
+    "Mathematics",
+    "Falsification",
+    "Counterexample"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/borwein-falsifier/"
+}

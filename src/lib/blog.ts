@@ -1,10 +1,18 @@
 import { newPosts } from "./blog-new-posts";
+import { dataStoryPost } from "./data-story-post";
+import { warningBoundaryPost } from "./warning-boundary-post";
+import { emptyTerminalPost } from "./empty-terminal-post";
+import { jevFieldGuidePost } from "./jev-field-guide-post";
 import type { BlogPost } from "./blog-types";
 
 // Re-exported so existing `@/lib/blog` consumers keep importing the type from here.
 export type { BlogPost };
 
 const allPosts: BlogPost[] = [
+  jevFieldGuidePost,
+  emptyTerminalPost,
+  warningBoundaryPost,
+  dataStoryPost,
   {
     slug: "kb-audit-circulation",
     editorial: true,

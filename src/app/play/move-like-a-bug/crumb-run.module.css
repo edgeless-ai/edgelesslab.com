@@ -16,6 +16,11 @@
 .game p, .game li { font-size: .9rem; line-height: 1.5; }
 .game ol { padding-left: 1.2rem; margin: .5rem 0 1rem; }
 .game li + li { margin-top: .3rem; }
+.modes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .7rem; padding: 0; border: 0; }
+.modes legend { font-size: .8rem; color: #afc0b3; margin-bottom: .3rem; padding: 0; }
+.modes label { display: flex; gap: .5rem; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid #53726f; border-radius: .5rem; cursor: pointer; }
+.modes label:has(:checked) { color: #9ae8bc; border-color: #9ae8bc; background: #203830; }
+.modes input { margin: 0; accent-color: #9ae8bc; }
 .buttons { display: flex; gap: .5rem; flex-wrap: wrap; }
 .readout { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-size: .8rem; }
 .readout label { flex-shrink: 0; }

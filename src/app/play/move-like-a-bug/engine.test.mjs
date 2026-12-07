@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CrumbRun, DEADLINE, EXIT, HEIGHT, SPEED, TICK, TURN, WIDTH, dist, greedyBot, nearestTrail, patientBot } from './engine.ts';
+import { CrumbRun, DEADLINE, EXIT, HEIGHT, SPEED, TICK, TURN, WIDTH, casualBot, dist, greedyBot, idleBot, nearestTrail, patientBot } from './engine.ts';
 const snapshot = l => JSON.stringify({ ants:l.ants, crumbs:l.crumbs, heat:l.heat, shots:l.shots, path:l.path, phase:l.phase, time:l.time });
-const run = (seed,bot) => {
-  const l = new CrumbRun(seed); l.start();
+const run = (seed,bot,mode='chill') => {
+  const l = new CrumbRun(seed,mode); l.start();
   while (l.phase==='playing') { bot?.(l); l.tick(); }
   return l;
 };
@@ -73,18 +73,55 @@ test('bounded targets and shared speed/turn limits; invalid input cannot poison 
   }
 });
 test('seed and action history deterministically replay; replay resets all round state', () => {
-  const first=run(5,patientBot), second=run(5,patientBot);
-  assert.equal(snapshot(first),snapshot(second));
-  first.replay(); const fresh=new CrumbRun(5); fresh.start();
-  assert.equal(snapshot(first),snapshot(fresh)); assert.equal(first.aim,-1); assert.equal(first.foragers.size,0);
-  first.restart(9); const other=new CrumbRun(9); other.start(); assert.equal(snapshot(first),snapshot(other));
+  for (const mode of ['chill','hunter']) {
+    const first=run(5,patientBot,mode), second=run(5,patientBot,mode);
+    assert.equal(snapshot(first),snapshot(second));
+    first.replay(); const fresh=new CrumbRun(5,mode); fresh.start();
+    assert.equal(snapshot(first),snapshot(fresh)); assert.equal(first.aim,-1); assert.equal(first.foragers.size,0);
+    assert.equal(first.mode,mode);
+    first.restart(9); const other=new CrumbRun(9,mode); other.start(); assert.equal(snapshot(first),snapshot(other));
+    assert.equal(first.mode,mode);
+  }
 });
 test('real bots can win without forcing outcomes; patient and greedy strategies differ', () => {
   let patient=0, greedy=0;
   for(let seed=1000;seed<1100;seed++) {
-    if(run(seed,patientBot).phase==='won') patient++;
-    if(run(seed,greedyBot).phase==='won') greedy++;
+    if(run(seed,patientBot,'hunter').phase==='won') patient++;
+    if(run(seed,greedyBot,'hunter').phase==='won') greedy++;
   }
   console.log(`Seeds 1000–1099: patient ${patient}/100, greedy ${greedy}/100`);
   assert(patient>0 && greedy>0); assert(patient>greedy);
 });
+
+test('Chill is the first-play default and difficulty stays fixed during a round', () => {
+  const game = new CrumbRun(1);
+  assert.equal(game.mode, 'chill');
+  game.start('hunter');
+  game.start('chill');
+  assert.equal(game.mode, 'hunter');
+});
+
+test('the same approach can collect a crumb earlier in Chill', () => {
+  for (const mode of ['chill', 'hunter']) {
+    const game = new CrumbRun(1, mode);
+    game.start();
+    const crumb = game.crumbs[0];
+    Object.assign(game.ants[game.player], { x: crumb.x - 3.5, y: crumb.y, heading: 0 });
+    game.go(crumb);
+    game.tick();
+    assert.equal(crumb.got, mode === 'chill');
+  }
+});
+
+for (const mode of ['chill', 'hunter']) {
+  test(`${mode} casual and idle win rates across fixed seeds 1000–1099`, () => {
+    let casual = 0, idle = 0;
+    for (let seed = 1000; seed < 1100; seed++) {
+      if (run(seed, casualBot, mode).phase === 'won') casual++;
+      if (run(seed, idleBot, mode).phase === 'won') idle++;
+    }
+    const [min, max] = mode === 'chill' ? [45, 65] : [30, 45];
+    assert(casual >= min && casual <= max, `${mode} casual won ${casual}/100, expected ${min}–${max}`);
+    assert(idle < 5, `${mode} idle won ${idle}/100`);
+  });
+}

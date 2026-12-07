@@ -1,15 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { CrumbRun, DEADLINE, EXIT, THRESHOLD, TICK, trail, type Point } from "./engine";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { CrumbRun, DEADLINE, EXIT, PICKUP_RADIUS, THRESHOLD, TICK, trail, type Mode, type Point } from "./engine";
 import styles from "./crumb-run.module.css";
 
 const MINT = '#9ae8bc', AMBER = '#ffb456', RED = '#ff795e';
 const sy = (y: number) => y * 1.5 + 3;
 const points = (path: Point[]) => path.map(p => `${p.x},${sy(p.y)}`).join(' ');
 
+const modeKey = 'crumb-run-mode';
+function readMode(): Mode {
+  try { return localStorage.getItem(modeKey) === 'hunter' ? 'hunter' : 'chill'; }
+  catch { return 'chill'; }
+}
+function subscribeMode(update: () => void) {
+  window.addEventListener('storage', update);
+  return () => window.removeEventListener('storage', update);
+}
+const defaultMode = (): Mode => 'chill';
+
 export function CrumbGame() {
   const [game] = useState(() => new CrumbRun(1));
+  const storedMode = useSyncExternalStore(subscribeMode, readMode, defaultMode);
+  const [choice, setChoice] = useState<Mode | null>(null);
+  const mode = game.phase === 'title' ? choice ?? storedMode : game.mode;
+  const choose = (next: Mode) => {
+    setChoice(next);
+    try { localStorage.setItem(modeKey, next); } catch { /* Choice still applies to this session. */ }
+  };
   const [, paint] = useState(0);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -49,7 +67,7 @@ export function CrumbGame() {
     if (done) {
       if (same) game.replay();
       else game.restart(crypto.getRandomValues(new Uint32Array(1))[0]);
-    } else game.start();
+    } else game.start(mode);
     setPaused(false); redraw(); root.current?.focus({ preventScroll: true });
   };
   const go = (p: Point | null) => { if (active) { game.go(p); redraw(); } };
@@ -69,9 +87,9 @@ export function CrumbGame() {
   const result = game.outcome === 'escaped' ? 'Sugar smuggled.' : game.outcome === 'shot' ? 'The hunter found you.' : 'Out of time.';
   const why = game.outcome === 'escaped' ? 'All three crumbs made it through the crack.' : game.outcome === 'shot' ? 'You stood out most when the hunter locked on. Leave the trail with nearby foragers; blend before the aim locks.' : `You collected ${game.collected}/3 crumbs. Bring all three to the right-hand exit within 50 seconds.`;
 
-  return <section ref={root} tabIndex={0} onKeyDown={key} className={styles.game} aria-label="Crumb run game" data-phase={game.phase} data-active={active} data-tick={game.tick_} data-seed={game.seed}>
+  return <section ref={root} tabIndex={0} onKeyDown={key} className={styles.game} aria-label="Crumb run game" data-mode={mode} data-phase={game.phase} data-active={active} data-tick={game.tick_} data-seed={game.seed}>
     <div className={styles.hud}>
-      <div><span className={styles.eyebrow}>CRUMB RUN</span><strong>{game.collected}/3 <span>crumbs</span></strong></div>
+      <div><span className={styles.eyebrow}>CRUMB RUN · {mode.toUpperCase()}</span><strong>{game.collected}/3 <span>crumbs</span></strong></div>
       <div><span className={styles.eyebrow}>HUNTER</span><strong>{3-game.shots.length} <span>shots left</span></strong></div>
       <div><span className={styles.eyebrow}>{done ? 'FINISHED' : 'TIME LEFT'}</span><strong>{done ? game.time.toFixed(1) : Math.ceil(DEADLINE-game.time)}<span>s</span></strong></div>
     </div>
@@ -90,7 +108,7 @@ export function CrumbGame() {
         <text x="83.8" y={sy(EXIT.y)+1.5} textAnchor="middle" fontSize="4" fill="#10201c">{game.open ? '›' : '×'}</text>
         <text x="70" y="5" fontSize="2.2" fill={game.open ? MINT : '#c7b98f'}>{game.open ? 'EXIT OPEN →' : 'EXIT: 3 CRUMBS'}</text>
         {game.crumbs.map((c,i) => <g key={i} transform={`translate(${c.x} ${sy(c.y)})`} opacity={c.got ? .25 : 1} data-crumb={i} data-got={c.got}>
-          <circle r="3" fill={c.got ? 'none' : '#f5f1d6'} fillOpacity=".08" />
+          <ellipse rx={PICKUP_RADIUS[mode]} ry={PICKUP_RADIUS[mode]*1.5} fill={c.got ? 'none' : '#f5f1d6'} fillOpacity=".08" />
           <path d="M0 -1.7 L.65 -.6 L1.7 0 L.65 .6 L0 1.7 L-.65 .6 L-1.7 0 L-.65 -.6 Z" fill={c.got ? MINT : '#fff5d4'} />
           <text x="2" y="-1.8" fontSize="2.3" fill="#fff5d4">{c.got ? '✓' : i+1}</text>
         </g>)}
@@ -116,6 +134,13 @@ export function CrumbGame() {
     {game.phase==='title' ? <div className={styles.intro}>
       <h2>You are the mint ant.</h2>
       <ol><li>Tap to collect <b>3 sugar crumbs</b>, then reach the right exit.</li><li>Go with nearby foragers. Alone off-trail, you stand out.</li></ol>
+      <fieldset className={styles.modes}>
+        <legend>Difficulty · {mode === 'chill' ? 'Wide pickup radius' : 'Close pickup only'}</legend>
+        {(['chill','hunter'] as const).map(option => <label key={option}>
+          <input type="radio" name="crumb-run-mode" value={option} checked={mode === option} onChange={() => choose(option)}/>
+          {option === 'chill' ? 'Chill' : 'Hunter'}
+        </label>)}
+      </fieldset>
       <button className={styles.primary} onClick={() => begin()}>Start crumb run</button>
     </div> : done ? <div className={styles.result} aria-live="polite">
       <h2>{result}</h2><p>{why}</p>

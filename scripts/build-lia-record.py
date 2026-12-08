@@ -48,17 +48,25 @@ def value_html(value):
     return '<p>' + text(value) + '</p>'
 
 
+def entry_label(entry):
+    # A practice example makes no §8 finding, so it shows no status label.
+    if entry['type'] == 'practice':
+        return text(entry['date_added']) + ' / practice example'
+    return text(entry['date_added']) + ' / ' + text(entry['type']) + ' / ' + text(entry['status'])
+
+
 def render_record(entries):
     validator = load_module('lia_schema', ROOT / 'scripts/lia-record-schema.py')
     validator.validate_entries(entries)
     intro = '''<header class="note-header"><div class="label">LIA / public excavation register</div><h1>The excavation <em>record.</em></h1><p class="deck">Claims, evidence, tests and the next question. Candidate is a status, not a finding of truth or novelty.</p></header>
-<section class="intro reading"><h2>Read, challenge, extend</h2><p>Examples frame an excavation; counterfactuals ask what a frozen historical corpus could support; submissions bring new candidates; rediscoveries recover prior articulation. Validity and novelty are separate questions.</p><p>Entries are append-only. A correction or status change receives a new ID and names the superseded ID in its note; the earlier record remains visible. Empty evidence lists mean nothing has been recorded, not that a search found nothing.</p><p><a href="/lia/source/?view=submit">Submit an excavation / sighting</a> through the public repository’s issue form. No account here, backend or email is required. <a href="/lia/source/?view=record">Contribution instructions</a> · <a href="/lia/data/entries.json">Pinned JSON</a> · <a href="/lia/data/provenance.json">Snapshot provenance</a></p></section>'''
-    index = '<nav class="index" id="entries" aria-label="Excavation index"><h2>Entries</h2><ul>' + ''.join(f'<li><span class="label">{text(e["date_added"])} / {text(e["type"])} / {text(e["status"])}</span><br><a href="#{text(e["id"])}">{text(e["title"])}</a><p>{text(e["note"])}</p></li>' for e in entries) + '</ul></nav>'
+<section class="intro reading"><h2>Read, challenge, extend</h2><p>Examples frame an excavation; counterfactuals ask what a frozen historical corpus could support; submissions bring new candidates; rediscoveries recover prior articulation. Practice examples show the method in use and carry no status. Validity and novelty are separate questions.</p><p>Entries are append-only. A correction or status change receives a new ID and names the superseded ID in its note; the earlier record remains visible. Empty evidence lists mean nothing has been recorded, not that a search found nothing.</p><p><a href="/lia/source/?view=submit">Submit an excavation / sighting</a> through the public repository’s issue form. No account here, backend or email is required. <a href="/lia/source/?view=record">Contribution instructions</a> · <a href="/lia/data/entries.json">Pinned JSON</a> · <a href="/lia/data/provenance.json">Snapshot provenance</a></p></section>'''
+    index = '<nav class="index" id="entries" aria-label="Excavation index"><h2>Entries</h2><ul>' + ''.join(f'<li><span class="label">{entry_label(e)}</span><br><a href="#{text(e["id"])}">{text(e["title"])}</a><p>{text(e["note"])}</p></li>' for e in entries) + '</ul></nav>'
     articles = ''
     for e in entries:
         articles += f'<article class="reading founding-text" id="{text(e["id"])}"><h2>{text(e["title"])}</h2><dl class="filing">'
         # Index metadata belongs to the record page, not the §8 excavation fields.
-        for key in (k for k in validator.FIELDS if k not in {'type', 'date_added', 'title', 'note'}):
+        hidden = {'type', 'date_added', 'title', 'note'} | ({'status'} if e['type'] == 'practice' else set())
+        for key in (k for k in validator.FIELDS if k not in hidden):
             articles += '<div><dt>' + text(key) + '</dt><dd>' + value_html(e[key]) + '</dd></div>'
         articles += '</dl></article>'
     return shell('LIA excavation record', '/lia/record/', intro + figures.record_graph() + index + articles)

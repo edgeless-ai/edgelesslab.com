@@ -392,5 +392,81 @@
     "type": "example",
     "title": "Four constant-weight code bounds above the public table",
     "note": "Intake #9; own excavation following intake #6. Submitted to the table maintainer on 2026-12-05; not yet in the table. Append a new ID for revised evidence or status."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-stacks-research-practice-001",
+    "claim": "No claim about the world is made. This records a working excavation tool as a practice example: research software, built over two years by an essayist, for testing and rejecting hypotheses and studying citation patterns across one scholar's corpus. Its author says a 400-page multilingual essay with more than 1,800 footnotes would not have been possible without it.",
+    "corpus": "One scholar's published texts as loaded into the tool; the screenshots show 71 texts from 1972 to 2025 and the references they cite. The essay itself is not part of this entry.",
+    "cutoff": "2026-12-06, the date of the post and its four screenshots. The tool's own corpus dates are as shown in the screenshots; nothing later was examined.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://x.com/evgenymorozov/status/2129533030402531358",
+        "evidence": "Post with four screenshots of the tool. They show a citation universe (4,251 references, 8,740 citation events, 1,367 people, 71 texts 1972-2025), citations split by placement (body, footnote, endnote, reference list) and graded central, substantive, supporting or passing; dated revisions of where a position moved; 301 positions and 58 debates re-examined against 1,191 claims; a tested correction kept as a negative result (\"No position is corrected\"); and per-footnote evidence bundles with a staleness flag.",
+        "available_at": "Public post, read 2026-12-06."
+      }
+    ],
+    "inference": "The tool practises the section 7 cycle on one corpus: preserve the texts, map entities, claims and citations, detect gaps, then challenge and reject. It keeps provenance per footnote (section 6.2), treats time as evidence through dated position revisions (section 6.7) and retains negative results (section 6.8). It belongs beside the section 9 lineage of archival scholarship and information retrieval. It serves archival latency (what a corpus actually cites) and relational latency (citation patterns across texts and decades).",
+    "alternatives": [
+      "The tool may function mainly as a reading and note-keeping aid rather than as a system that rejects more than it accepts; four screenshots cannot show how it is used day to day."
+    ],
+    "contradictory_evidence": [
+      "None found. The screenshots show the tool's interface and counts, not the essay or the essay's use of it."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding. No search for comparable tools was performed.",
+    "status": "",
+    "validation": "None performed. The counts are self-reported in the screenshots and were transcribed, not checked. The tool is not public, so its behaviour cannot be reproduced.",
+    "limitations": [
+      "All counts are self-reported in screenshots and were not independently checked.",
+      "The screenshots do not show the essay; the page and footnote counts are the author's own statement.",
+      "The tool is not public, so neither its outputs nor its methods can be reproduced."
+    ],
+    "next_test": "If the tool or its exports become public, check one footnote bundle and one dated position revision against the cited texts, and record the result under a new ID.",
+    "date_added": "2026-12-08",
+    "type": "practice",
+    "title": "A citation and position research tool behind a long footnoted essay",
+    "note": "Intake #10; practice example, no section 8 status. Append a new ID for any later evidence."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-orellana-route-practice-001",
+    "claim": "No new finding is claimed. This records a method sighting as a practice example: a language model (Claude) was used to turn a 1542 eyewitness account of the first recorded descent of the Amazon, in its 1894 printed edition, into a geolocated route dataset that quotes every settlement sighting word for word with page references and an English translation.",
+    "corpus": "The 1542 account as printed in the 1894 edition, with later editions and placements of its stops; published as a public dataset (CC BY 4.0, built 2026-12-06).",
+    "cutoff": "2026-12-06, the dataset's build date and the date of the post. The dataset page was read on 2026-12-06 and rechecked on 2026-12-08.",
+    "latency_class": "archival, contextual",
+    "sources": [
+      {
+        "reference": "https://x.com/byornoste/status/2129676001382670558",
+        "evidence": "Post presenting a 3D map of the route, made with Claude from the 1542 account.",
+        "available_at": "Public post, read 2026-12-06."
+      },
+      {
+        "reference": "https://app.arkhub.co/datasets/orellana-route",
+        "evidence": "Dataset page: a 6,511 km route line, a methods table, a section on what is not certain (only the river mouths and the two ends are firm; a minority reading has the boats on a different river), 72 sightings quoted from the 1894 Spanish with page numbers, and sources including archaeology from 1996 and 2017.",
+        "available_at": "Public dataset page, CC BY 4.0, built 2026-12-06; read 2026-12-06 and 2026-12-08."
+      }
+    ],
+    "inference": "Section 4 holds that latency is relative to a corpus, a historical boundary and a method of investigation: M in L(C, t, M). Here a newer method re-reads an old archive and makes it easier to test. Section 2's economic thesis applies: better machine reasoning lowers the cost of organising and geolocating such an account. The underlying case is archival and contextual: a recorded observation of dense riverbank populations, long read as a traveller's tale, later given weight by new evidence.",
+    "alternatives": [
+      "The re-reading that gave the account weight was done by archaeologists over decades, not by the model; the model's contribution may be organisation and presentation rather than any new inference."
+    ],
+    "contradictory_evidence": [
+      "The dataset itself cites earlier archaeology (1996 and 2017) that already corroborates the dense populations, so the dataset does not make a new finding.",
+      "The dataset states that most stop placements are uncertain by hundreds of kilometres and follow today's rivers."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding, and the dataset's own sources show that the corroboration predates it.",
+    "status": "",
+    "validation": "None performed. The quotes, page references and placements were not checked against the 1894 edition.",
+    "limitations": [
+      "Quotes, page references and placements were not checked against the 1894 edition.",
+      "Only the river mouths and the two ends of the route are firm; the line is a reconstruction along modern rivers.",
+      "No evidence of any advantage of the model over earlier methods is claimed."
+    ],
+    "next_test": "A candidate entry would need a new claim drawn from the text, for example sighting density per river reach compared against known archaeological site maps and tested against the 2017 study, recorded under a new ID.",
+    "date_added": "2026-12-08",
+    "type": "practice",
+    "title": "A 1542 Amazon river account mapped as a geolocated route",
+    "note": "Intake #11; practice example (method sighting), no section 8 status. Append a new ID for any later evidence."
   }
 ]

@@ -16,11 +16,11 @@ export interface CreativeDemo {
 
 export const creativeDemos: CreativeDemo[] = [
   {
-    slug: "kanban-dispatcher",
-    title: "Kanban dependency sorter",
-    description: "Drop a card, finish its parents, and watch a mechanical sorter route it into a worker tray. A local model of dependencies, not a live board.",
-    tags: ["Anatomy", "Systems", "Dependencies", "SVG", "Interactive"],
-    date: "2026-11-09",
+    slug: "water-wheel",
+    title: "Water, turned into flour",
+    description: "Raise the sluice and follow an overshot water wheel through two gear stages to a runner stone. A live cutaway of illustrative 15:1 gearing, with a source-derived close-up.",
+    tags: ["Anatomy", "Mechanics", "Watermills", "SVG", "Interactive"],
+    date: "2026-12-07",
     hasControls: true,
     category: "Anatomy",
   },

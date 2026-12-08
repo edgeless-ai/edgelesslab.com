@@ -148,6 +148,33 @@ assert '&amp;x=&lt;tag&gt;' in h
 `]);
 });
 
+test('practice examples carry no status and render without a status label', () => {
+  run(['-c', `import copy, importlib.util, json
+s=importlib.util.spec_from_file_location('builder', 'scripts/build-lia-record.py')
+m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+v=importlib.util.spec_from_file_location('schema', 'scripts/lia-record-schema.py')
+schema=importlib.util.module_from_spec(v); v.loader.exec_module(schema)
+e=json.load(open('public/lia/data/entries.json'))
+practice=[x for x in e if x['type']=='practice']
+assert [x['status'] for x in practice]==['', '']
+h=m.render_record(e)
+for x in practice:
+    assert '<span class="label">'+x['date_added']+' / practice example</span>' in h
+    article=h.split('id="'+x['id']+'"')[1].split('</article>')[0]
+    assert '<dt>status</dt>' not in article
+assert '<dt>status</dt>' in h.split('id="'+e[0]['id']+'"')[1].split('</article>')[0]
+for bad in ['candidate', 'validated']:
+    m2=copy.deepcopy(e); m2[-1]['status']=bad
+    try: schema.validate_entries(m2)
+    except ValueError: pass
+    else: raise AssertionError('practice status accepted: '+bad)
+m3=copy.deepcopy(e); m3[0]['status']=''
+try: schema.validate_entries(m3)
+except ValueError: pass
+else: raise AssertionError('empty finding status accepted')
+`]);
+});
+
 test('landing and reader generators preserve record navigation', () => {
   for (const route of ['/lia/record/', '/lia/changes/']) {
     assert.ok(read('public/lia/index.html').includes('href="' + route + '"'));

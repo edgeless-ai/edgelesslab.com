@@ -61,6 +61,9 @@ let transport: AbortController | null = null;
 let retired = false;
 let cookielessInited = false;
 
+/** Invalidates asynchronous experiment work across revoke/reaccept transitions. */
+export const analyticsConsentGeneration = () => generation;
+
 export function getAnalyticsConsent(): AnalyticsConsent {
   if (typeof window === "undefined") return null;
   if (storageUnavailable) return sessionChoice;
@@ -90,7 +93,7 @@ export function getConsentedAnonymousId() {
 function clearAnalyticsStorage() {
   if (typeof window === "undefined") return;
   sessionId = null;
-  const isAnalyticsKey = (key: string) => key === ANALYTICS_ID_KEY || /^(?:ph_|__ph_opt_in_out_)/.test(key);
+  const isAnalyticsKey = (key: string) => key === ANALYTICS_ID_KEY || key === "edgeless.landing-message-01" || /^(?:ph_|__ph_opt_in_out_)/.test(key);
   for (const storageName of ["localStorage", "sessionStorage"] as const) {
     try {
       const storage = window[storageName];
@@ -222,12 +225,12 @@ async function ensureAnalytics() {
   return result;
 }
 
-export async function captureConsentedEvent(event: string, properties?: Record<string, unknown>) {
+export async function captureConsentedEvent(event: string, properties?: Record<string, unknown>, stillValid?: () => boolean) {
   reconcileAnalyticsConsent();
   if (!hasAnalyticsConsent()) return;
   const startedAt = generation;
   const ph = await ensureAnalytics();
-  if (ph && hasAnalyticsConsent() && startedAt === generation) {
+  if (ph && hasAnalyticsConsent() && startedAt === generation && (!stillValid || stillValid())) {
     const utm = getUtmParams();
     const merged = Object.keys(utm).length > 0 ? { ...utm, ...properties } : properties;
     ph.capture(event, merged);

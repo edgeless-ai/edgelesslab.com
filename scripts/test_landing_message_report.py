@@ -4,7 +4,7 @@ import io
 import os
 from contextlib import redirect_stdout, redirect_stderr
 from unittest.mock import patch
-from landing_message_report import analyze, START, STOP, WINDOW, EVENTS, wilson, main, query_rows
+from landing_message_report import analyze, START, STOP, RECRUITMENT_CLOSE, WINDOW, EVENTS, wilson, newcombe, main, query_rows
 
 
 def row(event=EVENTS[0], time=START, visitor='a', variant='control', host='edgelesslab.com', internal=False, bot=False):
@@ -46,16 +46,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report['counts']['control']['recruited'], 0)
 
     def test_maturity_stop_and_no_early_winner(self):
-        report = analyze([row(time=STOP-dt.timedelta(days=1))], STOP)
+        report = analyze([row(time=RECRUITMENT_CLOSE-dt.timedelta(seconds=1))], RECRUITMENT_CLOSE)
         self.assertEqual(report['counts']['control']['immature'], 1)
-        self.assertEqual(report['decision'], 'inconclusive')
+        self.assertIn('no early winner', report['decision'])
         self.assertIn('no early winner', analyze([], START)['decision'])
 
     def test_invalid_data_not_zero(self):
         with self.assertRaises(ValueError):
             analyze([['bad']], STOP)
         self.assertIsNone(wilson(0, 0))
-        self.assertAlmostEqual(wilson(5, 100)[1], .11175, places=4)
+        interval = wilson(5, 100)
+        assert interval is not None
+        self.assertAlmostEqual(interval[1], .11175, places=4)
 
     def test_no_early_winner_even_sufficient_and_final_winner(self):
         rows = []
@@ -68,7 +70,43 @@ class ReportTests(unittest.TestCase):
         self.assertIn('no early winner', analyze(rows, START+WINDOW)['decision'])
         self.assertEqual(analyze(rows, STOP)['decision'], 'treatment')
         rows.append(row(time=STOP-dt.timedelta(days=1), visitor='late'))
-        self.assertEqual(analyze(rows, STOP)['decision'], 'inconclusive')
+        self.assertEqual(analyze(rows, STOP)['decision'], 'treatment')
+
+    def test_recruitment_and_observation_boundaries(self):
+        before = RECRUITMENT_CLOSE-dt.timedelta(microseconds=1)
+        rows = [row(time=before), row(time=RECRUITMENT_CLOSE, visitor='closed'),
+                row(time=RECRUITMENT_CLOSE+dt.timedelta(seconds=1), visitor='late'),
+                row(EVENTS[1], STOP-dt.timedelta(microseconds=1)),
+                row(EVENTS[1], STOP, visitor='closed')]
+        arm = analyze(rows, STOP)['counts']['control']
+        self.assertEqual((arm['recruited'], arm['mature'], arm['immature'], arm['conversions']), (1, 1, 0, 1))
+        rows = [row(time=before), row(EVENTS[1], STOP)]
+        self.assertEqual(analyze(rows, STOP+WINDOW)['counts']['control']['conversions'], 0)
+
+    def test_newcombe_interval(self):
+        self.assertIsNone(newcombe(0, 0, 1, 10))
+        interval = newcombe(5, 100, 10, 100)
+        assert interval is not None
+        low, high = interval
+        # Independent Wilson score-root oracle, not the production wilson helper.
+        import math
+        from statistics import NormalDist
+        z2 = NormalDist().inv_cdf(.975)**2
+        def roots(k, n):
+            a, b, c = n+z2, -(2*k+z2), k*k/n
+            return ((-b-math.sqrt(b*b-4*a*c))/(2*a),
+                    (-b+math.sqrt(b*b-4*a*c))/(2*a))
+        cl, cu = roots(5, 100)
+        tl, tu = roots(10, 100)
+        self.assertAlmostEqual(low, .05-math.sqrt((.1-tl)**2+(cu-.05)**2))
+        self.assertAlmostEqual(high, .05+math.sqrt((tu-.1)**2+(.05-cl)**2))
+        reverse = newcombe(10, 100, 5, 100)
+        assert reverse is not None
+        self.assertAlmostEqual(reverse[0], -high)
+        self.assertAlmostEqual(reverse[1], -low)
+        extreme = newcombe(0, 100, 100, 100)
+        assert extreme is not None
+        self.assertEqual(extreme[1], 1)
 
 
 if __name__ == '__main__':

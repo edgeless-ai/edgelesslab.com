@@ -9,6 +9,7 @@ import urllib.request
 UTC = dt.timezone.utc
 START = dt.datetime(2026, 12, 8, 11, 5, 24, tzinfo=UTC)
 STOP = dt.datetime(2027, 3, 9, tzinfo=UTC)
+RECRUITMENT_CLOSE = dt.datetime(2027, 3, 2, tzinfo=UTC)
 WINDOW = dt.timedelta(days=7)
 N = 435
 EVENTS = ('landing_message_exposure', 'landing_message_service_arrival')
@@ -31,6 +32,19 @@ def wilson(k, n):
     return [center-half, center+half]
 
 
+def newcombe(control_k, control_n, treatment_k, treatment_n):
+    """95% unpaired Newcombe score interval (method 10), treatment minus control."""
+    if not control_n or not treatment_n:
+        return None
+    c, t = control_k/control_n, treatment_k/treatment_n
+    control_interval = wilson(control_k, control_n)
+    treatment_interval = wilson(treatment_k, treatment_n)
+    assert control_interval is not None and treatment_interval is not None
+    cl, cu = control_interval
+    tl, tu = treatment_interval
+    return [t-c-math.hypot(t-tl, cu-c), t-c+math.hypot(tu-t, c-cl)]
+
+
 def analyze(rows, now):
     cutoff = min(now, STOP)
     visitors = {}
@@ -44,6 +58,8 @@ def analyze(rows, now):
             raise ValueError('Invalid experiment assignment')
         time = timestamp(time)
         if not START <= time < cutoff:
+            continue
+        if event == EVENTS[0] and time >= RECRUITMENT_CLOSE:
             continue
         visitors.setdefault(visitor, []).append((time, event, variant))
     counts = {v: {'recruited': 0, 'mature': 0, 'conversions': 0} for v in ('control', 'treatment')}
@@ -74,11 +90,13 @@ def analyze(rows, now):
         se = math.sqrt(pooled*(1-pooled)*(1/control['mature']+1/treatment['mature']))
         pvalue = math.erfc(abs(difference/se)/math.sqrt(2)) if se else 1.0
     decision = 'status only — no early winner' if now < STOP else 'inconclusive'
-    if now >= STOP and all(a['mature'] >= N and a['immature'] == 0 for a in counts.values()) and pvalue is not None and pvalue < .05:
+    if now >= STOP and all(a['mature'] >= N for a in counts.values()) and pvalue is not None and pvalue < .05:
         decision = 'treatment' if difference > 0 else 'retain control'
     return {'as_of_utc': now.isoformat(), 'stop_utc': STOP.isoformat(), 'counts': counts,
+            'recruitment_close_utc': RECRUITMENT_CLOSE.isoformat(),
             'conflicting_visitors_excluded': conflicts, 'two_sided_p': pvalue,
             'treatment_minus_control': difference, 'decision': decision,
+            'treatment_minus_control_newcombe_95': newcombe(control['conversions'], control['mature'], treatment['conversions'], treatment['mature']),
             'metric': '7-day service-page arrival intent proxy; not leads/revenue'}
 
 

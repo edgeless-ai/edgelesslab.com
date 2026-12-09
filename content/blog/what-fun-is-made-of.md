@@ -101,7 +101,7 @@ The aim, whichever kind you pick, is to keep the challenge rising with the playe
 
 Liz's framing of this step sums up the whole path: there is the experience you meant to create, and there is the one players actually had. A playtest measures the gap between the two, and a passing test suite can't do that.
 - [Halo 3](https://www.wired.com/2007/08/ff-halo-2/) (2007): in some of Microsoft's lab tests, a pop-up interrupted players every few minutes to rate how engaged, interested or frustrated they were.
-- [Half-Life](https://en.wikipedia.org/wiki/Half-Life_%28video_game%29) (1998): designers sat in on playtests and watched without helping, then cut the parts players clearly weren't enjoying.
+- [Half-Life](https://en.wikipedia.org/wiki/Half-Life_%28video_game%29) (1998): designers sat in on playtests and watched without helping, then cut the parts that proved unenjoyable.
 - [Baldur's Gate 3](https://en.wikipedia.org/wiki/Baldur%27s_Gate_3) (2023): the first act shipped in early access in 2020, three years before release, to collect player feedback.
 
 ## Worked example: Move Like a Bug
@@ -130,13 +130,13 @@ Liz's framing of this step sums up the whole path: there is the experience you m
 
 People caught what bots couldn't. After watching a recording of the crumb run, our first tester said it was "way better and more of an actual game." After playing the live build himself, he said it was "crazy hard."
 
-Bots turned "crazy hard" into numbers we could fix. We wrote four scripted players: *casual* (a stand-in for a first-time player, which checks the screen twice a second and goes for the nearest crumb whenever it seems safe), *patient*, *greedy*, and *idle* as a control. We ran each on the same 300 courses, seeds 1000 to 1299. The shipped version let the casual player win 37.0% of the time. We set target bands before changing anything: casual 45–65%, patient 75–90%, greedy 10–35%, idle under 5%. The fix was one number. The new default mode, Chill, widens the crumb pickup radius from 2.4 to 4.5 world units, so you spend less time exposed off the trail. The original tuning stays available as Hunter mode.
+Bots turned "crazy hard" into numbers we could fix. We wrote four scripted players: *casual* (a stand-in for a first-time player, which checks the screen twice a second and goes for the nearest crumb whenever it seems safe), *patient*, *greedy*, and *idle* as a control. We ran each on the same 300 courses, seeds 1000 to 1299. The shipped version let the casual player win 37.0% of the time. We set target bands before changing anything: casual 45 to 65%, patient 75 to 90%, greedy 10 to 35%, idle under 5%. The fix was one number. The new default mode, Chill, widens the crumb pickup radius from 2.4 to 4.5 world units, so you spend less time exposed off the trail. The original tuning stays available as Hunter mode.
 
 | Bot (300 courses each) | Shipped / Hunter | Chill (default) | Target band |
 |---|---:|---:|---|
-| casual | 37.0% | 52.3% | 45–65% |
-| patient | 59.3% | 83.3% | 75–90% |
-| greedy | 21.0% | 31.7% | 10–35% |
+| casual | 37.0% | 52.3% | 45 to 65% |
+| patient | 59.3% | 83.3% | 75 to 90% |
+| greedy | 21.0% | 31.7% | 10 to 35% |
 | idle (control) | 0.0% | 0.0% | under 5% |
 
 The game's test suite now checks the casual and idle bands on a fixed set of 100 seeds, so a later change can't quietly make the game unfair again.
@@ -147,11 +147,11 @@ The path is ordered for a reason, and we learned that by doing it backwards. We 
 
 1. **Name the decision.** For each prototype, write one sentence about what the player decides every second. If the honest answer is "nothing", stop and fix the verbs.
 2. **Prototype loops, not explanations.** Three rough loops on one engine cost less than one polished tutorial, and they answer the real question.
-3. **Set the bands before you tune.** Decide what "fair" means as numbers, including a control that should never win, and only then touch the difficulty. Then let people tell you whether it's fun. A bot can't.
+3. **Set the bands before you tune.** Decide what "fair" means as numbers, including a control that should almost never win, and only then touch the difficulty. Then let people tell you whether it's fun. A bot can't.
 
 ## What we measured, and what we didn't
 
-- Every win rate above comes from scripted players on fixed seeds (1000–1299). The bands hold on that set, not on every set: on seeds 0–299 the same build gives casual 69.3% and greedy 50.7% in Chill, both above their bands. So the tuning is probably still a little generous, and we haven't measured a human first-play win rate.
+- Every win rate above comes from scripted players on fixed seeds (1000 to 1299). The bands hold on that set, not on every set: on seeds 0 to 299 the same build gives casual 69.3% and greedy 50.7% in Chill, both above their bands. So the tuning is probably still a little generous, and we haven't measured a human first-play win rate.
 - Our check that new players understand the screen was three screenshot-only passes by AI models from a single model family, all correct. That is not a human test and not a timed one.
 - The two human reactions quoted here come from one person.
 - Liz names nine families of fun. Her public material we could find names four. We left the other five out rather than guess.

@@ -1,4 +1,7 @@
 import { test, expect, type ConsoleMessage } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+import { marimoDemos, marimoCategories } from "../src/lib/marimo-demos";
+import { validateMarimoCatalog } from "../src/lib/marimo-gallery-contract";
 
 /**
  * Smoke tests against the static export (out/), served by a plain file server.
@@ -6,6 +9,79 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
  */
 
 test.describe("static site smoke", () => {
+  test("Studio Notes renders all seven source links and fits desktop/mobile without browser errors", async ({ page }, testInfo) => {
+    const url = "/blog/studio-notes-correctness-before-speed/";
+    const sources = [
+      "http://naotokui.net/projects/brian-eno-the-ship/",
+      "https://spacetypegenerator.com/",
+      "https://twitter.com/_danlever/status/1617853361822498816",
+      "https://www.instagram.com/p/CNO016hJuut/",
+      "https://x.com/mattdesl/status/2070470499772080512?s=46&t=RVhjef0w0e9lRruybcGtTg",
+      "https://x.com/mccoyspace/status/2038835924059271354?s=20",
+      "https://blog.glyphdrawing.club/how-to-clean-up-your-glyph-drawing-in-adobe-illustrator/",
+    ];
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(`console: ${message.text()}`);
+    });
+    const viewports = [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 375, height: 812 }];
+    const results: { viewport: string; scrollWidth: number; innerWidth: number; links: string[] }[] = [];
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      const response = await page.goto(url);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1, name: "Studio Notes: Correctness Before Speed" })).toBeVisible();
+      await expect(page.getByText("Proposed experiment, not physically tested.", { exact: false })).toBeVisible();
+      const links = await page.locator(".prose-custom a").evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href") || ""));
+      expect(links).toEqual(sources);
+      await page.locator(".prose-custom h2").last().scrollIntoViewIfNeeded();
+      await expect(page.getByText("What counts as a failed output when the coordinates are correct", { exact: false })).toBeVisible();
+      const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+      results.push({ viewport: viewport.name, ...dimensions, links });
+      expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.innerWidth);
+      await page.screenshot({ path: testInfo.outputPath(`studio-notes-${viewport.name}.png`), fullPage: true });
+    }
+    await writeFile(testInfo.outputPath("studio-notes-browser.json"), JSON.stringify({ url, results, errors }, null, 2));
+    expect(errors).toEqual([]);
+  });
+  test("creative-loop study is discoverable without implying a built demo", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/field-notes/");
+    await page.getByRole("button", { name: /^Curated / }).click();
+    await page.getByRole("searchbox", { name: "Search Field Notes" }).fill("Borrow the creative loop");
+    const card = page.locator('a[href="/creative-demos/borrow-the-creative-loop/"]');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText("Not built");
+    await card.hover();
+    await expect(card.locator("iframe")).toHaveCount(0);
+    await card.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Borrow the creative loop, not the artwork");
+    await expect(page.getByText("Status: a design study, not a working instrument.", { exact: true })).toBeVisible();
+    await expect(page.locator("canvas, iframe")).toHaveCount(0);
+    const download = page.waitForEvent("download");
+    await page.getByRole("link", { name: /Download the prototype acceptance card/ }).click();
+    expect((await download).suggestedFilename()).toBe("acceptance-card.md");
+    const cardResponse = await page.request.get("/creative-demos/borrow-the-creative-loop/acceptance-card.md");
+    expect(cardResponse.status()).toBe(200);
+    expect(await cardResponse.text()).toContain("all instrument tests NOT RUN");
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+
+  test("creative-loop study is indexed by site search", async ({ page }) => {
+    await page.goto("/blog/");
+    await page.getByRole("button", { name: /Search/ }).click();
+    const searchInput = page.getByRole("textbox", { name: "Search site content" });
+    // Opening resets the query and focuses on the next animation frame.
+    await expect(searchInput).toBeFocused();
+    await searchInput.fill("Borrow the creative loop");
+    await expect(searchInput).toHaveValue("Borrow the creative loop");
+    await expect(page.locator("[data-index]").filter({ hasText: /Borrow the creative loop/i }).first()).toBeVisible({ timeout: 10_000 });
+  });
+
   test("home page responds with nav and hero", async ({ page }) => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
@@ -14,16 +90,95 @@ test.describe("static site smoke", () => {
     await expect(page).toHaveTitle(/edgeless/i);
   });
 
-  test("/lab/marimo/ lists 25 marimo.edgelesslab.com demos", async ({ page }) => {
+  test("home workbench exposes live work, a connections map, and contact routes", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { name: "What's running now." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "From field note to working artifact." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start with why you're writing." })).toBeVisible();
+    await expect(page.locator('[data-work-card="Total Serialism"] a[href="/total-serialism/app/"]')).toBeVisible();
+    await expect(page.locator('a[href^="mailto:david@edgelesslab.com?subject=Speaking"]')).toBeVisible();
+
+    const card = page.locator('[data-work-card="Agent safeguards"]');
+    const handle = page.getByRole("button", { name: "Drag Agent safeguards card" });
+    await handle.scrollIntoViewIfNeeded();
+    await expect(handle).toBeVisible();
+    const before = await card.evaluate((element) => getComputedStyle(element).transform);
+    const box = await handle.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + 36, box.y + box.height / 2 + 18, { steps: 4 });
+      await page.mouse.up();
+    }
+    await expect
+      .poll(() => card.evaluate((element) => getComputedStyle(element).transform))
+      .not.toBe(before);
+    expect(errors).toEqual([]);
+  });
+
+  test("home workbench fits a 390px viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "What's running now." })).toBeVisible();
+    const dragHandles = page.locator('button[aria-label^="Drag "][aria-label$=" card"]');
+    await expect(dragHandles).toHaveCount(4);
+    await expect(dragHandles.first()).toBeHidden();
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(fits).toBe(true);
+  });
+
+  test("/lab/marimo/ lists exactly the verified publication catalog", async ({ page }) => {
+    // Raw catalog is independently validated, not the same filtered export as the UI.
+    const published = validateMarimoCatalog(marimoDemos);
+    const urls = published.map((demo) => demo.published_url);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     const response = await page.goto("/lab/marimo/");
     expect(response?.status()).toBe(200);
-    const links = page.locator('a[href^="https://marimo.edgelesslab.com/"]');
-    await expect(links.first()).toBeVisible();
-    const hrefs = await links.evaluateAll((as) =>
-      as.map((a) => (a as HTMLAnchorElement).getAttribute("href")),
-    );
-    const unique = new Set(hrefs);
-    expect(unique.size).toBeGreaterThanOrEqual(25);
+    const cards = page.locator("main a:has(h3)");
+    await expect(cards).toHaveCount(published.length);
+    expect((await cards.evaluateAll((els) => els.map((a) => a.getAttribute("href")))).sort()).toEqual([...urls].sort());
+    await expect(page.getByText(`${published.length} published notebooks`, { exact: false })).toBeVisible();
+    await expect(page.locator('a[href^="/marimo/"], a[href^="https://edgelesslab.com/marimo/"]')).toHaveCount(0);
+    for (const demo of published) {
+      const card = cards.filter({ has: page.getByRole("heading", { name: demo.title, exact: true }) });
+      await expect(card).toHaveCount(1);
+      await expect(card).toHaveAttribute("href", demo.published_url);
+      await expect(card).toHaveAttribute("target", "_blank");
+      await expect(card).toHaveAttribute("rel", /noopener/);
+      await expect(card).toContainText(demo.description);
+      for (const tag of demo.tags.slice(0, 3)) await expect(card).toContainText(tag);
+    }
+    for (const draft of marimoDemos.filter((demo) => demo.published_url == null)) {
+      await expect(cards.getByRole("heading", { name: draft.title, exact: true })).toHaveCount(0);
+    }
+    const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .map((text) => JSON.parse(text))
+      .find((item) => item["@type"] === "CollectionPage");
+    expect(jsonLd).toBeDefined();
+    expect(jsonLd.numberOfItems).toBe(published.length);
+    expect(jsonLd.itemListElement).toEqual(published.map((demo, i) => ({
+      "@type": "ListItem", position: i + 1, name: demo.title, url: demo.published_url,
+    })));
+    const populatedCategories = marimoCategories.filter((category) => published.some((demo) => demo.category === category));
+    await expect(page.locator("main section")).toHaveCount(populatedCategories.length);
+    for (const category of marimoCategories) {
+      const demos = published.filter((demo) => demo.category === category);
+      const section = page.locator("main section").filter({ has: page.getByRole("heading", { name: category, exact: true }) });
+      if (!demos.length) {
+        await expect(section).toHaveCount(0);
+        continue;
+      }
+      await expect(section).toBeVisible();
+      await expect(section.getByText(`${demos.length} ${demos.length === 1 ? "demo" : "demos"}`, { exact: true })).toBeVisible();
+      await expect(section.locator("a:has(h3)")).toHaveCount(demos.length);
+      expect(await section.locator("h3").allTextContents()).toEqual(demos.map((demo) => demo.title));
+    }
+    expect(errors).toEqual([]);
   });
 
   test("/field-notes/ renders the featured studies", async ({ page }) => {
@@ -64,9 +219,34 @@ test.describe("static site smoke", () => {
     await expect(page.locator("[data-copy-prompt]").first()).toBeVisible();
   });
 
+  test("/lab/prompt-engine/ wide engine rolls with a pinned register", async ({ page }) => {
+    await page.goto("/lab/prompt-engine/");
+    await expect(page.getByRole("button", { name: /^Wide/ })).toHaveAttribute("aria-pressed", "true");
+
+    // The register list fills once the lazily loaded wide.py banks arrive.
+    const register = page.getByLabel("Register");
+    await expect(register).toBeEnabled({ timeout: 20_000 });
+    await register.selectOption({ index: 5 });
+    const pinned = await register.inputValue();
+    expect(pinned).not.toBe("");
+
+    await page.getByRole("button", { name: /^Generate/ }).click();
+    const cards = page.locator("[data-prompt-card]");
+    await expect(cards.first()).toBeVisible({ timeout: 20_000 });
+    const n = await cards.count();
+    expect(n).toBeGreaterThanOrEqual(12);
+    await expect(cards.filter({ hasText: pinned })).toHaveCount(n);
+    await expect(cards.first()).toContainText(/--ar \S+ --s \d+/);
+    // coverage state persisted to this browser
+    await expect(page.getByText(/candidates walked/)).toBeVisible();
+  });
+
   test("/lab/prompt-engine/ generates with a custom-taste subject", async ({ page }) => {
     await page.goto("/lab/prompt-engine/");
     await expect(page.getByRole("heading", { name: "Prompt Engine" })).toBeVisible();
+
+    // Taste packs customize the classic (blender.py) engine; wide is the default.
+    await page.getByRole("button", { name: /^Classic themes/ }).click();
 
     // This flow customizes the TAGGED subject bank, so pick the theme that reads
     // from it. As of the r30 bank refresh the default (Nous Branded) draws from

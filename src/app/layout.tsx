@@ -93,7 +93,10 @@ export default function RootLayout({
       <head>
         <PerformancePreload />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' us.i.posthog.com us-assets.i.posthog.com gumroad.com; connect-src 'self' us.i.posthog.com us-assets.i.posthog.com gumroad.com https://edgeless-ingest.djm-claude-assistant.workers.dev; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' gumroad.com;" />
+        {/* AgentReady AR-READ-07 / AR-FIND-04: agents reach llms.txt and the AI catalog by following links, rarely by guessing paths. */}
+        <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' us.i.posthog.com us-assets.i.posthog.com gumroad.com https://assets.gumroad.com; connect-src 'self' us.i.posthog.com us-assets.i.posthog.com gumroad.com https://edgeless-ingest.djm-claude-assistant.workers.dev; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://assets.gumroad.com; font-src 'self' https://assets.gumroad.com; frame-src 'self' gumroad.com https://edgelessai.gumroad.com;" />
         {/* Preconnect hints moved to PerformancePreload component for centralized management */}
         <script
           dangerouslySetInnerHTML={{
@@ -121,7 +124,7 @@ export default function RootLayout({
           "founder": { "@id": "https://edgelesslab.com/#david-murray" },
           "logo": "https://edgelesslab.com/favicon.svg",
           "sameAs": [
-            "https://github.com/edgeless-ai",
+            "https://github.com/edgeless-ai?utm_source=edgelesslab&utm_medium=site",
             "https://edgelessai.gumroad.com",
             "https://huggingface.co/EdgelessLab",
             "https://linefields.etsy.com"
@@ -141,7 +144,7 @@ export default function RootLayout({
             "url": "https://edgelesslab.com"
           },
           "sameAs": [
-            "https://github.com/thedavidmurray",
+            "https://github.com/thedavidmurray?utm_source=edgelesslab&utm_medium=site",
             "https://huggingface.co/thedavidmurray",
             "https://linefields.etsy.com",
             "https://www.fxhash.xyz/u/thedavidmurray"
@@ -154,10 +157,10 @@ export default function RootLayout({
           "url": "https://edgelesslab.com",
           "description": "A public research studio for autonomous software, generative systems, and physical artifacts.",
           "inLanguage": "en-US",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Edgeless Lab",
-            "url": "https://edgelesslab.com"
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://edgelesslab.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
           }
         }} />
         <a

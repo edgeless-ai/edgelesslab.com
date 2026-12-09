@@ -4,19 +4,19 @@ Publication task `t_318afc8b`, coordinator `t_fa00a89e`.
 
 ## Current candidate
 
-Only **water-wheel — Water, turned into flour** is prepared in the site tree.
-Source `claude-projects@a5875ddfdfe19f6220379daa9679129405e35360`,
-`reports/anatomy-figures-2026-10/water-wheel/`; independently reviewed and integrated
-by `t_d4acb06f`. Its handoff records audit passed, line ends 0, dark/light MOTION
-PASS with tour videos, measured LEGIBILITY PASS, and four source visual PASSes.
-Those are source results, not a substitute for this release's built-output gate.
+Only **trebuchet — Counterweight Trebuchet, Medieval Reconstruction Model** is
+prepared in the site tree (`t_dd033300`). Independent verifier `t_1d977db8`
+recorded the built-output browser gate at 1440 and 390 px: 0 console errors,
+and Fire, Re-cock and the counterweight slider all work.
+`public/creative-demos/trebuchet/provenance.json` pins source input hashes.
+Publication proceeds only after full tests/build, exact-head CI and independent
+release review pass.
 
-The adapter preserves all source scripts byte-for-byte, the original solids,
-close-up, tour and controls. It adds navigation, source/licence/limits details,
-data-URI favicon, inline-CSS preservation and the site's dark page background.
-`public/creative-demos/water-wheel/provenance.json` pins source input hashes.
-Publication proceeds only after all four built-output critics, actual controls,
-full tests/build, exact-head CI and independent release review pass.
+**water-wheel** was withdrawn from this candidate (`t_19804089`) under Hive rule
+`t_ca6ebf7b`: the earlier bytes must not publish before `t_e23bf316`'s integrated
+SHA receives a fresh built-output 4-critic PASS. The withdrawn bytes stay
+recoverable on branch `hold/water-wheel-6cbaee545`
+(commit `6cbaee545b1b15fc053a0958a14d09969a8daa76`).
 
 ## Skipped / held independently
 
@@ -27,7 +27,7 @@ full tests/build, exact-head CI and independent release review pass.
 | mechanical-watch | Desktop selection/context HOLD remains unclosed; source rework card archived without a completed release | `t_9ac2d358` |
 | turbofan | Dark internals / phone geometry HOLD; rework pending | `t_716ecd1c` |
 | windmill | Gearing and label contrast HOLD; rework pending | `t_3360a3ac` |
-| trebuchet | Human arc/sling/take-apart pixel gate explicitly reserved | `t_b0169ef3` |
+| water-wheel | Hive HOLD: current bytes predate the integrated rework; needs that SHA plus a fresh built-output 4-critic PASS | `t_e23bf316` |
 | eval-bench | Coordinator's conditional editorial approval supersedes old blanket human hold, but the new judge-bias/stealth disclaimers and independent source/release verification are not implemented in this candidate | `t_d2710b01` |
 
 None of these seven directories exists under `public/creative-demos/` or the

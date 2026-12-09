@@ -25,15 +25,6 @@ export const creativeDemos: CreativeDemo[] = [
     category: "Anatomy",
   },
   {
-    slug: "water-wheel",
-    title: "Water, turned into flour",
-    description: "Raise the sluice and follow an overshot water wheel through two gear stages to a runner stone. A live cutaway of illustrative 15:1 gearing, with a source-derived close-up.",
-    tags: ["Anatomy", "Mechanics", "Watermills", "SVG", "Interactive"],
-    date: "2026-12-07",
-    hasControls: true,
-    category: "Anatomy",
-  },
-  {
     slug: "two-doors",
     title: "Two Doors: a dispatcher game",
     description: "Send forty jobs into six busy lanes and race four bots on the same jobs. Picking the shorter of two random lanes beats round-robin. When the queue board goes stale, always taking the shortest lane falls apart.",

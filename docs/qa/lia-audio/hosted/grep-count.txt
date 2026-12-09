@@ -1,0 +1,21 @@
+$ grep -o 'AI-narrated[^<]*' out/lia/read/index.html
+AI-narrated (Spero TTS, voice spero-f1)
+$ grep -o '<audio ' out/lia/read/index.html | wc -l
+6
+$ grep -o 'Total duration:[^<]*' out/lia/read/index.html
+Total duration: 326 min (5 hr 26 min). File sizes in decimal MB.
+$ grep -c 'audio.example.invalid\|placeholders pending' out/lia/read/index.html
+0
+$ grep -o 'src="https://github.com/[^"]*"' out/lia/read/index.html
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3"
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3"
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3"
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3"
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3"
+src="https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3"
+$ grep -o 'href="https://github.com/[^"]*mp3"' out/lia/read/index.html | wc -l
+6
+$ jq '[.[].minutes] | add' parts.json
+326
+page lists 326 min; |326 - parts.json sum| <= 1: true
+measured Chromium durations sum: 19563.22 s = 326.05 min

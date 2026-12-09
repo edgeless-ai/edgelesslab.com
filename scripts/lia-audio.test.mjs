@@ -15,7 +15,11 @@ test('six accessible native players, disclosure, durations and downloads', () =>
   assert.match(html, /AI-narrated \(Spero TTS, voice spero-f1\)/);
   assert.match(html, /Endnotes and Appendix A are not narrated/);
   assert.match(html, /Prologue \+ front matter/);
-  assert.match(html, /placeholders pending hosting/);
+  assert.equal(audioEdition.pending, false);
+  assert.doesNotMatch(html, /placeholders pending|\.invalid/);
+  assert.ok(audioEdition.baseUrl.startsWith('https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/'));
+  const pending = renderAudioEdition(escape, { ...audioEdition, pending: true });
+  assert.match(pending, /placeholders pending hosting/);
   assert.doesNotMatch(html, /autoplay|crossorigin/);
   for (const [i, part] of audioEdition.parts.entries()) {
     assert.match(html, new RegExp(`id="audio-part-${i}"`));

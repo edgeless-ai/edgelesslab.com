@@ -1,12 +1,12 @@
 {
-  "baseUrl": "https://audio.example.invalid/lia/",
-  "pending": true,
+  "baseUrl": "https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/",
+  "pending": false,
   "parts": [
-    { "part": "Prologue", "file": "00-prologue.mp3", "minutes": 9.9, "bytes": 4764908 },
-    { "part": "Part One: The backlog", "file": "01-part-one-the-backlog.mp3", "minutes": 59.5, "bytes": 28571756 },
-    { "part": "Part Two: What is latent", "file": "02-part-two-what-is-latent.mp3", "minutes": 59.2, "bytes": 28438700 },
-    { "part": "Part Three: Excavations", "file": "03-part-three-excavations.mp3", "minutes": 122.3, "bytes": 58685804 },
-    { "part": "Part Four: The discipline", "file": "04-part-four-the-discipline.mp3", "minutes": 71.7, "bytes": 34423340 },
-    { "part": "Coda", "file": "05-coda.mp3", "minutes": 3.4, "bytes": 1625708 }
+    { "part": "Prologue", "file": "00-prologue.mp3", "minutes": 9.9, "bytes": 4765289 },
+    { "part": "Part One: The backlog", "file": "01-part-one-the-backlog.mp3", "minutes": 59.5, "bytes": 28572163 },
+    { "part": "Part Two: What is latent", "file": "02-part-two-what-is-latent.mp3", "minutes": 59.2, "bytes": 28439113 },
+    { "part": "Part Three: Excavations", "file": "03-part-three-excavations.mp3", "minutes": 122.3, "bytes": 58686215 },
+    { "part": "Part Four: The discipline", "file": "04-part-four-the-discipline.mp3", "minutes": 71.7, "bytes": 34423755 },
+    { "part": "Coda", "file": "05-coda.mp3", "minutes": 3.4, "bytes": 1626081 }
   ]
 }

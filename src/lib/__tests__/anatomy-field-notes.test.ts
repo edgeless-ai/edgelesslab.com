@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { creativeDemos } from "../creative-demos";
 
-const slugs = ["water-wheel"];
+const dates: Record<string, string> = { "water-wheel": "2026-12-07", trebuchet: "2026-12-09" };
+const slugs = Object.keys(dates);
 describe("Anatomy field-note publication candidate", () => {
   for (const slug of slugs) {
     it(`${slug} has an explicit category and self-contained, CSS-preserved pages`, () => {
       const demo = creativeDemos.find((entry) => entry.slug === slug);
-      expect(demo).toMatchObject({ category: "Anatomy", hasControls: true, date: "2026-12-07" });
+      expect(demo).toMatchObject({ category: "Anatomy", hasControls: true, date: dates[slug] });
       for (const filename of ["index.html", "light.html"]) {
         const html = readFileSync(`public/creative-demos/${slug}/${filename}`, "utf8");
         expect(html).toMatch(/<html[^>]*data-preserve-inline-styles/);
@@ -25,7 +26,7 @@ describe("Anatomy field-note publication candidate", () => {
     });
   }
   it("does not release figures with an open visual or approval gate", () => {
-    for (const slug of ["eval-bench", "kanban-dispatcher", "bid-no-bid", "mechanical-watch", "turbofan", "windmill", "trebuchet"]) {
+    for (const slug of ["eval-bench", "kanban-dispatcher", "bid-no-bid", "mechanical-watch", "turbofan", "windmill"]) {
       expect(creativeDemos.find((entry) => entry.slug === slug)).toBeUndefined();
       expect(existsSync(`public/creative-demos/${slug}/index.html`)).toBe(false);
     }

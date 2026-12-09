@@ -11,7 +11,7 @@ def record_graph():
     entries = json.loads((ROOT / 'public/lia/data/entries.json').read_text())
     count = len(entries)
     links = sum(len(e['latency_class'].split(', ')) for e in entries)
-    return '<figure class="lia-figure" id="record-graph"><a href="/lia/record/#entries"><picture><source media="(max-width:600px)" srcset="/lia/figures/R1-mobile.svg"><img src="/lia/figures/R1.svg" alt="' + html.escape(alt, quote=True) + '" width="1080" loading="eager"></picture></a><figcaption><span class="label">R1 / excavation record</span><p>' + str(count) + ' candidates, ' + str(links) + ' class links. Dashed lines show intellectual lineage, not additional excavation entries.</p><a href="/lia/figures/R1.svg">Desktop graph full size</a> · <a href="/lia/figures/R1-mobile.svg">Mobile graph full size</a> · <a href="/lia/record/#entries">Read the entries</a></figcaption></figure>'
+    return '<figure class="lia-figure" id="record-graph"><a href="/lia/record/#entries"><picture><source media="(max-width:600px)" srcset="/lia/figures/R1-mobile.svg"><img src="/lia/figures/R1.svg" alt="' + html.escape(alt, quote=True) + '" width="1080" loading="eager"></picture></a><figcaption><span class="label">R1 / excavation record</span><p>' + str(count) + ' record entries, ' + str(links) + ' class links. Dashed lines show intellectual lineage, not additional excavation entries.</p><a href="/lia/figures/R1.svg">Desktop graph full size</a> · <a href="/lia/figures/R1-mobile.svg">Mobile graph full size</a> · <a href="/lia/record/#entries">Read the entries</a></figcaption></figure>'
 
 
 def reading_figures():

@@ -24,8 +24,10 @@ test('original two entries and Error Diffusion retain their original content and
   assert.doesNotMatch(JSON.stringify(entries), /Lovecraft/i);
 });
 
-test('sugar-rationing intake #5 is the only new record, with candidate scope and discriminating tests', () => {
-  assert.equal(entries.length, 4);
+test('sugar-rationing intake #5 retains its candidate scope and discriminating tests', () => {
+  const r5 = JSON.stringify(entries.slice(0, 4), null, 2) + '\n';
+  assert.equal(createHash('sha256').update(r5).digest('hex'), '7aafc0ee9ff8cb4434544e7314880ef07b59b94fcffb3632869543ff4401e94c');
+  assert.ok(read('public/lia/data/entries.json').startsWith(r5.trimEnd().slice(0, -1).trimEnd()));
   const added = entries[3];
   assert.equal(added.id, 'lia-sugar-rationing-natural-experiment-001');
   assert.equal(added.type, 'example');
@@ -41,13 +43,73 @@ test('sugar-rationing intake #5 is the only new record, with candidate scope and
   assert.match(added.note, /#4 remains intellectual lineage only/);
 });
 
+test('intakes #6-#9 keep their scoped statuses', () => {
+  const byId = Object.fromEntries(entries.slice(4, 9).map(e => [e.id, e]));
+  assert.deepEqual(entries.slice(4, 9).map(e => [e.id, e.status]), [
+    ['lia-agent-constant-weight-code-633-001', 'validated'],
+    ['lia-chantless-capability-extraction-001', 'candidate'],
+    ['lia-schumann-spacecraft-generators-001', 'rejected'],
+    ['lia-schumann-health-coupling-001', 'unresolved'],
+    ['lia-constant-weight-code-improvements-001', 'validated'],
+  ]);
+  for (const e of entries.slice(4, 9)) assert.equal(e.type, 'example');
+  const dot = byId['lia-agent-constant-weight-code-633-001'];
+  assert.match(dot.claim, /A\(32,12,15\) >= 633.*optimality is not claimed/);
+  assert.match(dot.validation, /200,028 pairs.*mutation control/);
+  const chant = byId['lia-chantless-capability-extraction-001'];
+  assert.match(chant.claim, /4,414.*20–27/);
+  assert.match(chant.validation, /self-reported/);
+  assert.match(chant.next_test, /random MLP rows/);
+  assert.match(byId['lia-schumann-spacecraft-generators-001'].note, /novelty.*authority/);
+  assert.match(byId['lia-schumann-health-coupling-001'].note, /unresolved, not rejected/);
+  const cwc = byId['lia-constant-weight-code-improvements-001'];
+  assert.match(cwc.claim, />= 641.*>= 305.*>= 240.*>= 122.*superseded/);
+  assert.match(cwc.note, /not yet in the table/);
+  const text = JSON.stringify(entries.slice(4, 9)).replace(/https?:\/\/[^"\s]+/g, '');
+  assert.doesNotMatch(text, /Stapleton|Echols|Roemmele|tokenbender|Brouwer|\bAllen\b|David/);
+});
+
+test('intakes #10-#11 are the only new records: practice examples with no status', () => {
+  assert.equal(entries.length, 11);
+  const r9 = JSON.stringify(entries.slice(0, 9), null, 2) + '\n';
+  assert.ok(read('public/lia/data/entries.json').startsWith(r9.trimEnd().slice(0, -1).trimEnd()));
+  assert.deepEqual(entries.slice(9).map(e => [e.id, e.type, e.status, e.latency_class]), [
+    ['lia-stacks-research-practice-001', 'practice', '', 'archival, relational'],
+    ['lia-orellana-route-practice-001', 'practice', '', 'archival, contextual'],
+  ]);
+  const [stacks, route] = entries.slice(9);
+  assert.match(stacks.claim, /No claim about the world/);
+  assert.match(stacks.validation + stacks.limitations.join(' '), /self-reported/);
+  assert.match(route.claim, /No new finding/);
+  assert.match(route.next_test, /new ID/);
+  for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
+    assert.match(read(page), /11 record entries, 16 class links/);
+    assert.doesNotMatch(read(page), /\d+ candidates, \d+ class links/);
+  }
+  const record = read('public/lia/record/index.html');
+  for (const e of entries.slice(9)) {
+    assert.ok(record.includes(`<span class="label">${e.date_added} / practice example</span><br><a href="#${e.id}">`), e.id);
+    const article = record.split(`<article class="reading founding-text" id="${e.id}">`)[1].split('</article>')[0];
+    assert.doesNotMatch(article, /<dt>status<\/dt>/);
+  }
+  // IDs are fixed public keys; scan prose and metadata with URLs and IDs removed.
+  const text = JSON.stringify(entries.slice(9)).replace(/https?:\/\/[^"\s]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
+  assert.doesNotMatch(text, /Morozov|Evgeny|byornoste|Orellana|Carvajal|David|Murray/i);
+});
+
 test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {
   for (const fid of ['R1', 'R1-mobile']) {
     const svg = read(`public/lia/figures/${fid}.svg`);
     const edges = [...svg.matchAll(/data-entry="([^"]+)" data-class="([^"]+)"/g)].map(m => `${m[1]}:${m[2]}`).sort();
     const expected = entries.flatMap(e => e.latency_class.split(', ').map(c => `${e.id}:${c}`)).sort();
     assert.deepEqual(edges, expected);
-    for (const e of entries) assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    for (const e of entries) {
+      if (e.type === 'practice') {
+        assert.ok(svg.includes(`data-id="${e.id}" data-type="practice"`), e.id);
+        assert.ok(!svg.includes(`data-id="${e.id}" data-status`), e.id);
+      } else assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    }
+    assert.match(svg, /practice example, no status/);
     for (const c of ['archival','relational','inferential','contextual','representational']) assert.ok(svg.includes(`data-id="${c}"`));
     assert.match(svg, /data-id="lovecraft-1928"/);
     assert.match(svg, /data-id="swanson-1986"/);

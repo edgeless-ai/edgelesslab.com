@@ -17,7 +17,7 @@ import plate
 
 SVG = "{http://www.w3.org/2000/svg}"
 FIGURES = ("R1", "R1-mobile")
-TYPES = {"example", "counterfactual", "submission", "rediscovery"}
+TYPES = {"example", "counterfactual", "submission", "rediscovery", "practice"}
 FORBIDDEN = re.compile(r"Murray|David|Originated|" + plate.FORBIDDEN.pattern, re.I)
 
 
@@ -107,8 +107,15 @@ def verify_svg(path, data, classes, statuses, alt):
 
     for row in entries:
         node = entry_nodes[row["id"]]
-        require(row["status"] in statuses and node.get("data-status") == row["status"],
-                f"{row['id']}: invalid or mismatched status")
+        if row["type"] == "practice":
+            # Practice examples make no §8 finding: no status in data or drawing.
+            require(row["status"] == "" and all("data-status" not in e.attrib for e in node.iter())
+                    and not any(t.text in statuses for t in node.iter(SVG + "text")),
+                    f"{row['id']}: practice example shows a status")
+            require("practice example" in labels(node), f"{row['id']}: missing practice label")
+        else:
+            require(row["status"] in statuses and node.get("data-status") == row["status"],
+                    f"{row['id']}: invalid or mismatched status")
         require(row["type"] in TYPES and node.get("data-type") == row["type"], f"{row['id']}: type differs")
         require(row["id"] in labels(node), f"{row['id']}: missing SVG text label")
         pending_labels = [t for t in node.iter(SVG + "text") if t.text == "pending"]
@@ -167,7 +174,11 @@ def verify(path, output):
     digest = check_pin(path, data)
     classes, statuses = vocabulary()
     for row in data["live_entries"] + data["pending_entries"]:
-        if row.get("kind") != "lineage":
+        if row.get("kind") == "lineage":
+            continue
+        if row.get("type") == "practice":
+            require(row.get("status") == "", f"{row['id']}: practice example has a status")
+        else:
             require(row.get("status") in statuses, f"{row['id']}: noncanonical input status")
     alt_raw = (output / "alt.json").read_text()
     require(not FORBIDDEN.search(alt_raw), "alt.json: forbidden term")

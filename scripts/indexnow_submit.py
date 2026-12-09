@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-KEY = "464bcde7145ecaf7fd17e9e4d18f5e24"
+KEY = "e6797d9d78cd50af356901d36637e5a4"
 API = "https://api.indexnow.org/indexnow"
 NS = {"ns": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 

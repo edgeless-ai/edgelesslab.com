@@ -1,0 +1,14 @@
+{
+  "slug": "2612.03914-authority-diff-gate",
+  "title": "Put an Authority Diff Between a Draft and Its Effects",
+  "description": "Inspect requested versus emitted operative fields and approve each named deviation before a consequential artifact enters the effect path.",
+  "category": "Research",
+  "tags": [
+    "ai-evaluation",
+    "instruction-following",
+    "authority",
+    "evidence-gating",
+    "contracts"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2612.03914-authority-diff-gate/"
+}

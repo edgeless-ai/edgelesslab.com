@@ -16,6 +16,15 @@ export interface CreativeDemo {
 
 export const creativeDemos: CreativeDemo[] = [
   {
+    slug: "trebuchet",
+    title: "Counterweight Trebuchet — Medieval Reconstruction Model",
+    description: "Falling hinged ballast box rotates a long timber arm, drives a two-cord sling, and releases a stone. 181 physical solids + 2 cord routes. Pure coordinate/energy model drives drawing, arm-speed readout, release velocity, and ballistic range. Historical reference: Peter Vemming Hansen's 2000 kg ballast / 15 kg projectile shot to 168 m; model computes 143.6 m range at default settings. Five assemblies with take-apart/reassemble sequence.",
+    tags: ["Anatomy", "Mechanics", "Siege engines", "SVG", "Interactive"],
+    date: "2026-12-09",
+    hasControls: true,
+    category: "Anatomy",
+  },
+  {
     slug: "two-doors",
     title: "Two Doors: a dispatcher game",
     description: "Send forty jobs into six busy lanes and race four bots on the same jobs. Picking the shorter of two random lanes beats round-robin. When the queue board goes stale, always taking the shortest lane falls apart.",

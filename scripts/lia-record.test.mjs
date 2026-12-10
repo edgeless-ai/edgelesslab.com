@@ -164,7 +164,7 @@ for x in practice:
     assert '<dt>status</dt>' not in article
 assert '<dt>status</dt>' in h.split('id="'+e[0]['id']+'"')[1].split('</article>')[0]
 for bad in ['candidate', 'validated']:
-    m2=copy.deepcopy(e); m2[-1]['status']=bad
+    m2=copy.deepcopy(e); m2[e.index(practice[-1])]['status']=bad
     try: schema.validate_entries(m2)
     except ValueError: pass
     else: raise AssertionError('practice status accepted: '+bad)

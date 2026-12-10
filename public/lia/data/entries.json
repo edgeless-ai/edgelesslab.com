@@ -468,5 +468,50 @@
     "type": "practice",
     "title": "A 1542 Amazon river account mapped as a geolocated route",
     "note": "Intake #11; practice example (method sighting), no section 8 status. Append a new ID for any later evidence."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-near-field-switching-cost-001",
+    "claim": "Part of the relational and contextual backlog exists because of switching costs between adjacent fields. Reading a neighbouring literature costs vocabulary, methods and standing, so near-field connections go unmade (left buried) or are re-derived independently at full cost (excavated twice), and delayed recognition should cross adjacent-subfield boundaries more than chance.",
+    "corpus": "OpenAlex works 1950–2005 (test pending). The three sources below are illustrative cases and a prior large-scale study, not the test corpus.",
+    "cutoff": "No frozen historical replay has been performed. The illustrative sources were published in 1986, 1994 and 2015; the proposed test would use works published 1950–2005.",
+    "latency_class": "relational, contextual",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1353/pbm.1986.0087",
+        "evidence": "Swanson, D. R. (1986), 'Fish oil, Raynaud's syndrome, and undiscovered public knowledge', Perspectives in Biology and Medicine 30(1):7–18. Two adjacent biomedical literatures that are 'logically connected but noninteractive', with no joint articles, together supported the fish-oil/Raynaud hypothesis.",
+        "available_at": "1986 (volume 30, issue 1; PubMed lists 1986-09-01)."
+      },
+      {
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/8137688/",
+        "evidence": "Tai, M. M. (1994), 'A mathematical model for the determination of total area under glucose tolerance and other metabolic curves', Diabetes Care 17(2):152–4. The trapezoidal rule re-derived inside medicine and presented as a new model; published replies the same year identified it as the trapezoidal rule.",
+        "available_at": "February 1994 (volume 17, issue 2), as dated by PubMed."
+      },
+      {
+        "reference": "https://doi.org/10.1073/pnas.1424329112",
+        "evidence": "Ke, Ferrara, Radicchi & Flammini (2015), 'Defining and identifying Sleeping Beauties in science', PNAS 112(24):7426–31. In 22 million papers, delayed recognition is common, and many papers achieve delayed importance 'in disciplines different from those where they were originally published'. Near and far fields are not separated.",
+        "available_at": "Published online 2015-05-26; issue 112(24), June 2015."
+      }
+    ],
+    "inference": "If switching cost drives latency, it should be largest at middle distance (close enough to assume coverage, far enough not to read), showing up as longer sleep and as awakenings carried by authors who already crossed.",
+    "alternatives": [
+      "The receiving field did not exist yet when the work was published, so the delay reflects absence rather than friction.",
+      "Later recognition reflects new instruments or data rather than the cost of reading across fields.",
+      "Citation is attention, not proof that a discovery was prevented or delayed."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "Not done. The literature-based discovery and science-of-science literatures, including Swanson's noninteractive literatures, are the nearest prior work; no LIA novelty is claimed.",
+    "status": "candidate",
+    "validation": "None yet.",
+    "limitations": [
+      "The sources are illustrative; none measures switching cost directly.",
+      "The large-scale study does not separate near from far fields.",
+      "Field distance depends on the classification used, and adjacent-field labels can be ambiguous."
+    ],
+    "next_test": "A pending OpenAlex study: the share of sleeping-beauty awakenings by field distance and the share carried by bridging authors, against matched controls and a label-shuffle mutation control. A null or reversed result moves this entry to rejected or unresolved. Append a new ID for revised evidence or status.",
+    "date_added": "2026-12-09",
+    "type": "example",
+    "title": "Near-field switching cost: connections left buried or excavated twice",
+    "note": "Intake #14; #12/#13 reserved. Candidate pending the field-distance test; no result yet. Append a new ID for revised evidence or status."
   }
 ]

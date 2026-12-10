@@ -1,13 +1,6 @@
 {
   "fallbacks": {
-    "2606.04781-pass-semantics": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2607.00908-tasa-knapsack": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2608.11227-directional-side-effects": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2609.04379-tsne-symmetry-sectors": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2609.27051-anytime-valid-referee": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2609.38201-speculative-tool-exec": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2610.14244-hbm-power-underbound": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb",
-    "2610.40221-dissipation-plateau": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb"
+    "2607.00908-tasa-knapsack": "813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb"
   },
   "provenance": {
     "evidence_archive_sha256": "054912c94e9bdaa6c96c899337a7e989fa2ac69f49eeda520eb431b850a4b58a",
@@ -360,6 +353,55 @@
       "path": "2612.03914-authority-diff-gate/site",
       "root": "outputs",
       "sha256": "9d3eb4f79d8fbe8f5bd90f8aca2d951780918204c5c460c19ceeea3fc2cd9cb3"
+    },
+    {
+      "files": 710,
+      "mount": "2606.04781-pass-semantics",
+      "path": "2606.04781-pass-semantics/site",
+      "root": "outputs",
+      "sha256": "77b49a82f56a8771b67a3e2f48d347053cf0ff1bb980e9cd150f7a20c98e97d1"
+    },
+    {
+      "files": 483,
+      "mount": "2608.11227-directional-side-effects",
+      "path": "2608.11227-directional-side-effects/site",
+      "root": "outputs",
+      "sha256": "79c2d5e956f1a85bf03a6ff0b68dbf7c2cf8badda068f55de07cec1a93de1cea"
+    },
+    {
+      "files": 710,
+      "mount": "2609.04379-tsne-symmetry-sectors",
+      "path": "2609.04379-tsne-symmetry-sectors/site",
+      "root": "outputs",
+      "sha256": "fa02fffcefde69301280edc9d7054d8e2a098866c0ff14bca4b146c7558aabf5"
+    },
+    {
+      "files": 710,
+      "mount": "2609.27051-anytime-valid-referee",
+      "path": "2609.27051-anytime-valid-referee/site",
+      "root": "outputs",
+      "sha256": "89a928ca7e0a022e9c4fd4d3bb3ad214f72ad7f5e68c7bd0a2ad3a58b425c43d"
+    },
+    {
+      "files": 483,
+      "mount": "2609.38201-speculative-tool-exec",
+      "path": "2609.38201-speculative-tool-exec/recovered-02e7b27a/site",
+      "root": "outputs",
+      "sha256": "4818b1779b10192bb4cf5f88e9b111eb280c0940d5b95280b1a9560cb53eb931"
+    },
+    {
+      "files": 710,
+      "mount": "2610.14244-hbm-power-underbound",
+      "path": "2610.14244-hbm-power-underbound/site",
+      "root": "outputs",
+      "sha256": "c5ca9adee6dfe65d8bf54b68bb48c4b213e009e77a3ce9a69f39c92b56d963db"
+    },
+    {
+      "files": 710,
+      "mount": "2610.40221-dissipation-plateau",
+      "path": "2610.40221-dissipation-plateau/site",
+      "root": "outputs",
+      "sha256": "ec356d1e0deecd4aae376e81ec1f4c8391794a0a3d0ea12cdc06c8c6dd9d4bd0"
     }
   ],
   "version": 1

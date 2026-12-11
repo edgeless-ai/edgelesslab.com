@@ -97,9 +97,9 @@
     {
       "files": 770,
       "mount": "2609.10739-perfect-aliasing-probes",
-      "path": "2609.10739-perfect-aliasing-probes/site",
-      "root": "outputs",
-      "sha256": "f365069c4d11b20e89097723a4103ce28d255c11676eb763fc531897b66ceeb4"
+      "path": "public/marimo/2609.10739-perfect-aliasing-probes",
+      "root": "repository",
+      "sha256": "a34ac4fdc5db620559d8e04838b2419ec0a50e9c6185635c7ccd5a884a01f286"
     },
     {
       "files": 483,

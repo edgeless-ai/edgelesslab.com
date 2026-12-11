@@ -1,0 +1,14 @@
+{
+  "slug": "2609.10739-perfect-aliasing-probes",
+  "title": "Perfect aliasing: when a truth probe cannot identify truth",
+  "description": "Vary label divergence in a seeded activation-space mechanism and see when truth becomes identifiable separately from prescribed action.",
+  "category": "AI evaluation",
+  "tags": [
+    "interpretability",
+    "truth-probes",
+    "construct-validity",
+    "evaluation",
+    "synthetic-mechanism"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2609.10739-perfect-aliasing-probes/"
+}

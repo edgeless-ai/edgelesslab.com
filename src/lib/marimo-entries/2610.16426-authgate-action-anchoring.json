@@ -1,0 +1,18 @@
+{
+  "slug": "2610.16426-authgate-action-anchoring",
+  "title": "AuthGateBench: Context Must Change the Gate",
+  "description": "Explore how an explicit governing policy changes action-anchoring across five synthetic authorization failure modes, using four-model averages from the paper's published tables.",
+  "category": "Research",
+  "tags": [
+    "agent-security",
+    "authorization",
+    "policy",
+    "contrast-pairs",
+    "evaluation"
+  ],
+  "source_url": "https://arxiv.org/abs/2610.16426",
+  "screenshot": "screenshot-desktop-after-control.png",
+  "validation_receipt": "VALIDATION-RECEIPT.md",
+  "limitations": "Published aggregate Tables 3-4 explorer over a synthetic, author-generated benchmark. No model calls, raw predictions, label adjudication, security certification, or deployable authorization gate. Invariant-rate sensitivity is not decision correctness.",
+  "state": "ready_for_publication"
+}

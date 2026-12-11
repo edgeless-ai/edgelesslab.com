@@ -163,6 +163,16 @@ describe("published marimo gallery", () => {
       files: 483, sha256: "336f1f2099ec22e8cdb5c1c2bcc6e569cfabb60d1163475b714d867026b5846c",
     });
   });
+  it("registers the critic-approved AuthGate benchmark bundle with exact manifest verification", () => {
+    const slug = "2610.16426-authgate-action-anchoring";
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((source: { mount: string }) => source.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "d59c7eaf71777579e113e3f7324bc754857939bb9a50c534f9ced382ef005ec9",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers the exact-witnessed Harmonica speed frontier with its RTX 4090 qualification", () => {
     const entry = marimoDemos.find(d => d.slug === "2609.04640-harmonica-speed-frontier");
     expect(entry?.title).toBe("Harmonica: Quality-Qualified Speed Frontier");

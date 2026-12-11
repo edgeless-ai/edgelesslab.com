@@ -447,6 +447,25 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("harness-evolution");
     expect(entry?.tags).toContain("governance");
   });
+
+  it("registers the critic-approved 2609.10739 perfect aliasing probes bundle after live verification", () => {
+    const slug = "2609.10739-perfect-aliasing-probes";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Perfect aliasing: when a truth probe cannot identify truth",
+      category: "AI evaluation",
+      published_url: "https://marimo.edgelesslab.com/2609.10739-perfect-aliasing-probes/",
+      tags: ["interpretability", "truth-probes", "construct-validity", "evaluation", "synthetic-mechanism"],
+    });
+    expect(entry?.description).toContain("activation-space");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 770, mount: slug, path: "public/marimo/2609.10739-perfect-aliasing-probes",
+      root: "repository",
+      sha256: "a34ac4fdc5db620559d8e04838b2419ec0a50e9c6185635c7ccd5a884a01f286",
+    }]);
+  });
 });
 
 describe("per-notebook registry files", () => {

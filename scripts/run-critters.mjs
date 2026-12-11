@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(__dirname, "../out");
+const MARIMO_OUT = path.join(OUT_DIR, "marimo");
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -30,7 +31,7 @@ async function walk(dir) {
     const full = path.join(dir, entry.name);
     // Approved public/marimo exports own their HTML and runtime-only CSS.
     // Exclude the entire boundary in both walkers (including empty CSS cleanup).
-    if (full === path.join(OUT_DIR, "marimo")) continue;
+    if (full === MARIMO_OUT) continue;
     if (entry.isDirectory()) {
       files.push(...(await walk(full)));
     } else if (entry.name.endsWith(".html")) {
@@ -115,7 +116,7 @@ async function walkCSS(dir) {
     const full = path.join(dir, entry.name);
     // Approved public/marimo exports own their HTML and runtime-only CSS.
     // Exclude the entire boundary in both walkers (including empty CSS cleanup).
-    if (full === path.join(OUT_DIR, "marimo")) continue;
+    if (full === MARIMO_OUT) continue;
     if (entry.isDirectory()) {
       files.push(...(await walkCSS(full)));
     } else if (entry.name.endsWith(".css")) {

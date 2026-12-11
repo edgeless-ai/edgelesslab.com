@@ -119,8 +119,8 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "985adb881e3fca995d3dc0a5daca262912457a47fbcc7906e6d6a0d3be15fc6b",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "3f688c81cd325cc9757c116618773a691bf0a57f4a2a07c6c5f2b0e04df3bdec",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
@@ -154,8 +154,8 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((source: { mount: string }) => source.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "f62af79ff49d4526f35a98ec7ae85da02c1685262104dca1548566d1a47c496f",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "22891061f41fdfa09545f41d5596aa97be08a07ab3be38e5f09013fedcf95895",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
     // The already-deployed sibling must survive the full-project upload.

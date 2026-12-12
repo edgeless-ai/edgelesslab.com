@@ -466,6 +466,24 @@ describe("published marimo gallery", () => {
       sha256: "a34ac4fdc5db620559d8e04838b2419ec0a50e9c6185635c7ccd5a884a01f286",
     }]);
   });
+
+  it("stages the critic-approved AuthGate action-anchoring bundle for publication", () => {
+    const slug = "2610.16426-authgate-action-anchoring";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "AuthGateBench: Context Must Change the Gate",
+      category: "Research",
+      tags: ["agent-security", "authorization", "policy", "contrast-pairs", "evaluation"],
+    });
+    expect(entry?.description).toContain("explicit governing policy changes action-anchoring");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: `public/marimo/${slug}`,
+      root: "repository",
+      sha256: "d59c7eaf71777579e113e3f7324bc754857939bb9a50c534f9ced382ef005ec9",
+    }]);
+  });
 });
 
 describe("per-notebook registry files", () => {

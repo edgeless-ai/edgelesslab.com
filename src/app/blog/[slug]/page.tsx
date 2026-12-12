@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogArticle } from "@/components/blog-article";
 import { RelatedPosts } from "@/components/related-posts";
 import { EtsyCallout } from "@/components/etsy-callout";
+import { ShopArtifactCallout } from "@/components/shop-artifact-callout";
 import { DataStory } from "@/components/data-story";
 import type { Metadata } from "next";
 
@@ -262,12 +263,20 @@ export default async function BlogPostPage({
           {/* Related Posts */}
           <RelatedPosts current={post} allPosts={posts} />
 
-          {/* Etsy links for tartan blog posts */}
+          {/* Contextual Edgeless Shop editions (replaces expired Etsy plotter links) */}
+          <ShopArtifactCallout
+            sourceSlug={slug}
+            sourceType="blog"
+            heading={
+              slug === "generative-art-pen-plotters" || slug === "generative-art-algorithms-that-work"
+                ? "Archival prints & studio editions"
+                : "Physical editions from the studio"
+            }
+          />
+
+          {/* Passive Etsy loop packs (active through March 2027) */}
           {(slug === "when-plaid-becomes-tartan" || slug === "tartan-weave-synth") && (
             <EtsyCallout packs heading="Get the loop packs" />
-          )}
-          {(slug === "generative-art-pen-plotters" || slug === "generative-art-algorithms-that-work") && (
-            <EtsyCallout originals heading="Own a plotted original" />
           )}
 
           {/* Back link */}

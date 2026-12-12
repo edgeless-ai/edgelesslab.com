@@ -7,6 +7,7 @@ import { GenerativeAscii } from "@/components/generative-ascii";
 import { PenPlotterGallery } from "@/components/pen-plotter-gallery";
 import { ExcalidrawDiagrams } from "@/components/excalidraw-diagrams";
 import { EtsyCallout } from "@/components/etsy-callout";
+import { ShopArtifactCallout } from "@/components/shop-artifact-callout";
 import type { experiments } from "@/lib/data";
 
 type Experiment = (typeof experiments)[number];
@@ -412,6 +413,9 @@ export function ExperimentDetail({ experiment }: { experiment: Experiment }) {
                     </Link>
                   </div>
                 )}
+
+                {/* Contextual Edgeless Shop editions */}
+                <ShopArtifactCallout sourceSlug={experiment.slug} sourceType="lab" compact />
 
                 {/* External link card for experiments with href */}
                 {hasLive && !isChladni && (

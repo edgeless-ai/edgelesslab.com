@@ -234,6 +234,15 @@ export async function captureConsentedEvent(event: string, properties?: Record<s
   }
 }
 
+function isAutomatedBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  try {
+    return Boolean(navigator.webdriver) || /HeadlessChrome|Lighthouse|PTST/i.test(navigator.userAgent || "");
+  } catch {
+    return false;
+  }
+}
+
 export async function captureCookielessPageview(properties?: Record<string, unknown>) {
   const ph = await ensureCookieless();
   if (!ph) return;
@@ -241,6 +250,21 @@ export async function captureCookielessPageview(properties?: Record<string, unkn
   ph.capture("$pageview", {
     $current_url: typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined,
     site,
+    ...properties,
+  });
+}
+
+/** Fire an anonymous cookieless conversion/CTA event (no PII, suppressed for automated browsers). */
+export async function captureCookielessEvent(event: string, properties?: Record<string, unknown>) {
+  if (isAutomatedBrowser()) return;
+  const ph = await ensureCookieless();
+  if (!ph) return;
+  const site = typeof window !== "undefined" && window.location.hostname.endsWith("shop.edgelesslab.com") ? "shop" : "main";
+  const utm = getUtmParams();
+  ph.capture(event, {
+    site,
+    $current_url: typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined,
+    ...utm,
     ...properties,
   });
 }

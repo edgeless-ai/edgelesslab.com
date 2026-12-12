@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { createPageMetadata } from "@/lib/metadata";
 import { publishedMarimoDemos, marimoCategories, type PublishedMarimoDemo } from "@/lib/marimo-demos";
 import { MarimoPreview } from "@/components/marimo-preview";
+import { isKnownMarimoFallback } from "@/lib/marimo-fallback-check";
 
 export const metadata = createPageMetadata({
   title: "Marimo",
@@ -69,7 +70,7 @@ export default function MarimoPage() {
               className="text-xs font-mono"
               style={{ color: "var(--text-tertiary)" }}
             >
-              {publishedMarimoDemos.length} published notebooks &middot; Pyodide, WASM
+              {publishedMarimoDemos.length} published notebooks &bull; Pyodide, WASM
             </span>
           </div>
 
@@ -136,6 +137,56 @@ export default function MarimoPage() {
 }
 
 function DemoCard({ demo }: { demo: PublishedMarimoDemo }) {
+  // Check if this is a known fallback
+  const isFallback = demo.published_url ? isKnownMarimoFallback(demo.published_url) : false;
+
+  // For fallback demos, use a noninteractive wrapper (no clickable link)
+  // to avoid misleading the user about live availability
+  if (isFallback) {
+    return (
+      <div
+        className="group block rounded-lg border p-4"
+        style={{
+          background: "var(--bg-surface)",
+          borderColor: "var(--border-subtle)",
+        }}
+      >
+        <MarimoPreview slug={demo.slug} title={demo.title} published_url={demo.published_url} />
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <h3
+            className="text-[15px] font-medium leading-tight"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {demo.title}
+          </h3>
+        </div>
+
+        <p
+          className="text-sm mb-4"
+          style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}
+        >
+          {demo.description}
+        </p>
+
+        <div className="flex flex-wrap gap-1.5">
+          {demo.tags.slice(0, 3).map((tag) => (
+            <span
+              key={tag}
+              className="px-1.5 py-0.5 text-[10px] font-mono rounded"
+              style={{
+                background: "var(--accent-muted)",
+                color: "var(--accent)",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // For non-fallback demos, use the normal clickable link
   return (
     <a
       href={demo.published_url}
@@ -147,7 +198,7 @@ function DemoCard({ demo }: { demo: PublishedMarimoDemo }) {
         borderColor: "var(--border-subtle)",
       }}
     >
-      <MarimoPreview slug={demo.slug} title={demo.title} />
+      <MarimoPreview slug={demo.slug} title={demo.title} published_url={demo.published_url} />
       <div className="flex items-start justify-between gap-2 mb-3">
         <h3
           className="text-[15px] font-medium leading-tight"

@@ -3,12 +3,14 @@ import { dataStoryPost } from "./data-story-post";
 import { warningBoundaryPost } from "./warning-boundary-post";
 import { emptyTerminalPost } from "./empty-terminal-post";
 import { jevFieldGuidePost } from "./jev-field-guide-post";
+import { shopAuditPost } from "./shop-audit-post";
 import type { BlogPost } from "./blog-types";
 
 // Re-exported so existing `@/lib/blog` consumers keep importing the type from here.
 export type { BlogPost };
 
 const allPosts: BlogPost[] = [
+  shopAuditPost,
   jevFieldGuidePost,
   emptyTerminalPost,
   warningBoundaryPost,

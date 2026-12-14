@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>2211.04325-flow-stock-quotient</title>
+    <script type="module" crossorigin src="./assets/index-s-M1OXjs.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B0Z9INg1.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-DVplv7_D.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-BrajqUja.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-Dfcbgjhg.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-_LrxgvjW.js">
+    <link rel="modulepreload" crossorigin href="./assets/schemas-Dv42wLFq.js">
+    <link rel="modulepreload" crossorigin href="./assets/isObject-BCaOs5rp.js">
+    <link rel="modulepreload" crossorigin href="./assets/isSymbol-oX0TOjjx.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-Cmx0b_zA.js">
+    <link rel="modulepreload" crossorigin href="./assets/debounce-aFmHgJZY.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DnwgSs_Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseMerge-CQpUq7ep.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-snlMn4yk.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEventListener-D9cftcHj.js">
+    <link rel="modulepreload" crossorigin href="./assets/invariant-Ci2dTZ72.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-VPSq73n8.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-B4K466FK.js">
+    <link rel="modulepreload" crossorigin href="./assets/session-DqoWmb7X.js">
+    <link rel="modulepreload" crossorigin href="./assets/Deferred-CrTnjj37.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DX8Y2WbJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-ldLVeaqm.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-B74pBk57.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-B9tHcfpV.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-iaThVDkA.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-BrwnTgyK.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-BxEGwIbk.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-DfJ2oMlA.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-DXf-VWZG.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-COI-NGrx.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-BQNapYaf.js">
+    <link rel="modulepreload" crossorigin href="./assets/I18nProvider-Cg2I_s1_.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-D7O_26UI.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-DTBn5eTb.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-BGzLGnvw.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-C9TuY18o.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-bkIFVj8h.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-Mq4gc5kS.js">
+    <link rel="modulepreload" crossorigin href="./assets/toDate-DOj9Q6uC.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-B_PMVg8T.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-BaPGzeOK.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrays-BqUx5USx.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-Haz_uxEL.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-Mk3-CcoU.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDebounce-B_ccBZTp.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-BoBxR50a.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-Wu434mLr.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-lt0JK8Jt.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-k9DpjH68.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-DzKAInL2.js">
+    <link rel="modulepreload" crossorigin href="./assets/plus-C5silF6g.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-DcgaW8fn.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Cny7_yZb.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DBMV4gqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-BJvf-MD4.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-C49f7GXV.js">
+    <link rel="modulepreload" crossorigin href="./assets/createReducer-DgRODTW6.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-qhAY4L2r.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-B_3iMIUq.js">
+    <link rel="modulepreload" crossorigin href="./assets/strings-B2vv-ENv.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BOfh4hMd.js">
+    <link rel="modulepreload" crossorigin href="./assets/badge-crT3E0Rm.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DtH-7lot.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BmExfiwX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-1tmpVXyz.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-LSsCJjA3.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DusFODSa.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-Dc5bKD4z.js">
+    <link rel="modulepreload" crossorigin href="./assets/useTheme-COhSHkCj.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-C7aJJz0Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es--06brOip.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-BRkCaSsh.js">
+    <link rel="modulepreload" crossorigin href="./assets/coerce-CpE6kUdX.js">
+    <link rel="modulepreload" crossorigin href="./assets/get-DjNf4SIX.js">
+    <link rel="modulepreload" crossorigin href="./assets/_hasPath-BmRQipI0.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-yw4sIeJR.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseSet-Bpdo9AvU.js">
+    <link rel="modulepreload" crossorigin href="./assets/pick-DKIID_Mo.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-BAJYRhmO.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-C3oDoyFe.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-CKcCbG2G.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-D8O_CYCG.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-D9Dr-k4J.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-YOKDWASO-BIpRENEC.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-BG3sp2rs.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-Djr5m5ac.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-BIiRXh_3.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-B2vUhREg.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-BbOqmHy3.js">
+    <link rel="modulepreload" crossorigin href="./assets/blob-D5nfNHOo.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-pdKBv96t.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-iX1eufdl.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-DCrsa1nH.js">
+    <link rel="modulepreload" crossorigin href="./assets/api-BeC_VSGv.js">
+    <link rel="modulepreload" crossorigin href="./assets/share-BZW3tzEX.js">
+    <link rel="modulepreload" crossorigin href="./assets/events-CbeVJ6OD.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-_Qai_QyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/pair-CaQyK6En.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-Gl5nCA8C.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-BOKzA3tF.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-eAtVhbNZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-C1rnl-0o.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-DK9Zl1lU.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-DCJXy66H.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-CTaiAjrz.js">
+    <link rel="modulepreload" crossorigin href="./assets/tabs-BuQlZFbt.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-DG7Ap4H4.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-CxVozGAC.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-Qw1f8Jhy.js">
+    <link rel="modulepreload" crossorigin href="./assets/tree-actions-GM5E_bUs.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-63DyBLHQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-UrX9KO36.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-DyNE-o8o.js">
+    <link rel="modulepreload" crossorigin href="./assets/message-circle-C3rKm8_a.js">
+    <link rel="modulepreload" crossorigin href="./assets/hat-glasses-C8RhSVii.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-GSoSTiIK.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-Cq6x_5ML.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-DTaqCu_d.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-XsPO8hNi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cell-link-LSth_8hT.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-D60XkCny.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-DA-62E-Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-Buu61juQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-q_Ad80ug.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-BbFQ2oE4.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-CLRkNgm7.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-mT3CGest.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-D6tfmvq8.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-CwTkczVN.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-Cd69vvyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-CaQYvazl.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-yZ06h1Pl.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-vrvqpuKJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-Dbe0MrFr.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-D6HIIsCb.js">
+    <link rel="modulepreload" crossorigin href="./assets/chart-no-axes-column-C4_v6fQW.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-function-_W_Lo0P4.js">
+    <link rel="modulepreload" crossorigin href="./assets/spec-BfSBcO5B.js">
+    <link rel="modulepreload" crossorigin href="./assets/semaphore-BjoL5P0h.js">
+    <link rel="modulepreload" crossorigin href="./assets/fileToBase64-BgBraYAr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useBoolean-BDD6_xQQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/code-xml-SQaZqvcO.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-Dl35U6h3.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-BPBVl9pl.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-wZvTj8WY.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-icons-CdJgUy-I.js">
+    <link rel="modulepreload" crossorigin href="./assets/globe-UdPdIbF7.js">
+    <link rel="modulepreload" crossorigin href="./assets/esm-CI_o7NhW.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAddCell-GR7eEQrT.js">
+    <link rel="modulepreload" crossorigin href="./assets/readonly-python-code-DCSMIsTX.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-grid-types-DgHVN_Zz.js">
+    <link rel="modulepreload" crossorigin href="./assets/glide-utils-CIrAxdjv.js">
+    <link rel="modulepreload" crossorigin href="./assets/column-preview-Cm2D6vyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-BPmgQFnh.js">
+    <link rel="modulepreload" crossorigin href="./assets/triangle-alert-DmIqR8sY.js">
+    <link rel="modulepreload" crossorigin href="./assets/prop-types-Djf4O40e.js">
+    <link rel="modulepreload" crossorigin href="./assets/es-Cqst59WX.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-data-dv4FBHxR.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-export-DzhB1FrN.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderShortcut-BkVJQ_Zh.js">
+    <link rel="modulepreload" crossorigin href="./assets/bundle.esm-D3tw5rqW.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-CiZ_8zS-.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-DFIVN9dn.js">
+    <link rel="modulepreload" crossorigin href="./assets/pathUtils-DPmlLd-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/floating-outline-XD9FAV-f.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-B0GmlMnR.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bcdzex-3.css">
+  <marimo-wasm hidden="" data-pyodide-index-url="./pyodide/" data-pyodide-lockfile-url="./lockfile/d24785cd717fea2d.json" data-pypi-index-url="./packages/index/"></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "# /// script\n# requires-python = \"\u003E=3.11\"\n# dependencies = [\"marimo==0.25.2\"]\n# ///\n\nimport marimo\n\n__generated_with = \"0.25.2\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n\n    return (mo,)\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    # Flow is not stock: stress-test the \u201cinternet every 15 days\u201d quotient\n\n    **Question.** How much does the viral cadence move when we preserve uncertainty\n    in the public-web stock and distinguish generated output from admitted output?\n\n    The fixed numerator is SID Research's modeled **14.65 quadrillion output\n    tokens/year**. The default **0.602 quadrillion-token** stock reproduces its\n    15-day point quotient. The stock control spans the source note's cited\n    uncertainty; the admission control is an explicitly hypothetical funnel, not a\n    measured rate. No live meter, private data, model, API, or network is used.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    web_stock = mo.ui.slider(\n        0.13, 2.50, value=0.602, step=0.001,\n        label=\"Public-web stock (quadrillion tokens)\",\n    )\n    admission = mo.ui.slider(\n        0.05, 1.00, value=1.00, step=0.05,\n        label=\"Hypothetical admitted share of output\",\n    )\n    mo.vstack([web_stock, admission], gap=1)\n    return admission, web_stock\n\n\n@app.cell\ndef _(admission, mo, web_stock):\n    _annual_output = 14.65\n    _stock = float(web_stock.value)\n    _share = float(admission.value)\n    _generated_days = 365.0 * _stock / _annual_output\n    _admitted_days = _generated_days / _share\n    _equivalents = _annual_output / _stock\n    _admitted_equivalents = _annual_output * _share / _stock\n    _maximum = max(_generated_days, _admitted_days, 62.29)\n    _generated_width = 500.0 * _generated_days / _maximum\n    _admitted_width = 500.0 * _admitted_days / _maximum\n    _reference_width = 500.0 * 62.29 / _maximum\n    _marker = f\"stock-{_stock:.3f}-share-{_share:.2f}\"\n    _chart = f'''\u003Csvg data-chart=\"flow-stock-quotient\" data-marker=\"{_marker}\"\n      viewBox=\"0 0 620 280\" role=\"img\" aria-label=\"Days per public-web equivalent\"\u003E\n      \u003Crect width=\"620\" height=\"280\" rx=\"18\" fill=\"#101827\"/\u003E\n      \u003Ctext x=\"28\" y=\"35\" fill=\"#dbeafe\" font-size=\"18\" font-weight=\"700\"\u003EDays per public-web equivalent\u003C/text\u003E\n      \u003Ctext x=\"28\" y=\"67\" fill=\"#93c5fd\" font-size=\"13\"\u003EGenerated output (modeled point inputs)\u003C/text\u003E\n      \u003Crect x=\"28\" y=\"78\" width=\"{_generated_width:.2f}\" height=\"34\" rx=\"7\" fill=\"#38bdf8\"/\u003E\n      \u003Ctext x=\"{min(548, 40 + _generated_width):.2f}\" y=\"101\" fill=\"#f8fafc\" font-size=\"14\"\u003E{_generated_days:.2f} d\u003C/text\u003E\n      \u003Ctext x=\"28\" y=\"143\" fill=\"#c4b5fd\" font-size=\"13\"\u003EAdmitted output (hypothetical funnel)\u003C/text\u003E\n      \u003Crect x=\"28\" y=\"154\" width=\"{_admitted_width:.2f}\" height=\"34\" rx=\"7\" fill=\"#8b5cf6\"/\u003E\n      \u003Ctext x=\"{min(548, 40 + _admitted_width):.2f}\" y=\"177\" fill=\"#f8fafc\" font-size=\"14\"\u003E{_admitted_days:.2f} d\u003C/text\u003E\n      \u003Ctext x=\"28\" y=\"219\" fill=\"#fcd34d\" font-size=\"13\"\u003E62.29 d: sourced upper-stock sensitivity at 100% admission\u003C/text\u003E\n      \u003Crect x=\"28\" y=\"230\" width=\"{_reference_width:.2f}\" height=\"12\" rx=\"6\" fill=\"#f59e0b\"/\u003E\n      \u003Ctext x=\"28\" y=\"265\" fill=\"#94a3b8\" font-size=\"12\"\u003ELonger bars mean a slower flow-to-stock replacement cadence.\u003C/text\u003E\n    \u003C/svg\u003E'''\n    _summary = mo.md(f\"\"\"\n    ## Operating point: {_generated_days:.2f} generated days \u00b7 {_admitted_days:.2f} admitted days\n\n    At **{_stock:.3f}Q** public-web tokens, the fixed 14.65Q/year modeled flow\n    equals **{_equivalents:.2f} web stocks/year**. If only **{100 * _share:.0f}%**\n    reaches an admitted retained/unique/useful stage, that becomes\n    **{_admitted_equivalents:.2f} admitted equivalents/year**.\n\n    {_chart}\n    \"\"\")\n    _summary\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ### Provenance, interpretation, and limits\n\n    - **Paper input:** Villalobos et al., [arXiv:2211.04325v2](https://arxiv.org/abs/2211.04325),\n      estimates the 2024 indexed web at 510T tokens with a 95% interval of\n      130T\u20132.1Q. It is a modeled human-text stock for training-data analysis,\n      not a live census.\n    - **Headline input:** [SID Research](https://www.sid.ai/research/llm-output-vs-human-text)\n      models 14.65Q output tokens/year and a 602T 2026 stock. Those point inputs\n      yield `365 \u00d7 0.602 / 14.65 = 15.00` days. The demo recomputes this quotient.\n    - **Sensitivity, not measurement:** moving public-web stock preserves the\n      cited uncertainty boundary. Moving admitted share is analyst-authored and\n      asks what happens if generated tokens are not all retained, unique,\n      published, useful, or consumed.\n\n    **Takeaway.** \u201cEvery 15 days\u201d is a coherent point quotient, not a production\n    meter. Preserve the stock interval and keep generated \u2192 retained \u2192 unique \u2192\n    admitted \u2192 used counters separate. This demo does not reproduce either\n    source's crawl, provider-volume model, sampling, tokenizer, or Monte Carlo,\n    and it does not establish that AI output replaces human knowledge.\n    \"\"\")\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.11%22%0A%23%20dependencies%20%3D%20%5B%22marimo%3D%3D0.25.2%22%5D%0A%23%20%2F%2F%2F%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.25.2%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Flow%20is%20not%20stock%3A%20stress-test%20the%20%E2%80%9Cinternet%20every%2015%20days%E2%80%9D%20quotient%0A%0A%20%20%20%20**Question.**%20How%20much%20does%20the%20viral%20cadence%20move%20when%20we%20preserve%20uncertainty%0A%20%20%20%20in%20the%20public-web%20stock%20and%20distinguish%20generated%20output%20from%20admitted%20output%3F%0A%0A%20%20%20%20The%20fixed%20numerator%20is%20SID%20Research's%20modeled%20**14.65%20quadrillion%20output%0A%20%20%20%20tokens%2Fyear**.%20The%20default%20**0.602%20quadrillion-token**%20stock%20reproduces%20its%0A%20%20%20%2015-day%20point%20quotient.%20The%20stock%20control%20spans%20the%20source%20note's%20cited%0A%20%20%20%20uncertainty%3B%20the%20admission%20control%20is%20an%20explicitly%20hypothetical%20funnel%2C%20not%20a%0A%20%20%20%20measured%20rate.%20No%20live%20meter%2C%20private%20data%2C%20model%2C%20API%2C%20or%20network%20is%20used.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20web_stock%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%200.13%2C%202.50%2C%20value%3D0.602%2C%20step%3D0.001%2C%0A%20%20%20%20%20%20%20%20label%3D%22Public-web%20stock%20(quadrillion%20tokens)%22%2C%0A%20%20%20%20)%0A%20%20%20%20admission%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%200.05%2C%201.00%2C%20value%3D1.00%2C%20step%3D0.05%2C%0A%20%20%20%20%20%20%20%20label%3D%22Hypothetical%20admitted%20share%20of%20output%22%2C%0A%20%20%20%20)%0A%20%20%20%20mo.vstack(%5Bweb_stock%2C%20admission%5D%2C%20gap%3D1)%0A%20%20%20%20return%20admission%2C%20web_stock%0A%0A%0A%40app.cell%0Adef%20_(admission%2C%20mo%2C%20web_stock)%3A%0A%20%20%20%20_annual_output%20%3D%2014.65%0A%20%20%20%20_stock%20%3D%20float(web_stock.value)%0A%20%20%20%20_share%20%3D%20float(admission.value)%0A%20%20%20%20_generated_days%20%3D%20365.0%20*%20_stock%20%2F%20_annual_output%0A%20%20%20%20_admitted_days%20%3D%20_generated_days%20%2F%20_share%0A%20%20%20%20_equivalents%20%3D%20_annual_output%20%2F%20_stock%0A%20%20%20%20_admitted_equivalents%20%3D%20_annual_output%20*%20_share%20%2F%20_stock%0A%20%20%20%20_maximum%20%3D%20max(_generated_days%2C%20_admitted_days%2C%2062.29)%0A%20%20%20%20_generated_width%20%3D%20500.0%20*%20_generated_days%20%2F%20_maximum%0A%20%20%20%20_admitted_width%20%3D%20500.0%20*%20_admitted_days%20%2F%20_maximum%0A%20%20%20%20_reference_width%20%3D%20500.0%20*%2062.29%20%2F%20_maximum%0A%20%20%20%20_marker%20%3D%20f%22stock-%7B_stock%3A.3f%7D-share-%7B_share%3A.2f%7D%22%0A%20%20%20%20_chart%20%3D%20f'''%3Csvg%20data-chart%3D%22flow-stock-quotient%22%20data-marker%3D%22%7B_marker%7D%22%0A%20%20%20%20%20%20viewBox%3D%220%200%20620%20280%22%20role%3D%22img%22%20aria-label%3D%22Days%20per%20public-web%20equivalent%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22620%22%20height%3D%22280%22%20rx%3D%2218%22%20fill%3D%22%23101827%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%2235%22%20fill%3D%22%23dbeafe%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%3EDays%20per%20public-web%20equivalent%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%2267%22%20fill%3D%22%2393c5fd%22%20font-size%3D%2213%22%3EGenerated%20output%20(modeled%20point%20inputs)%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2278%22%20width%3D%22%7B_generated_width%3A.2f%7D%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%2338bdf8%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22%7Bmin(548%2C%2040%20%2B%20_generated_width)%3A.2f%7D%22%20y%3D%22101%22%20fill%3D%22%23f8fafc%22%20font-size%3D%2214%22%3E%7B_generated_days%3A.2f%7D%20d%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%22143%22%20fill%3D%22%23c4b5fd%22%20font-size%3D%2213%22%3EAdmitted%20output%20(hypothetical%20funnel)%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%22154%22%20width%3D%22%7B_admitted_width%3A.2f%7D%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%238b5cf6%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22%7Bmin(548%2C%2040%20%2B%20_admitted_width)%3A.2f%7D%22%20y%3D%22177%22%20fill%3D%22%23f8fafc%22%20font-size%3D%2214%22%3E%7B_admitted_days%3A.2f%7D%20d%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%22219%22%20fill%3D%22%23fcd34d%22%20font-size%3D%2213%22%3E62.29%20d%3A%20sourced%20upper-stock%20sensitivity%20at%20100%25%20admission%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%22230%22%20width%3D%22%7B_reference_width%3A.2f%7D%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23f59e0b%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%22265%22%20fill%3D%22%2394a3b8%22%20font-size%3D%2212%22%3ELonger%20bars%20mean%20a%20slower%20flow-to-stock%20replacement%20cadence.%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E'''%0A%20%20%20%20_summary%20%3D%20mo.md(f%22%22%22%0A%20%20%20%20%23%23%20Operating%20point%3A%20%7B_generated_days%3A.2f%7D%20generated%20days%20%C2%B7%20%7B_admitted_days%3A.2f%7D%20admitted%20days%0A%0A%20%20%20%20At%20**%7B_stock%3A.3f%7DQ**%20public-web%20tokens%2C%20the%20fixed%2014.65Q%2Fyear%20modeled%20flow%0A%20%20%20%20equals%20**%7B_equivalents%3A.2f%7D%20web%20stocks%2Fyear**.%20If%20only%20**%7B100%20*%20_share%3A.0f%7D%25**%0A%20%20%20%20reaches%20an%20admitted%20retained%2Funique%2Fuseful%20stage%2C%20that%20becomes%0A%20%20%20%20**%7B_admitted_equivalents%3A.2f%7D%20admitted%20equivalents%2Fyear**.%0A%0A%20%20%20%20%7B_chart%7D%0A%20%20%20%20%22%22%22)%0A%20%20%20%20_summary%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%23%20Provenance%2C%20interpretation%2C%20and%20limits%0A%0A%20%20%20%20-%20**Paper%20input%3A**%20Villalobos%20et%20al.%2C%20%5BarXiv%3A2211.04325v2%5D(https%3A%2F%2Farxiv.org%2Fabs%2F2211.04325)%2C%0A%20%20%20%20%20%20estimates%20the%202024%20indexed%20web%20at%20510T%20tokens%20with%20a%2095%25%20interval%20of%0A%20%20%20%20%20%20130T%E2%80%932.1Q.%20It%20is%20a%20modeled%20human-text%20stock%20for%20training-data%20analysis%2C%0A%20%20%20%20%20%20not%20a%20live%20census.%0A%20%20%20%20-%20**Headline%20input%3A**%20%5BSID%20Research%5D(https%3A%2F%2Fwww.sid.ai%2Fresearch%2Fllm-output-vs-human-text)%0A%20%20%20%20%20%20models%2014.65Q%20output%20tokens%2Fyear%20and%20a%20602T%202026%20stock.%20Those%20point%20inputs%0A%20%20%20%20%20%20yield%20%60365%20%C3%97%200.602%20%2F%2014.65%20%3D%2015.00%60%20days.%20The%20demo%20recomputes%20this%20quotient.%0A%20%20%20%20-%20**Sensitivity%2C%20not%20measurement%3A**%20moving%20public-web%20stock%20preserves%20the%0A%20%20%20%20%20%20cited%20uncertainty%20boundary.%20Moving%20admitted%20share%20is%20analyst-authored%20and%0A%20%20%20%20%20%20asks%20what%20happens%20if%20generated%20tokens%20are%20not%20all%20retained%2C%20unique%2C%0A%20%20%20%20%20%20published%2C%20useful%2C%20or%20consumed.%0A%0A%20%20%20%20**Takeaway.**%20%E2%80%9CEvery%2015%20days%E2%80%9D%20is%20a%20coherent%20point%20quotient%2C%20not%20a%20production%0A%20%20%20%20meter.%20Preserve%20the%20stock%20interval%20and%20keep%20generated%20%E2%86%92%20retained%20%E2%86%92%20unique%20%E2%86%92%0A%20%20%20%20admitted%20%E2%86%92%20used%20counters%20separate.%20This%20demo%20does%20not%20reproduce%20either%0A%20%20%20%20source's%20crawl%2C%20provider-volume%20model%2C%20sampling%2C%20tokenizer%2C%20or%20Monte%20Carlo%2C%0A%20%20%20%20and%20it%20does%20not%20establish%20that%20AI%20output%20replaces%20human%20knowledge.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.25.2",
+            "serverToken": "unused",
+            "config": {"ai": {"allow_provider_config": true, "custom_providers": {}, "enabled": true, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "auto_close_pairs": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

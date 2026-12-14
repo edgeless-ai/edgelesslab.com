@@ -114,6 +114,15 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("harness-evolution");
     expect(entry?.tags).toContain("governance");
   });
+
+  it("registers the 2211.04325-flow-stock-quotient notebook after live verification", () => {
+    const entry = marimoDemos.find(d => d.slug === "2211.04325-flow-stock-quotient");
+    expect(entry).toBeDefined();
+    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2211.04325-flow-stock-quotient/");
+    expect(entry?.title).toBe("Flow Stock Quotient: Adaptive Resource Allocation via Sequential Testing");
+    expect(entry?.tags).toContain("flow-stock-quotient");
+    expect(entry?.tags).toContain("sequential-testing");
+  });
 });
 
 describe("per-notebook registry files", () => {

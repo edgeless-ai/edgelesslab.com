@@ -1,0 +1,8 @@
+{
+  "slug": "2512.08309-query-order-contract",
+  "title": "InfiniteDiffusion: Query Order Should Not Matter",
+  "description": "Explore how overlap changes local work while a weighted accumulator preserves a fixed-region result across query orders.",
+  "category": "Research",
+  "tags": ["diffusion", "procedural-generation", "caching", "reproducibility"],
+  "published_url": null
+}

@@ -520,6 +520,22 @@ describe("published marimo gallery", () => {
       sha256: "37a2d5c490b3f6a8f0d439b565628bd8ddbea1f7f4cd85194052398925b745a9",
     }]);
   });
+
+  it("stages the critic-approved InfiniteDiffusion query-order contract bundle for publication", () => {
+    const slug = "2512.08309-query-order-contract";
+    expect(marimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "InfiniteDiffusion: Query Order Should Not Matter",
+      category: "Research",
+      tags: ["diffusion", "procedural-generation", "caching", "reproducibility"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "f7df6ca3bafe5a7d9170c6ac6a6d7ac9c840b2415d1133790c98b6b180fc4336",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

@@ -485,6 +485,24 @@ describe("published marimo gallery", () => {
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 
+  it("pins the exact live-witnessed flow-stock-quotient bundle", () => {
+    const slug = "2211.04325-flow-stock-quotient";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "Flow is not stock",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["measurement", "token-economics", "uncertainty", "evidence-boundaries"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("flow-to-stock");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "300fc7dada8347a80ca87a42e747a9c31496d4a21718790df1c89fd96d827f89",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
   it("stages the critic-approved AuthGate action-anchoring bundle for publication", () => {
     const slug = "2610.16426-authgate-action-anchoring";
     const entry = marimoDemos.find(d => d.slug === slug);

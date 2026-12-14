@@ -1,0 +1,13 @@
+{
+  "slug": "2211.04325-flow-stock-quotient",
+  "title": "Flow is not stock",
+  "description": "Stress-test the modeled 15-day flow-to-stock quotient while separating generated output from admitted output.",
+  "category": "Research",
+  "tags": [
+    "measurement",
+    "token-economics",
+    "uncertainty",
+    "evidence-boundaries"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2211.04325-flow-stock-quotient/"
+}

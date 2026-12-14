@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modernize for Excavability Simulator | Edgeless Lab</title>
+  <style>
+    :root {
+      --edg-bg: #111113;
+      --edg-border: rgba(255, 255, 255, 0.11);
+      --edg-fg: #FAFAFA;
+      --edg-muted: rgba(255, 255, 255, 0.58);
+      --edg-accent: #C6F24E;
+      --edg-accent-fg: #0A140A;
+      --edg-teal: #34D399;
+      --edg-amber: #F59E0B;
+      --edg-oxide: #F87171;
+      --edg-node: #18181B;
+    }
+
+    html[data-theme="light"], html.light {
+      --edg-bg: #FFFFFF;
+      --edg-border: rgba(0, 0, 0, 0.11);
+      --edg-fg: #111111;
+      --edg-muted: rgba(0, 0, 0, 0.56);
+      --edg-accent: #3F6212;
+      --edg-accent-fg: #FAFFF2;
+      --edg-teal: #059669;
+      --edg-amber: #B45309;
+      --edg-oxide: #DC2626;
+      --edg-node: #F4F4F5;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background, var(--edg-bg));
+      color: var(--foreground, var(--edg-fg));
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--card-border, var(--edg-border));
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--card-border, var(--edg-border));
+      background: transparent;
+      color: var(--muted-foreground, var(--edg-muted));
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      color: var(--foreground, var(--edg-fg));
+      border-color: var(--muted-foreground, var(--edg-muted));
+    }
+
+    .btn[aria-selected="true"] {
+      background: var(--primary, var(--edg-accent));
+      color: var(--primary-foreground, var(--edg-accent-fg));
+      border-color: var(--primary, var(--edg-accent));
+      font-weight: 600;
+    }
+
+    .btn-domain[aria-pressed="true"] {
+      color: var(--foreground, var(--edg-fg));
+      border-color: var(--foreground, var(--edg-fg));
+      font-weight: 600;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 268px;
+      border-radius: 6px;
+    }
+
+    .readout {
+      padding-top: 9px;
+      border-top: 1px solid var(--card-border, var(--edg-border));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 12px;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .muted { color: var(--muted-foreground, var(--edg-muted)); }
+
+    .chrome-hidden .toolbar,
+    .chrome-hidden .readout { display: none; }
+
+    .show-ui-btn {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      background: var(--background, var(--edg-bg));
+    }
+
+    .chrome-hidden .show-ui-btn { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div id="root" class="wrap">
+    <div class="toolbar">
+      <div class="group" role="tablist" aria-label="Information architecture">
+        <button class="btn arch-btn" data-arch="silos" role="tab" aria-selected="false">Write-Only Silos</button>
+        <button class="btn arch-btn" data-arch="rag" role="tab" aria-selected="false">Bolted-On RAG</button>
+        <button class="btn arch-btn" data-arch="shiftdown" role="tab" aria-selected="true">Shift-Down Substrate</button>
+      </div>
+      <div class="group">
+        <button class="btn btn-domain" data-domain="astronomy" aria-pressed="true">Astronomy</button>
+        <button class="btn btn-domain" data-domain="security" aria-pressed="false">Security</button>
+        <button id="btn-hide" class="btn" type="button" title="Hide controls">Hide UI</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <button id="btn-show" class="btn show-ui-btn" type="button">Show UI</button>
+      <canvas id="simCanvas" aria-label="Excavability architecture comparison simulator"></canvas>
+    </div>
+
+    <div class="readout">
+      <div class="metrics">
+        <span><span class="muted">Visible:</span> <strong id="m-vis">100%</strong></span>
+        <span><span class="muted">Cross-join:</span> <strong id="m-join">Live</strong></span>
+        <span><span class="muted">Veto:</span> <strong id="m-veto">Active</strong></span>
+      </div>
+      <div id="m-caption" class="muted">
+        Shared sky coordinates, units, and open TAP endpoints let three telescopes join in minutes.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rootEl = document.getElementById("root");
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function syncTheme() {
+      let theme = "dark";
+      try {
+        if (document.documentElement.classList.contains("light")) {
+          theme = "light";
+        } else if (window.parent && window.parent !== window) {
+          const pt = window.parent.document.documentElement.getAttribute("data-theme");
+          if (pt === "light" || pt === "dark") theme = pt;
+          else if (window.parent.document.documentElement.classList.contains("light")) theme = "light";
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (_) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+
+    syncTheme();
+    window.addEventListener("themechange", () => { syncTheme(); draw(); });
+    try {
+      if (window.parent && window.parent !== window) {
+        new MutationObserver(() => { syncTheme(); draw(); }).observe(
+          window.parent.document.documentElement,
+          { attributes: true, attributeFilter: ["data-theme", "class"] }
+        );
+      }
+    } catch (_) {}
+
+    const DOMAINS = {
+      astronomy: {
+        sources: [
+          { title: "Gaia DR3", sub: "Optical dimming" },
+          { title: "WISE Survey", sub: "22 µm IR excess" },
+          { title: "Palomar ZTF", sub: "7-yr light curve" },
+          { title: "Sky Cutouts", sub: "CV dust vetter" }
+        ],
+        substrateLabel: "SHARED SUBSTRATE: RA/DEC COORDINATES + UNITS + QUALITY FLAGS + OPEN TAP",
+        ragLabel: "BOLTED-ON VECTOR SEARCH (NO SHARED KEYS)",
+        siloLabel: "NO SHARED COORDINATE OR PROVENANCE LAYER",
+        outcome: {
+          silos: { title: "Missed Anomaly", sub: "PDFs + dark catalogs" },
+          rag: { title: "Noisy Single-Band Hits", sub: "Unvetted false positives" },
+          shiftdown: { title: "Gaia 1227155036451758208", sub: "1 survivor in 435 ly" }
+        },
+        captions: {
+          silos: "Disconnected catalogs trap each measurement alone; 85% of cross-survey signals stay dark.",
+          rag: "Bolted-on search matches single-silo keywords but cannot compute cross-band physical joins or vet cutouts.",
+          shiftdown: "Shared sky coordinates, units, and open TAP endpoints let three telescopes join in minutes."
+        }
+      },
+      security: {
+        sources: [
+          { title: "IAM Graph", sub: "Role trust edge" },
+          { title: "Service Accts", sub: "Orphaned key" },
+          { title: "Repo Deps", sub: "Build permission" },
+          { title: "Auth Logs", sub: "Odd token hop" }
+        ],
+        substrateLabel: "SHIFT-DOWN SUBSTRATE: UNIFIED IDENTITY KEYS + INTERLOCKING CONTROLS + AMBIENT TELEMETRY",
+        ragLabel: "BOLTED-ON SIEM ALERTS (INDEPENDENT LAYERS)",
+        siloLabel: "UNJOINED SILOS (ATTACKER EXCAVATES FIRST)",
+        outcome: {
+          silos: { title: "Latent Breach Path", sub: "Recorded, unrecognized" },
+          rag: { title: "Alert Fatigue", sub: "4 isolated low-sev pings" },
+          shiftdown: { title: "Attack Path Blocked", sub: "Ambient control caught join" }
+        },
+        captions: {
+          silos: "Every trace of the attack path is already recorded, but siloed teams miss the join until breached.",
+          rag: "Bolted-on alert tools fire isolated pings without interlocking identity provenance across layers.",
+          shiftdown: "Shifting identity keys and validation down surfaces multi-hop attack paths before exploitation."
+        }
+      }
+    };
+
+    const ARCH_META = {
+      silos: { vis: "15%", join: "Blocked", veto: "None", tone: "oxide" },
+      rag: { vis: "45%", join: "Single-silo", veto: "Weak", tone: "amber" },
+      shiftdown: { vis: "100%", join: "Live", veto: "Active", tone: "teal" }
+    };
+
+    let arch = "shiftdown";
+    let domain = "astronomy";
+    let tAnim = 0;
+
+    function palette() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light" ||
+        document.documentElement.classList.contains("light");
+      const s = getComputedStyle(document.documentElement);
+      const v = (k, fb) => s.getPropertyValue(k).trim() || fb;
+      return {
+        isLight,
+        fg: v("--foreground", isLight ? "#111111" : "#FAFAFA"),
+        muted: v("--muted-foreground", isLight ? "rgba(0,0,0,0.56)" : "rgba(255,255,255,0.58)"),
+        border: v("--card-border", isLight ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.12)"),
+        nodeBg: v("--card", isLight ? "#F4F4F5" : "#18181B"),
+        teal: isLight ? "#059669" : "#34D399",
+        amber: isLight ? "#D97706" : "#F59E0B",
+        oxide: isLight ? "#DC2626" : "#F87171",
+        accent: v("--primary", isLight ? "#3F6212" : "#C6F24E")
+      };
+    }
+
+    function updateReadout() {
+      const m = ARCH_META[arch];
+      const d = DOMAINS[domain];
+      document.getElementById("m-vis").textContent = m.vis;
+      document.getElementById("m-join").textContent = m.join;
+      document.getElementById("m-veto").textContent = m.veto;
+      document.getElementById("m-caption").textContent = d.captions[arch];
+
+      document.querySelectorAll(".arch-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b.dataset.arch === arch ? "true" : "false");
+      });
+      document.querySelectorAll(".btn-domain").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.domain === domain ? "true" : "false");
+      });
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawBox(x, y, w, h, title, sub, stroke, fill, fg, muted, dashed) {
+      ctx.save();
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.25;
+      if (dashed) ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = fg;
+      ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(title, x + 10, y + 19);
+
+      if (sub) {
+        ctx.fillStyle = muted;
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        ctx.fillText(sub, x + 10, y + 36);
+      }
+    }
+
+    function draw() {
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (W < 20 || H < 20) return;
+
+      const p = palette();
+      const d = DOMAINS[domain];
+      const toneColor = arch === "shiftdown" ? p.teal : arch === "rag" ? p.amber : p.oxide;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const padX = 8;
+      const srcW = Math.min(156, W * 0.30);
+      const outW = Math.min(184, W * 0.32);
+      const midX = padX + srcW + (W - padX * 2 - srcW - outW) * 0.5;
+      const outX = W - padX - outW;
+
+      const boxH = 44;
+      const gapY = 8;
+      const startY = 10;
+
+      // Foundation substrate bar across bottom
+      const barY = H - 36;
+      const barH = 28;
+      ctx.save();
+      ctx.fillStyle = arch === "shiftdown"
+        ? (p.isLight ? "rgba(5, 150, 105, 0.10)" : "rgba(52, 211, 153, 0.10)")
+        : arch === "rag"
+          ? (p.isLight ? "rgba(217, 119, 6, 0.08)" : "rgba(245, 158, 11, 0.09)")
+          : (p.isLight ? "rgba(220, 38, 38, 0.06)" : "rgba(248, 113, 113, 0.07)");
+      ctx.strokeStyle = toneColor;
+      ctx.lineWidth = 1.2;
+      if (arch !== "shiftdown") ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.roundRect(padX, barY, W - padX * 2, barH, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      const barText = arch === "shiftdown" ? d.substrateLabel : arch === "rag" ? d.ragLabel : d.siloLabel;
+      ctx.fillStyle = toneColor;
+      ctx.font = "600 12px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(barText, W / 2, barY + 18, W - padX * 2 - 16);
+
+      // Middle hub (Coupled Query / Bolted-On Layer / Gap)
+      const hubY = startY + (boxH * 4 + gapY * 3) / 2;
+      const hubR = Math.min(34, Math.max(24, (outX - (padX + srcW)) * 0.16));
+
+      // Draw connections from each source to hub & hub to outcome
+      d.sources.forEach((src, idx) => {
+        const y = startY + idx * (boxH + gapY);
+        const sy = y + boxH / 2;
+        const sx = padX + srcW;
+
+        const connected = arch === "shiftdown" || (arch === "rag" && (idx === 0 || idx === 2));
+        const stalled = arch === "silos" || (arch === "rag" && !connected);
+
+        ctx.save();
+        ctx.strokeStyle = connected ? toneColor : p.border;
+        ctx.lineWidth = connected ? 1.8 : 1.1;
+        if (!connected) ctx.setLineDash([4, 4]);
+
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        if (stalled) {
+          const stallX = sx + (midX - hubR - sx) * 0.52;
+          ctx.lineTo(stallX, sy);
+          ctx.stroke();
+          // Tiny X mark showing broken join
+          ctx.setLineDash([]);
+          ctx.strokeStyle = p.oxide;
+          ctx.beginPath();
+          ctx.moveTo(stallX + 4, sy - 4);
+          ctx.lineTo(stallX + 10, sy + 4);
+          ctx.moveTo(stallX + 10, sy - 4);
+          ctx.lineTo(stallX + 4, sy + 4);
+          ctx.stroke();
+        } else {
+          ctx.bezierCurveTo(
+            sx + (midX - sx) * 0.45, sy,
+            sx + (midX - sx) * 0.55, hubY,
+            midX - hubR, hubY
+          );
+          ctx.stroke();
+
+          // Moving pulse dot along curve
+          const u = (tAnim * 0.45 + idx * 0.22) % 1;
+          const x0 = sx, y0 = sy;
+          const x1 = sx + (midX - sx) * 0.45, y1 = sy;
+          const x2 = sx + (midX - sx) * 0.55, y2 = hubY;
+          const x3 = midX - hubR, y3 = hubY;
+          const mu = 1 - u;
+          const px = mu*mu*mu*x0 + 3*mu*mu*u*x1 + 3*mu*u*u*x2 + u*u*u*x3;
+          const py = mu*mu*mu*y0 + 3*mu*mu*u*y1 + 3*mu*u*u*y2 + u*u*u*y3;
+          ctx.fillStyle = toneColor;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Vertical anchor tick down to shared substrate when shift-down
+        if (arch === "shiftdown" && idx === 3) {
+          ctx.save();
+          ctx.strokeStyle = toneColor;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(padX + srcW * 0.5, y + boxH);
+          ctx.lineTo(padX + srcW * 0.5, barY);
+          ctx.moveTo(midX, hubY + hubR);
+          ctx.lineTo(midX, barY);
+          ctx.moveTo(outX + outW * 0.5, hubY + 28);
+          ctx.lineTo(outX + outW * 0.5, barY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Source node
+        drawBox(
+          padX, y, srcW, boxH,
+          src.title, src.sub,
+          connected ? toneColor : p.border,
+          p.nodeBg, p.fg, p.muted,
+          arch === "silos"
+        );
+      });
+
+      // Center hub circle
+      ctx.save();
+      ctx.fillStyle = p.nodeBg;
+      ctx.strokeStyle = toneColor;
+      ctx.lineWidth = arch === "shiftdown" ? 2 : 1.3;
+      if (arch === "silos") ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(midX, hubY, hubR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = toneColor;
+      ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(arch === "shiftdown" ? "JOIN" : arch === "rag" ? "RAG" : "GAP", midX, hubY - 1);
+      ctx.fillStyle = p.muted;
+      ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(arch === "shiftdown" ? "+ VETO" : arch === "rag" ? "ONLY" : "SILOS", midX, hubY + 14);
+
+      // Hub -> Outcome arrow
+      ctx.save();
+      ctx.strokeStyle = arch === "silos" ? p.border : toneColor;
+      ctx.lineWidth = arch === "shiftdown" ? 2 : 1.3;
+      if (arch !== "shiftdown") ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(midX + hubR, hubY);
+      ctx.lineTo(outX - 6, hubY);
+      ctx.stroke();
+
+      if (arch === "shiftdown") {
+        const u2 = (tAnim * 0.65) % 1;
+        const px2 = (midX + hubR) + u2 * (outX - 6 - (midX + hubR));
+        ctx.fillStyle = toneColor;
+        ctx.beginPath();
+        ctx.arc(px2, hubY, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Outcome box
+      const out = d.outcome[arch];
+      drawBox(
+        outX, hubY - 28, outW, 56,
+        out.title, out.sub,
+        toneColor, p.nodeBg, p.fg, p.muted,
+        arch === "silos"
+      );
+    }
+
+    let last = 0;
+    function tick(ts) {
+      if (!last) last = ts;
+      const dt = Math.min(0.05, (ts - last) / 1000);
+      last = ts;
+      tAnim += dt;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll(".arch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        arch = btn.dataset.arch;
+        updateReadout();
+        draw();
+      });
+    });
+
+    document.querySelectorAll(".btn-domain").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        domain = btn.dataset.domain;
+        updateReadout();
+        draw();
+      });
+    });
+
+    document.getElementById("btn-hide").addEventListener("click", () => {
+      rootEl.classList.add("chrome-hidden");
+      resize();
+      draw();
+    });
+
+    document.getElementById("btn-show").addEventListener("click", () => {
+      rootEl.classList.remove("chrome-hidden");
+      resize();
+      draw();
+    });
+
+    window.addEventListener("resize", () => { resize(); draw(); });
+
+    resize();
+    updateReadout();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

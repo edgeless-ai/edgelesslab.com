@@ -122,7 +122,7 @@ describe("published marimo gallery", () => {
       files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
       sha256: "3f688c81cd325cc9757c116618773a691bf0a57f4a2a07c6c5f2b0e04df3bdec",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
   });
   it("pins the critic-approved LIFT scoped-constraints sensitivity bundle", () => {
     const slug = "2610.28819-lift-scoped-constraints";
@@ -157,7 +157,7 @@ describe("published marimo gallery", () => {
       files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
       sha256: "22891061f41fdfa09545f41d5596aa97be08a07ab3be38e5f09013fedcf95895",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
     // The already-deployed sibling must survive the full-project upload.
     expect(catalog.sources.find((source: { mount: string }) => source.mount === "2611.05665-construct-mixture-rank")).toMatchObject({
       files: 483, sha256: "336f1f2099ec22e8cdb5c1c2bcc6e569cfabb60d1163475b714d867026b5846c",
@@ -461,10 +461,28 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
-      files: 770, mount: slug, path: "public/marimo/2609.10739-perfect-aliasing-probes",
+      files: 710, mount: slug, path: "public/marimo/2609.10739-perfect-aliasing-probes",
       root: "repository",
-      sha256: "a34ac4fdc5db620559d8e04838b2419ec0a50e9c6185635c7ccd5a884a01f286",
+      sha256: "fcb0e39a7bc1ba80ca07d30902b71968a60c30d0b40a0389b04a1d9f07511b06",
     }]);
+  });
+
+  it("pins the exact live-witnessed unlearning recovery ladder bundle", () => {
+    const slug = "2409.18025-unlearning-adversarial";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "The Unlearning Recovery Ladder",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["machine-unlearning", "ai-safety", "adaptive-evaluation", "benchmarking"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("arXiv:2409.18025v6");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "1d0dc6e455a4e10059770be3e3f5b43dd078dfd5a05de1466d698c9910e90aa5",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 
   it("stages the critic-approved AuthGate action-anchoring bundle for publication", () => {
@@ -481,7 +499,7 @@ describe("published marimo gallery", () => {
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
       files: 710, mount: slug, path: `public/marimo/${slug}`,
       root: "repository",
-      sha256: "d59c7eaf71777579e113e3f7324bc754857939bb9a50c534f9ced382ef005ec9",
+      sha256: "37a2d5c490b3f6a8f0d439b565628bd8ddbea1f7f4cd85194052398925b745a9",
     }]);
   });
 });

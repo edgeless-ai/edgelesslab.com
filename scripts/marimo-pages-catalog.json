@@ -186,6 +186,13 @@
       "sha256": "791dde7a47c4bf53d5714fb2f47358b34e804fd98deb6f3c89f94cfe9b7e85c3"
     },
     {
+      "files": 759,
+      "mount": "2612.21833-valid-prefix-salvage",
+      "path": "2612.21833-valid-prefix-salvage/site",
+      "root": "outputs",
+      "sha256": "04e1df006acc250a10134fda2c2d8c3ae03dcf8d0584d1a32701fddfb019a917"
+    },
+    {
       "files": 709,
       "mount": "build-a-chip-bench-multiscoring",
       "path": "public/marimo/build-a-chip-bench-multiscoring",

@@ -536,6 +536,23 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers the live-verified valid-prefix salvage bundle with its exact approved payload", () => {
+    const slug = "2612.21833-valid-prefix-salvage";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Valid-prefix salvage",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("No claim that the paper's model, benchmarks, or results were reproduced");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "04e1df006acc250a10134fda2c2d8c3ae03dcf8d0584d1a32701fddfb019a917",
+    }]);
+  });
 });
 
 describe("per-notebook registry files", () => {

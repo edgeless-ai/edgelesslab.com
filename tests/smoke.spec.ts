@@ -2,6 +2,7 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
 import { marimoDemos, marimoCategories } from "../src/lib/marimo-demos";
 import { validateMarimoCatalog } from "../src/lib/marimo-gallery-contract";
+import { isKnownMarimoFallback } from "../src/lib/marimo-fallback-check";
 
 /**
  * Smoke tests against the static export (out/), served by a plain file server.
@@ -135,13 +136,20 @@ test.describe("static site smoke", () => {
     // Raw catalog is independently validated, not the same filtered export as the UI.
     const published = validateMarimoCatalog(marimoDemos);
     const urls = published.map((demo) => demo.published_url);
+    // Catalog-declared legacy fallbacks keep their card but must not be links to a
+    // preview that cannot load; every other published notebook stays an anchor.
+    const denied = published.filter((demo) => isKnownMarimoFallback(demo.published_url));
+    const admitted = published.filter((demo) => !isKnownMarimoFallback(demo.published_url));
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     const response = await page.goto("/lab/marimo/");
     expect(response?.status()).toBe(200);
-    const cards = page.locator("main a:has(h3)");
+    const cards = page.locator("main [data-marimo-card]");
     await expect(cards).toHaveCount(published.length);
-    expect((await cards.evaluateAll((els) => els.map((a) => a.getAttribute("href")))).sort()).toEqual([...urls].sort());
+    const liveCards = page.locator('main a[data-marimo-card="admitted"]');
+    await expect(liveCards).toHaveCount(admitted.length);
+    expect((await liveCards.evaluateAll((els) => els.map((a) => a.getAttribute("href")))).sort())
+      .toEqual(admitted.map((demo) => demo.published_url).sort());
     await expect(page.getByText(`${published.length} published notebooks`, { exact: false })).toBeVisible();
     // Relative/unregistered bundles remain forbidden; primary-domain links must
     // match exactly the canonical URLs admitted by the publication contract.
@@ -150,8 +158,8 @@ test.describe("static site smoke", () => {
     const primaryLinks = page.locator('a[href^="https://edgelesslab.com/marimo/"]');
     await expect(primaryLinks).toHaveCount(primaryUrls.length);
     expect((await primaryLinks.evaluateAll((els) => els.map((a) => a.getAttribute("href")))).sort()).toEqual([...primaryUrls].sort());
-    for (const demo of published) {
-      const card = cards.filter({ has: page.getByRole("heading", { name: demo.title, exact: true }) });
+    for (const demo of admitted) {
+      const card = liveCards.filter({ has: page.getByRole("heading", { name: demo.title, exact: true }) });
       await expect(card).toHaveCount(1);
       await expect(card).toHaveAttribute("href", demo.published_url);
       await expect(card).toHaveAttribute("target", "_blank");
@@ -159,6 +167,18 @@ test.describe("static site smoke", () => {
       await expect(card).toContainText(demo.description);
       for (const tag of demo.tags.slice(0, 3)) await expect(card).toContainText(tag);
     }
+    for (const demo of denied) {
+      const card = page.locator('main [data-marimo-card="unavailable"]')
+        .filter({ has: page.getByRole("heading", { name: demo.title, exact: true }) });
+      await expect(card).toHaveCount(1);
+      await expect(card).toContainText(demo.description);
+      await expect(card).toContainText("Preview unavailable");
+      // No route advertisement: a denied card is not a link and carries no href.
+      await expect(card).not.toHaveAttribute("href");
+      await expect(card.locator("a, iframe")).toHaveCount(0);
+      for (const tag of demo.tags.slice(0, 3)) await expect(card).toContainText(tag);
+    }
+    await expect(page.locator('main a[data-marimo-card="unavailable"]')).toHaveCount(0);
     for (const draft of marimoDemos.filter((demo) => demo.published_url == null)) {
       await expect(cards.getByRole("heading", { name: draft.title, exact: true })).toHaveCount(0);
     }
@@ -181,7 +201,7 @@ test.describe("static site smoke", () => {
       }
       await expect(section).toBeVisible();
       await expect(section.getByText(`${demos.length} ${demos.length === 1 ? "demo" : "demos"}`, { exact: true })).toBeVisible();
-      await expect(section.locator("a:has(h3)")).toHaveCount(demos.length);
+      await expect(section.locator("[data-marimo-card]")).toHaveCount(demos.length);
       expect(await section.locator("h3").allTextContents()).toEqual(demos.map((demo) => demo.title));
     }
     expect(errors).toEqual([]);

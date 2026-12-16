@@ -203,6 +203,7 @@ function DemoCard({ demo }: { demo: PublishedMarimoDemo }) {
 
   return (
     <a
+      data-marimo-card="admitted"
       href={demo.published_url}
       target="_blank"
       rel="noopener noreferrer"

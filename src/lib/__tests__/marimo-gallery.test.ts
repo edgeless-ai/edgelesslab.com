@@ -553,6 +553,25 @@ describe("published marimo gallery", () => {
       sha256: "04e1df006acc250a10134fda2c2d8c3ae03dcf8d0584d1a32701fddfb019a917",
     }]);
   });
+
+  it("registers the live-witnessed conditional evidence boundary at its exact frozen bundle", () => {
+    const slug = "2612.17446-conditional-evidence-boundary";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "A Proof-Valid Statistic Is Still Conditional",
+      category: "Research",
+      tags: ["formal methods", "statistics", "hypothesis testing", "evidence boundaries"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("theorem validity, posted assumptions, and scientific-world adequacy separate");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "217fbb2ca0fef1db42f8630963b3a61bfe960e027e4bab6f674808c4b1bd1ae6",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { createPageMetadata } from "@/lib/metadata";
 import { publishedMarimoDemos, marimoCategories, type PublishedMarimoDemo } from "@/lib/marimo-demos";
 import { MarimoPreview } from "@/components/marimo-preview";
+import { isKnownMarimoFallback } from "@/lib/marimo-fallback-check";
 
 export const metadata = createPageMetadata({
   title: "Marimo",
@@ -69,7 +70,7 @@ export default function MarimoPage() {
               className="text-xs font-mono"
               style={{ color: "var(--text-tertiary)" }}
             >
-              {publishedMarimoDemos.length} published notebooks &middot; Pyodide, WASM
+              {publishedMarimoDemos.length} published notebooks &bull; Pyodide, WASM
             </span>
           </div>
 
@@ -136,18 +137,23 @@ export default function MarimoPage() {
 }
 
 function DemoCard({ demo }: { demo: PublishedMarimoDemo }) {
-  return (
-    <a
-      href={demo.published_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block rounded-lg border p-4 transition-all hover:border-[var(--border-hover)]"
-      style={{
-        background: "var(--bg-surface)",
-        borderColor: "var(--border-subtle)",
-      }}
-    >
-      <MarimoPreview url={demo.published_url} title={demo.title} />
+  // Availability is decided here, on the server, from the notebook's admitted
+  // URL. A catalog-declared legacy fallback renders an honest unavailable state
+  // instead of advertising a preview that cannot load.
+  const isFallback = isKnownMarimoFallback(demo.published_url);
+
+  const cardStyle = {
+    background: "var(--bg-surface)",
+    borderColor: "var(--border-subtle)",
+  } as const;
+
+  const cardBody = (
+    <>
+      <MarimoPreview
+        url={demo.published_url}
+        title={demo.title}
+        isFallback={isFallback}
+      />
       <div className="flex items-start justify-between gap-2 mb-3">
         <h3
           className="text-[15px] font-medium leading-tight"
@@ -178,6 +184,32 @@ function DemoCard({ demo }: { demo: PublishedMarimoDemo }) {
           </span>
         ))}
       </div>
+    </>
+  );
+
+  // A denied card keeps the identical layout but is not a link: the published
+  // route does not serve a working notebook, so an anchor would promise one.
+  if (isFallback) {
+    return (
+      <div
+        data-marimo-card="unavailable"
+        className="group block rounded-lg border p-4"
+        style={cardStyle}
+      >
+        {cardBody}
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={demo.published_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block rounded-lg border p-4 transition-all hover:border-[var(--border-hover)]"
+      style={cardStyle}
+    >
+      {cardBody}
     </a>
   );
 }

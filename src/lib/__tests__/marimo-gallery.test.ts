@@ -572,6 +572,25 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers the live-verified HBM power underbound bundle with its exact approved payload", () => {
+    const slug = "2610.14244-hbm-power-underbound";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "HBM Power Envelope Gap",
+      category: "Research",
+      tags: ["HBM", "hardware", "power", "reproducibility"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("exceeded the strongest JEDEC current-measurement loop");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "a5db174cb63e068e86811b4402b16c1af783afa8ac0e2899ee007dc3294f23ee",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

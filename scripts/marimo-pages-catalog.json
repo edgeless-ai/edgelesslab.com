@@ -157,11 +157,11 @@
       "sha256": "7090e8afe6288b426aca8c01ab8d6f5bbe0e4942127f92d292a2f935ee8d226f"
     },
     {
-      "files": 710,
+      "files": 759,
       "mount": "2610.20686-rolaq-cache-accounting",
       "path": "public/marimo/2610.20686-rolaq-cache-accounting",
       "root": "repository",
-      "sha256": "fcbf37b36f07850d0f663ccfc1928a1115761d80c918e1bb8fa8b90bf70e83bb"
+      "sha256": "638b4f4253fade0ebb2cdf7446a2ca0bc4c931b7127eb67a3205c39d480f2a62"
     },
     {
       "files": 710,

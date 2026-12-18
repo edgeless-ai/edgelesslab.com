@@ -16,6 +16,7 @@ const labLinks = [
   { label: "LIA", href: "/lia/", external: false },
   { label: "Field Notes", href: "/field-notes", external: false },
   { label: "Experiments", href: "/lab", external: false },
+  { label: "Play", href: "/play/", external: false },
   { label: "Agents", href: "/agents", external: false },
   { label: "Marimo", href: "/lab/marimo", external: false },
 ];
@@ -122,18 +123,18 @@ export function Footer() {
             </h2>
             <ul className="space-y-2.5">
               {[
-                { label: "Blog", href: "/blog", external: false },
-                { label: "RSS", href: "/feed.xml", external: false },
-                { label: "llms.txt", href: "/llms.txt", external: false },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
+                { label: "Blog", href: "/blog", Component: Link },
+                { label: "RSS", href: "/feed.xml", Component: "a" as const },
+                { label: "llms.txt", href: "/llms.txt", Component: "a" as const },
+              ].map(({ label, href, Component }) => (
+                <li key={label}>
+                  <Component
+                    href={href}
                     className="text-[13px] hover:text-white transition-colors"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {item.label}
-                  </Link>
+                    {label}
+                  </Component>
                 </li>
               ))}
             </ul>

@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   turbopack: {
     root: process.cwd(),
+    resolveAlias: {
+      "node:fs": { browser: "./src/app/play/move-like-a-bug/browser-fs.ts" },
+    },
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "@chenglou/pretext"],

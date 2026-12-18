@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaia DR3 1227155036451758208 Occultation Simulator | Edgeless Lab</title>
+  <style>
+    :root {
+      --bg-base: #09090B;
+      --bg-surface: #111113;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --text-primary: #FAFAFA;
+      --text-secondary: rgba(255, 255, 255, 0.72);
+      --text-tertiary: rgba(255, 255, 255, 0.54);
+      --accent: #C6F24E;
+      --accent-contrast: #0A140A;
+      --success: #34D399;
+      --warning: #F59E0B;
+      --error: #F87171;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --border-subtle: rgba(0, 0, 0, 0.10);
+      --text-primary: #111111;
+      --text-secondary: rgba(0, 0, 0, 0.68);
+      --text-tertiary: rgba(0, 0, 0, 0.54);
+      --accent: #3F6212;
+      --accent-contrast: #FAFFF2;
+      --success: #059669;
+      --warning: #B45309;
+      --error: #DC2626;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-tertiary);
+    }
+
+    .btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 290px;
+      border-radius: 6px;
+    }
+
+    .readout {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 12px;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .muted { color: var(--text-tertiary); }
+    .caption { color: var(--text-secondary); }
+
+    .chrome-hidden .toolbar,
+    .chrome-hidden .readout {
+      display: none;
+    }
+
+    .show-ui-btn {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      background: var(--bg-surface);
+    }
+
+    .chrome-hidden .show-ui-btn {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="wrap">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Physical hypotheses">
+        <button class="btn mode-btn" data-mode="debris" role="tab" aria-selected="true">Debris Swarm</button>
+        <button class="btn mode-btn" data-mode="dust" role="tab" aria-selected="false">Thin Dust</button>
+        <button class="btn mode-btn" data-mode="dyson" role="tab" aria-selected="false">Dyson Heuristic</button>
+      </div>
+      <div class="controls-right">
+        <span id="verdict-pill" class="pill">Matches Gaia + WISE + ZTF</span>
+        <button id="btn-play" class="btn mono" type="button">Pause</button>
+        <button id="btn-hide" class="btn mono" type="button" title="Hide controls to view canvas alone">Hide UI</button>
+      </div>
+    </div>
+
+    <div class="canvas-stage">
+      <button id="btn-show" class="btn mono show-ui-btn" type="button">Show UI</button>
+      <canvas id="simCanvas" aria-label="Interactive occultation and 3-band light curve model for Gaia DR3 1227155036451758208"></canvas>
+    </div>
+
+    <div class="readout">
+      <div class="metrics mono">
+        <span><span class="muted">g-drop:</span> <strong id="val-g">0.0%</strong></span>
+        <span><span class="muted">r-drop:</span> <strong id="val-r">0.0%</strong></span>
+        <span><span class="muted">i-drop:</span> <strong id="val-i">0.0%</strong></span>
+        <span><span class="muted">22 µm:</span> <strong id="val-ir">17.2x (~190 K)</strong></span>
+      </div>
+      <div id="caption" class="caption">
+        Opaque rubble clumps block all 3 optical bands together; warm dust (~190 K) powers the 17.2x glow.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rootEl = document.getElementById("root");
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function syncTheme() {
+      let theme = "dark";
+      try {
+        const parentTheme = window.parent && window.parent !== window
+          ? window.parent.document.documentElement.getAttribute("data-theme")
+          : null;
+        if (parentTheme === "light" || parentTheme === "dark") {
+          theme = parentTheme;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (_) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+
+    syncTheme();
+    try {
+      if (window.parent && window.parent !== window) {
+        const mo = new MutationObserver(() => {
+          syncTheme();
+          updateChrome();
+          draw();
+        });
+        mo.observe(window.parent.document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"]
+        });
+      }
+    } catch (_) {}
+
+    const MODES = {
+      debris: {
+        irMult: "17.2x (~190 K)",
+        irRatio: 0.92,
+        verdict: "Matches Gaia + WISE + ZTF",
+        verdictTone: "success",
+        caption: "Opaque rubble clumps block all 3 optical bands together; warm dust (~190 K) powers the 17.2x glow.",
+        bandScale: { g: 1.00, r: 0.99, i: 0.97 },
+        bowlDepth: 0.055,
+        clumps: [
+          { angle: 0.40, width: 0.30, depth: 0.23, radius: 1.00, yOff: 0.04 },
+          { angle: 1.70, width: 0.19, depth: 0.14, radius: 1.08, yOff: -0.06 },
+          { angle: 2.85, width: 0.34, depth: 0.27, radius: 0.95, yOff: 0.02 },
+          { angle: 4.35, width: 0.24, depth: 0.20, radius: 1.04, yOff: -0.03 },
+          { angle: 5.45, width: 0.16, depth: 0.11, radius: 0.90, yOff: 0.07 }
+        ]
+      },
+      dust: {
+        irMult: "4.2x (~240 K)",
+        irRatio: 0.28,
+        verdict: "Disfavored: too chromatic",
+        verdictTone: "error",
+        caption: "Small dust grains scatter green light far harder than red or infrared, splitting the 3 curves apart.",
+        bandScale: { g: 1.08, r: 0.62, i: 0.34 },
+        bowlDepth: 0.03,
+        clumps: [
+          { angle: 0.40, width: 0.42, depth: 0.24, radius: 1.02, yOff: 0.02 },
+          { angle: 2.10, width: 0.38, depth: 0.18, radius: 0.96, yOff: -0.05 },
+          { angle: 3.60, width: 0.48, depth: 0.26, radius: 1.06, yOff: 0.04 },
+          { angle: 5.20, width: 0.34, depth: 0.16, radius: 0.94, yOff: -0.02 }
+        ]
+      },
+      dyson: {
+        irMult: "17.2x (~190 K)",
+        irRatio: 0.92,
+        verdict: "Same coarse thermodynamics",
+        verdictTone: "warning",
+        caption: "Solid collectors produce the same achromatic drops and ~190 K waste heat, which is why the filter caught this star.",
+        bandScale: { g: 1.00, r: 1.00, i: 1.00 },
+        bowlDepth: 0.05,
+        clumps: [
+          { angle: 0.35, width: 0.18, depth: 0.24, radius: 1.00, yOff: 0.00 },
+          { angle: 1.55, width: 0.14, depth: 0.19, radius: 1.06, yOff: -0.07 },
+          { angle: 2.75, width: 0.21, depth: 0.27, radius: 0.94, yOff: 0.05 },
+          { angle: 4.10, width: 0.16, depth: 0.22, radius: 1.02, yOff: -0.03 },
+          { angle: 5.30, width: 0.13, depth: 0.16, radius: 0.96, yOff: 0.06 }
+        ]
+      }
+    };
+
+    let currentMode = "debris";
+    let playing = true;
+    let phase = 0;
+    const historyLen = 190;
+    let history = [];
+
+    function getPalette() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      const s = getComputedStyle(document.documentElement);
+      const v = (name, fb) => s.getPropertyValue(name).trim() || fb;
+      return {
+        isLight,
+        fg: v("--text-primary", isLight ? "#111111" : "#FAFAFA"),
+        muted: v("--text-tertiary", isLight ? "rgba(0,0,0,0.54)" : "rgba(255,255,255,0.54)"),
+        border: v("--border-subtle", isLight ? "rgba(0,0,0,0.10)" : "rgba(255,255,255,0.10)"),
+        success: v("--success", "#34D399"),
+        warning: v("--warning", "#F59E0B"),
+        error: v("--error", "#F87171"),
+        bandG: isLight ? "#059669" : "#34D399",
+        bandR: isLight ? "#DC2626" : "#F87171",
+        bandI: isLight ? "#7C3AED" : "#A78BFA",
+        starCore: isLight ? "#EA580C" : "#FB923C",
+        starGlow: isLight ? "rgba(234, 88, 12, 0.22)" : "rgba(251, 146, 60, 0.28)",
+        irColor: isLight ? "#D97706" : "#FBBF24",
+        clumpFill: isLight ? "#27272A" : "#18181B",
+        clumpStroke: isLight ? "#52525B" : "#71717A",
+        dustFill: isLight ? "rgba(120, 113, 108, 0.34)" : "rgba(214, 211, 209, 0.26)",
+        panelFill: isLight ? "#1E293B" : "#0F172A",
+        panelStroke: isLight ? "#0284C7" : "#38BDF8"
+      };
+    }
+
+    function computeFluxAt(ph, modeKey) {
+      const m = MODES[modeKey];
+      const bowl = m.bowlDepth * (0.5 + 0.5 * Math.sin(ph * 0.45 - 0.8));
+      let occ = 0;
+      for (const c of m.clumps) {
+        let a = (c.angle + ph) % (Math.PI * 2);
+        if (a > Math.PI) a -= Math.PI * 2;
+        if (a < -Math.PI) a += Math.PI * 2;
+        const dist = Math.abs(a);
+        if (dist < c.width) {
+          const t = dist / c.width;
+          const profile = modeKey === "dyson"
+            ? Math.pow(Math.max(0, 1 - t * t), 0.45)
+            : modeKey === "debris"
+              ? Math.pow(Math.max(0, 1 - t * t), 0.85) * (0.88 + 0.12 * Math.sin(a * 28))
+              : Math.exp(-3.2 * t * t);
+          occ = Math.max(occ, c.depth * profile);
+        }
+      }
+      const gDrop = Math.min(0.32, (bowl + occ) * m.bandScale.g);
+      const rDrop = Math.min(0.32, (bowl + occ) * m.bandScale.r);
+      const iDrop = Math.min(0.32, (bowl + occ) * m.bandScale.i);
+      return { g: 1 - gDrop, r: 1 - rDrop, i: 1 - iDrop, gDrop, rDrop, iDrop };
+    }
+
+    function rebuildHistory() {
+      history = [];
+      const step = 0.032;
+      for (let k = historyLen - 1; k >= 0; k--) {
+        history.push(computeFluxAt(phase - k * step, currentMode));
+      }
+    }
+
+    function updateChrome() {
+      const p = getPalette();
+      const m = MODES[currentMode];
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.mode === currentMode ? "true" : "false");
+      });
+      const pill = document.getElementById("verdict-pill");
+      pill.textContent = m.verdict;
+      const tone = p[m.verdictTone] || p.fg;
+      pill.style.color = tone;
+      pill.style.borderColor = tone;
+      document.getElementById("val-ir").textContent = m.irMult;
+      document.getElementById("caption").textContent = m.caption;
+    }
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (W < 10 || H < 10) return;
+
+      const p = getPalette();
+      const m = MODES[currentMode];
+      ctx.clearRect(0, 0, W, H);
+
+      const narrow = W < 540;
+      const splitX = narrow ? W * 0.44 : W * 0.45;
+
+      ctx.strokeStyle = p.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 8);
+      ctx.lineTo(splitX, H - 8);
+      ctx.stroke();
+
+      // Left: line-of-sight occultation view
+      const cx = splitX * 0.48;
+      const cy = H * 0.52;
+      const orbitRx = Math.min(splitX * 0.38, 114);
+      const orbitRy = Math.min(H * 0.14, 36);
+      const starR = Math.min(splitX * 0.085, 24);
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("LINE-OF-SIGHT VIEW", 6, 16);
+
+      const irAlpha = currentMode === "dust" ? 0.16 : 0.36;
+      for (let ring = 1; ring <= 2; ring++) {
+        ctx.save();
+        ctx.strokeStyle = p.irColor;
+        ctx.globalAlpha = irAlpha / ring;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, orbitRx * (1.06 + ring * 0.11), orbitRy * (1.35 + ring * 0.35), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.strokeStyle = p.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, orbitRx, orbitRy, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const renderedClumps = m.clumps.map((c) => {
+        const a = c.angle + phase;
+        const x = cx + Math.sin(a) * orbitRx * c.radius;
+        const z = Math.cos(a);
+        const y = cy + z * orbitRy * c.radius + c.yOff * starR * 2.2;
+        return { ...c, a, x, y, z };
+      });
+
+      const drawClump = (c) => {
+        const scale = 0.78 + 0.28 * ((c.z + 1) / 2);
+        const rw = (c.width * 54) * scale;
+        const rh = (c.depth * 58 + 5) * scale;
+
+        ctx.save();
+        if (currentMode === "dust") {
+          const grad = ctx.createRadialGradient(c.x, c.y, 2, c.x, c.y, rw * 1.15);
+          grad.addColorStop(0, p.dustFill);
+          grad.addColorStop(1, "rgba(120,113,108,0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, rw * 1.15, rh * 1.15, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (currentMode === "dyson") {
+          ctx.translate(c.x, c.y);
+          ctx.fillStyle = p.panelFill;
+          ctx.strokeStyle = p.panelStroke;
+          ctx.lineWidth = 1.2;
+          const panels = 3;
+          const pw = (rw * 1.35) / panels;
+          const ph = Math.max(9, rh * 0.9);
+          for (let k = 0; k < panels; k++) {
+            const px = -rw * 0.67 + k * (pw + 2);
+            ctx.fillRect(px, -ph / 2, pw - 1, ph);
+            ctx.strokeRect(px, -ph / 2, pw - 1, ph);
+          }
+        } else {
+          ctx.fillStyle = p.clumpFill;
+          ctx.strokeStyle = p.clumpStroke;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const pts = 9;
+          for (let i = 0; i <= pts; i++) {
+            const ang = (i / pts) * Math.PI * 2;
+            const jitter = 0.78 + 0.32 * Math.sin(i * 3.7 + c.angle * 5);
+            const px = c.x + Math.cos(ang) * rw * 0.68 * jitter;
+            const py = c.y + Math.sin(ang) * rh * 0.68 * jitter;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = p.clumpStroke;
+          ctx.beginPath();
+          ctx.arc(c.x - rw * 0.62, c.y - rh * 0.35, 2.2 * scale, 0, Math.PI * 2);
+          ctx.arc(c.x + rw * 0.68, c.y + rh * 0.25, 1.8 * scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      renderedClumps.filter((c) => c.z <= 0).sort((a, b) => a.z - b.z).forEach(drawClump);
+
+      const latest = history[history.length - 1] || { g: 1, r: 1, i: 1, gDrop: 0, rDrop: 0, iDrop: 0 };
+      const dimAlpha = 0.65 + 0.35 * latest.g;
+
+      const starGrad = ctx.createRadialGradient(cx, cy, starR * 0.2, cx, cy, starR * 2.2);
+      starGrad.addColorStop(0, p.starCore);
+      starGrad.addColorStop(0.45, p.starGlow);
+      starGrad.addColorStop(1, "rgba(251, 146, 60, 0)");
+      ctx.fillStyle = starGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, starR * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.globalAlpha = dimAlpha;
+      ctx.fillStyle = p.starCore;
+      ctx.beginPath();
+      ctx.arc(cx, cy, starR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = p.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, orbitRx, orbitRy, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      renderedClumps.filter((c) => c.z > 0).sort((a, b) => a.z - b.z).forEach(drawClump);
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("K-dwarf (344 ly) / 22 µm halo", cx, H - 10);
+
+      // Right top: 3-band light curve
+      const rx = splitX + 14;
+      const rw = W - rx - 8;
+      const lcTop = 28;
+      const lcH = 152;
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("3-BAND OPTICAL LIGHT CURVE (g / r / i)", rx, 16);
+
+      const levels = [
+        { val: 1.00, label: "100%" },
+        { val: 0.85, label: "85%" },
+        { val: 0.70, label: "70%" }
+      ];
+      const mapY = (flux) => lcTop + ((1.03 - flux) / 0.37) * lcH;
+
+      ctx.font = "12px ui-monospace, SFMono-Regular, monospace";
+      levels.forEach((lv) => {
+        const y = mapY(lv.val);
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 1;
+        ctx.setLineDash(lv.val === 1.00 ? [] : [3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(rx + 36, y);
+        ctx.lineTo(rx + rw, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = p.muted;
+        ctx.textAlign = "right";
+        ctx.fillText(lv.label, rx + 32, y + 4);
+      });
+
+      const plotX = rx + 38;
+      const plotW = Math.max(40, rw - 40);
+
+      const drawBand = (key, color) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 0; k < history.length; k++) {
+          const x = plotX + (k / (historyLen - 1)) * plotW;
+          const y = mapY(history[k][key]);
+          if (k === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawBand("i", p.bandI);
+      drawBand("r", p.bandR);
+      drawBand("g", p.bandG);
+
+      const curX = plotX + plotW;
+      [
+        { k: "i", c: p.bandI },
+        { k: "r", c: p.bandR },
+        { k: "g", c: p.bandG }
+      ].forEach((b) => {
+        ctx.fillStyle = b.c;
+        ctx.beginPath();
+        ctx.arc(curX, mapY(latest[b.k]), 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const legY = lcTop + lcH + 15;
+      const legItems = [
+        { label: "g (green)", c: p.bandG },
+        { label: "r (red)", c: p.bandR },
+        { label: "i (near-IR)", c: p.bandI }
+      ];
+      let lx = plotX;
+      ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      legItems.forEach((item) => {
+        ctx.fillStyle = item.c;
+        ctx.fillRect(lx, legY - 7, 10, 3);
+        ctx.fillStyle = p.muted;
+        ctx.fillText(item.label, lx + 14, legY);
+        lx += narrow ? 64 : 78;
+      });
+
+      // Right bottom: 22 µm thermal excess bar
+      const barTop = H - 52;
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("22 µm MID-IR EXCESS (BARE STAR = 1x)", rx, barTop);
+
+      const trackY = barTop + 12;
+      const trackH = 14;
+      ctx.fillStyle = p.border;
+      ctx.beginPath();
+      ctx.roundRect(rx, trackY, rw, trackH, 4);
+      ctx.fill();
+
+      const boyX = rx + rw * 0.06;
+      const fillW = Math.max(10, rw * m.irRatio);
+      ctx.fillStyle = p.irColor;
+      ctx.beginPath();
+      ctx.roundRect(rx, trackY, fillW, trackH, 4);
+      ctx.fill();
+
+      const obsX = rx + rw * 0.92;
+      ctx.strokeStyle = p.fg;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(obsX, trackY - 3);
+      ctx.lineTo(obsX, trackY + trackH + 3);
+      ctx.stroke();
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Boyajian's (~1x)", boyX, trackY + trackH + 14);
+      ctx.textAlign = "right";
+      ctx.fillStyle = p.fg;
+      ctx.fillText("Observed: 17.2x", rx + rw, trackY + trackH + 14);
+
+      document.getElementById("val-g").textContent = (latest.gDrop * 100).toFixed(1) + "%";
+      document.getElementById("val-r").textContent = (latest.rDrop * 100).toFixed(1) + "%";
+      document.getElementById("val-i").textContent = (latest.iDrop * 100).toFixed(1) + "%";
+    }
+
+    let lastTs = 0;
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (playing) {
+        phase += dt * 0.72;
+        history.push(computeFluxAt(phase, currentMode));
+        if (history.length > historyLen) history.shift();
+      }
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        rebuildHistory();
+        updateChrome();
+        draw();
+      });
+    });
+
+    document.getElementById("btn-play").addEventListener("click", (e) => {
+      playing = !playing;
+      e.target.textContent = playing ? "Pause" : "Play";
+    });
+
+    document.getElementById("btn-hide").addEventListener("click", () => {
+      rootEl.classList.add("chrome-hidden");
+      resizeCanvas();
+      draw();
+    });
+
+    document.getElementById("btn-show").addEventListener("click", () => {
+      rootEl.classList.remove("chrome-hidden");
+      resizeCanvas();
+      draw();
+    });
+
+    window.addEventListener("resize", () => { resizeCanvas(); draw(); });
+
+    resizeCanvas();
+    rebuildHistory();
+    updateChrome();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

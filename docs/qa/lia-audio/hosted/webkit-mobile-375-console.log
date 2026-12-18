@@ -1,0 +1,55 @@
+[console.info] Successfully preconnected to https://api.fontshare.com/
+[console.info] Successfully preconnected to https://fonts.googleapis.com/
+[console.info] Successfully preconnected to https://fonts.gstatic.com/
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/d94427f8-133c-4491-9424-49d2f5c23055
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/590071ba-e09e-4362-b9d9-58db3898ee25
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[console.error] Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = blob:http://127.0.0.1:52828/b008f061-4c4a-46fd-aaa0-9498766cb814
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855
+webkit-mobile 375 part 0 00-prologue.mp3: duration=595.58s (9.93 min, manifest 9.9) play+1.04s seek target=297.79 landed=297.81 after2s=299.29 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325
+webkit-mobile 375 part 1 01-part-one-the-backlog.mp3: duration=3571.44s (59.52 min, manifest 59.5) play+1.06s seek target=1785.72 landed=1785.73 after2s=1787.21 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf
+webkit-mobile 375 part 2 02-part-two-what-is-latent.mp3: duration=3554.81s (59.25 min, manifest 59.2) play+1.04s seek target=1777.40 landed=1777.41 after2s=1778.89 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167 cancelled
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167
+webkit-mobile 375 part 3 03-part-three-excavations.mp3: duration=7335.70s (122.26 min, manifest 122.3) play+1.04s seek target=3667.85 landed=3667.86 after2s=3669.34 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1
+webkit-mobile 375 part 4 04-part-four-the-discipline.mp3: duration=4302.89s (71.71 min, manifest 71.7) play+1.04s seek target=2151.44 landed=2151.45 after2s=2152.94 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5
+webkit-mobile 375 part 5 05-coda.mp3: duration=203.18s (3.39 min, manifest 3.4) play+1.04s seek target=101.59 landed=101.69 after2s=103.08 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3 PASS
+webkit-mobile 375: console errors = 0 (engine-internal media-controls icon messages classified separately: 24)

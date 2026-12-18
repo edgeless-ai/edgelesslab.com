@@ -13,7 +13,9 @@ from urllib.parse import urlsplit
 
 FIELDS = ('lia_version id claim corpus cutoff latency_class sources inference alternatives contradictory_evidence novelty_check status validation limitations next_test date_added type title note').split()
 STATUSES = {'candidate', 'corroborated', 'validated', 'rediscovered', 'rejected', 'unresolved'}
-TYPES = {'example', 'counterfactual', 'submission', 'rediscovery'}
+TYPES = {'example', 'counterfactual', 'submission', 'rediscovery', 'practice'}
+# A practice example shows LIA being practised; it makes no §8 finding, so its status is empty.
+PRACTICE = 'practice'
 CLASSES = {'archival', 'relational', 'inferential', 'contextual', 'representational'}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -40,6 +42,9 @@ def validate_entries(entries, baseline=None):
             if key in {'sources', 'alternatives', 'contradictory_evidence', 'limitations'}:
                 if not isinstance(entry[key], list):
                     raise ValueError(key + ' must be an array')
+            elif key == 'status' and entry['type'] == PRACTICE:
+                if entry[key] != '':
+                    raise ValueError('Practice examples carry no status')
             elif not isinstance(entry[key], str) or not entry[key].strip():
                 raise ValueError(key + ' must be nonempty text')
         if not re.fullmatch(r'lia-[a-z0-9]+(?:-[a-z0-9]+)*', entry['id']) or entry['id'] in ids:
@@ -47,7 +52,7 @@ def validate_entries(entries, baseline=None):
         ids.add(entry['id'])
         if not re.fullmatch(r'\d+\.\d+(?:\.\d+)?', entry['lia_version']):
             raise ValueError('Invalid LIA version')
-        if entry['status'] not in STATUSES or entry['type'] not in TYPES:
+        if entry['type'] not in TYPES or (entry['type'] != PRACTICE and entry['status'] not in STATUSES):
             raise ValueError('Invalid status or type')
         if not set(entry['latency_class'].split(', ')) <= CLASSES:
             raise ValueError('Invalid latency class')

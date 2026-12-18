@@ -12,6 +12,76 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("pins the exact live-witnessed CARE-LoRA mechanism bundle", () => {
+    const slug = "2607.11940-care-lora";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "CARE-LoRA: memory saved versus signal retained",
+      category: "Research",
+      description: "Vary adapter rank and inspect CARE-LoRA's exact activation-storage ratio alongside reconstructable signal in a seeded mechanism illustration.",
+      tags: ["lora", "peft", "activation-memory", "low-rank", "synthetic-mechanism"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 760, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "47f06c9e1fe493bc4b3c5bc8ebae5b8adb2f80bd74260aff1bf9d4596734c814",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("registers live-verified skill interaction review surface with exact frozen bundle", () => {
+    const slug = "2609.30383-skill-interaction-surface";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Skill Interaction Review Surface",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["agent-security", "skill-systems", "interaction-testing", "combinatorics"],
+    });
+    expect(entry?.description).toContain("without exposing attack payloads");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "2cf251d3fa97ce4579b95056b76e8e8f4cfe8508ab53312f650254a81f702c2c",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+  it("registers live-verified language drift reward frontier with the exact frozen bundle", () => {
+    const slug = "2610.02015-language-drift-frontier";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Language Drift Reward Frontier",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["RLVR", "language-drift", "chain-of-thought", "monitorability", "KL-divergence"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "9e8437ffcf51e39c3acf22196f90971ac5e801b8e6aeb9df26087a82ac754ed1",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+  it("registers live-verified authority diff gate with the exact frozen bundle", () => {
+    const slug = "2612.03914-authority-diff-gate";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Put an Authority Diff Between a Draft and Its Effects",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["ai-evaluation", "instruction-following", "authority", "evidence-gating", "contracts"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "9d3eb4f79d8fbe8f5bd90f8aca2d951780918204c5c460c19ceeea3fc2cd9cb3",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);
@@ -49,10 +119,10 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "985adb881e3fca995d3dc0a5daca262912457a47fbcc7906e6d6a0d3be15fc6b",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "3f688c81cd325cc9757c116618773a691bf0a57f4a2a07c6c5f2b0e04df3bdec",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
   });
   it("pins the critic-approved LIFT scoped-constraints sensitivity bundle", () => {
     const slug = "2610.28819-lift-scoped-constraints";
@@ -84,10 +154,10 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((source: { mount: string }) => source.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "f62af79ff49d4526f35a98ec7ae85da02c1685262104dca1548566d1a47c496f",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "22891061f41fdfa09545f41d5596aa97be08a07ab3be38e5f09013fedcf95895",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
     // The already-deployed sibling must survive the full-project upload.
     expect(catalog.sources.find((source: { mount: string }) => source.mount === "2611.05665-construct-mixture-rank")).toMatchObject({
       files: 483, sha256: "336f1f2099ec22e8cdb5c1c2bcc6e569cfabb60d1163475b714d867026b5846c",
@@ -376,6 +446,150 @@ describe("published marimo gallery", () => {
     expect(entry?.title).toBe("A Runnable Edit Is Not a Promotable Harness");
     expect(entry?.tags).toContain("harness-evolution");
     expect(entry?.tags).toContain("governance");
+  });
+
+  it("registers the critic-approved 2609.10739 perfect aliasing probes bundle after live verification", () => {
+    const slug = "2609.10739-perfect-aliasing-probes";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Perfect aliasing: when a truth probe cannot identify truth",
+      category: "AI evaluation",
+      published_url: "https://marimo.edgelesslab.com/2609.10739-perfect-aliasing-probes/",
+      tags: ["interpretability", "truth-probes", "construct-validity", "evaluation", "synthetic-mechanism"],
+    });
+    expect(entry?.description).toContain("activation-space");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: "public/marimo/2609.10739-perfect-aliasing-probes",
+      root: "repository",
+      sha256: "fcb0e39a7bc1ba80ca07d30902b71968a60c30d0b40a0389b04a1d9f07511b06",
+    }]);
+  });
+
+  it("pins the exact live-witnessed unlearning recovery ladder bundle", () => {
+    const slug = "2409.18025-unlearning-adversarial";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "The Unlearning Recovery Ladder",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["machine-unlearning", "ai-safety", "adaptive-evaluation", "benchmarking"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("arXiv:2409.18025v6");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "1d0dc6e455a4e10059770be3e3f5b43dd078dfd5a05de1466d698c9910e90aa5",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("pins the exact live-witnessed flow-stock-quotient bundle", () => {
+    const slug = "2211.04325-flow-stock-quotient";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "Flow is not stock",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["measurement", "token-economics", "uncertainty", "evidence-boundaries"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("flow-to-stock");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "300fc7dada8347a80ca87a42e747a9c31496d4a21718790df1c89fd96d827f89",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("stages the critic-approved AuthGate action-anchoring bundle for publication", () => {
+    const slug = "2610.16426-authgate-action-anchoring";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "AuthGateBench: Context Must Change the Gate",
+      category: "Research",
+      tags: ["agent-security", "authorization", "policy", "contrast-pairs", "evaluation"],
+    });
+    expect(entry?.description).toContain("explicit governing policy changes action-anchoring");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: `public/marimo/${slug}`,
+      root: "repository",
+      sha256: "37a2d5c490b3f6a8f0d439b565628bd8ddbea1f7f4cd85194052398925b745a9",
+    }]);
+  });
+
+  it("stages the critic-approved InfiniteDiffusion query-order contract bundle for publication", () => {
+    const slug = "2512.08309-query-order-contract";
+    expect(marimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "InfiniteDiffusion: Query Order Should Not Matter",
+      category: "Research",
+      tags: ["diffusion", "procedural-generation", "caching", "reproducibility"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "f7df6ca3bafe5a7d9170c6ac6a6d7ac9c840b2415d1133790c98b6b180fc4336",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("registers the live-verified valid-prefix salvage bundle with its exact approved payload", () => {
+    const slug = "2612.21833-valid-prefix-salvage";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Valid-prefix salvage",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("No claim that the paper's model, benchmarks, or results were reproduced");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "04e1df006acc250a10134fda2c2d8c3ae03dcf8d0584d1a32701fddfb019a917",
+    }]);
+  });
+
+  it("registers the live-witnessed conditional evidence boundary at its exact frozen bundle", () => {
+    const slug = "2612.17446-conditional-evidence-boundary";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "A Proof-Valid Statistic Is Still Conditional",
+      category: "Research",
+      tags: ["formal methods", "statistics", "hypothesis testing", "evidence boundaries"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("theorem validity, posted assumptions, and scientific-world adequacy separate");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "217fbb2ca0fef1db42f8630963b3a61bfe960e027e4bab6f674808c4b1bd1ae6",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("registers the live-verified HBM power underbound bundle with its exact approved payload", () => {
+    const slug = "2610.14244-hbm-power-underbound";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "HBM Power Envelope Gap",
+      category: "Research",
+      tags: ["HBM", "hardware", "power", "reproducibility"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("exceeded the strongest JEDEC current-measurement loop");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "a5db174cb63e068e86811b4402b16c1af783afa8ac0e2899ee007dc3294f23ee",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 });
 

@@ -1,0 +1,38 @@
+{
+  "lineage": [
+    {
+      "kind": "lineage",
+      "id": "swanson-1986",
+      "title": "Undiscovered public knowledge",
+      "author": "Swanson",
+      "year": 1986,
+      "latency_class": [
+        "relational"
+      ],
+      "source": "LIA.md §9, references 1 and 2",
+      "references": [
+        "https://doi.org/10.1086/601720",
+        "https://doi.org/10.1353/pbm.1986.0087"
+      ]
+    },
+    {
+      "kind": "lineage",
+      "id": "lovecraft-1928",
+      "title": "The Call of Cthulhu",
+      "author": "Lovecraft",
+      "year": 1928,
+      "latency_class": [
+        "relational"
+      ],
+      "excerpt": "the inability of the human mind to correlate all its contents … the piecing together of dissociated knowledge",
+      "source": "https://x.com/emollick/status/2127604739336462664"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "t_c6fa0500",
+      "title": "Plato’s Key: excavation vs transfer",
+      "entry_id": "lia-platos-key-dark-memories-001"
+    }
+  ]
+}

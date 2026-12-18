@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import MarkdownIt from "markdown-it";
+import { renderAudioEdition } from "./lia-audio.mjs";
 import { findLiaLongformSource } from "../src/lib/lia-longform-source.mjs";
 import { loadPlates, placePlates, renderPlate, renderPlateGroup } from "./lia-plates.mjs";
 
@@ -252,6 +253,7 @@ if (!source) {
     heroPlate: hero ? renderPlate(hero) : "",
     readingTime: `${Math.floor(minutes / 60)} hr ${minutes % 60} min`,
     contents: contents(headings),
+    audioEdition: renderAudioEdition(escape),
     body,
     endnotes: renderNotes(notes),
     appendixTitle: escape(manuscript.appendixTitle),
@@ -266,7 +268,7 @@ if (!source) {
   const landing = await readFile(landingPath, "utf8");
   const marker = '<section class="index" data-lia-index>';
   if (!landing.includes(marker)) throw new Error("LIA landing page index is missing");
-  const preview = `<section class="longform" aria-label="Long-form field note"><a href="/lia/read/"><span class="label">Long-form field note / ${values.readingTime} / ${values.wordsLabel} words</span><span class="longform-title">Read the long-form edition</span><span class="longform-deck">${manuscript.subtitle}</span></a></section>`;
+  const preview = `<section class="longform" aria-label="Long-form field note"><a href="/lia/read/"><span class="label">Long-form field note / ${values.readingTime} / ${values.wordsLabel} words</span><span class="longform-title">Read the long-form edition</span><span class="longform-deck">${manuscript.subtitle}</span></a><a href="/lia/read/#audio"><span class="label">Audio edition · 6 parts · AI-narrated</span></a></section>`;
   if (!landing.includes('aria-label="Long-form field note"')) await writeFile(landingPath, landing.replace(marker, preview + marker));
   console.log(`LIA longform: ${words.toLocaleString("en-US")} main-text words, ${minutes} min at 240 wpm, ${headings.length} contents links, ${notes.size} endnotes, ${figureCount} figures, ${plates.length} manifest plates (${hero ? "1 hero, " : ""}${plateHeadings} headings)`);
 }

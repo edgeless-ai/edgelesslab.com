@@ -9,6 +9,8 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
+    { url: "https://edgelesslab.com/play/" },
+    { url: "https://edgelesslab.com/play/move-like-a-bug/" },
     {
       url: 'https://edgelesslab.com/',
       lastModified: new Date(),

@@ -1,0 +1,39 @@
+section,kind,item,game,year,source_url,claim
+sensory-embodied,family,sensation,Flower,2009,https://en.wikipedia.org/wiki/Flower_%28video_game%29,You are the wind: tilting the controller blows a petal through grass and the field blooms behind you.
+sensory-embodied,family,kinesthesia,Celeste,2018,https://en.wikipedia.org/wiki/Celeste_%28video_game%29,"A jump, a climb and one air dash, tuned until moving feels good before any screen asks anything of you."
+sensory-embodied,family,rhythm,Thumper,2016,https://en.wikipedia.org/wiki/Thumper_%28video_game%29,"A rhythm game played at speed, where every hit lands on the beat and every miss hurts."
+sensory-embodied,family,thrill,Burnout 3: Takedown,2004,https://en.wikipedia.org/wiki/Burnout_3:_Takedown,"Speed, near misses and crashes you chase on purpose."
+creative-constructive,family,composition,Townscaper,2021,https://en.wikipedia.org/wiki/Townscaper,You place blocks and the town arranges itself around them; the pleasure is in the arrangement.
+creative-constructive,family,expression,Mario Paint,1992,https://en.wikipedia.org/wiki/Mario_Paint,"Drawing, stamping and a music composer; outside its one fly-swatting minigame, no score, no fail state and no right answer."
+creative-constructive,family,creation,LittleBigPlanet,2008,https://en.wikipedia.org/wiki/LittleBigPlanet_%282008_video_game%29,The level editor is the game; the shipped levels show you what the tools can do.
+creative-constructive,family,creation,Dreams,2020,https://en.wikipedia.org/wiki/Dreams_%28video_game%29,"A console game whose main activity is making games, music and animation."
+transgressive-chaotic,family,mischief,Goat Simulator,2014,https://en.wikipedia.org/wiki/Goat_Simulator,"A goat, a town and physics; the fun is the trouble you cause."
+transgressive-chaotic,family,subversion,The Stanley Parable,2013,https://en.wikipedia.org/wiki/The_Stanley_Parable,A narrator tells you which door to take; disobeying him is the game.
+transgressive-chaotic,family,destruction,Red Faction: Guerrilla,2009,https://en.wikipedia.org/wiki/Red_Faction:_Guerrilla,Buildings come apart piece by piece; knocking them down is both the tactic and the reward.
+intellectual,family,comprehension,Outer Wilds,2019,https://en.wikipedia.org/wiki/Outer_Wilds,"A solar system on a 22-minute loop; the ship's log keeps notes, but the real progress between loops is what you've learned."
+intellectual,family,deduction,Return of the Obra Dinn,2018,https://en.wikipedia.org/wiki/Return_of_the_Obra_Dinn,Name everyone aboard a ghost ship and what happened to each of them, from frozen scenes.
+intellectual,family,experimentation,Baba Is You,2019,https://en.wikipedia.org/wiki/Baba_Is_You,The rules are blocks of words you can push; you solve a level by rewriting its rules.
+intellectual,family,strategy,Into the Breach,2018,https://en.wikipedia.org/wiki/Into_the_Breach,Every enemy shows its attack before it lands; each turn is a small puzzle about the future.
+verbs,step,jump,Super Mario Bros.,1985,https://en.wikipedia.org/wiki/Super_Mario_Bros.,One verb with a variable height carries most of the game.
+verbs,step,inspect / stamp,"Papers, Please",2013,"https://en.wikipedia.org/wiki/Papers,_Please",Compare documents and stamp approve or deny; the verbs are a border clerk's.
+verbs,step,roll,Katamari Damacy,2004,https://en.wikipedia.org/wiki/Katamari_Damacy,You roll a sticky ball; everything it picks up changes what it can roll next.
+verbs,step,place portal,Portal,2007,https://en.wikipedia.org/wiki/Portal_%28video_game%29,"Shoot two connected holes; walking, falling and momentum do the rest."
+loops,step,gather-craft-use,Don't Starve,2013,https://en.wikipedia.org/wiki/Don%27t_Starve,"Gather twigs and flint, craft tools, use them to survive another night and gather more."
+loops,step,explore-overcome-discover,Super Metroid,1994,https://en.wikipedia.org/wiki/Super_Metroid,Each upgrade you earn opens doors you passed an hour ago.
+loops,step,blend in-act-get away,SpyParty,2018 (early access),https://en.wikipedia.org/wiki/SpyParty,"The spy blends into a party of computer-controlled guests while doing missions; the sniper watches for anyone moving wrong."
+loops,step,engage-fight-adapt,Slay the Spire,2019,https://en.wikipedia.org/wiki/Slay_the_Spire,"Fight, choose a card reward, and change how you'll fight the next one."
+tension,step,scarcity,Resident Evil,1996,https://en.wikipedia.org/wiki/Resident_Evil_%281996_video_game%29,Ammunition is limited; every fight asks whether this enemy is worth the bullets.
+tension,step,risk vs reward,Spelunky,2008,https://en.wikipedia.org/wiki/Spelunky,"Treasure, damsels and shops sit next to traps; one more grab can end the run."
+tension,step,opportunity cost,FTL: Faster Than Light,2012,https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light,"Scrap pays for weapons, repairs or crew, never all three."
+tension,step,coordination,Overcooked,2016,https://en.wikipedia.org/wiki/Overcooked,The kitchen only works if the players split the jobs and stay out of each other's way.
+systems,step,worker placement,Lords of Waterdeep,2012,https://en.wikipedia.org/wiki/Lords_of_Waterdeep,Placing an agent on a building claims it for the round; the board tells you who blocked whom.
+systems,step,deck-building,Monster Train,2020,https://en.wikipedia.org/wiki/Monster_Train,"The deck you draft is the feedback: a run that goes badly shows you which cards you shouldn't have taken."
+systems,step,visibility feedback,Thief: The Dark Project,1998,https://en.wikipedia.org/wiki/Thief:_The_Dark_Project,A light gem on the HUD shows how visible you are; stealth stops being a guess.
+progression,step,vertical,Diablo II,2000,https://en.wikipedia.org/wiki/Diablo_II,Levels and loot make the character stronger every hour.
+progression,step,mastery,Rocket League,2015,https://en.wikipedia.org/wiki/Rocket_League,Paid items are cosmetic and give no advantage; the progression is the player's own car control.
+progression,step,reputation,Fallout: New Vegas,2010,https://en.wikipedia.org/wiki/Fallout:_New_Vegas,What you did for or against each group changes who will deal with you and which quests stay open.
+progression,step,economic,Stardew Valley,2016,https://en.wikipedia.org/wiki/Stardew_Valley,"Each season's harvest pays for better tools, seeds and buildings that make the next harvest bigger."
+progression,step,difficulty escalation,Space Invaders,1978,https://en.wikipedia.org/wiki/Space_Invaders,"The fewer invaders left, the faster they move and the faster the music goes."
+playtest,step,lab playtests,Halo 3,2007,https://www.wired.com/2007/08/ff-halo-2/,"In some lab tests a pop-up interrupted players every few minutes to rate how engaged, interested or frustrated they were."
+playtest,step,silent observation,Half-Life,1998,https://en.wikipedia.org/wiki/Half-Life_%28video_game%29,Designers watched playtests without helping and cut the parts players weren't enjoying.
+playtest,step,early access,Baldur's Gate 3,2023,https://en.wikipedia.org/wiki/Baldur%27s_Gate_3,"The first act shipped in early access in 2020, three years before release, to collect player feedback."

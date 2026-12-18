@@ -105,11 +105,12 @@ footer{padding:8px 0;border-top:1px solid var(--ink);color:var(--ink-faint)}foot
 
 
 CSS += '''
+.lia-figure{margin:48px 0;max-width:100%;border-top:1px solid var(--ink);padding-top:16px}.lia-figure img{display:block;width:100%;height:auto}.lia-figure figcaption{padding:16px 0;max-width:42em}.lia-figure figcaption p{margin:10px 0}.lia-figure figcaption a{font-size:1rem}.lia-figure picture{display:block}@media(max-width:600px){#record-graph{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));max-width:none}#record-graph figcaption{padding:16px var(--gutter)}}
 .founding-text{min-width:0;max-width:34em;overflow-wrap:anywhere}.founding-text pre{max-width:100%;overflow-x:auto;padding:18px 20px;background:var(--paper-deep);font:.8125rem/1.6 var(--mono)}.table-scroll{max-width:100%;overflow-x:auto;margin:28px 0}table{border-collapse:collapse;font-size:1rem;line-height:1.45}th,td{padding:10px 14px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}thead th{font:500 .8125rem/1.5 var(--mono);letter-spacing:.02em;border-bottom-color:var(--ink)}.founding-text li{margin-bottom:10px}.founding-text h1{font-size:clamp(2.5rem,1.4rem + 4vw,4.5rem)}
 '''
 
 FONTS = '<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@300,301,400,401,500,501&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">'
-LICENSE = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a><a href="https://github.com/thedavidmurray/latent-information-archaeology">Source on GitHub</a>'
+LICENSE = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a><a href="/lia/founding-text/LIA.md">Download source Markdown</a>'
 CANONICAL_DEFINITION = "Latent Information Archaeology is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts."
 
 
@@ -122,12 +123,19 @@ def page(title, description, path, body):
 
 
 def build():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('lia_figures', ROOT / 'scripts/lia-figures.py')
+    if spec is None or spec.loader is None:
+        raise ImportError('Cannot load LIA figure renderer')
+    figures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(figures)
     OUT.mkdir(parents=True, exist_ok=True)
     intro = (CONTENT / 'lia-section-intro-v0.1.md').read_text()
     index = (CONTENT / 'lia-public-index-v0.1.md').read_text()
     note = (CONTENT / 'field-note-public-draft-v0.3.md').read_text()
     landing = '''<div class="hero"><div><div class="label">LIA / an Edgeless Lab research program</div><h1>Latent Information<br><em>Archaeology.</em></h1><p class="deck">Latent Information Archaeology studies the intersections between fields: useful, defensible connections across bodies of knowledge.</p></div><figure class="strata"><div>Across fields<br><em>Science, humanities, art, engineering</em></div><div>Map the connection<br><em>Prior art and disanalogies</em></div><div>Test it<br><em>A useful consequence, a discriminating test</em></div><figcaption>Evidence precedes assertion. Similarity is a lead, not proof.</figcaption></figure></div>'''
-    landing += '<section class="intro reading">' + markdown(intro) + '</section><section class="index" data-lia-index>' + markdown(index) + '</section><p class="license">' + LICENSE + '</p>'
+    landing += '<section class="intro reading">' + markdown(intro) + '</section>' + figures.record_graph() + figures.reading_figures() + '<section class="index" data-lia-index>' + markdown(index) + '</section><p class="license">' + LICENSE + '</p>'
+    landing = landing.replace('https://github.com/thedavidmurray/latent-information-archaeology', '/lia/source/')
     (OUT / 'index.html').write_text(page('Latent Information Archaeology', CANONICAL_DEFINITION, '/lia/', landing))
     headings = re.findall(r'^## (.+)$', note, flags=re.M)
     toc = '<aside class="toc"><nav aria-label="In this field note"><div>IN THIS FIELD NOTE<ol>' + ''.join('<li><a href="#' + re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-') + '">' + html.escape(h) + '</a></li>' for h in headings) + '</ol></div></nav></aside>'
@@ -139,7 +147,7 @@ def build():
     filing = ('<aside class="filing-rail"><dl class="filing">'
               '<div><dt>Text</dt><dd>LIA v0.1, short form</dd></div>'
               '<div><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></dd></div>'
-              '<div><dt>Repository</dt><dd><a href="https://github.com/thedavidmurray/latent-information-archaeology">Source on GitHub</a></dd></div>'
+              '<div><dt>Source</dt><dd><a href="/lia/founding-text/LIA.md">Pinned Markdown</a></dd></div>'
               '<div><dt>Markdown</dt><dd><a href="/lia/founding-text/LIA.md" download>Download LIA.md</a></dd></div>'
               '</dl></aside>')
     founding_body = '<div class="note-layout founding-layout">' + filing + '<article class="reading founding-text">' + markdown(founding) + '</article></div>'

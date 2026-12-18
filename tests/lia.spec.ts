@@ -63,9 +63,10 @@ test('founding text navigation, attribution and complete source prose', async ({
   await page.locator('[data-lia-index] a[href="/lia/founding-text/"]').click();
   await expect(page).toHaveURL(/\/lia\/founding-text\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Latent Information Archaeology (LIA)');
-  // The page carries the license and source link only; it does not talk about the author.
+  // Source attribution uses the byte-identical pinned Markdown, not a personal repository URL.
   await expect(page.getByRole('link', { name: 'CC BY 4.0', exact: true })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
-  await expect(page.getByRole('link', { name: 'Source on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/thedavidmurray/latent-information-archaeology');
+  await expect(page.getByRole('link', { name: 'Pinned Markdown', exact: true })).toHaveAttribute('href', '/lia/founding-text/LIA.md');
+  expect(await page.content()).not.toMatch(/Murray|David|Originated/i);
   for (const route of ['/lia/', '/lia/founding-text/', '/lia/read/']) {
     await page.goto(route);
     expect(await page.locator('body').innerText()).not.toMatch(/Murray|Originated by/);

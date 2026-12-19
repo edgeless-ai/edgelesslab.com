@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1870" viewBox="0 0 1080 1870" role="img" aria-labelledby="R1-title R1-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2104" viewBox="0 0 1080 2104" role="img" aria-labelledby="R1-title R1-desc">
 <title id="R1-title">The LIA record graph</title>
-<desc id="R1-desc">Implicit code invariants: prove or refute (example, candidate) connects to Inferential. Plato's Key: dark memories and rotated donor keys (example, candidate) connects to Representational. Error Diffusion revival (example, candidate) connects to Archival and Contextual. Sugar rationing: a policy record becomes a natural experiment (example, candidate) connects to Contextual and Inferential. An always-on agent improves a constant-weight code bound (example, validated) connects to Inferential. Chantless: extracting a capability already inside a trained model (example, candidate) connects to Representational. Schumann resonance (a): spacecraft 'Schumann generators' (example, rejected) connects to Archival. Schumann resonance (b): life evolved inside a 7.83 Hz signal (example, unresolved) connects to Contextual and Relational. Four constant-weight code bounds above the public table (example, validated) connects to Inferential. A citation and position research tool behind a long footnoted essay (practice example, no status) connects to Archival and Relational. A 1542 Amazon river account mapped as a geolocated route (practice example, no status) connects to Archival and Contextual. Near-field switching cost: connections left buried or excavated twice (example, candidate) connects to Relational and Contextual. Lovecraft (1928) is linked to Relational as lineage. Swanson (1986) is linked to Relational as lineage. Experiment t_c6fa0500, Plato’s Key: excavation vs transfer, attaches to Plato's Key: dark memories and rotated donor keys.</desc>
+<desc id="R1-desc">Implicit code invariants: prove or refute (example, candidate) connects to Inferential. Plato's Key: dark memories and rotated donor keys (example, candidate) connects to Representational. Error Diffusion revival (example, candidate) connects to Archival and Contextual. Sugar rationing: a policy record becomes a natural experiment (example, candidate) connects to Contextual and Inferential. An always-on agent improves a constant-weight code bound (example, validated) connects to Inferential. Chantless: extracting a capability already inside a trained model (example, candidate) connects to Representational. Schumann resonance (a): spacecraft 'Schumann generators' (example, rejected) connects to Archival. Schumann resonance (b): life evolved inside a 7.83 Hz signal (example, unresolved) connects to Contextual and Relational. Four constant-weight code bounds above the public table (example, validated) connects to Inferential. A citation and position research tool behind a long footnoted essay (practice example, no status) connects to Archival and Relational. A 1542 Amazon river account mapped as a geolocated route (practice example, no status) connects to Archival and Contextual. Near-field switching cost: connections left buried or excavated twice (example, candidate) connects to Relational and Contextual. A Medicaid payment-file anomaly hunt run as an adversarial defense exercise (practice example, no status) connects to Archival and Relational. Learning a scanned book's typeface to proof OCR and LLM transcriptions (practice example, no status) connects to Archival and Representational. Lovecraft (1928) is linked to Relational as lineage. Swanson (1986) is linked to Relational as lineage. Experiment t_c6fa0500, Plato’s Key: excavation vs transfer, attaches to Plato's Key: dark memories and rotated donor keys.</desc>
 <style><![CDATA[
 @font-face{font-family:'Boska';font-weight:400;font-style:normal;src:url("data:font/woff2;base64,d09GMgABAAAAACZEAA4AAAAAVmgAACXuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGi4buRocgnQG\
 YABEEQgK4xzOHgE2AiQDhA4LghwABCAFgiwHIBvZSbOjFWwcIGBoLURRpknDiaJS80ryf0puyBCo\
@@ -738,76 +738,80 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 .s{font-family:Boska, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;font-weight:400}.sm{font-family:Boska, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;font-weight:500}.mo{font-family:'JetBrains Mono', Menlo, Consolas, monospace;font-weight:400}text{font-kerning:normal;font-variant-numeric:lining-nums;text-rendering:geometricPrecision}
 ]]></style>
 <defs></defs>
-<rect x="0" y="0" width="1080" height="1870" fill="#f3eddd"/><rect x="16" y="16" width="1048" height="1838" fill="none" stroke="#0c0a08" stroke-width="1.2"/><rect x="22" y="22" width="1036" height="1826" fill="none" stroke="#0c0a08" stroke-width="0.4"/>
+<rect x="0" y="0" width="1080" height="2104" fill="#f3eddd"/><rect x="16" y="16" width="1048" height="2072" fill="none" stroke="#0c0a08" stroke-width="1.2"/><rect x="22" y="22" width="1036" height="2060" fill="none" stroke="#0c0a08" stroke-width="0.4"/>
 <text x="50" y="58" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">FIG. R1</text>
 <text x="1030" y="58" class="mo" font-size="11" fill="#56524a" text-anchor="end" letter-spacing="0.08em">EXCAVATION RECORD</text>
 <line x1="50" y1="68" x2="1030" y2="68" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
 <line x1="50" y1="71.5" x2="1030" y2="71.5" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
 <text x="50" y="116" class="sm" font-size="34" fill="#0c0a08">The LIA record graph</text>
-<text x="50" y="148" class="s" font-size="17" fill="#0c0a08">12 record entries  ·  18 class links</text>
+<text x="50" y="148" class="s" font-size="17" fill="#0c0a08">14 record entries  ·  22 class links</text>
 <text x="50" y="186" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">ENTRIES</text>
 <text x="744" y="186" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">LATENCY CLASSES</text>
 <g id="edges">
-<path d="M502 238 C615.36 238 625.64 899.0 742 899.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-implicit-code-invariants-001" data-class="inferential"/>
-<path d="M502 327 C615.36 327 625.64 1567.0 742 1567.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-platos-key-dark-memories-001" data-class="representational"/>
+<path d="M502 238 C615.36 238 625.64 1016.0 742 1016.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-implicit-code-invariants-001" data-class="inferential"/>
+<path d="M502 327 C615.36 327 625.64 1801.0 742 1801.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-platos-key-dark-memories-001" data-class="representational"/>
 <path d="M502 492 C615.36 492 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="archival"/>
-<path d="M502 492 C615.36 492 625.64 1233.0 742 1233.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="contextual"/>
-<path d="M502 581 C615.36 581 625.64 1233.0 742 1233.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="contextual"/>
-<path d="M502 581 C615.36 581 625.64 899.0 742 899.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="inferential"/>
-<path d="M502 698 C615.36 698 625.64 899.0 742 899.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-agent-constant-weight-code-633-001" data-class="inferential"/>
-<path d="M502 815 C615.36 815 625.64 1567.0 742 1567.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-chantless-capability-extraction-001" data-class="representational"/>
+<path d="M502 492 C615.36 492 625.64 1408.5 742 1408.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-error-diffusion-revival-001" data-class="contextual"/>
+<path d="M502 581 C615.36 581 625.64 1408.5 742 1408.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="contextual"/>
+<path d="M502 581 C615.36 581 625.64 1016.0 742 1016.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-sugar-rationing-natural-experiment-001" data-class="inferential"/>
+<path d="M502 698 C615.36 698 625.64 1016.0 742 1016.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-agent-constant-weight-code-633-001" data-class="inferential"/>
+<path d="M502 815 C615.36 815 625.64 1801.0 742 1801.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-chantless-capability-extraction-001" data-class="representational"/>
 <path d="M502 932 C615.36 932 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-schumann-spacecraft-generators-001" data-class="archival"/>
-<path d="M502 1049 C615.36 1049 625.64 1233.0 742 1233.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-schumann-health-coupling-001" data-class="contextual"/>
-<path d="M502 1049 C615.36 1049 625.64 565.0 742 565.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-schumann-health-coupling-001" data-class="relational"/>
-<path d="M502 1166 C615.36 1166 625.64 899.0 742 899.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-constant-weight-code-improvements-001" data-class="inferential"/>
+<path d="M502 1049 C615.36 1049 625.64 1408.5 742 1408.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-schumann-health-coupling-001" data-class="contextual"/>
+<path d="M502 1049 C615.36 1049 625.64 623.5 742 623.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-schumann-health-coupling-001" data-class="relational"/>
+<path d="M502 1166 C615.36 1166 625.64 1016.0 742 1016.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-constant-weight-code-improvements-001" data-class="inferential"/>
 <path d="M502 1283 C615.36 1283 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-stacks-research-practice-001" data-class="archival"/>
-<path d="M502 1283 C615.36 1283 625.64 565.0 742 565.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-stacks-research-practice-001" data-class="relational"/>
+<path d="M502 1283 C615.36 1283 625.64 623.5 742 623.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-stacks-research-practice-001" data-class="relational"/>
 <path d="M502 1400 C615.36 1400 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-orellana-route-practice-001" data-class="archival"/>
-<path d="M502 1400 C615.36 1400 625.64 1233.0 742 1233.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-orellana-route-practice-001" data-class="contextual"/>
-<path d="M502 1517 C615.36 1517 625.64 565.0 742 565.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-near-field-switching-cost-001" data-class="relational"/>
-<path d="M502 1517 C615.36 1517 625.64 1233.0 742 1233.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-near-field-switching-cost-001" data-class="contextual"/>
+<path d="M502 1400 C615.36 1400 625.64 1408.5 742 1408.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-orellana-route-practice-001" data-class="contextual"/>
+<path d="M502 1517 C615.36 1517 625.64 623.5 742 623.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-near-field-switching-cost-001" data-class="relational"/>
+<path d="M502 1517 C615.36 1517 625.64 1408.5 742 1408.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-near-field-switching-cost-001" data-class="contextual"/>
+<path d="M502 1634 C615.36 1634 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-medicaid-fraud-bounty-001" data-class="archival"/>
+<path d="M502 1634 C615.36 1634 625.64 623.5 742 623.5" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-medicaid-fraud-bounty-001" data-class="relational"/>
+<path d="M502 1751 C615.36 1751 625.64 231.0 742 231.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-overlay-ocr-proofing-practice-001" data-class="archival"/>
+<path d="M502 1751 C615.36 1751 625.64 1801.0 742 1801.0" fill="none" stroke="#0c0a08" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" data-entry="lia-overlay-ocr-proofing-practice-001" data-class="representational"/>
 </g>
 <g id="classes">
 <g data-id="archival">
 <circle cx="749" cy="231" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
 <text x="765" y="235" class="sm" font-size="26" fill="#1a6847">Archival</text>
-<text x="765" y="251" class="mo" font-size="11" fill="#1a6847">4 entries</text>
+<text x="765" y="251" class="mo" font-size="11" fill="#1a6847">6 entries</text>
 </g>
 <g data-id="relational">
-<circle cx="749" cy="565" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="569" class="sm" font-size="26" fill="#1a6847">Relational</text>
-<text x="765" y="585" class="mo" font-size="11" fill="#1a6847">3 entries</text>
+<circle cx="749" cy="623.5" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="627.5" class="sm" font-size="26" fill="#1a6847">Relational</text>
+<text x="765" y="643.5" class="mo" font-size="11" fill="#1a6847">4 entries</text>
 </g>
 <g data-id="inferential">
-<circle cx="749" cy="899" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="903" class="sm" font-size="26" fill="#1a6847">Inferential</text>
-<text x="765" y="919" class="mo" font-size="11" fill="#1a6847">4 entries</text>
+<circle cx="749" cy="1016" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="1020" class="sm" font-size="26" fill="#1a6847">Inferential</text>
+<text x="765" y="1036" class="mo" font-size="11" fill="#1a6847">4 entries</text>
 </g>
 <g data-id="contextual">
-<circle cx="749" cy="1233" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="1237" class="sm" font-size="26" fill="#1a6847">Contextual</text>
-<text x="765" y="1253" class="mo" font-size="11" fill="#1a6847">5 entries</text>
+<circle cx="749" cy="1408.5" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="1412.5" class="sm" font-size="26" fill="#1a6847">Contextual</text>
+<text x="765" y="1428.5" class="mo" font-size="11" fill="#1a6847">5 entries</text>
 </g>
 <g data-id="representational">
-<circle cx="749" cy="1567" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
-<text x="765" y="1571" class="sm" font-size="26" fill="#1a6847">Representational</text>
-<text x="765" y="1587" class="mo" font-size="11" fill="#1a6847">2 entries</text>
+<circle cx="749" cy="1801" r="6.5" fill="#1a6847" stroke="#1a6847" stroke-width="1.1"/>
+<text x="765" y="1805" class="sm" font-size="26" fill="#1a6847">Representational</text>
+<text x="765" y="1821" class="mo" font-size="11" fill="#1a6847">3 entries</text>
 </g>
 </g>
-<line x1="50" y1="1609" x2="1030" y2="1609" stroke="#0c0a08" stroke-width="0.65" stroke-linecap="butt"/>
-<text x="50" y="1635" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">INTELLECTUAL LINEAGE</text>
+<line x1="50" y1="1843" x2="1030" y2="1843" stroke="#0c0a08" stroke-width="0.65" stroke-linecap="butt"/>
+<text x="50" y="1869" class="mo" font-size="11" fill="#56524a" letter-spacing="0.08em">INTELLECTUAL LINEAGE</text>
 <g id="lineage">
 <g data-id="lovecraft-1928">
-<path d="M749 571.0 V590.0 H1038 V1666 H53.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="lovecraft-1928" data-class="relational"/>
-<circle cx="53" cy="1666" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
-<text x="50" y="1691" class="sm" font-size="23" fill="#0c0a08">Lovecraft 1928</text>
-<text x="50" y="1716" class="s" font-size="20" fill="#0c0a08">The Call of Cthulhu</text>
+<path d="M749 629.5 V648.5 H1038 V1900 H53.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="lovecraft-1928" data-class="relational"/>
+<circle cx="53" cy="1900" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
+<text x="50" y="1925" class="sm" font-size="23" fill="#0c0a08">Lovecraft 1928</text>
+<text x="50" y="1950" class="s" font-size="20" fill="#0c0a08">The Call of Cthulhu</text>
 </g>
 <g data-id="swanson-1986">
-<path d="M749 571.0 V590.0 H1038 V1666 H543.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="swanson-1986" data-class="relational"/>
-<circle cx="543" cy="1666" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
-<text x="540" y="1691" class="sm" font-size="23" fill="#0c0a08">Swanson 1986</text>
-<text x="540" y="1716" class="s" font-size="20" fill="#0c0a08">Undiscovered public knowledge</text>
+<path d="M749 629.5 V648.5 H1038 V1900 H543.0" fill="none" stroke="#56524a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5" data-lineage="swanson-1986" data-class="relational"/>
+<circle cx="543" cy="1900" r="3" fill="#f3eddd" stroke="#0c0a08" stroke-width="0.9"/>
+<text x="540" y="1925" class="sm" font-size="23" fill="#0c0a08">Swanson 1986</text>
+<text x="540" y="1950" class="s" font-size="20" fill="#0c0a08">Undiscovered public knowledge</text>
 </g>
 </g>
 <g id="entries">
@@ -930,6 +934,26 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 <rect x="488.8" y="1513.8" width="6.4" height="6.4" fill="#0c0a08" stroke="#0c0a08" stroke-width="0.6"/>
 <line x1="50" y1="1588" x2="502" y2="1588" stroke="#d4cab4" stroke-width="0.7" stroke-linecap="butt"/>
 </g>
+<g data-id="lia-medicaid-fraud-bounty-001" data-type="practice">
+<text x="50" y="1616" class="mo" font-size="11" fill="#0c0a08">#13</text>
+<text x="78.8" y="1616" class="mo" font-size="11" fill="#56524a">lia-medicaid-fraud-bounty-001</text>
+<text x="50" y="1640" class="sm" font-size="24" fill="#0c0a08">A Medicaid payment-file anomaly hunt</text>
+<text x="50" y="1668" class="sm" font-size="24" fill="#0c0a08">run as an adversarial defense exercise</text>
+<text x="50" y="1691" class="mo" font-size="11" fill="#56524a">practice example</text>
+<circle cx="492" cy="1634" r="10" fill="#f3eddd" stroke="#56524a" stroke-width="1.2" stroke-dasharray="1 2.5"/>
+<rect x="488.8" y="1630.8" width="6.4" height="6.4" fill="#f3eddd" stroke="#0c0a08" stroke-width="1"/>
+<line x1="50" y1="1705" x2="502" y2="1705" stroke="#d4cab4" stroke-width="0.7" stroke-linecap="butt"/>
+</g>
+<g data-id="lia-overlay-ocr-proofing-practice-001" data-type="practice">
+<text x="50" y="1733" class="mo" font-size="11" fill="#0c0a08">#14</text>
+<text x="78.8" y="1733" class="mo" font-size="11" fill="#56524a">lia-overlay-ocr-proofing-practice-001</text>
+<text x="50" y="1757" class="sm" font-size="24" fill="#0c0a08">Learning a scanned book's typeface to</text>
+<text x="50" y="1785" class="sm" font-size="24" fill="#0c0a08">proof OCR and LLM transcriptions</text>
+<text x="50" y="1808" class="mo" font-size="11" fill="#56524a">practice example</text>
+<circle cx="492" cy="1751" r="10" fill="#f3eddd" stroke="#56524a" stroke-width="1.2" stroke-dasharray="1 2.5"/>
+<rect x="488.8" y="1747.8" width="6.4" height="6.4" fill="#f3eddd" stroke="#0c0a08" stroke-width="1"/>
+<line x1="50" y1="1822" x2="502" y2="1822" stroke="#d4cab4" stroke-width="0.7" stroke-linecap="butt"/>
+</g>
 </g>
 <g id="experiments">
 <g data-id="t_c6fa0500">
@@ -940,9 +964,9 @@ bqedzvZQHVRzA9UQrw8rlXQAtZUL2vk5dZb8MEdb0GYNAAA=") format('woff2');}
 <text x="63" y="432" class="s" font-size="16" fill="#0c0a08">Plato’s Key: excavation vs transfer</text>
 </g>
 </g>
-<line x1="50" y1="1754" x2="1030" y2="1754" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
-<line x1="50" y1="1757.5" x2="1030" y2="1757.5" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
-<text x="50" y="1788" class="s" font-size="15" fill="#0c0a08">Inner shapes mark entry types. Outer rings mark status; faint dotted rings mark practice examples, which carry none. Dashed lines trace intellectual lineage.</text>
-<text x="50" y="1820" class="mo" font-size="11" fill="#56524a">Sources: LIA excavation record and lineage references</text>
-<text x="1030" y="1820" class="mo" font-size="11" fill="#56524a" text-anchor="end">Latent Information Archaeology</text>
+<line x1="50" y1="1988" x2="1030" y2="1988" stroke="#0c0a08" stroke-width="0.35" stroke-linecap="butt"/>
+<line x1="50" y1="1991.5" x2="1030" y2="1991.5" stroke="#0c0a08" stroke-width="0.9" stroke-linecap="butt"/>
+<text x="50" y="2022" class="s" font-size="15" fill="#0c0a08">Inner shapes mark entry types. Outer rings mark status; faint dotted rings mark practice examples, which carry none. Dashed lines trace intellectual lineage.</text>
+<text x="50" y="2054" class="mo" font-size="11" fill="#56524a">Sources: LIA excavation record and lineage references</text>
+<text x="1030" y="2054" class="mo" font-size="11" fill="#56524a" text-anchor="end">Latent Information Archaeology</text>
 </svg>

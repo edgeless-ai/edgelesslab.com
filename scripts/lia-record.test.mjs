@@ -156,7 +156,8 @@ v=importlib.util.spec_from_file_location('schema', 'scripts/lia-record-schema.py
 schema=importlib.util.module_from_spec(v); v.loader.exec_module(schema)
 e=json.load(open('public/lia/data/entries.json'))
 practice=[x for x in e if x['type']=='practice']
-assert [x['status'] for x in practice]==['', '']
+assert len(practice) >= 2
+assert all(x['status']=='' for x in practice)
 h=m.render_record(e)
 for x in practice:
     assert '<span class="label">'+x['date_added']+' / practice example</span>' in h

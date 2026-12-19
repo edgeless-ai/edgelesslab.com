@@ -12,6 +12,23 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("never publishes a gallery card for a slug that only has a catalog fallback", () => {
+    // A catalog.fallbacks slug has no bundle mount: its URL returns HTTP 200 with
+    // the root SPA (another notebook). Such a card must stay withdrawn until a
+    // real `sources` mount replaces the fallback (t_2fe6e99e).
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    const fallbackSlugs = Object.keys(catalog.fallbacks);
+    const mounted = new Set(catalog.sources.map((s: { mount: string }) => s.mount));
+    expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
+    expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
+    for (const slug of [
+      "2606.04781-pass-semantics", "2607.00908-tasa-knapsack", "2608.11227-directional-side-effects",
+      "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
+    ]) {
+      expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    }
+  });
+
   it("pins the exact live-witnessed CARE-LoRA mechanism bundle", () => {
     const slug = "2607.11940-care-lora";
     expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
@@ -414,10 +431,12 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("hallucination");
   });
 
-  it("registers the 2609.27051 anytime-valid-referee notebook after live verification", () => {
+  it("keeps the withdrawn 2609.27051 anytime-valid-referee record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2609.27051-anytime-valid-referee");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2609.27051-anytime-valid-referee/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("The Evidence Wait Behind an Anytime-Valid Referee");
     expect(entry?.tags).toContain("anytime-valid-inference");
     expect(entry?.tags).toContain("sensitivity-analysis");
@@ -431,10 +450,12 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("model-routing");
   });
 
-  it("registers the 2606.04781-pass-semantics notebook after live verification", () => {
+  it("keeps the withdrawn 2606.04781-pass-semantics record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2606.04781-pass-semantics");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2606.04781-pass-semantics/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("One Benchmark Packet, Two Pass Rates");
     expect(entry?.tags).toContain("denominators");
   });

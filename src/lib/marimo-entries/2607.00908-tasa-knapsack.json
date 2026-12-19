@@ -1,0 +1,14 @@
+{
+  "slug": "2607.00908-tasa-knapsack",
+  "title": "When Perplexity Protects the Wrong Layers",
+  "description": "Move an exact 3.5-bit layer budget from perplexity towards reasoning sensitivity and watch which layers receive protection.",
+  "category": "Research",
+  "tags": [
+    "quantization",
+    "mixed precision",
+    "reasoning",
+    "optimization",
+    "model deployment"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/"
+}

@@ -22,7 +22,7 @@ describe("published marimo gallery", () => {
     expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
     expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
     for (const slug of [
-      "2606.04781-pass-semantics", "2607.00908-tasa-knapsack", "2608.11227-directional-side-effects",
+      "2606.04781-pass-semantics", "2608.11227-directional-side-effects",
       "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
     ]) {
       expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
@@ -442,9 +442,16 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("sensitivity-analysis");
   });
 
-  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount instead of fallback", () => {
+  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount and published entry", () => {
     const slug = "2607.00908-tasa-knapsack";
-    // Invariant (PR #211): no slug is both mounted and a fallback.
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "When Perplexity Protects the Wrong Layers",
+      category: "Research",
+      description: expect.stringContaining("3.5-bit layer budget"),
+      published_url: "https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/",
+      tags: ["quantization", "mixed precision", "reasoning", "optimization", "model deployment"],
+    });
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{

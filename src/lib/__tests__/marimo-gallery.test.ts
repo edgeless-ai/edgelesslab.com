@@ -442,6 +442,17 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("sensitivity-analysis");
   });
 
+  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount instead of fallback", () => {
+    const slug = "2607.00908-tasa-knapsack";
+    // Invariant (PR #211): no slug is both mounted and a fallback.
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 758, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894",
+    }]);
+  });
+
   it("registers the google-routing-failure-price notebook after live verification", () => {
     const entry = marimoDemos.find(d => d.slug === "google-routing-failure-price");
     expect(entry).toBeDefined();

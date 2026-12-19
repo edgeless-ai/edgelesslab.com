@@ -513,5 +513,88 @@
     "type": "example",
     "title": "Near-field switching cost: connections left buried or excavated twice",
     "note": "Intake #14; #12/#13 reserved. Candidate pending the field-distance test; no result yet. Append a new ID for revised evidence or status."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-medicaid-fraud-bounty-001",
+    "claim": "No new finding is claimed. This records a method sighting as a practice example: an agent was pointed at a public federal payment file (HHS Medicaid Provider Spending by HCPCS, T-MSIS 2018-2024, published 2026-02-09, about 238M rows; earlier the SBA PPP FOIA CSVs) with a flag rule shown on screen: paid per patient more than 4 times the state median, in 6 or more months, peers being same code, same state, same month (example code 97153, ABA therapy, 2024). A second agent then acted as defense counsel for every provider in the list, with the job of proving they were innocent, and only the rows the defense could not explain were to go to a lawyer for a False Claims Act qui tam filing.",
+    "corpus": "The published HHS file and the earlier SBA PPP FOIA CSVs; the on-screen example is code 97153 (ABA therapy), 2024. The providers and rows shown are redacted and are not part of the public record.",
+    "cutoff": "2026-12-18, the date of the post. The file's own publication date (2026-02-09) is as stated on screen; nothing later was examined.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://www.instagram.com/reel/DhGLhRxygSl/",
+        "evidence": "Reel by Angus Sewell (@angus.sewell), \"Batman plus an abliterated model\", showing four steps: the agent on the public payment file with the per-patient flag rule; the defense-counsel pass over the flagged providers; a lawyer for the rows the defense cannot explain; and on-screen redactions of every provider. The AI panel itself says: \"Every row is an anomaly, unverified ... I haven't called anyone a fraud.\"",
+        "available_at": "Public post, read 2026-12-18."
+      }
+    ],
+    "inference": "Section 7 holds that excavation should reject more than it accepts: here the adversarial defense pass is the rejection step, and the rows that survive it are the only ones left for a filing. Section 6.8 keeps negative results: defended rows are retained as explained rather than dropped. The case is archival (the payment file) and relational (payment records joined to registries and reviews, and to the defense's evidence about each provider).",
+    "alternatives": [
+      "The reel's workflow may be a presentation rather than a validated pipeline: no hit counts, false-positive count or per-row outcome are shown, so nothing supports the claim that the method finds more than it accepts."
+    ],
+    "contradictory_evidence": [
+      "The \"$700K for country clubs/HOAs\" relator is a named person in the source's primary material (FCA suits against 43 Florida clubs/HOAs, S.D. Fla.), but the four club settlements were undisclosed and no public figure for his share was found, so \"$700K\" is not shown. Defendants moved to dismiss him as a \"prototypical opportunistic relator\" whose case rests \"exclusively\" on the public record, which is the FCA public-disclosure bar; that is the main risk for public-data excavation, and the reel does not mention it. The reel also walks back its own PPP example on screen (\"these loans have already been thoroughly ran through\")."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding.",
+    "status": "",
+    "validation": "None performed. The flag rule, the defense prompt and the file description were taken from the reel's on-screen text; no row was re-run and no provider list was checked.",
+    "limitations": [
+      "The \"$700K\" figure is not shown: the relator's share is undisclosed and no public figure was found.",
+      "The public-disclosure bar is the main risk for this method, and the reel does not address it.",
+      "The reel walks back its own PPP example on screen.",
+      "No counts or hit rates are given, so the method's yield is unmeasured."
+    ],
+    "next_test": "A candidate entry would need a new claim from the file, for example the share of flagged rows that survive a defense pass, computed on a pinned extract with a stated flag rule and a published false-positive count, recorded under a new ID.",
+    "date_added": "2026-12-18",
+    "type": "practice",
+    "title": "A Medicaid payment-file anomaly hunt run as an adversarial defense exercise",
+    "note": "Intake #15; practice example (method sighting), no section 8 status. Source: reel by Angus Sewell (@angus.sewell)."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-overlay-ocr-proofing-practice-001",
+    "claim": "No new finding is claimed. This records a tool sighting as a practice example: Overlay (https://overlay.johnhboyer.com, MIT, github.com/johnhboyer-sys/OCR-overlay-proof) learns a scanned book's typeface from about five pages, sets the OCR/LLM transcription in that font (red) over the scan (blue), so agreement prints black and mismatches stay red/blue; the check is model-free and a human reviews only coloured lines.",
+    "corpus": "A scanned book's pages (about five for the typeface sample) and its OCR/LLM transcription, as demonstrated on the author's examples. The cited counts are self-reported and were not re-run.",
+    "cutoff": "2026-12-19, the date of the post and the tool page. The tool's own build date is not stated on screen.",
+    "latency_class": "archival, representational",
+    "sources": [
+      {
+        "reference": "https://x.com/johnhboyer/status/2134361281607901300",
+        "evidence": "Post describing Overlay and its counts: planted errors 461/461, 471/473, 425/430; Bonitz p.218 LLM read 21/22 errors flagged and 27/100 correct lines false-flagged. The author's own limit: an OCR error repeated on every page is learned as correct.",
+        "available_at": "Public post, read 2026-12-19."
+      },
+      {
+        "reference": "https://x.com/johnhboyer/status/2133321165984649621",
+        "evidence": "The idea post that the demo post answers.",
+        "available_at": "Public post, read 2026-12-19."
+      },
+      {
+        "reference": "https://overlay.johnhboyer.com",
+        "evidence": "Tool page: Overlay, MIT, with the repository github.com/johnhboyer-sys/OCR-overlay-proof.",
+        "available_at": "Public tool page, read 2026-12-19."
+      }
+    ],
+    "inference": "Section 7's reject-more-than-it-accepts cycle is embodied in a model-free check: the tool produces a disagreement set, not a verdict, and a human reviews only coloured lines. It belongs beside the section 9 lineage of tools that make a prior corpus checkable (section 6.2 provenance, section 6.8 negative results): a false flag stays visible rather than being silently corrected. It serves representational latency (what the transcription says relative to the page) and archival latency (old printed scholarship).",
+    "alternatives": [
+      "The tool may be mainly a readability aid: colouring disagreements does not show that the transcriptions are correct, and the author's own limit is that an OCR error repeated on every page is learned as correct.",
+      "The counts are self-reported demonstrations, not a benchmark, and cannot show performance on other books or scripts."
+    ],
+    "contradictory_evidence": [
+      "The author's stated limit: an OCR error repeated on every page is learned as correct, so the check cannot catch systematic errors.",
+      "The counts are self-reported and were not re-run; no independent measurement is available."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding.",
+    "status": "",
+    "validation": "None performed. The counts (planted errors 461/461, 471/473, 425/430; Bonitz p.218 LLM read 21/22 errors flagged, 27/100 correct lines false-flagged) were transcribed from the post and not re-run.",
+    "limitations": [
+      "An OCR error repeated on every page is learned as correct (author's own limit).",
+      "Counts are self-reported demonstrations, not a benchmark, and were not re-run.",
+      "The tool was not installed or run."
+    ],
+    "next_test": "A candidate entry would need a new claim, for example the false-positive rate on a held-out book with a known error set, measured by running the tool and its checker, recorded under a new ID.",
+    "date_added": "2026-12-19",
+    "type": "practice",
+    "title": "Learning a scanned book's typeface to proof OCR and LLM transcriptions",
+    "note": "Intake #16; practice example (tool sighting), no section 8 status. Source: post by John Boyer (@johnhboyer)."
   }
 ]

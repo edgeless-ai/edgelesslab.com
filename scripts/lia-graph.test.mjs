@@ -95,30 +95,35 @@ test('intakes #10-#11 are practice examples with no status', () => {
   assert.doesNotMatch(text, /Morozov|Evgeny|byornoste|Orellana|Carvajal|David|Murray/i);
 });
 
-test('intake #14 is the only new record: a candidate appended without renumbering', () => {
-  assert.equal(entries.length, 12);
+test('intakes #14-#16 are the only new records: appended without renumbering', () => {
+  assert.equal(entries.length, 14);
   const r11 = JSON.stringify(entries.slice(0, 11), null, 2) + '\n';
   assert.ok(read('public/lia/data/entries.json').startsWith(r11.trimEnd().slice(0, -1).trimEnd()));
-  const added = entries[11];
-  assert.deepEqual([added.id, added.type, added.status, added.latency_class],
-    ['lia-near-field-switching-cost-001', 'example', 'candidate', 'relational, contextual']);
-  assert.match(added.note, /^Intake #14; #12\/#13 reserved\./);
-  assert.match(added.validation, /None yet/);
-  assert.match(added.novelty_check, /Not done/);
-  assert.match(added.next_test, /label-shuffle mutation control.*rejected or unresolved/);
-  assert.deepEqual(added.sources.map(s => s.reference), [
+  const added = entries.slice(11);
+  assert.deepEqual(added.map(e => [e.id, e.type, e.status, e.latency_class]), [
+    ['lia-near-field-switching-cost-001', 'example', 'candidate', 'relational, contextual'],
+    ['lia-medicaid-fraud-bounty-001', 'practice', '', 'archival, relational'],
+    ['lia-overlay-ocr-proofing-practice-001', 'practice', '', 'archival, representational'],
+  ]);
+  const n14 = added[0];
+  assert.match(n14.note, /^Intake #14; #12\/#13 reserved\./);
+  assert.match(n14.validation, /None yet/);
+  assert.match(n14.novelty_check, /Not done/);
+  assert.match(n14.next_test, /label-shuffle mutation control.*rejected or unresolved/);
+  assert.deepEqual(n14.sources.map(s => s.reference), [
     'https://doi.org/10.1353/pbm.1986.0087',
     'https://pubmed.ncbi.nlm.nih.gov/8137688/',
     'https://doi.org/10.1073/pnas.1424329112',
   ]);
   for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
-    assert.match(read(page), /12 record entries, 18 class links/);
+    assert.match(read(page), /14 record entries, 22 class links/);
   }
   const record = read('public/lia/record/index.html');
-  assert.ok(record.includes(`<span class="label">2026-12-09 / example / candidate</span><br><a href="#${added.id}">`));
+  assert.ok(record.includes('<span class="label">2026-12-18 / practice example</span><br><a href="#lia-medicaid-fraud-bounty-001">'));
+  assert.ok(record.includes('<span class="label">2026-12-19 / practice example</span><br><a href="#lia-overlay-ocr-proofing-practice-001">'));
   // Only the cited sources' own authors may be named; scan without URLs, IDs and source citations.
-  const prose = JSON.stringify({ ...added, sources: added.sources.map(s => s.available_at) })
-    .replace(/https?:\/\/[^"\s]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
+  const prose = JSON.stringify({ ...n14, sources: n14.sources.map(s => s.available_at) })
+    .replace(/https?:\/\/[^\s"]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
   assert.doesNotMatch(prose, /David|Murray|Nicolas|Cole|Discord|\bX post\b/i);
 });
 

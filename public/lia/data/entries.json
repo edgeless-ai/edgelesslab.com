@@ -596,5 +596,52 @@
     "type": "practice",
     "title": "Learning a scanned book's typeface to proof OCR and LLM transcriptions",
     "note": "Intake #16; practice example (tool sighting), no section 8 status. Source: post by John Boyer (@johnhboyer)."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-claude-conjectures-genome-gazing-001",
+    "claim": "Teams of Claude agents exploring existing public biological archives recorded approximately 2.3 million leads and 270 curated conjectures, according to the source paper. Candidates include a proposed 23rd genetically encoded amino acid: GAA-associated residues with the mass of homocysteate in existing public soil proteomics from Solirubrobacterales. The paper reports in-house experimental support for four other conjectures; the amino-acid candidate remains untested experimentally.",
+    "corpus": "Public genome/metagenome, transcriptome, proteome and protein-structure archives staged for the paper's campaigns (Figure 1): approximately 600 billion bases from 530,000 genomes and contigs, approximately 130,000 FLSHclust protein clusters, and protein structures compared using the agent-built VIA-align tool.",
+    "cutoff": "2026-12-17, the source paper's publication date. This is not a frozen historical replay; individual archive acquisition dates and model-training cutoffs have not been independently audited for this entry.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+        "evidence": "Yoon, Kallenbach, Peng, Molina et al., Scaling agentic discovery reveals anomalous biological phenomena (2026): Figure 1 and the research-campaign section report the corpus and lead funnel; Figure 3 describes four experimental checks; Figure 5 describes six conjectures awaiting experiments, including the candidate amino acid. Discussion, rating methods and competing-interest disclosures state the older-model, self-rating and patent limits.",
+        "available_at": "2026-12-17, as dated by the source publication; bioRxiv DOI 10.64898/2026.12.17.774882."
+      },
+      {
+        "reference": "https://conjectures.claude.com",
+        "evidence": "The claimant's public conjecture catalog supplies supporting evidence and invites further testing; catalog inclusion is not independent verification or a guarantee of novelty.",
+        "available_at": "Public catalog associated with the December 2026 release; recorded 2026-12-19."
+      },
+      {
+        "reference": "https://www.anthropic.com/conjectures",
+        "evidence": "The Claude Conjectures program invites outside-lab tests through grants, with review starting January 2027 and results, including nulls, due within six months of award. Planned outside testing is not a completed replication.",
+        "available_at": "December 2026 program announcement; recorded 2026-12-19."
+      }
+    ],
+    "inference": "Archival latency lies in biological observations already recorded in public archives but overlooked; relational latency lies in connecting sequence, protein structure and proteomic evidence across those archives. Agents propose interpretations that still require empirical tests. In the paper's rederivation control, withholding the data left Model 7 stating the central claim of only one conjecture, which the authors interpret as evidence of reasoning from data rather than recall; this is not an independent training-contamination audit.",
+    "alternatives": [
+      "Some conjectures may already be known to specialists or recoverable from model training rather than newly inferred from the staged data.",
+      "Sequence annotation errors, proteomic mass ambiguity or other biological mechanisms may explain individual patterns without the proposed mechanism.",
+      "Selected successful experiments and model-assigned significance ratings may overstate the validity or yield of the full conjecture set."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "Published source findings, not discoveries made by this record. No independent priority search has been performed here. The catalog warns that some conjectures may be false or already known to specialists; novelty and validity remain separate questions.",
+    "status": "candidate",
+    "validation": "Claimant-run experiments support four of 270 curated conjectures: FRIDGE RNA-guided nucleases, an Ebg natural substrate, a coral restriction-like nuclease and animal inteins. All four checks are in-house, not independent corroboration, and three of the four came from older models. No experiments or independent reproductions were performed for this entry; the proposed 23rd amino acid is not one of the four experimentally supported cases.",
+    "limitations": [
+      "The four experimental checks were performed by the claimant; they do not establish the accuracy of the remaining conjectures or independent corroboration.",
+      "Three of the four experimentally supported conjectures came from older models, not the latest model used in the campaigns.",
+      "Model 7 rated the leads itself, blind to the source model and guided by approximately 50 scientist-assessed examples. The rating assumes the broadest supported claim is true and scores significance, not empirical validity.",
+      "All authors are Anthropic employees and may hold equity; Anthropic reports provisional patent applications related to FRIDGE and Ebg.",
+      "Some catalog entries may be false or already known to specialists. Neither an empty contradictory-evidence list nor the paper's data-withheld control establishes the absence of competing explanations or training contamination."
+    ],
+    "next_test": "Seek outside-lab replication of precisely specified conjectures under the Claude Conjectures grant program (review from January 2027; report results including nulls within six months of award). Check source independence, prior articulation and alternative mechanisms before changing status. The separate excavation-versus-transfer experiment t_c6fa0500 addresses the broader elicitation-versus-information-transfer distinction; it does not validate these biological claims.",
+    "date_added": "2026-12-19",
+    "type": "example",
+    "title": "Claude Conjectures: excavating public biology archives",
+    "note": "Intake #17; a finding claim with status candidate, not a practice example. In-house experimental support is attributed to the paper, not counted as independent corroboration. Future evidence or status changes require a new appended ID."
   }
 ]

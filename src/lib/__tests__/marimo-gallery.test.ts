@@ -630,6 +630,23 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+it("registers the critic-approved One Pass Stage Accounting notebook with its exact frozen bundle", () => {
+    const slug = "2611.24738-one-pass-stage-accounting";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "One Pass Stage Accounting",
+      description: expect.stringContaining("one-pass language"),
+      category: "Research",
+      published_url: "https://marimo.edgelesslab.com/2611.24738-one-pass-stage-accounting/",
+      tags: ["one-pass", "language", "evaluation", "stage", "accounting"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "d6027d6c27a8c491358d087f926561d4163c8c65d25e42264fce0ca6bae6f257",
+    }]);
+  });
 });
 
 describe("per-notebook registry files", () => {

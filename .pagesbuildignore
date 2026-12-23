@@ -1,0 +1,8 @@
+objects.csv
+*.glb
+.standalone-stash/
+data/
+.worktrees/
+.next/
+.cache/
+.git/

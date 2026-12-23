@@ -139,3 +139,5 @@ A reader who lands on a blog post about a problem and then clicks through to a p
 | The Prove-It Economy | No | N/A | Editorial — OK |
 
 No existing posts link to product pages. The gate will apply to future posts.
+
+**Documented exception: inline shop picks.** `src/lib/blog-shop-picks.ts` adds one small, labelled merch card to a few high-traffic technical posts (crt-shader-webgl-crt, generative-art-pen-plotters, longcapharness-breakdown). These posts are not pre-sold product posts and do not use the Repel → Dissolve → Invite template; the module header records why. Each card links to a shop `/d/<slug>/` page with `utm_source=blog_inline`. Run `node scripts/check-blog-shop-picks.mjs` before publishing to confirm every pick is still available at the listed price.

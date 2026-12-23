@@ -1,0 +1,25 @@
+{
+  "sourceRepository": "claude-projects",
+  "sourceRevision": "2e2f09f58668bcb78aa777de4730db3b696a6241",
+  "sourceDirectory": "reports/anatomy-figures-2026-10/trebuchet",
+  "integrationReview": "t_24ec224a",
+  "pixelReviewGate": "t_b0169ef3",
+  "licenceSource": "a5875ddfdfe19f6220379daa9679129405e35360:reports/anatomy-figures-2026-10/water-wheel/LICENSE.txt",
+  "prepared": "2026-12-09",
+  "publicationTask": "t_dd033300",
+  "adaptations": [
+    "title/description",
+    "inline-style preservation",
+    "data-URI favicon",
+    "site page background",
+    "navigation and sources/licence footer"
+  ],
+  "files": {
+    "trebuchet.html": {
+      "sha256": "460fd8ae94d2ed0b124778e8879d74787e9a47f7c34a6ba2183d62970321c903"
+    },
+    "trebuchet-light.html": {
+      "sha256": "135ce700a4497e6587107f6ff0d2f9256b3454ea1f86654d88cdbbeb73e3152e"
+    }
+  }
+}

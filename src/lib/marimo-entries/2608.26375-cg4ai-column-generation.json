@@ -1,0 +1,19 @@
+{
+  "category": "Research",
+  "cover_image": null,
+  "description": "Column generation optimization with constrained ML for mechanism illustration",
+  "gallery_image": null,
+  "id": "2608.26375-cg4ai-column-generation",
+  "icon": "grid",
+  "included_in_search": true,
+  "published_url": null,
+  "slug": "2608.26375-cg4ai-column-generation",
+  "tags": [
+    "column-generation",
+    "constrained-ml",
+    "linear-programming",
+    "mechanism-illustration"
+  ],
+  "title": "CG4AI Column Generation",
+  "updated": "2026-12-22"
+}

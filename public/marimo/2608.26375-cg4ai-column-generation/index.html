@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>2608.26375-cg4ai-column-generation</title>
+    <script type="module" crossorigin src="./assets/index-s-M1OXjs.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B0Z9INg1.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-DVplv7_D.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-BrajqUja.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-Dfcbgjhg.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-_LrxgvjW.js">
+    <link rel="modulepreload" crossorigin href="./assets/schemas-Dv42wLFq.js">
+    <link rel="modulepreload" crossorigin href="./assets/isObject-BCaOs5rp.js">
+    <link rel="modulepreload" crossorigin href="./assets/isSymbol-oX0TOjjx.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-Cmx0b_zA.js">
+    <link rel="modulepreload" crossorigin href="./assets/debounce-aFmHgJZY.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DnwgSs_Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseMerge-CQpUq7ep.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-snlMn4yk.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEventListener-D9cftcHj.js">
+    <link rel="modulepreload" crossorigin href="./assets/invariant-Ci2dTZ72.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-VPSq73n8.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-B4K466FK.js">
+    <link rel="modulepreload" crossorigin href="./assets/session-DqoWmb7X.js">
+    <link rel="modulepreload" crossorigin href="./assets/Deferred-CrTnjj37.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DX8Y2WbJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-ldLVeaqm.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-B74pBk57.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-B9tHcfpV.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-iaThVDkA.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-BrwnTgyK.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-BxEGwIbk.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-DfJ2oMlA.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-DXf-VWZG.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-COI-NGrx.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-BQNapYaf.js">
+    <link rel="modulepreload" crossorigin href="./assets/I18nProvider-Cg2I_s1_.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-D7O_26UI.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-DTBn5eTb.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-BGzLGnvw.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-C9TuY18o.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-bkIFVj8h.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-Mq4gc5kS.js">
+    <link rel="modulepreload" crossorigin href="./assets/toDate-DOj9Q6uC.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-B_PMVg8T.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-BaPGzeOK.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrays-BqUx5USx.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-Haz_uxEL.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-Mk3-CcoU.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDebounce-B_ccBZTp.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-BoBxR50a.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-Wu434mLr.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-lt0JK8Jt.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-k9DpjH68.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-DzKAInL2.js">
+    <link rel="modulepreload" crossorigin href="./assets/plus-C5silF6g.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-DcgaW8fn.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Cny7_yZb.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DBMV4gqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-BJvf-MD4.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-C49f7GXV.js">
+    <link rel="modulepreload" crossorigin href="./assets/createReducer-DgRODTW6.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-qhAY4L2r.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-B_3iMIUq.js">
+    <link rel="modulepreload" crossorigin href="./assets/strings-B2vv-ENv.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BOfh4hMd.js">
+    <link rel="modulepreload" crossorigin href="./assets/badge-crT3E0Rm.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DtH-7lot.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BmExfiwX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-1tmpVXyz.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-LSsCJjA3.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DusFODSa.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-Dc5bKD4z.js">
+    <link rel="modulepreload" crossorigin href="./assets/useTheme-COhSHkCj.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-C7aJJz0Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es--06brOip.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-BRkCaSsh.js">
+    <link rel="modulepreload" crossorigin href="./assets/coerce-CpE6kUdX.js">
+    <link rel="modulepreload" crossorigin href="./assets/get-DjNf4SIX.js">
+    <link rel="modulepreload" crossorigin href="./assets/_hasPath-BmRQipI0.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-yw4sIeJR.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseSet-Bpdo9AvU.js">
+    <link rel="modulepreload" crossorigin href="./assets/pick-DKIID_Mo.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-BAJYRhmO.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-C3oDoyFe.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-CKcCbG2G.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-D8O_CYCG.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-D9Dr-k4J.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-YOKDWASO-BIpRENEC.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-BG3sp2rs.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-Djr5m5ac.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-BIiRXh_3.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-B2vUhREg.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-BbOqmHy3.js">
+    <link rel="modulepreload" crossorigin href="./assets/blob-D5nfNHOo.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-pdKBv96t.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-iX1eufdl.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-DCrsa1nH.js">
+    <link rel="modulepreload" crossorigin href="./assets/api-BeC_VSGv.js">
+    <link rel="modulepreload" crossorigin href="./assets/share-BZW3tzEX.js">
+    <link rel="modulepreload" crossorigin href="./assets/events-CbeVJ6OD.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-_Qai_QyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/pair-CaQyK6En.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-Gl5nCA8C.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-BOKzA3tF.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-eAtVhbNZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-C1rnl-0o.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-DK9Zl1lU.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-DCJXy66H.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-CTaiAjrz.js">
+    <link rel="modulepreload" crossorigin href="./assets/tabs-BuQlZFbt.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-DG7Ap4H4.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-CxVozGAC.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-Qw1f8Jhy.js">
+    <link rel="modulepreload" crossorigin href="./assets/tree-actions-GM5E_bUs.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-63DyBLHQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-UrX9KO36.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-DyNE-o8o.js">
+    <link rel="modulepreload" crossorigin href="./assets/message-circle-C3rKm8_a.js">
+    <link rel="modulepreload" crossorigin href="./assets/hat-glasses-C8RhSVii.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-GSoSTiIK.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-Cq6x_5ML.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-DTaqCu_d.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-XsPO8hNi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cell-link-LSth_8hT.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-D60XkCny.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-DA-62E-Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-Buu61juQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-q_Ad80ug.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-BbFQ2oE4.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-CLRkNgm7.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-mT3CGest.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-D6tfmvq8.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-CwTkczVN.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-Cd69vvyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-CaQYvazl.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-yZ06h1Pl.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-vrvqpuKJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-Dbe0MrFr.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-D6HIIsCb.js">
+    <link rel="modulepreload" crossorigin href="./assets/chart-no-axes-column-C4_v6fQW.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-function-_W_Lo0P4.js">
+    <link rel="modulepreload" crossorigin href="./assets/spec-BfSBcO5B.js">
+    <link rel="modulepreload" crossorigin href="./assets/semaphore-BjoL5P0h.js">
+    <link rel="modulepreload" crossorigin href="./assets/fileToBase64-BgBraYAr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useBoolean-BDD6_xQQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/code-xml-SQaZqvcO.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-Dl35U6h3.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-BPBVl9pl.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-wZvTj8WY.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-icons-CdJgUy-I.js">
+    <link rel="modulepreload" crossorigin href="./assets/globe-UdPdIbF7.js">
+    <link rel="modulepreload" crossorigin href="./assets/esm-CI_o7NhW.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAddCell-GR7eEQrT.js">
+    <link rel="modulepreload" crossorigin href="./assets/readonly-python-code-DCSMIsTX.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-grid-types-DgHVN_Zz.js">
+    <link rel="modulepreload" crossorigin href="./assets/glide-utils-CIrAxdjv.js">
+    <link rel="modulepreload" crossorigin href="./assets/column-preview-Cm2D6vyX.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-BPmgQFnh.js">
+    <link rel="modulepreload" crossorigin href="./assets/triangle-alert-DmIqR8sY.js">
+    <link rel="modulepreload" crossorigin href="./assets/prop-types-Djf4O40e.js">
+    <link rel="modulepreload" crossorigin href="./assets/es-Cqst59WX.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-data-dv4FBHxR.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-export-DzhB1FrN.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderShortcut-BkVJQ_Zh.js">
+    <link rel="modulepreload" crossorigin href="./assets/bundle.esm-D3tw5rqW.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-CiZ_8zS-.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-DFIVN9dn.js">
+    <link rel="modulepreload" crossorigin href="./assets/pathUtils-DPmlLd-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/floating-outline-XD9FAV-f.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-B0GmlMnR.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bcdzex-3.css">
+  <marimo-wasm hidden="" data-pyodide-index-url="./pyodide/" data-pyodide-lockfile-url="./lockfile/d24785cd717fea2d.json" data-pypi-index-url="./packages/index/"></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "# /// script\n# requires-python = \"\u003E=3.11\"\n# dependencies = [\"marimo==0.25.2\"]\n# ///\n\nimport marimo\n\n__generated_with = \"0.25.2\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n\n    return (mo,)\n\n\n@app.cell\ndef _(mo):\n    mo.md(\"\"\"\n    # Dual-guided columns: a CG4AI mechanism sketch\n\n    **Question.** How can LP dual pressure steer a column generator toward\n    constraints that a loss-only search leaves behind?\n\n    This is a deterministic, analyst-authored **mechanism illustration** of\n    [CG4AI (arXiv:2608.26375)](https://arxiv.org/abs/2608.26375), not a\n    reproduction of its MNIST or SNDLIB experiments. The paper reports a\n    master LP over model-mixture weights and a dual-guided pricing problem;\n    the toy below uses eight normalized residual constraints and twelve\n    handcrafted candidate columns to make that feedback loop inspectable.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    budget = mo.ui.slider(1, 12, value=6, step=1, label=\"Column budget\")\n    dual_focus = mo.ui.slider(\n        0.0, 1.0, value=0.0, step=0.25, label=\"Dual-guidance strength\"\n    )\n    mo.hstack([budget, dual_focus], justify=\"space-around\", wrap=True)\n    return budget, dual_focus\n\n\n@app.cell\ndef _(budget, dual_focus, mo):\n    _n = int(budget.value)\n    _focus = float(dual_focus.value)\n    _residual = [0.72, 0.62, 0.57, 0.52, 0.47, 0.42, 0.37, 0.32]\n    _chosen = []\n    _history = [sum(_residual)]\n    for _step in range(_n):\n        _best = None\n        for _i in range(12):\n            if _i in _chosen:\n                continue\n            _cover = [\n                0.02\n                + (0.26 if _i % 8 == _j else 0.0)\n                + (0.12 if (_i * 3 + 1) % 8 == _j else 0.0)\n                for _j in range(8)\n            ]\n            _gain = sum(\n                (1 + 2 * _residual[_j])\n                * min(_residual[_j], _cover[_j])\n                for _j in range(8)\n            )\n            _score = 0.05 + 0.01 * _i - _focus * 0.22 * _gain\n            if _best is None or _score \u003C _best[0]:\n                _best = (_score, _i, _cover)\n        _chosen.append(_best[1])\n        _residual = [\n            max(0.0, _residual[_j] - _best[2][_j]) for _j in range(8)\n        ]\n        _history.append(sum(_residual))\n\n    _cleared = sum(_x \u003C= 0.05 for _x in _residual)\n    _width = 720\n    _height = 310\n    _bars = []\n    for _j, _value in enumerate(_residual):\n        _x = 54 + _j * 78\n        _bar_h = 190 * _value / 0.75\n        _bars.append(\n            f'\u003Crect x=\"{_x}\" y=\"{240 - _bar_h:.1f}\" width=\"48\" '\n            f'height=\"{_bar_h:.1f}\" rx=\"4\" fill=\"#7c3aed\"/\u003E'\n            f'\u003Ctext x=\"{_x + 24}\" y=\"260\" text-anchor=\"middle\" '\n            f'font-size=\"13\"\u003Ec{_j + 1}\u003C/text\u003E'\n            f'\u003Ctext x=\"{_x + 24}\" y=\"{230 - _bar_h:.1f}\" text-anchor=\"middle\" '\n            f'font-size=\"12\"\u003E{_value:.2f}\u003C/text\u003E'\n        )\n    _svg = f\"\"\"\n    \u003Csvg data-chart=\"cg4ai-column-generation\" data-focus=\"{_focus:.2f}\"\n         data-cleared=\"{_cleared}\" viewBox=\"0 0 {_width} {_height}\"\n         role=\"img\" aria-label=\"Residual constraint violations\"\n         style=\"width:100%;height:auto;min-height:220px;background:#faf7ff;border-radius:12px\"\u003E\n      \u003Ctext x=\"28\" y=\"30\" font-size=\"17\" font-weight=\"700\"\u003EResidual violation after {_n} columns\u003C/text\u003E\n      \u003Cline x1=\"44\" y1=\"240\" x2=\"684\" y2=\"240\" stroke=\"#6b7280\"/\u003E\n      \u003Cline x1=\"44\" y1=\"227.3\" x2=\"684\" y2=\"227.3\" stroke=\"#16a34a\" stroke-dasharray=\"5 4\"/\u003E\n      \u003Ctext x=\"682\" y=\"220\" text-anchor=\"end\" fill=\"#166534\" font-size=\"11\"\u003Ecleared at \u2264 0.05\u003C/text\u003E\n      {''.join(_bars)}\n      \u003Ctext x=\"28\" y=\"292\" font-size=\"12\" fill=\"#4b5563\"\u003ESelected columns: {', '.join(str(_x + 1) for _x in _chosen)}\u003C/text\u003E\n    \u003C/svg\u003E\n    \"\"\"\n    _heading = (\n        f\"Budget {_n} \u00b7 dual focus {_focus:.2f}: \"\n        f\"{_cleared}/8 constraints cleared\"\n    )\n    mo.vstack(\n        [\n            mo.md(f\"## {_heading}\"),\n            mo.Html(_svg),\n            mo.md(\n                f\"**Normalized residual mass:** `{sum(_residual):.2f}` \"\n                f\"(start `{_history[0]:.2f}`). Dual focus changes which \"\n                \"candidate column is priced next; it is not a paper hyperparameter.\"\n            ),\n        ]\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(\"\"\"\n    ### Read this as mechanism, not benchmark evidence\n\n    Stronger dual pressure can sacrifice the cheapest loss-only candidate to\n    address a neglected constraint. The paper's empirical claims\u2014including\n    MNIST and network-routing results\u2014remain **quoted source results**, not\n    recomputed here. This toy does not prove out-of-sample feasibility,\n    solve a neural pricing problem, or measure runtime.\n\n    **Source:** Magnouche et al., *CG4AI: A Column Generation Framework for\n    Training AI Models Under Constraints*, arXiv:2608.26375 (2026).\n    \"\"\")\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.11%22%0A%23%20dependencies%20%3D%20%5B%22marimo%3D%3D0.25.2%22%5D%0A%23%20%2F%2F%2F%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.25.2%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(%22%22%22%0A%20%20%20%20%23%20Dual-guided%20columns%3A%20a%20CG4AI%20mechanism%20sketch%0A%0A%20%20%20%20**Question.**%20How%20can%20LP%20dual%20pressure%20steer%20a%20column%20generator%20toward%0A%20%20%20%20constraints%20that%20a%20loss-only%20search%20leaves%20behind%3F%0A%0A%20%20%20%20This%20is%20a%20deterministic%2C%20analyst-authored%20**mechanism%20illustration**%20of%0A%20%20%20%20%5BCG4AI%20(arXiv%3A2608.26375)%5D(https%3A%2F%2Farxiv.org%2Fabs%2F2608.26375)%2C%20not%20a%0A%20%20%20%20reproduction%20of%20its%20MNIST%20or%20SNDLIB%20experiments.%20The%20paper%20reports%20a%0A%20%20%20%20master%20LP%20over%20model-mixture%20weights%20and%20a%20dual-guided%20pricing%20problem%3B%0A%20%20%20%20the%20toy%20below%20uses%20eight%20normalized%20residual%20constraints%20and%20twelve%0A%20%20%20%20handcrafted%20candidate%20columns%20to%20make%20that%20feedback%20loop%20inspectable.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20budget%20%3D%20mo.ui.slider(1%2C%2012%2C%20value%3D6%2C%20step%3D1%2C%20label%3D%22Column%20budget%22)%0A%20%20%20%20dual_focus%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%200.0%2C%201.0%2C%20value%3D0.0%2C%20step%3D0.25%2C%20label%3D%22Dual-guidance%20strength%22%0A%20%20%20%20)%0A%20%20%20%20mo.hstack(%5Bbudget%2C%20dual_focus%5D%2C%20justify%3D%22space-around%22%2C%20wrap%3DTrue)%0A%20%20%20%20return%20budget%2C%20dual_focus%0A%0A%0A%40app.cell%0Adef%20_(budget%2C%20dual_focus%2C%20mo)%3A%0A%20%20%20%20_n%20%3D%20int(budget.value)%0A%20%20%20%20_focus%20%3D%20float(dual_focus.value)%0A%20%20%20%20_residual%20%3D%20%5B0.72%2C%200.62%2C%200.57%2C%200.52%2C%200.47%2C%200.42%2C%200.37%2C%200.32%5D%0A%20%20%20%20_chosen%20%3D%20%5B%5D%0A%20%20%20%20_history%20%3D%20%5Bsum(_residual)%5D%0A%20%20%20%20for%20_step%20in%20range(_n)%3A%0A%20%20%20%20%20%20%20%20_best%20%3D%20None%0A%20%20%20%20%20%20%20%20for%20_i%20in%20range(12)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20_i%20in%20_chosen%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20continue%0A%20%20%20%20%20%20%20%20%20%20%20%20_cover%20%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%200.02%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2B%20(0.26%20if%20_i%20%25%208%20%3D%3D%20_j%20else%200.0)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2B%20(0.12%20if%20(_i%20*%203%20%2B%201)%20%25%208%20%3D%3D%20_j%20else%200.0)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20_j%20in%20range(8)%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20_gain%20%3D%20sum(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20(1%20%2B%202%20*%20_residual%5B_j%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20*%20min(_residual%5B_j%5D%2C%20_cover%5B_j%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20_j%20in%20range(8)%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20%20%20%20%20_score%20%3D%200.05%20%2B%200.01%20*%20_i%20-%20_focus%20*%200.22%20*%20_gain%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20_best%20is%20None%20or%20_score%20%3C%20_best%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_best%20%3D%20(_score%2C%20_i%2C%20_cover)%0A%20%20%20%20%20%20%20%20_chosen.append(_best%5B1%5D)%0A%20%20%20%20%20%20%20%20_residual%20%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20max(0.0%2C%20_residual%5B_j%5D%20-%20_best%5B2%5D%5B_j%5D)%20for%20_j%20in%20range(8)%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20_history.append(sum(_residual))%0A%0A%20%20%20%20_cleared%20%3D%20sum(_x%20%3C%3D%200.05%20for%20_x%20in%20_residual)%0A%20%20%20%20_width%20%3D%20720%0A%20%20%20%20_height%20%3D%20310%0A%20%20%20%20_bars%20%3D%20%5B%5D%0A%20%20%20%20for%20_j%2C%20_value%20in%20enumerate(_residual)%3A%0A%20%20%20%20%20%20%20%20_x%20%3D%2054%20%2B%20_j%20*%2078%0A%20%20%20%20%20%20%20%20_bar_h%20%3D%20190%20*%20_value%20%2F%200.75%0A%20%20%20%20%20%20%20%20_bars.append(%0A%20%20%20%20%20%20%20%20%20%20%20%20f'%3Crect%20x%3D%22%7B_x%7D%22%20y%3D%22%7B240%20-%20_bar_h%3A.1f%7D%22%20width%3D%2248%22%20'%0A%20%20%20%20%20%20%20%20%20%20%20%20f'height%3D%22%7B_bar_h%3A.1f%7D%22%20rx%3D%224%22%20fill%3D%22%237c3aed%22%2F%3E'%0A%20%20%20%20%20%20%20%20%20%20%20%20f'%3Ctext%20x%3D%22%7B_x%20%2B%2024%7D%22%20y%3D%22260%22%20text-anchor%3D%22middle%22%20'%0A%20%20%20%20%20%20%20%20%20%20%20%20f'font-size%3D%2213%22%3Ec%7B_j%20%2B%201%7D%3C%2Ftext%3E'%0A%20%20%20%20%20%20%20%20%20%20%20%20f'%3Ctext%20x%3D%22%7B_x%20%2B%2024%7D%22%20y%3D%22%7B230%20-%20_bar_h%3A.1f%7D%22%20text-anchor%3D%22middle%22%20'%0A%20%20%20%20%20%20%20%20%20%20%20%20f'font-size%3D%2212%22%3E%7B_value%3A.2f%7D%3C%2Ftext%3E'%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20_svg%20%3D%20f%22%22%22%0A%20%20%20%20%3Csvg%20data-chart%3D%22cg4ai-column-generation%22%20data-focus%3D%22%7B_focus%3A.2f%7D%22%0A%20%20%20%20%20%20%20%20%20data-cleared%3D%22%7B_cleared%7D%22%20viewBox%3D%220%200%20%7B_width%7D%20%7B_height%7D%22%0A%20%20%20%20%20%20%20%20%20role%3D%22img%22%20aria-label%3D%22Residual%20constraint%20violations%22%0A%20%20%20%20%20%20%20%20%20style%3D%22width%3A100%25%3Bheight%3Aauto%3Bmin-height%3A220px%3Bbackground%3A%23faf7ff%3Bborder-radius%3A12px%22%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%2230%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%3EResidual%20violation%20after%20%7B_n%7D%20columns%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2244%22%20y1%3D%22240%22%20x2%3D%22684%22%20y2%3D%22240%22%20stroke%3D%22%236b7280%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2244%22%20y1%3D%22227.3%22%20x2%3D%22684%22%20y2%3D%22227.3%22%20stroke%3D%22%2316a34a%22%20stroke-dasharray%3D%225%204%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22682%22%20y%3D%22220%22%20text-anchor%3D%22end%22%20fill%3D%22%23166534%22%20font-size%3D%2211%22%3Ecleared%20at%20%E2%89%A4%200.05%3C%2Ftext%3E%0A%20%20%20%20%20%20%7B''.join(_bars)%7D%0A%20%20%20%20%20%20%3Ctext%20x%3D%2228%22%20y%3D%22292%22%20font-size%3D%2212%22%20fill%3D%22%234b5563%22%3ESelected%20columns%3A%20%7B'%2C%20'.join(str(_x%20%2B%201)%20for%20_x%20in%20_chosen)%7D%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20%20%20%22%22%22%0A%20%20%20%20_heading%20%3D%20(%0A%20%20%20%20%20%20%20%20f%22Budget%20%7B_n%7D%20%C2%B7%20dual%20focus%20%7B_focus%3A.2f%7D%3A%20%22%0A%20%20%20%20%20%20%20%20f%22%7B_cleared%7D%2F8%20constraints%20cleared%22%0A%20%20%20%20)%0A%20%20%20%20mo.vstack(%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.md(f%22%23%23%20%7B_heading%7D%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.Html(_svg)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22**Normalized%20residual%20mass%3A**%20%60%7Bsum(_residual)%3A.2f%7D%60%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22(start%20%60%7B_history%5B0%5D%3A.2f%7D%60).%20Dual%20focus%20changes%20which%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22candidate%20column%20is%20priced%20next%3B%20it%20is%20not%20a%20paper%20hyperparameter.%22%0A%20%20%20%20%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(%22%22%22%0A%20%20%20%20%23%23%23%20Read%20this%20as%20mechanism%2C%20not%20benchmark%20evidence%0A%0A%20%20%20%20Stronger%20dual%20pressure%20can%20sacrifice%20the%20cheapest%20loss-only%20candidate%20to%0A%20%20%20%20address%20a%20neglected%20constraint.%20The%20paper's%20empirical%20claims%E2%80%94including%0A%20%20%20%20MNIST%20and%20network-routing%20results%E2%80%94remain%20**quoted%20source%20results**%2C%20not%0A%20%20%20%20recomputed%20here.%20This%20toy%20does%20not%20prove%20out-of-sample%20feasibility%2C%0A%20%20%20%20solve%20a%20neural%20pricing%20problem%2C%20or%20measure%20runtime.%0A%0A%20%20%20%20**Source%3A**%20Magnouche%20et%20al.%2C%20*CG4AI%3A%20A%20Column%20Generation%20Framework%20for%0A%20%20%20%20Training%20AI%20Models%20Under%20Constraints*%2C%20arXiv%3A2608.26375%20(2026).%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.25.2",
+            "serverToken": "unused",
+            "config": {"ai": {"allow_provider_config": true, "custom_providers": {}, "enabled": true, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "auto_close_pairs": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

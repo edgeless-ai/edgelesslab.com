@@ -1,0 +1,7 @@
+{
+  "slug": "2610.16426-authgate-action-anchoring",
+  "title": "AuthGateBench: Context Must Change the Gate",
+  "description": "Explore how an explicit governing policy changes action-anchoring across five synthetic authorization failure modes, using four-model averages from the paper's published tables.",
+  "category": "Research",
+  "tags": ["agent-security", "authorization", "policy", "contrast-pairs", "evaluation"]
+}

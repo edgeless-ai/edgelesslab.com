@@ -1,0 +1,1209 @@
+{
+  "status": "complete static pack",
+  "figures": {
+    "F1": {
+      "chapter": "I-02",
+      "alt": "Four complete graphs of 4, 8, 16 and 32 artifacts, drawn at the same size, hold 6, 28, 120 and 496 possible pairs; one pair in the largest is marked as the one that matters. A key below shows the four kinds of content in the epistemic backlog.",
+      "caption": "Pair counts are arithmetic, n(n − 1)/2, not counts from any corpus. Every graph is drawn at the same size, so density stands for the growth: partners per artifact grow in step with n, pairs with its square. Nothing in the record marks which pairs matter.",
+      "source": "RA01",
+      "files": [
+        "F1.svg",
+        "F1.png"
+      ]
+    },
+    "F2": {
+      "chapter": "II-02",
+      "alt": "Four layers: stated and indexed; stated but scattered; unstated connection; unstated implication. Search engines work in layer one, deep research agents in the first two, and LIA in the third and fourth.",
+      "caption": "Search engines largely operate in the first layer. Layers measure distance from being stated, not evidence strength or validation. Band heights carry no meaning.",
+      "source": "chapter II-02",
+      "files": [
+        "F2.svg",
+        "F2.png"
+      ]
+    },
+    "F3": {
+      "chapter": "II-01",
+      "alt": "Five non-exclusive latency classes with one source-ledger example each, and a matrix of how often the ledger assigns two classes to the same case.",
+      "caption": "Definitions are LIA's own, verbatim. Examples illustrate a class, not an exclusive taxonomy; the finance warning is an oversight case, not proof of previously unknown fraud. Matrix counts are computed from the case ledger and are not frequencies in the world.",
+      "source": "RB-018; RB-016; RB-004; RB-023; RB-006; RB case ledger",
+      "files": [
+        "F3.svg",
+        "F3.png"
+      ]
+    },
+    "F4": {
+      "chapter": "II-03",
+      "alt": "Overlapping regions show the recoverable candidates H minus the explicit record E; the hatched region left of the overlap is L. A glossary gives each symbol, and an inset shows a candidate leaving L once it is documented.",
+      "caption": "Conceptual model, not a measured inventory. The diagram does not assume that all explicit claims are recoverable. Membership depends on corpus, time, methods, and reference record; candidate status is not validation. Region sizes and point positions are schematic.",
+      "source": "chapter II-03",
+      "files": [
+        "F4.svg",
+        "F4.png"
+      ]
+    },
+    "F5": {
+      "chapter": "III-01",
+      "alt": "Fish oil connects through blood viscosity and platelet aggregability to Raynaud’s syndrome. Hypothesis 1986; trial 1989.",
+      "caption": "The antecedent literatures are not dated here, and the paper stacks are not article counts. RA05–RA06 support the reconstruction; RA02 is only a bibliographic record. The trial reported benefit for primary, not secondary, Raynaud’s, and did not test the two intermediate links.",
+      "source": "RA01; RA02; RA03; RA04; RA05; RA06; RB-016",
+      "files": [
+        "F5.svg",
+        "F5.png"
+      ]
+    },
+    "F10": {
+      "chapter": "III-02 → III-04",
+      "alt": "A dated precedent timeline in five strands links Swanson, Arrowsmith/LBD, Tshitoyan, and Co-Scientist to related work on dispersed knowledge, multiple discovery and latent knowledge in models.",
+      "caption": "Dates are publication years from the cited sources. Arrowsmith is one literature-based discovery milestone, not the origin of the whole field. Materials ranking is retrospective; the Co-Scientist entries report in vitro and organoid results, not clinical validation. Strands group sources for reading and are not a claim of direct influence.",
+      "source": "RA01; RA03; RA05; RA06; RA07; RA08; RA09; RA10; RA11; RA12; RA13; RA14; RA16; RA17; RA18; RA21",
+      "files": [
+        "F10.svg",
+        "F10.png"
+      ]
+    },
+    "F6": {
+      "chapter": "III-10",
+      "alt": "A domain-by-class matrix lists every RB case, its ledger lag or an unknown marker, weak-source flags and a mark for the kind of evidence, with an index of case titles.",
+      "caption": "Cells show the RB case number and its calendar-year lag. A case can occupy several cells. Intervals have different endpoints and are not comparable discovery speeds. The RB case ledger gives the anchors, qualifications, and sources for each entry.",
+      "source": "RB case ledger; all entries",
+      "files": [
+        "F6.svg",
+        "F6.png",
+        "F6.html"
+      ]
+    },
+    "F7": {
+      "chapter": "IV-03",
+      "alt": "LIA’s eight method stages sit on a drafted cycle from boundary-setting through findings and rejected hypotheses; the return arc and the record at its centre show the loop.",
+      "caption": "Publication is subject to rights, privacy, safety, and project authorization. Rejected and unresolved candidates remain part of the evidence record. Stage spacing is schematic, not a measure of effort.",
+      "source": "chapter IV-03",
+      "files": [
+        "F7.svg",
+        "F7.png"
+      ]
+    },
+    "F11": {
+      "chapter": "IV-01",
+      "alt": "Six unscored rows ask about novelty, provenance, validity, falsifiability, utility, and temporal integrity, with blank fields for evidence, test and outcome, and the six record statuses.",
+      "caption": "The questions are LIA's own, verbatim. Record evidence and test outcomes separately. No composite score, thresholds, or case performance values are asserted.",
+      "source": "chapter IV-01",
+      "files": [
+        "F11.svg",
+        "F11.png"
+      ]
+    }
+  },
+  "gated": {},
+  "input_sha256": {
+    "RA-sources.json": "226b57454ac8f161179562d585fc6beefde806bcb7a267e9679db85b64075b77",
+    "RB-cases.json": "0a752f2b768cd728dbe0549a78607a6a14da90c9fc2f43d68ceee38ba0672531"
+  },
+  "values": [
+    {
+      "figure": "F5",
+      "source": "RB-016",
+      "field": "availability_year",
+      "value": 1986
+    },
+    {
+      "figure": "F5",
+      "source": "RB-016",
+      "field": "recognition_year",
+      "value": 1989
+    },
+    {
+      "figure": "F5",
+      "source": "RB-016",
+      "field": "lag_years",
+      "value": 3
+    },
+    {
+      "figure": "F5",
+      "source": "RA01",
+      "field": "citation",
+      "value": "Swanson, D. R. (1986). Undiscovered Public Knowledge. The Library Quarterly 56(2), 103–118."
+    },
+    {
+      "figure": "F5",
+      "source": "RA02",
+      "field": "citation",
+      "value": "Swanson, D. R. (1986). Fish oil, Raynaud’s syndrome, and undiscovered public knowledge. Perspectives in Biology and Medicine 30, 7–18."
+    },
+    {
+      "figure": "F5",
+      "source": "RA03",
+      "field": "citation",
+      "value": "Swanson, D. R. (1988). Migraine and magnesium: eleven neglected connections. Perspectives in Biology and Medicine 31, 526–557."
+    },
+    {
+      "figure": "F5",
+      "source": "RA04",
+      "field": "citation",
+      "value": "DiGiacomo, R. A., Kremer, J. M., and Shah, D. M. (1989). Fish-oil dietary supplementation in patients with Raynaud’s phenomenon: a double-blind, controlled, prospective study."
+    },
+    {
+      "figure": "F5",
+      "source": "RA06",
+      "field": "citation",
+      "value": "Swanson, D. R. (1996). Undiscovered Public Knowledge: A Ten-Year Update. KDD."
+    },
+    {
+      "figure": "F5",
+      "source": "RA05",
+      "field": "citation",
+      "value": "Smalheiser et al. (2006). Collaborative development of the Arrowsmith two node search interface designed for laboratory investigators."
+    },
+    {
+      "figure": "F10",
+      "source": "RA18",
+      "field": "citation",
+      "value": "Ogburn, W. F., and Thomas, D. (1922). Are Inventions Inevitable? A Note on Social Evolution."
+    },
+    {
+      "figure": "F10",
+      "source": "RA21",
+      "field": "citation",
+      "value": "Hayek, F. A. (1945). The Use of Knowledge in Society."
+    },
+    {
+      "figure": "F10",
+      "source": "RA17",
+      "field": "citation",
+      "value": "Merton, R. K. (1961). Singletons and multiples in scientific discovery: A chapter in the sociology of science. Proceedings of the American Philosophical Society 105(5), 470–486."
+    },
+    {
+      "figure": "F10",
+      "source": "RA01",
+      "field": "citation",
+      "value": "Swanson, D. R. (1986). Undiscovered Public Knowledge. The Library Quarterly 56(2), 103–118."
+    },
+    {
+      "figure": "F10",
+      "source": "RA03",
+      "field": "citation",
+      "value": "Swanson, D. R. (1988). Migraine and magnesium: eleven neglected connections. Perspectives in Biology and Medicine 31, 526–557."
+    },
+    {
+      "figure": "F10",
+      "source": "RA06",
+      "field": "citation",
+      "value": "Swanson, D. R. (1996). Undiscovered Public Knowledge: A Ten-Year Update. KDD."
+    },
+    {
+      "figure": "F10",
+      "source": "RA05",
+      "field": "citation",
+      "value": "Smalheiser et al. (2006). Collaborative development of the Arrowsmith two node search interface designed for laboratory investigators."
+    },
+    {
+      "figure": "F10",
+      "source": "RA07",
+      "field": "citation",
+      "value": "Henry, S., and McInnes, B. T. (2017). Literature Based Discovery: Models, methods, and trends."
+    },
+    {
+      "figure": "F10",
+      "source": "RA08",
+      "field": "citation",
+      "value": "Thilakaratne et al. (2019). A systematic review on literature-based discovery workflow. PeerJ Computer Science."
+    },
+    {
+      "figure": "F10",
+      "source": "RA09",
+      "field": "citation",
+      "value": "Tshitoyan et al. (2019). Unsupervised word embeddings capture latent knowledge from materials science literature. Nature 571, 95–98."
+    },
+    {
+      "figure": "F10",
+      "source": "RA10",
+      "field": "citation",
+      "value": "Krenn et al. (2023). Forecasting the future of artificial intelligence with machine learning-based link prediction in an exponentially growing knowledge network. Nature Machine Intelligence."
+    },
+    {
+      "figure": "F10",
+      "source": "RA11",
+      "field": "citation",
+      "value": "Sourati, J., and Evans, J. A. (2023). Accelerating science with human-aware artificial intelligence. Nature Human Behaviour 7, 1682–1696."
+    },
+    {
+      "figure": "F10",
+      "source": "RA14",
+      "field": "citation",
+      "value": "Alignment Research Center (2021). ARC’s first technical report: Eliciting Latent Knowledge. Announcement, 14 December 2021."
+    },
+    {
+      "figure": "F10",
+      "source": "RA16",
+      "field": "citation",
+      "value": "Farquhar et al. (2023). Challenges with unsupervised LLM knowledge discovery. arXiv:2312.10029."
+    },
+    {
+      "figure": "F10",
+      "source": "RA12",
+      "field": "citation",
+      "value": "Gottweis et al. (2025). Towards an AI co-scientist. arXiv:2502.18864v1."
+    },
+    {
+      "figure": "F10",
+      "source": "RA13",
+      "field": "citation",
+      "value": "Gottweis et al. (2026). Accelerating scientific discovery with Co-Scientist. Nature 655, 487–496."
+    },
+    {
+      "figure": "F6",
+      "source": "RB-003",
+      "field": "lag_years",
+      "value": 2
+    },
+    {
+      "figure": "F6",
+      "source": "RB-001",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-005",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-001",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-002",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-003",
+      "field": "lag_years",
+      "value": 2
+    },
+    {
+      "figure": "F6",
+      "source": "RB-004",
+      "field": "lag_years",
+      "value": 8
+    },
+    {
+      "figure": "F6",
+      "source": "RB-002",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-004",
+      "field": "lag_years",
+      "value": 8
+    },
+    {
+      "figure": "F6",
+      "source": "RB-005",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-007",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-009",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-007",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-009",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-006",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-008",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-006",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-008",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-010",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-011",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-012",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-010",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-011",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-012",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-015",
+      "field": "lag_years",
+      "value": 0
+    },
+    {
+      "figure": "F6",
+      "source": "RB-016",
+      "field": "lag_years",
+      "value": 3
+    },
+    {
+      "figure": "F6",
+      "source": "RB-013",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-014",
+      "field": "lag_years",
+      "value": 33
+    },
+    {
+      "figure": "F6",
+      "source": "RB-016",
+      "field": "lag_years",
+      "value": 3
+    },
+    {
+      "figure": "F6",
+      "source": "RB-013",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-014",
+      "field": "lag_years",
+      "value": 33
+    },
+    {
+      "figure": "F6",
+      "source": "RB-015",
+      "field": "lag_years",
+      "value": 0
+    },
+    {
+      "figure": "F6",
+      "source": "RB-017",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-018",
+      "field": "lag_years",
+      "value": 1
+    },
+    {
+      "figure": "F6",
+      "source": "RB-019",
+      "field": "lag_years",
+      "value": 105
+    },
+    {
+      "figure": "F6",
+      "source": "RB-020",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-017",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-020",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-019",
+      "field": "lag_years",
+      "value": 105
+    },
+    {
+      "figure": "F6",
+      "source": "RB-018",
+      "field": "lag_years",
+      "value": 1
+    },
+    {
+      "figure": "F6",
+      "source": "RB-021",
+      "field": "lag_years",
+      "value": 151
+    },
+    {
+      "figure": "F6",
+      "source": "RB-022",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-023",
+      "field": "lag_years",
+      "value": 30
+    },
+    {
+      "figure": "F6",
+      "source": "RB-024",
+      "field": "lag_years",
+      "value": 6
+    },
+    {
+      "figure": "F6",
+      "source": "RB-024",
+      "field": "lag_years",
+      "value": 6
+    },
+    {
+      "figure": "F6",
+      "source": "RB-021",
+      "field": "lag_years",
+      "value": 151
+    },
+    {
+      "figure": "F6",
+      "source": "RB-022",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-023",
+      "field": "lag_years",
+      "value": 30
+    },
+    {
+      "figure": "F6",
+      "source": "RB-026",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-027",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-025",
+      "field": "lag_years",
+      "value": 6
+    },
+    {
+      "figure": "F6",
+      "source": "RB-026",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-027",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-025",
+      "field": "lag_years",
+      "value": 6
+    },
+    {
+      "figure": "F6",
+      "source": "RB-028",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-029",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-030",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-031",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-028",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-030",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-031",
+      "field": "lag_years",
+      "value": null
+    },
+    {
+      "figure": "F6",
+      "source": "RB-029",
+      "field": "lag_years",
+      "value": null
+    }
+  ],
+  "case_map": [
+    {
+      "id": "RB-001",
+      "title": "Customer–supplier links and delayed incorporation of customer news",
+      "domain": "Finance",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The sample window and paper date do not identify when the particular connection first became available or recognized.",
+      "validation": "Retrospective observational return-predictability study with factor and other controls; the authors report supplier returns predictably followed customer returns. This is not prospective validation, causal proof, or evidence of present-day net trading profits. Source text and receipt have been inspected; independent replication not established.",
+      "weak_source": false,
+      "case_type": "retrospective prediction"
+    },
+    {
+      "id": "RB-002",
+      "title": "Distinguishing routine from opportunistic insider trades",
+      "domain": "Finance",
+      "latency_class": [
+        "Inferential",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The sample window and paper date do not identify when the particular connection first became available or recognized.",
+      "validation": "In this retrospective working-paper analysis the authors report that opportunistic insider trading predicts subsequent abnormal returns and news more than routine trading. The classification is a noisy proxy, not proof of illegal trading, and is not an independently replicated prospective test.",
+      "weak_source": false,
+      "case_type": "retrospective prediction"
+    },
+    {
+      "id": "RB-003",
+      "title": "Enron board warnings in pre-collapse records",
+      "domain": "Finance",
+      "latency_class": [
+        "Archival",
+        "Inferential"
+      ],
+      "lag_years": 2,
+      "availability_year": 1999,
+      "recognition_year": 2001,
+      "lag_explanation": "Two calendar years from documented board warning to collapse; the warning was not necessarily public information.",
+      "validation": "A Senate committee report documents warnings and oversight failure. This does not imply that every investor had access to board materials in 1999 or that collapse was mechanically predictable.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-004",
+      "title": "Madoff return and options-volume red flags",
+      "domain": "Finance",
+      "latency_class": [
+        "Inferential",
+        "Contextual"
+      ],
+      "lag_years": 8,
+      "availability_year": 2000,
+      "recognition_year": 2008,
+      "lag_explanation": "Eight calendar years from the first reported warning to public exposure; this is an oversight interval, not a discovery interval for all observers.",
+      "validation": "Congressional oversight records show substantive complaints and anomalous return claims; the 2008 exposure confirms fraud, but no single public statistic alone proved it.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-005",
+      "title": "Parking-lot imagery joined to retailer earnings",
+      "domain": "Finance",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "Commercial availability and later publication do not establish when investors first recognized or used the signal.",
+      "validation": "Published observational backtests report incremental prediction; trading costs, access costs and live deployment are separate questions.",
+      "weak_source": false,
+      "case_type": "retrospective prediction"
+    },
+    {
+      "id": "RB-006",
+      "title": "Thermoelectric candidates from pre-cutoff word embeddings",
+      "domain": "Materials",
+      "latency_class": [
+        "Representational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "A corpus cutoff and a retrospective publication year are not a single candidate’s availability-to-recognition interval.",
+      "validation": "Historical enrichment and computed-property checks support a retrospective ranking result; they do not establish experimental performance for every suggested compound.",
+      "weak_source": false,
+      "case_type": "retrospective prediction"
+    },
+    {
+      "id": "RB-007",
+      "title": "Synthesis recipes recovered from inorganic papers",
+      "domain": "Materials",
+      "latency_class": [
+        "Archival",
+        "Relational"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The authors report a dataset of extracted entries and evaluate extraction quality; text extraction is not independent proof that a recipe will reproduce.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-008",
+      "title": "Phase diagrams reconstructed from materials text",
+      "domain": "Materials",
+      "latency_class": [
+        "Representational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The paper reports reconstruction of known phase diagrams and prediction for compounds absent from its database; this is computational validation, not new physical measurement of all predictions.",
+      "weak_source": false,
+      "case_type": "retrospective prediction"
+    },
+    {
+      "id": "RB-009",
+      "title": "MOF synthesis conditions mined into DigiMOF",
+      "domain": "Materials",
+      "latency_class": [
+        "Archival",
+        "Relational"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The publication reports a large mined dataset; extraction and linkage error remain material, and no blanket synthesis-success claim follows.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-010",
+      "title": "Lithography and CAD combined in stereolithography patent",
+      "domain": "Patents",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The granted patent documents the proposed apparatus and claims; patent grant is not proof of broad commercial performance or of unrecognized prior art before filing.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-011",
+      "title": "Laser sintering and computer-controlled layer fabrication",
+      "domain": "Patents",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The patent establishes a disclosed cross-field engineering design, not measured reliability of later machines or a lag from expiration to adoption.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-012",
+      "title": "Microfabrication techniques applied to drug-delivery needles",
+      "domain": "Patents",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "Patent claims show the engineering proposal; clinical efficacy, manufacturing economics and patent validity require separate evidence.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-013",
+      "title": "Sildenafil moved from angina studies to erectile dysfunction",
+      "domain": "Pharma",
+      "latency_class": [
+        "Contextual",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The historical reviews give different dates for the early studies and pivot. Efficacy rests on subsequent clinical trials and approval, not on the early anecdote alone.",
+      "weak_source": true,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-014",
+      "title": "Thalidomide response in erythema nodosum leprosum",
+      "domain": "Pharma",
+      "latency_class": [
+        "Contextual",
+        "Inferential"
+      ],
+      "lag_years": 33,
+      "availability_year": 1965,
+      "recognition_year": 1998,
+      "lag_explanation": "Thirty-three calendar years from reported ENL response to US regulatory approval; the therapeutic connection was already recognized in 1965.",
+      "validation": "A published regulatory history records 1998 FDA approval based on historical data. This is a regulatory interval, not an efficacy estimate and not a general safety endorsement.",
+      "weak_source": true,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-015",
+      "title": "Baricitinib knowledge-graph hypothesis and ACTT-2",
+      "domain": "Pharma",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": 0,
+      "availability_year": 2020,
+      "recognition_year": 2020,
+      "lag_explanation": "Both candidate and trial publication occurred in 2020; zero calendar-year difference masks an approximately ten-month interval.",
+      "validation": "ACTT-2 reported median recovery of 7 versus 8 days for combination versus remdesivir control. The trial tests that regimen and population, not every mechanism proposed in the original hypothesis.",
+      "weak_source": false,
+      "case_type": "prospective confirmation"
+    },
+    {
+      "id": "RB-016",
+      "title": "Fish-oil and Raynaud literature joined before a clinical trial",
+      "domain": "Pharma",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": 3,
+      "availability_year": 1986,
+      "recognition_year": 1989,
+      "lag_explanation": "Three calendar years from explicit hypothesis to the first reported trial, a validation interval; pre-1986 antecedent literature availability is not dated here.",
+      "validation": "Swanson’s later report notes an independent favorable trial. The trial is a limited clinical test, not a universal recommendation for primary and secondary Raynaud’s.",
+      "weak_source": false,
+      "case_type": "prospective confirmation"
+    },
+    {
+      "id": "RB-017",
+      "title": "Venice Time Machine joins dispersed archival media",
+      "domain": "Historical reconstruction",
+      "latency_class": [
+        "Archival",
+        "Relational"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "EPFL’s project chronology documents data and demonstrations; digitization alone does not validate every inferred historical network or event.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-018",
+      "title": "Vesuvius Challenge recovers text from sealed scroll scans",
+      "domain": "Historical reconstruction",
+      "latency_class": [
+        "Archival",
+        "Representational"
+      ],
+      "lag_years": 1,
+      "availability_year": 2023,
+      "recognition_year": 2024,
+      "lag_explanation": "One calendar year from challenge data release to prize announcement; the ancient inscription age is not a discovery lag.",
+      "validation": "The organizers report papyrologist review of recovered columns and code audit. The result covers passages from a scroll, not the whole library.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-019",
+      "title": "Antikythera gears reconstructed with X-ray tomography",
+      "domain": "Historical reconstruction",
+      "latency_class": [
+        "Archival",
+        "Inferential"
+      ],
+      "lag_years": 105,
+      "availability_year": 1901,
+      "recognition_year": 2006,
+      "lag_explanation": "105 calendar years from recovery to the 2006 CT-based reconstruction, not to first recognition of the mechanism.",
+      "validation": "The 2006 team reported gear-function reconstruction and additional deciphered inscriptions. Earlier scholars had already recognized an astronomical mechanism; this interval measures a specific new reconstruction.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-020",
+      "title": "Zenon archive reassembled across collections",
+      "domain": "Historical reconstruction",
+      "latency_class": [
+        "Archival",
+        "Relational"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The catalog documents the dispersed archive and 1980 guide; a complete network reconstruction is not demonstrated by this source alone.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-021",
+      "title": "Heat-equation methods transferred to option pricing",
+      "domain": "Cross-field transfers",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": 151,
+      "availability_year": 1822,
+      "recognition_year": 1973,
+      "lag_explanation": "151 calendar years from Fourier’s 1822 heat treatise to the 1973 option-pricing paper; this is a method-transfer chronology, not evidence the formula was knowable in 1822.",
+      "validation": "The mapping is an exact mathematical reduction under the model assumptions; it does not validate frictionless-market assumptions or trading profitability.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-022",
+      "title": "Citation ranking adapted to web hyperlinks",
+      "domain": "Cross-field transfers",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The preexisting citation-analysis corpus has no single defensible availability year; a direct Leontief lineage is not claimed.",
+      "validation": "The primary paper documents the comparison and ranking algorithm. It does not establish a direct historical derivation from Leontief input-output models.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-023",
+      "title": "House-allocation cycles adapted to kidney exchange",
+      "domain": "Cross-field transfers",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": 30,
+      "availability_year": 1974,
+      "recognition_year": 2004,
+      "lag_explanation": "Thirty calendar years from the cited 1974 house-allocation model to the 2004 kidney-exchange formulation; not a delay in performing transplants.",
+      "validation": "The paper contains theoretical analysis and simulations; later clinical programs are separate empirical validation. Pairwise medical feasibility constraints prevent a literal house-market transfer.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-024",
+      "title": "Fourier separation generalized beyond heat",
+      "domain": "Cross-field transfers",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": 6,
+      "availability_year": 1822,
+      "recognition_year": 1828,
+      "lag_explanation": "Six calendar years from Fourier’s 1822 treatise to Ostrogradsky’s 1828 presentation; publication lag would instead end in 1831.",
+      "validation": "A scholarly history identifies a 1828 presentation and 1831 publication; the six-year interval uses presentation, and does not establish exclusivity of the insight.",
+      "weak_source": true,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-025",
+      "title": "Google Flu Trends search signal failed out of sample",
+      "domain": "Negative connections",
+      "latency_class": [
+        "Inferential",
+        "Representational"
+      ],
+      "lag_years": 6,
+      "availability_year": 2008,
+      "recognition_year": 2014,
+      "lag_explanation": "Six calendar years from original model publication to the 2014 critique; errors emerged within that interval, so this is not a precise failure-onset lag.",
+      "validation": "The primary critique reported substantial overestimation and showed how a high-dimensional query proxy can fail as public behavior changes.",
+      "weak_source": false,
+      "case_type": "failed hypothesis"
+    },
+    {
+      "id": "RB-026",
+      "title": "Constraint-distillation cross-field ratio law closed at stage zero",
+      "domain": "Negative connections",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "Internal verdict killed novelty and specification; no corpus intervention or mutual-information estimate was run. This preserves a rejected candidate, not a production-model premise.",
+      "weak_source": false,
+      "case_type": "failed hypothesis"
+    },
+    {
+      "id": "RB-027",
+      "title": "Historical-survival weighting analogy closed at stage zero",
+      "domain": "Negative connections",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "Internal verdict killed novelty and specification and deferred corpus work. No historic inclusion probabilities or empirical feature distribution were recovered.",
+      "weak_source": false,
+      "case_type": "failed hypothesis"
+    },
+    {
+      "id": "RB-028",
+      "title": "Sleeping-beauty coefficient measures delayed recognition",
+      "domain": "Economics of delay",
+      "latency_class": [
+        "Archival",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The study reports a continuum of delayed citation recognition; citations are an attention proxy, not proof of when usefulness or truth became known.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-029",
+      "title": "Patent citations can awaken dormant scientific papers",
+      "domain": "Economics of delay",
+      "latency_class": [
+        "Relational",
+        "Contextual"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The paper measures aggregate lags and examples; a patent citation is use or attention evidence, not proof of commercial value.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-030",
+      "title": "Unusual cross-context combinations and later impact",
+      "domain": "Economics of delay",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The reported association with top-decile impact is observational and does not prove that novelty caused citation success or that every surprising bridge is useful.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    },
+    {
+      "id": "RB-031",
+      "title": "Cost shifts between connecting and synthesizing inventions",
+      "domain": "Economics of delay",
+      "latency_class": [
+        "Relational",
+        "Inferential"
+      ],
+      "lag_years": null,
+      "availability_year": null,
+      "recognition_year": null,
+      "lag_explanation": "The cited record does not establish both first-availability and first-recognition anchors; no discovery lag is inferred.",
+      "validation": "The article gives a mechanism for varying search and synthesis costs, not a universal estimate of years saved by LIA.",
+      "weak_source": false,
+      "case_type": "reconstruction"
+    }
+  ],
+  "pairs": [
+    {
+      "n": 4,
+      "pairs": 6,
+      "partners": 3
+    },
+    {
+      "n": 8,
+      "pairs": 28,
+      "partners": 7
+    },
+    {
+      "n": 16,
+      "pairs": 120,
+      "partners": 15
+    },
+    {
+      "n": 32,
+      "pairs": 496,
+      "partners": 31
+    }
+  ],
+  "layers": [
+    {
+      "layer": "Layer 1",
+      "name": "Stated and indexed",
+      "definition": "A claim that one artifact states outright, so a single lookup can return it.",
+      "placement": "Search engines; deep research agents."
+    },
+    {
+      "layer": "Layer 2",
+      "name": "Stated but scattered",
+      "definition": "A claim that no single artifact states, but whose parts are all written down across several artifacts, vocabularies or formats, so answering a question means collecting and assembling them.",
+      "placement": "Deep research agents."
+    },
+    {
+      "layer": "Layer 3",
+      "name": "Unstated connection",
+      "definition": "A relationship between artifacts, or encoded in a model trained on them, that no record states. Each side is on the record, the link between them is not, and the finding is the link itself: that A bears on B.",
+      "placement": "LIA."
+    },
+    {
+      "layer": "Layer 4",
+      "name": "Unstated implication",
+      "definition": "A claim, hypothesis, opportunity or question that goes beyond the link, which no artifact contains and which follows only once such connections are made. This includes questions nobody has asked.",
+      "placement": "LIA."
+    }
+  ],
+  "class_overlap": {
+    "Archival|Relational": 4,
+    "Archival|Inferential": 3,
+    "Relational|Inferential": 7,
+    "Archival|Contextual": 0,
+    "Relational|Contextual": 9,
+    "Inferential|Contextual": 4,
+    "Archival|Representational": 1,
+    "Relational|Representational": 0,
+    "Inferential|Representational": 3,
+    "Contextual|Representational": 0
+  },
+  "consequences": [
+    "Latency is relative to a corpus, a historical boundary, and a method of investigation.",
+    "A candidate in the discovery space is not necessarily true. The space includes unsupported conjectures and erroneous inferences.",
+    "Novelty is relative to a documented reference record. The absence of an earlier publication cannot prove that no person previously knew a claim."
+  ],
+  "output_sha256": {
+    "F1.png": "8a99e71baf40fb31884a69f7a1d3c2689b39664acbc9a13efc5d61187ac590d9",
+    "F1.svg": "59e5d3d91b77f7e059b60f428060dd88d3487792c91d7751464686b13f1aa3db",
+    "F10.png": "4c37108065064ab37bd73ac8446c428133b1ec99b710d1366cab9a9c1fe448b0",
+    "F10.svg": "38124458b0798ff48bf8e0bdb7a1e006ca315802c0f27fa3dec523b39f7281c1",
+    "F11.png": "3bcfbb1efd9ed2464965f9759fadbc2d841829390ec47e4430ae6de8c4cdc8a0",
+    "F11.svg": "bfe0c02d81b4ca439e6f54bf79f04e15046b6226d927b92bcf629d6756c79022",
+    "F2.png": "f3653e5e8c069cc195a2ae23ba13f38ba6813cd21edd909de6408912be3d72e3",
+    "F2.svg": "3c2ddb36aeb60a629c53390f582143f3b2a4c41953e8c344aa21f31e0b5b6cf6",
+    "F3.png": "7ce92763d3cc76a48b89f7c857fb0f49d7740994c1dbf79c41448c45b441032e",
+    "F3.svg": "c5011834bf3219d6f85c504929727aa99d024c301139e9d39564be678a6456d7",
+    "F4.png": "e85378ce966b082217bccdbe42978ec9504f1ae5b440ed765c4df1d5b2e35900",
+    "F4.svg": "67338c43b0f93b0f115f977d1a5ef50152cd6f35983436085cb33c1fe4f92d0b",
+    "F5.png": "4fcc172e369781aa1d724ef57faea893ce52b98975a19a4bdfacf0a589103ce7",
+    "F5.svg": "b34ca00d2a16b39f9ab4ee6e994df52e675ea452828d40be2857dc7c605b0ad4",
+    "F6.html": "aa7bbc560ddb1b397010e9db7b88e723e079fb0671ba6899b924e1fbc135d3f2",
+    "F6.png": "6c702d5c7089908fd7c39b98f98cfc12ca10848357b65ecc7c77a0feb0a5d933",
+    "F6.svg": "f008b0439f4bf144b53eebd8a0afd9e996e1a3b0b07ee938fdfbff89c7806828",
+    "F7.png": "bc27ff4ce7711d77a46428bc801e45f8ace1df28a91c4ee41eaf81024d02eb89",
+    "F7.svg": "88dbe31bf1f67026a1c17e8ba0476399cd6d9d811e8805f9101f095328665eef"
+  }
+}

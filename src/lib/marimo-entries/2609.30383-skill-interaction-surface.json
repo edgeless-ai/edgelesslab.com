@@ -1,0 +1,13 @@
+{
+  "slug": "2609.30383-skill-interaction-surface",
+  "title": "Skill Interaction Review Surface",
+  "description": "Explore how the exact cross-skill review inventory grows with installed skill count and interaction depth, without exposing attack payloads.",
+  "category": "Research",
+  "tags": [
+    "agent-security",
+    "skill-systems",
+    "interaction-testing",
+    "combinatorics"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2609.30383-skill-interaction-surface/"
+}

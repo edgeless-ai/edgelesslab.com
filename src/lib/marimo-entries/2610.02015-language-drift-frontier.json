@@ -1,0 +1,14 @@
+{
+  "slug": "2610.02015-language-drift-frontier",
+  "title": "Language Drift Reward Frontier",
+  "description": "Explore a proof-inspired policy path where answer reward rises while reasoning-language drift grows sharply.",
+  "category": "Research",
+  "tags": [
+    "RLVR",
+    "language-drift",
+    "chain-of-thought",
+    "monitorability",
+    "KL-divergence"
+  ],
+  "published_url": "https://marimo.edgelesslab.com/2610.02015-language-drift-frontier/"
+}

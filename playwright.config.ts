@@ -16,6 +16,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
+    // Full Chromium's new headless mode advances animation frames on macOS;
+    // the separate headless shell can stall actionability and screenshots.
+    channel: "chromium",
+    headless: true,
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
   },

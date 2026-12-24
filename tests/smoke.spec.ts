@@ -71,6 +71,93 @@ test.describe("static site smoke", () => {
     expect(errors).toEqual([]);
   });
 
+  test("opening search preserves text entered before its focus frame", async ({ page }) => {
+    await page.goto("/blog/");
+    await page.evaluate(() => {
+      const frames = new Map<number, FrameRequestCallback>();
+      const request = window.requestAnimationFrame.bind(window);
+      const cancel = window.cancelAnimationFrame.bind(window);
+      let nextId = 0;
+      window.requestAnimationFrame = (callback) => {
+        frames.set(++nextId, callback);
+        return nextId;
+      };
+      window.cancelAnimationFrame = (id) => { frames.delete(id); };
+      Object.assign(window, {
+        flushOpeningFrames: () => {
+          window.requestAnimationFrame = request;
+          window.cancelAnimationFrame = cancel;
+          const pending = [...frames.values()];
+          frames.clear();
+          pending.forEach((callback) => callback(performance.now()));
+        },
+      });
+    });
+    await page.getByRole("button", { name: /Search/ }).click();
+    const input = page.getByRole("textbox", { name: "Search site content" });
+    await input.fill("Total Serialism");
+    await expect(input).toHaveValue("Total Serialism");
+    await page.evaluate(() => {
+      (window as unknown as { flushOpeningFrames: () => void }).flushOpeningFrames();
+    });
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue("Total Serialism");
+    // Opening a later session still starts with an empty query.
+    await page.keyboard.press("Control+k");
+    await expect(input).toHaveCount(0);
+    await page.keyboard.press("Control+k");
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue("");
+  });
+
+  test("TOC initialization preserves prose nodes and scroll-reveal wrappers", async ({ page }) => {
+    await page.addInitScript(() => {
+      const frames = new Map<number, FrameRequestCallback>();
+      const request = window.requestAnimationFrame.bind(window);
+      const cancel = window.cancelAnimationFrame.bind(window);
+      let nextId = 0;
+      window.requestAnimationFrame = (callback) => {
+        frames.set(++nextId, callback);
+        return nextId;
+      };
+      window.cancelAnimationFrame = (id) => { frames.delete(id); };
+      Object.assign(window, {
+        flushTocFrames: () => {
+          window.requestAnimationFrame = request;
+          window.cancelAnimationFrame = cancel;
+          const pending = [...frames.values()];
+          frames.clear();
+          pending.forEach((callback) => callback(performance.now()));
+        },
+      });
+    });
+    await page.goto("/blog/studio-notes-correctness-before-speed/");
+    const prose = page.locator(".prose-custom");
+    // Reveal's timer runs first; TOC's animation frame remains explicitly held.
+    await expect(prose.locator(".blog-section").first()).toBeAttached();
+    await expect(page.getByRole("navigation", { name: "Table of contents" })).toHaveCount(0);
+    const originalProse = await prose.elementHandle();
+    const heading = await prose.locator("h2").last().elementHandle();
+    const wrapper = await prose.locator(".blog-section").last().elementHandle();
+    expect(originalProse).not.toBeNull();
+    expect(heading).not.toBeNull();
+    expect(wrapper).not.toBeNull();
+    await page.evaluate(() => {
+      (window as unknown as { flushTocFrames: () => void }).flushTocFrames();
+    });
+    const toc = page.getByRole("navigation", { name: "Table of contents" });
+    await expect(toc).toBeAttached();
+    expect(await originalProse!.evaluate((node) => node.isConnected)).toBe(true);
+    expect(await heading!.evaluate((node) => node.isConnected)).toBe(true);
+    expect(await wrapper!.evaluate((node) => node.isConnected)).toBe(true);
+    await expect(prose).toHaveClass(/prose-editorial/);
+    const id = await heading!.getAttribute("id");
+    expect(id).toBeTruthy();
+    await expect(toc.locator(`a[href="#${id}"]`)).toHaveCount(1);
+    await heading!.scrollIntoViewIfNeeded();
+    await expect(prose.locator(".blog-section").last()).toHaveCSS("opacity", "1");
+  });
+
   test("creative-loop study is indexed by site search", async ({ page }) => {
     await page.goto("/blog/");
     await page.getByRole("button", { name: /Search/ }).click();

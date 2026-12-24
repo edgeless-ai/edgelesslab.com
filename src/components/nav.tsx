@@ -15,6 +15,7 @@ type NavItem = {
 };
 
 const NAV: NavItem[] = [
+  { label: "LIA", href: "/lia/" },
   { label: "Field Notes", href: "/field-notes" },
   { label: "Index", href: "/studio" },
   { label: "Systems", href: "/projects" },

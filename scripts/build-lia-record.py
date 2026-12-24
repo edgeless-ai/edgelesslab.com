@@ -35,9 +35,23 @@ def text(value):
     return html.escape(str(value), quote=True)
 
 
-def shell(title, path, body):
+def shell(title, path, body, description, json_ld=None):
     # Reuse the Field Sheet shell/CSS, with repository links kept same-origin.
-    return sheet.page(title, title + ' — Latent Information Archaeology', path, body)
+    return sheet.page(title, description, path, body, json_ld)
+
+
+def record_ld(title, path, description):
+    return sheet.lia_json_ld({
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": title,
+        "description": description,
+        "author": sheet.LIA_ORG,
+        "publisher": sheet.LIA_ORG,
+        "url": "https://edgelesslab.com" + path,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://edgelesslab.com" + path},
+        "isPartOf": sheet.LIA_ORG,
+    })
 
 
 def value_html(value):
@@ -69,7 +83,15 @@ def render_record(entries):
         for key in (k for k in validator.FIELDS if k not in hidden):
             articles += '<div><dt>' + text(key) + '</dt><dd>' + value_html(e[key]) + '</dd></div>'
         articles += '</dl></article>'
-    return shell('LIA excavation record', '/lia/record/', intro + figures.record_graph() + index + articles)
+    description = 'The public excavation record: candidates, evidence, tests, and the next question.'
+    return shell(
+        'LIA excavation record',
+        '/lia/record/',
+        intro + figures.record_graph() + index + articles,
+        description,
+        record_ld('LIA excavation record', '/lia/record/', description)
+        + sheet.lia_breadcrumbs('LIA excavation record', '/lia/record/'),
+    )
 
 
 def render_changes(revisions):
@@ -79,7 +101,15 @@ def render_changes(revisions):
         version = ' v' + row['version'] if row['version'] else ''
         link = '/lia/source/?commit=' + row['commit'] if row['repository'] == 'public' else 'https://github.com/edgeless-ai/edgelesslab.com/commit/' + row['commit']
         body += f'<article id="{text(row["id"])}"><h2>{text(label + version)}</h2><p class="label"><time datetime="{text(row["date"])}">{text(row["date"])}</time> / {text(row["repository"])}</p><p>Content revision <a href="{text(link)}"><code>{text(row["commit"][:12])}</code></a></p><ul>' + ''.join('<li><code>' + text(p) + '</code></li>' for p in row['paths']) + f'</ul><p class="label">Tree <code>{text(row["tree"])}</code></p></article>'
-    return shell('LIA changes', '/lia/changes/', body + '</section>')
+    description = 'The revision history: founding text and long-form editions, traced to their published Git history.'
+    return shell(
+        'LIA changes',
+        '/lia/changes/',
+        body + '</section>',
+        description,
+        record_ld('LIA changes', '/lia/changes/', description)
+        + sheet.lia_breadcrumbs('LIA changes', '/lia/changes/'),
+    )
 
 
 def refresh(public_repo):

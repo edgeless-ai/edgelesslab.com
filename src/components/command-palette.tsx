@@ -140,29 +140,34 @@ export function CommandPalette() {
     };
   }, [query, pagefindReady]);
 
+  // Reset in the opening event, before the input can receive any text.
+  const togglePalette = useCallback(() => {
+    setQuery("");
+    setResults([]);
+    setSelectedIndex(0);
+    setIsOpen((open) => !open);
+  }, []);
+
   // Keyboard shortcut: Cmd+K / Ctrl+K, plus custom event from nav
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setIsOpen((open) => !open);
+        togglePalette();
       }
     };
     window.addEventListener("keydown", handler);
-    const unsub = onOpenCommandPalette(() => setIsOpen((open) => !open));
+    const unsub = onOpenCommandPalette(togglePalette);
     return () => {
       window.removeEventListener("keydown", handler);
       unsub();
     };
-  }, []);
+  }, [togglePalette]);
 
-  // Reset when opening
+  // Only focus is deferred; a late frame must not erase newly typed text.
   useEffect(() => {
     if (isOpen) {
       const frame = requestAnimationFrame(() => {
-        setQuery("");
-        setResults([]);
-        setSelectedIndex(0);
         inputRef.current?.focus();
       });
       return () => cancelAnimationFrame(frame);

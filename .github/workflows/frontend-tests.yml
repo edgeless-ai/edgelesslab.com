@@ -43,5 +43,10 @@ jobs:
       - name: Check launch readiness regressions
         run: npm run test:launch
 
+      - name: Check LIA probe identity and fail-closed controls
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          npm run test:lia-probe
+
       - name: Run vitest
         run: npx vitest run

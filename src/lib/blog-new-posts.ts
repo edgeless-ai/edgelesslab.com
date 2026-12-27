@@ -1,7 +1,9 @@
 import type { BlogPost } from "./blog-types";
 import { superdarkFactoryPost } from "./blog-superdark-factory";
+import { creativeCodingGuides } from "./creative-coding-guides";
 
 export const newPosts: BlogPost[] = [
+  ...creativeCodingGuides,
   superdarkFactoryPost,
   {
     "slug": "when-the-grader-gets-it-wrong",

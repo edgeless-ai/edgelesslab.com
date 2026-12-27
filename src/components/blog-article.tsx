@@ -149,25 +149,16 @@ export function BlogArticle({ html, editorial, sidebar }: BlogArticleProps) {
 
   const showSidebar = editorial && (toc.length >= 3 || sidebar);
 
-  if (!showSidebar) {
-    return (
-      <div
-        ref={contentRef}
-        className="prose-custom"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
-    );
-  }
-
+  // Keep the prose at the same React tree position when TOC setup adds a sidebar.
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-12 lg:gap-16 items-start">
+    <div className={showSidebar ? "grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-12 lg:gap-16 items-start" : undefined}>
       <div
         ref={contentRef}
-        className="prose-custom prose-editorial min-w-0"
+        className={showSidebar ? "prose-custom prose-editorial min-w-0" : "prose-custom"}
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
-      <aside className="hidden lg:block">
+      {showSidebar && <aside className="hidden lg:block">
         <div className="sticky top-28 space-y-8">
           {toc.length >= 3 && (
             <nav aria-label="Table of contents">
@@ -200,7 +191,7 @@ export function BlogArticle({ html, editorial, sidebar }: BlogArticleProps) {
           )}
           {sidebar}
         </div>
-      </aside>
+      </aside>}
     </div>
   );
 }

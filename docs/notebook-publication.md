@@ -46,7 +46,24 @@ unchanged does it push the exact tested SHA to the canonical organization repo.
 It does not merge, deploy or replace independent review/exact-head GitHub checks.
 Do not bypass failed local checks with repeated remote pushes or reruns.
 `npm run verify:publication` runs the same gates without pushing (useful before
-committing). Install Playwright Chromium first if it is not already available.
+committing). Install Playwright Chromium first if it is not already available:
+
+```bash
+npx playwright install chromium
+npm run verify:publication
+```
+
+All four publication-gate configurations (smoke, consent, data-story and
+publication) explicitly select `channel: "chromium"`, `headless: true`. This uses
+Playwright's bundled full Chromium in new headless mode, not desktop Chrome or
+the separate `chromium-headless-shell`. On macOS the latter can stall animation
+frames even on an inert page, blocking normal actionability and screenshots.
+Keep the full Chromium installed; `--only-shell` is insufficient. Consent keeps
+its existing transport-specific launch argument. No assertions, timeouts or
+interaction checks are relaxed. For claim-bound offload builds, set `TMPDIR`
+and `PLAYWRIGHT_BROWSERS_PATH` to directories inside the current allocated
+scratch **before** installation and verification; no global browser-cache edit
+or headed launch is needed.
 
 ## Merge only after the checks pass
 

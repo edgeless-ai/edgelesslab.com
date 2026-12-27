@@ -1,9 +1,13 @@
 import type { PublishedMarimoDemo } from "../../src/lib/marimo-demos";
 
 /** Publisher-only network check. CI validates the manifest and built UI offline.
- * Reject 404s, soft-404 HTML, redirects and missing/incorrect entry bundles.
- * This proves delivery of an actual notebook, not Python/control correctness;
- * publishers must still exercise the new notebook's controls before opting in.
+ * Reject 404s, soft-404 HTML, redirects, a different notebook served under this
+ * slug, and missing/incorrect entry bundles. A marimo export titles itself with
+ * its notebook slug, so comparing the served `<title>` to the expected slug is
+ * what separates a real deployment from an HTTP 200 Pages catch-all/fallback
+ * (which serves another notebook for any unknown path). This proves delivery of
+ * the intended notebook, not Python/control correctness; publishers must still
+ * exercise the new notebook's controls before opting in.
  */
 export async function verifyMarimoLive(demo: PublishedMarimoDemo, fetcher: typeof fetch = fetch) {
   const response = await fetcher(demo.published_url, { redirect: "error", signal: AbortSignal.timeout(20_000) });
@@ -14,6 +18,12 @@ export async function verifyMarimoLive(demo: PublishedMarimoDemo, fetcher: typeo
   const code = html.match(/<marimo-code\b[^>]*>([^<]*)<\/marimo-code>/)?.[1];
   if (!/<marimo-wasm\b/.test(html) || !code?.trim()) {
     throw new Error(`Not a runnable marimo notebook: ${demo.slug}`);
+  }
+  // The aggregate host answers any unknown slug with HTTP 200 serving the root
+  // app (Pages catch-all), so status alone would certify an unpublished demo.
+  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+  if (title !== demo.slug) {
+    throw new Error(`Wrong notebook served: ${demo.slug} title ${title ?? "missing"}`);
   }
   const entry = html.match(/<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+)["']/)?.[1];
   if (!entry) throw new Error(`Missing notebook entry bundle: ${demo.slug}`);

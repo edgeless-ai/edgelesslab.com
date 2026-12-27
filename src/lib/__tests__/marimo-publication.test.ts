@@ -6,7 +6,7 @@ const demo: PublishedMarimoDemo = {
   slug: "fixture", title: "Fixture", description: "Test only",
   category: "Research", tags: ["test"], published_url: "https://marimo.edgelesslab.com/fixture/",
 };
-const notebook = '<marimo-wasm hidden></marimo-wasm><marimo-code hidden>encoded-python</marimo-code><script type="module" src="./assets/index.js"></script>';
+const notebook = '<title>fixture</title><marimo-wasm hidden></marimo-wasm><marimo-code hidden>encoded-python</marimo-code><script type="module" src="./assets/index.js"></script>';
 const html = (text = notebook, status = 200) => new Response(text, { status, headers: { "content-type": "text/html" } });
 const asset = (text = "console.log('fixture')", status = 200, type = "application/javascript") => new Response(text, { status, headers: { "content-type": type } });
 const mock = (...responses: Response[]) => vi.fn<typeof fetch>().mockImplementation(async () => {
@@ -30,6 +30,21 @@ describe("publisher live delivery gate", () => {
     await expect(verifyMarimoLive(demo, mock(html("Not found", 404)))).rejects.toThrow(/delivery failed/);
     await expect(verifyMarimoLive(demo, mock(html("<html>Not published</html>")))).rejects.toThrow(/Not a runnable/);
     await expect(verifyMarimoLive(demo, mock(html(notebook.replace("encoded-python", ""))))).rejects.toThrow(/Not a runnable/);
+  });
+  it("rejects an HTTP 200 page serving a different notebook (catch-all fallback)", async () => {
+    const fallback = notebook.replace(
+      "<title>fixture</title>",
+      "<title>2610.20637-taylor-attention-state-economy</title>",
+    );
+    const fetcher = mock(html(fallback));
+    await expect(verifyMarimoLive(demo, fetcher)).rejects.toThrow(/Wrong notebook served/);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+  it("rejects a runnable notebook page with no served title identity", async () => {
+    const untitled = '<marimo-wasm hidden></marimo-wasm><marimo-code hidden>encoded-python</marimo-code><script type="module" src="./assets/index.js"></script>';
+    const fetcher = mock(html(untitled));
+    await expect(verifyMarimoLive(demo, fetcher)).rejects.toThrow(/Wrong notebook served/);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
   it("rejects missing, off-origin and off-notebook entry bundles", async () => {
     for (const entry of ["", '<script type="module" src="https://evil.example/a.js"></script>', '<script type="module" src="/other/a.js"></script>']) {

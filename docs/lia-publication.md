@@ -55,6 +55,37 @@ merge/deploy and captures a **live custom-domain** screenshot after checking the
 hero contains `intersections` and the old `the way that content takes form` phrase
 has zero matches. Local screenshots are previews, not live evidence.
 
+## Browsable hub and SEO verification
+
+The hub's nine cards cover five section documents and all four published blog
+bodies naming LIA. `tests/lia.spec.ts` derives the blog inventory from `posts`,
+checks each card, filters, sitemap order/coverage, and section backlinks.
+
+Keep Start here and the cards before the tall record figures: a one-click card
+is technically reachable but not easily discoverable after several phone screens
+of diagrams. Preserve the canonical Markdown and long-form body when changing
+section wrappers.
+
+Verify the *finished* export, not only generated `public/lia/` bytes. Critters
+prunes selectors that do not match initial markup, including `[hidden]` when all
+cards start visible. The filter therefore sets inline display as well as the
+semantic hidden attribute. A passing source-generation test alone cannot catch
+this interaction.
+
+```
+npm run build
+python3 scripts/verify-lia-section.py out
+node scripts/verify-lia-section.mjs http://127.0.0.1:8877 evidence/lia-section
+```
+
+The Python probe parses every JSON-LD block with `json.loads`, checks unique
+titles/descriptions, section schemas and organization authors, backlink coverage,
+and hub-first sitemap coverage. The browser probe captures 390×844 and 1440×900
+views, clicks every card at both widths, exercises every filter, and records every
+hub href's HTTP status. Re-run the browser probe against `https://edgelesslab.com`
+after critic approval and deployment; local evidence does not establish live
+publication. The `/lia/source/` utility redirect is not an editorial piece.
+
 ## Optional `lia.edgelesslab.com` redirect (not provisioned by this PR)
 
 The main Pages repository already uses `edgelesslab.com`; **do not change its CNAME, Pages owner, or apex DNS**. A second repository can own the subdomain. Proposed exact redirect repository: `edgeless-ai/lia-redirect`. This repository does not exist as part of this change; create it only when carrying out these steps.

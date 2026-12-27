@@ -1,0 +1,128 @@
+{
+  "pages": [
+    {
+      "path": "/lia/",
+      "title": "Latent Information Archaeology (LIA) | Edgeless Lab",
+      "description": "Latent Information Archaeology is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.",
+      "json_ld_count": 2,
+      "types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 1
+    },
+    {
+      "path": "/lia/founding-text/",
+      "title": "LIA founding text | Edgeless Lab",
+      "description": "The founding statement of Latent Information Archaeology: definition, thesis, principles, and scope in the canonical v0.1 short form.",
+      "json_ld_count": 2,
+      "types": [
+        "ScholarlyArticle",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 1
+    },
+    {
+      "path": "/lia/read/",
+      "title": "Latent Information Archaeology: The Full Field Note | Edgeless Lab",
+      "description": "Latent Information Archaeology at full length, with case studies, an excavation method, and a research agenda. Part of Latent Information Archaeology.",
+      "json_ld_count": 2,
+      "types": [
+        "ScholarlyArticle",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 0
+    },
+    {
+      "path": "/lia/building-an-instrument-that-can-say-no/",
+      "title": "Building an Instrument That Can Say No | Edgeless Lab",
+      "description": "A research-method field note about reading artifacts without turning a pattern into an unsupported story.",
+      "json_ld_count": 2,
+      "types": [
+        "ScholarlyArticle",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 1
+    },
+    {
+      "path": "/blog/latent-information-archaeology/",
+      "title": "The Record Already Knows: Latent Information Archaeology | Edgeless Lab",
+      "description": "Some discoveries can be made from information already in existence. A short introduction to Latent Information Archaeology, the discipline of what civilization has recorded but not yet recognized.",
+      "json_ld_count": 5,
+      "types": [
+        "Organization",
+        "Person",
+        "WebSite",
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 2
+    },
+    {
+      "path": "/blog/the-right-definition/",
+      "title": "The Right Definition: Forty-One Theorems, No Proofs, and the Excavation That Followed | Edgeless Lab",
+      "description": "A mathematician announced that one new definition unlocked the abc conjecture and seven other results, then released forty-one Lean statements with no proofs. Within two days, a team of AI agents had read the statements back toward the missing definition. Both halves are Latent Information Archaeology in practice.",
+      "json_ld_count": 5,
+      "types": [
+        "Organization",
+        "Person",
+        "WebSite",
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 0
+    },
+    {
+      "path": "/blog/the-sky-already-recorded-it/",
+      "title": "The Sky Already Recorded It: One Star, Three Public Archives, and a Coupled Filter | Edgeless Lab",
+      "description": "An AI agent joined Gaia optical dimming, WISE 22 \u00b5m thermal excess, and a visual cutout vetter across public astronomy catalogs, surfacing an unstudied star (Gaia DR3 1227155036451758208) with 20 to 28% achromatic brightness plunges in Palomar ZTF. What might physically be happening, and why archival joins are Latent Information Archaeology in practice.",
+      "json_ld_count": 5,
+      "types": [
+        "Organization",
+        "Person",
+        "WebSite",
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 0
+    },
+    {
+      "path": "/blog/modernize-for-excavability/",
+      "title": "Modernize for Excavability: Why Latent Information Archaeology Is a Substrate Problem, Not a Team | Edgeless Lab",
+      "description": "Phil Venables and Dino Dai Zovi argued that security fails when bolted onto an indefensible architecture. Six hours later, an AI agent joined three astronomy archives live in minutes. Both moments point to the same architectural lesson for Latent Information Archaeology: shift provenance and join keys down into the substrate.",
+      "json_ld_count": 5,
+      "types": [
+        "Organization",
+        "Person",
+        "WebSite",
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 2
+    },
+    {
+      "path": "/lia/record/",
+      "title": "LIA excavation record | Edgeless Lab",
+      "description": "The public excavation record: candidates, evidence, tests, and the next question.",
+      "json_ld_count": 2,
+      "types": [
+        "ScholarlyArticle",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 1
+    },
+    {
+      "path": "/lia/changes/",
+      "title": "LIA changes | Edgeless Lab",
+      "description": "The revision history: founding text and long-form editions, traced to their published Git history.",
+      "json_ld_count": 2,
+      "types": [
+        "ScholarlyArticle",
+        "BreadcrumbList"
+      ],
+      "archeology_count": 1
+    }
+  ],
+  "card_count": 9,
+  "sitemap_first": "https://edgelesslab.com/lia/"
+}

@@ -1,0 +1,67 @@
+npm notice run edgeless-scaffold@0.1.0 npx
+npm notice run 'playwright' test
+
+Running 27 tests using 4 workers
+
+  ✓   2 [chromium] › tests/anatomy-field-notes.spec.ts:5:1 › curated Anatomy gallery exposes only the publication candidates (698ms)
+  ✘   3 [chromium] › tests/smoke.spec.ts:12:3 › static site smoke › Studio Notes renders all seven source links and fits desktop/mobile without browser errors (1.3s)
+  ✓   4 [chromium] › tests/lia.spec.ts:5:1 › section hub filters survive static-export CSS pruning and keep the browsing path before figures (1.9s)
+  ✓   6 [chromium] › tests/smoke.spec.ts:48:3 › static site smoke › creative-loop study is discoverable without implying a built demo (1.0s)
+  ✓   5 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/index.html at 390px: built controls and layout (2.5s)
+  ✓   7 [chromium] › tests/lia.spec.ts:26:1 › LIA cleared artifacts, registry, privacy and navigation (1.7s)
+  ✓   8 [chromium] › tests/smoke.spec.ts:74:3 › static site smoke › creative-loop study is indexed by site search (3.0s)
+  ✓   9 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/index.html at 1440px: built controls and layout (3.2s)
+  ✓  11 [chromium] › tests/smoke.spec.ts:85:3 › static site smoke › home page responds with nav and hero (380ms)
+  ✓  13 [chromium] › tests/smoke.spec.ts:93:3 › static site smoke › home workbench exposes live work, a connections map, and contact routes (1.1s)
+  ✓  14 [chromium] › tests/smoke.spec.ts:123:3 › static site smoke › home workbench fits a 390px viewport (349ms)
+  ✓  12 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/light.html at 390px: built controls and layout (3.1s)
+  ✓   1 [chromium] › tests/marimo-preview.spec.ts:8:3 › gallery previews use registered URLs and pass frame CSP (offline fixtures) at 1440px (11.4s)
+  ✓  17 [chromium] › tests/marimo-preview.spec.ts:61:3 › gallery CSP blocks unrelated and lookalike iframe hosts at 1440px (520ms)
+  ✓  16 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/light.html at 1440px: built controls and layout (2.9s)
+  ✓  10 [chromium] › tests/lia.spec.ts:81:1 › founding text navigation, attribution and complete source prose (9.4s)
+  ✓  15 [chromium] › tests/smoke.spec.ts:134:3 › static site smoke › /lab/marimo/ lists exactly the verified publication catalog (6.5s)
+  ✓  19 [chromium] › tests/smoke.spec.ts:190:3 › static site smoke › /field-notes/ renders the featured studies (242ms)
+  ✓  20 [chromium] › tests/smoke.spec.ts:199:3 › static site smoke › command palette opens and searches without runtime errors (1.4s)
+  ✓  21 [chromium] › tests/smoke.spec.ts:215:3 › static site smoke › /lab/prompt-engine/ loads and generates a batch (7.9s)
+  ✓  18 [chromium] › tests/marimo-preview.spec.ts:8:3 › gallery previews use registered URLs and pass frame CSP (offline fixtures) at 390px (13.0s)
+  ✓  23 [chromium] › tests/marimo-preview.spec.ts:61:3 › gallery CSP blocks unrelated and lookalike iframe hosts at 390px (282ms)
+  ✓  22 [chromium] › tests/smoke.spec.ts:228:3 › static site smoke › /lab/prompt-engine/ wide engine rolls with a pinned register (5.7s)
+  ✓  24 [chromium] › tests/smoke.spec.ts:250:3 › static site smoke › /lab/prompt-engine/ generates with a custom-taste subject (6.9s)
+  ✓  25 [chromium] › tests/smoke.spec.ts:288:3 › static site smoke › home page has no severe console errors (753ms)
+  ✓  26 [chromium] › tests/smoke.spec.ts:315:1 › public swarm Field Note is discoverable and interactive (1.9s)
+  ✓  27 [chromium] › tests/smoke.spec.ts:345:1 › public swarm Field Note fits a mobile viewport (423ms)
+
+
+  1) [chromium] › tests/smoke.spec.ts:12:3 › static site smoke › Studio Notes renders all seven source links and fits desktop/mobile without browser errors 
+
+    Error: locator.scrollIntoViewIfNeeded: Element is not attached to the DOM
+    Call log:
+      - attempting scroll into view action
+        - waiting for element to be stable
+        - element is not stable
+      - retrying scroll into view action
+        - waiting for element to be stable
+
+
+      36 |       const links = await page.locator(".prose-custom a").evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href") || ""));
+      37 |       expect(links).toEqual(sources);
+    > 38 |       await page.locator(".prose-custom h2").last().scrollIntoViewIfNeeded();
+         |                                                     ^
+      39 |       await expect(page.getByText("What counts as a failed output when the coordinates are correct", { exact: false })).toBeVisible();
+      40 |       const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+      41 |       results.push({ viewport: viewport.name, ...dimensions, links });
+        at /Users/djm/edgelesslab.com/.worktrees/t_d607345c/tests/smoke.spec.ts:38:53
+
+    Error Context: test-results/smoke-static-site-smoke-St-e9edc-bile-without-browser-errors-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/smoke-static-site-smoke-St-e9edc-bile-without-browser-errors-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/smoke-static-site-smoke-St-e9edc-bile-without-browser-errors-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/smoke.spec.ts:12:3 › static site smoke › Studio Notes renders all seven source links and fits desktop/mobile without browser errors 
+  26 passed (40.2s)

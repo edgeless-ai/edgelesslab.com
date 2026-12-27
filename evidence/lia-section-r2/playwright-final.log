@@ -1,0 +1,34 @@
+npm notice run edgeless-scaffold@0.1.0 npx
+npm notice run 'playwright' test
+
+Running 27 tests using 4 workers
+
+  ✓   1 [chromium] › tests/anatomy-field-notes.spec.ts:5:1 › curated Anatomy gallery exposes only the publication candidates (1.2s)
+  ✓   4 [chromium] › tests/smoke.spec.ts:12:3 › static site smoke › Studio Notes renders all seven source links and fits desktop/mobile without browser errors (1.7s)
+  ✓   3 [chromium] › tests/lia.spec.ts:6:1 › section hub filters survive static-export CSS pruning and keep the browsing path before figures (2.6s)
+  ✓   6 [chromium] › tests/smoke.spec.ts:48:3 › static site smoke › creative-loop study is discoverable without implying a built demo (1.5s)
+  ✓   5 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/index.html at 390px: built controls and layout (3.8s)
+  ✓   7 [chromium] › tests/lia.spec.ts:32:1 › LIA cleared artifacts, registry, privacy and navigation (2.4s)
+  ✓   8 [chromium] › tests/smoke.spec.ts:74:3 › static site smoke › creative-loop study is indexed by site search (2.2s)
+  ✓  11 [chromium] › tests/smoke.spec.ts:85:3 › static site smoke › home page responds with nav and hero (935ms)
+  ✓  12 [chromium] › tests/smoke.spec.ts:93:3 › static site smoke › home workbench exposes live work, a connections map, and contact routes (1.7s)
+  ✓  13 [chromium] › tests/smoke.spec.ts:123:3 › static site smoke › home workbench fits a 390px viewport (546ms)
+  ✓   9 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/index.html at 1440px: built controls and layout (3.8s)
+  ✓  15 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/light.html at 390px: built controls and layout (3.2s)
+  ✓   2 [chromium] › tests/marimo-preview.spec.ts:8:3 › gallery previews use registered URLs and pass frame CSP (offline fixtures) at 1440px (14.9s)
+  ✓  16 [chromium] › tests/anatomy-field-notes.spec.ts:17:5 › Anatomy trebuchet/light.html at 1440px: built controls and layout (3.0s)
+  ✓  17 [chromium] › tests/marimo-preview.spec.ts:61:3 › gallery CSP blocks unrelated and lookalike iframe hosts at 1440px (569ms)
+  ✓  14 [chromium] › tests/smoke.spec.ts:134:3 › static site smoke › /lab/marimo/ lists exactly the verified publication catalog (8.5s)
+  ✓  19 [chromium] › tests/smoke.spec.ts:190:3 › static site smoke › /field-notes/ renders the featured studies (338ms)
+  ✓  10 [chromium] › tests/lia.spec.ts:87:1 › founding text navigation, attribution and complete source prose (12.6s)
+  ✓  20 [chromium] › tests/smoke.spec.ts:199:3 › static site smoke › command palette opens and searches without runtime errors (1.1s)
+  ✓  21 [chromium] › tests/smoke.spec.ts:215:3 › static site smoke › /lab/prompt-engine/ loads and generates a batch (9.4s)
+  ✓  18 [chromium] › tests/marimo-preview.spec.ts:8:3 › gallery previews use registered URLs and pass frame CSP (offline fixtures) at 390px (13.2s)
+  ✓  23 [chromium] › tests/marimo-preview.spec.ts:61:3 › gallery CSP blocks unrelated and lookalike iframe hosts at 390px (384ms)
+  ✓  22 [chromium] › tests/smoke.spec.ts:228:3 › static site smoke › /lab/prompt-engine/ wide engine rolls with a pinned register (7.1s)
+  ✓  24 [chromium] › tests/smoke.spec.ts:250:3 › static site smoke › /lab/prompt-engine/ generates with a custom-taste subject (6.6s)
+  ✓  25 [chromium] › tests/smoke.spec.ts:288:3 › static site smoke › home page has no severe console errors (718ms)
+  ✓  26 [chromium] › tests/smoke.spec.ts:315:1 › public swarm Field Note is discoverable and interactive (2.1s)
+  ✓  27 [chromium] › tests/smoke.spec.ts:345:1 › public swarm Field Note fits a mobile viewport (355ms)
+
+  27 passed (45.5s)

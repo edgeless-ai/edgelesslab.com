@@ -1,6 +1,32 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { researchFieldNotes } from '../src/lib/research-field-notes';
+import { posts } from '../src/lib/blog';
+
+test('section hub filters survive static-export CSS pruning and keep the browsing path before figures', async ({ page, request }) => {
+  await page.goto('/lia/');
+  const cards = page.locator('[data-lia-card]');
+  await expect(cards).toHaveCount(9);
+  const liaPosts = posts.filter(post => /Latent Information Archaeology|\bLIA\b/.test(post.content));
+  expect(liaPosts.map(post => post.slug).sort()).toEqual(['latent-information-archaeology', 'modernize-for-excavability', 'the-right-definition', 'the-sky-already-recorded-it']);
+  for (const post of liaPosts) {
+    await expect(page.locator(`[data-lia-card][href="/blog/${post.slug}/"]`)).toHaveCount(1);
+  }
+  for (const [filter, count] of [['intro', 1], ['field note', 4], ['methods', 1], ['case study', 3], ['all', 9]] as const) {
+    await page.locator(`[data-filter="${filter}"]`).click();
+    await expect(page.locator('[data-lia-card]:visible')).toHaveCount(count);
+    await expect(page.locator(`[data-filter="${filter}"]`)).toHaveAttribute('aria-pressed', 'true');
+  }
+  expect(await page.locator('.start-here').evaluate(el => !!(el.compareDocumentPosition(document.querySelector('#record-graph')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  expect(locations[0]).toBe('https://edgelesslab.com/lia/');
+  for (const path of ['read', 'founding-text', 'building-an-instrument-that-can-say-no', 'record', 'changes']) {
+    expect(locations).toContain(`https://edgelesslab.com/lia/${path}/`);
+    await page.goto(`/lia/${path}/`);
+    await expect(page.getByRole('link', { name: 'Part of Latent Information Archaeology', exact: true })).toHaveAttribute('href', '/lia/');
+  }
+});
 
 const note = researchFieldNotes[0];
 test('LIA cleared artifacts, registry, privacy and navigation', async ({ page, request }) => {
@@ -10,7 +36,7 @@ test('LIA cleared artifacts, registry, privacy and navigation', async ({ page, r
   const heroDef = 'Latent Information Archaeology studies the intersections between fields: useful, defensible connections across bodies of knowledge.';
   await expect(page.locator('.hero .deck')).toHaveText(heroDef);
   // Intro section uses David's canonical definition with supporting paragraphs
-  const canonicalDef = 'Latent Information Archaeology is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.';
+  const canonicalDef = 'Latent Information Archaeology (also written archeology) is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.';
   await expect(page.locator('.intro p strong')).toHaveText(canonicalDef);
   await expect(page.locator('.intro')).toContainText('LIA seeks to discover what is effectively already known by civilization, but not known by any individual within it.');
   await expect(page.locator('main')).not.toContainText('not confirmed discoveries');

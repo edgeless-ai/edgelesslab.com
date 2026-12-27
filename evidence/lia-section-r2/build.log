@@ -1,0 +1,2017 @@
+npm notice run edgeless-scaffold@0.1.0 prebuild
+npm notice run node scripts/prepare-pen-plotter-fonts.mjs && ./scripts/preserve-standalone.sh save
+plotter fonts: 6 official Boska files verified
+[preserve] Verifying standalone source before build...
+  verified pen-plotter
+  verified tartanism
+  verified total-serialism
+[preserve] Done.
+npm notice run edgeless-scaffold@0.1.0 build
+npm notice run npm run test:bug && npm run test:lia && npm run test:marimo && npm run check:design-system && npm run test:font-preloads && npm run test:launch && npm run test:plotter && next build
+npm notice run edgeless-scaffold@0.1.0 test:bug
+npm notice run node --test src/app/play/move-like-a-bug/engine.test.mjs
+TAP version 13
+# Seeds 1000–1099: patient 61/100, greedy 26/100
+# (node:27830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/djm/edgelesslab.com/.worktrees/t_d607345c/src/app/play/move-like-a-bug/engine.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/djm/edgelesslab.com/.worktrees/t_d607345c/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: idle title and completed rounds do not tick; start is explicit
+ok 1 - idle title and completed rounds do not tick; start is explicit
+  ---
+  duration_ms: 2.659125
+  type: 'test'
+  ...
+# Subtest: 31 ants and three distinct off-trail crumbs for every sampled seed
+ok 2 - 31 ants and three distinct off-trail crumbs for every sampled seed
+  ---
+  duration_ms: 5.889542
+  type: 'test'
+  ...
+# Subtest: crumb pickup is proximity-based, unique, and exit stays locked until all three
+ok 3 - crumb pickup is proximity-based, unique, and exit stays locked until all three
+  ---
+  duration_ms: 1.286375
+  type: 'test'
+  ...
+# Subtest: right exit requires all crumbs (controlled boundary fixture)
+ok 4 - right exit requires all crumbs (controlled boundary fixture)
+  ---
+  duration_ms: 0.809917
+  type: 'test'
+  ...
+# Subtest: hunter selects highest heat, telegraphs for a full second, then catches (rule fixture)
+ok 5 - hunter selects highest heat, telegraphs for a full second, then catches (rule fixture)
+  ---
+  duration_ms: 4.406583
+  type: 'test'
+  ...
+# Subtest: misses spend one of three shots and scatter provides a cover window (rule fixture)
+ok 6 - misses spend one of three shots and scatter provides a cover window (rule fixture)
+  ---
+  duration_ms: 0.447708
+  type: 'test'
+  ...
+# Subtest: deadline loses without collecting; natural no-input strategy cannot win
+ok 7 - deadline loses without collecting; natural no-input strategy cannot win
+  ---
+  duration_ms: 1078.388625
+  type: 'test'
+  ...
+# Subtest: bounded targets and shared speed/turn limits; invalid input cannot poison state
+ok 8 - bounded targets and shared speed/turn limits; invalid input cannot poison state
+  ---
+  duration_ms: 41.121375
+  type: 'test'
+  ...
+# Subtest: seed and action history deterministically replay; replay resets all round state
+ok 9 - seed and action history deterministically replay; replay resets all round state
+  ---
+  duration_ms: 84.842083
+  type: 'test'
+  ...
+# Subtest: real bots can win without forcing outcomes; patient and greedy strategies differ
+ok 10 - real bots can win without forcing outcomes; patient and greedy strategies differ
+  ---
+  duration_ms: 3663.454375
+  type: 'test'
+  ...
+# Subtest: Chill is the first-play default and difficulty stays fixed during a round
+ok 11 - Chill is the first-play default and difficulty stays fixed during a round
+  ---
+  duration_ms: 0.184209
+  type: 'test'
+  ...
+# Subtest: the same approach can collect a crumb earlier in Chill
+ok 12 - the same approach can collect a crumb earlier in Chill
+  ---
+  duration_ms: 0.210208
+  type: 'test'
+  ...
+# Subtest: chill casual and idle win rates across fixed seeds 1000–1099
+ok 13 - chill casual and idle win rates across fixed seeds 1000–1099
+  ---
+  duration_ms: 6103.877334
+  type: 'test'
+  ...
+# Subtest: hunter casual and idle win rates across fixed seeds 1000–1099
+ok 14 - hunter casual and idle win rates across fixed seeds 1000–1099
+  ---
+  duration_ms: 5881.65575
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16969.387625
+npm notice run edgeless-scaffold@0.1.0 test:lia
+npm notice run node --test scripts/lia-audio.test.mjs scripts/build-lia.test.mjs scripts/lia-definition.test.mjs scripts/lia-plates.test.mjs scripts/lia-record.test.mjs scripts/lia-graph.test.mjs
+TAP version 13
+# Subtest: LIA generated pages reproduce checked-in public sources without drift
+ok 1 - LIA generated pages reproduce checked-in public sources without drift
+  ---
+  duration_ms: 129.99025
+  type: 'test'
+  ...
+# Subtest: six accessible native players, disclosure, durations and downloads
+ok 2 - six accessible native players, disclosure, durations and downloads
+  ---
+  duration_ms: 1.142708
+  type: 'test'
+  ...
+# Subtest: cross-origin hosting uses plain links, explicit MP3 sources, no pending notice
+ok 3 - cross-origin hosting uses plain links, explicit MP3 sources, no pending notice
+  ---
+  duration_ms: 0.149375
+  type: 'test'
+  ...
+# Subtest: LIA definition stays cross-field in hero, intro, metadata and agent index
+ok 4 - LIA definition stays cross-field in hero, intro, metadata and agent index
+  ---
+  duration_ms: 1.757166
+  type: 'test'
+  ...
+# Subtest: founding Markdown is an unmodified copy of David’s canonical v0.1
+ok 5 - founding Markdown is an unmodified copy of David’s canonical v0.1
+  ---
+  duration_ms: 1.007834
+  type: 'test'
+  ...
+# Subtest: original two entries and Error Diffusion retain their original content and formatting
+ok 6 - original two entries and Error Diffusion retain their original content and formatting
+  ---
+  duration_ms: 3.113041
+  type: 'test'
+  ...
+# Subtest: sugar-rationing intake \#5 retains its candidate scope and discriminating tests
+ok 7 - sugar-rationing intake \#5 retains its candidate scope and discriminating tests
+  ---
+  duration_ms: 0.825958
+  type: 'test'
+  ...
+# Subtest: intakes \#6-\#9 keep their scoped statuses
+ok 8 - intakes \#6-\#9 keep their scoped statuses
+  ---
+  duration_ms: 1.324167
+  type: 'test'
+  ...
+# Subtest: intakes \#10-\#11 are practice examples with no status
+ok 9 - intakes \#10-\#11 are practice examples with no status
+  ---
+  duration_ms: 2.70175
+  type: 'test'
+  ...
+# Subtest: intakes \#14-\#17 are the only new records: appended without renumbering
+ok 10 - intakes \#14-\#17 are the only new records: appended without renumbering
+  ---
+  duration_ms: 1.628792
+  type: 'test'
+  ...
+# Subtest: candidate \#17 preserves the prior raw record and the primary-paper limits
+ok 11 - candidate \#17 preserves the prior raw record and the primary-paper limits
+  ---
+  duration_ms: 0.677334
+  type: 'test'
+  ...
+# Subtest: dropping candidate \#17 membership fails the real R1 edge check in both layouts
+ok 12 - dropping candidate \#17 membership fails the real R1 edge check in both layouts
+  ---
+  duration_ms: 235.44425
+  type: 'test'
+  ...
+# Subtest: both responsive graphs derive memberships, labels, counts and status from pinned entries
+ok 13 - both responsive graphs derive memberships, labels, counts and status from pinned entries
+  ---
+  duration_ms: 1.741125
+  type: 'test'
+  ...
+# Subtest: landing and record provide responsive R1, contextual figure links and no private attribution
+ok 14 - landing and record provide responsive R1, contextual figure links and no private attribution
+  ---
+  duration_ms: 8.872
+  type: 'test'
+  ...
+# Subtest: image sizes come from PNG, SVG and WebP headers
+ok 15 - image sizes come from PNG, SVG and WebP headers
+  ---
+  duration_ms: 2.303292
+  type: 'test'
+  ...
+# Subtest: no manifest means no plates
+ok 16 - no manifest means no plates
+  ---
+  duration_ms: 0.68375
+  type: 'test'
+  ...
+# Subtest: manifests render a hero and ordered plates after the first block under a heading
+ok 17 - manifests render a hero and ordered plates after the first block under a heading
+  ---
+  duration_ms: 201.054542
+  type: 'test'
+  ...
+# Subtest: broken manifests fail the build loudly
+ok 18 - broken manifests fail the build loudly
+  ---
+  duration_ms: 696.684459
+  type: 'test'
+  ...
+# Subtest: refresh preserves source, submission, record and commit routing from the real origin
+ok 19 - refresh preserves source, submission, record and commit routing from the real origin
+  ---
+  duration_ms: 1089.535041
+  type: 'test'
+  ...
+# Subtest: record and changes reproduce pinned snapshots offline without contributor metadata
+ok 20 - record and changes reproduce pinned snapshots offline without contributor metadata
+  ---
+  duration_ms: 57.427041
+  type: 'test'
+  ...
+# Subtest: snapshot checksums and real site Git provenance are verifiable
+ok 21 - snapshot checksums and real site Git provenance are verifiable
+  ---
+  duration_ms: 110.275667
+  type: 'test'
+  ...
+# Subtest: all entry fields are rendered and hostile text is escaped
+ok 22 - all entry fields are rendered and hostile text is escaped
+  ---
+  duration_ms: 50.654208
+  type: 'test'
+  ...
+# Subtest: practice examples carry no status and render without a status label
+ok 23 - practice examples carry no status and render without a status label
+  ---
+  duration_ms: 52.277958
+  type: 'test'
+  ...
+# Subtest: landing and reader generators preserve record navigation
+ok 24 - landing and reader generators preserve record navigation
+  ---
+  duration_ms: 0.598666
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1428.181166
+npm notice run edgeless-scaffold@0.1.0 test:marimo
+npm notice run npm run test:publication-push && vitest run src/lib/__tests__/marimo-gallery.test.ts src/lib/__tests__/marimo-publication.test.ts
+npm notice run edgeless-scaffold@0.1.0 test:publication-push
+npm notice run node --test scripts/push-verified-publication.test.mjs scripts/marimo-publication-diff.test.mjs scripts/merge-publish-pr.test.mjs && npm run test:marimo-pages
+TAP version 13
+# Subtest: only probes newly published or changed entries, not unrelated historical outages
+ok 1 - only probes newly published or changed entries, not unrelated historical outages
+  ---
+  duration_ms: 1.307084
+  type: 'test'
+  ...
+# Subtest: the legacy array and the per-file JSON registry fingerprint identically
+ok 2 - the legacy array and the per-file JSON registry fingerprint identically
+  ---
+  duration_ms: 4.919
+  type: 'test'
+  ...
+# Subtest: rejects dynamic/ambiguous catalogs rather than silently skipping delivery checks
+ok 3 - rejects dynamic/ambiguous catalogs rather than silently skipping delivery checks
+  ---
+  duration_ms: 1.617292
+  type: 'test'
+  ...
+# Subtest: merges only the exact head commit, after the checks have been watched
+ok 4 - merges only the exact head commit, after the checks have been watched
+  ---
+  duration_ms: 1.8665
+  type: 'test'
+  ...
+# Subtest: accepts the bare job name and the "Workflow / job" label
+ok 5 - accepts the bare job name and the "Workflow / job" label
+  ---
+  duration_ms: 0.159833
+  type: 'test'
+  ...
+# Subtest: never merges with a check that fails while watching
+ok 6 - never merges with a check that fails while watching
+  ---
+  duration_ms: 0.166708
+  type: 'test'
+  ...
+# Subtest: never merges with a red check bucket
+ok 7 - never merges with a red check bucket
+  ---
+  duration_ms: 0.165958
+  type: 'test'
+  ...
+# Subtest: never merges with a pending check
+ok 8 - never merges with a pending check
+  ---
+  duration_ms: 0.080083
+  type: 'test'
+  ...
+# Subtest: never merges with a cancelled check
+ok 9 - never merges with a cancelled check
+  ---
+  duration_ms: 0.070209
+  type: 'test'
+  ...
+# Subtest: never merges with no checks at all
+ok 10 - never merges with no checks at all
+  ---
+  duration_ms: 0.111375
+  type: 'test'
+  ...
+# Subtest: never merges with a required check that never ran
+ok 11 - never merges with a required check that never ran
+  ---
+  duration_ms: 0.059042
+  type: 'test'
+  ...
+# Subtest: never merges with a closed PR
+ok 12 - never merges with a closed PR
+  ---
+  duration_ms: 0.38675
+  type: 'test'
+  ...
+# Subtest: never merges with a draft PR
+ok 13 - never merges with a draft PR
+  ---
+  duration_ms: 0.373833
+  type: 'test'
+  ...
+# Subtest: never merges with a main head
+ok 14 - never merges with a main head
+  ---
+  duration_ms: 0.127417
+  type: 'test'
+  ...
+# Subtest: never merges with a head that moved mid-run
+ok 15 - never merges with a head that moved mid-run
+  ---
+  duration_ms: 0.134125
+  type: 'test'
+  ...
+# Subtest: assertChecksGreen names the offending check
+ok 16 - assertChecksGreen names the offending check
+  ---
+  duration_ms: 0.194
+  type: 'test'
+  ...
+# Subtest: pushes only the verified commit to the canonical repo after the complete gate
+ok 17 - pushes only the verified commit to the canonical repo after the complete gate
+  ---
+  duration_ms: 1.053792
+  type: 'test'
+  ...
+# Subtest: never pushes unsafe or failed publication: {"dirty":true}
+ok 18 - never pushes unsafe or failed publication: {"dirty":true}
+  ---
+  duration_ms: 0.212875
+  type: 'test'
+  ...
+# Subtest: never pushes unsafe or failed publication: {"fail":true}
+ok 19 - never pushes unsafe or failed publication: {"fail":true}
+  ---
+  duration_ms: 0.584625
+  type: 'test'
+  ...
+# Subtest: never pushes unsafe or failed publication: {"moved":true}
+ok 20 - never pushes unsafe or failed publication: {"moved":true}
+  ---
+  duration_ms: 0.077125
+  type: 'test'
+  ...
+# Subtest: never pushes unsafe or failed publication: {"switched":true}
+ok 21 - never pushes unsafe or failed publication: {"switched":true}
+  ---
+  duration_ms: 0.072167
+  type: 'test'
+  ...
+# Subtest: never pushes unsafe or failed publication: {"branch":"main"}
+ok 22 - never pushes unsafe or failed publication: {"branch":"main"}
+  ---
+  duration_ms: 0.055958
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 307.202292
+npm notice run edgeless-scaffold@0.1.0 test:marimo-pages
+npm notice run python3 -m unittest discover -s scripts -p test_package_marimo_pages.py -v
+test_canonical_index_urls_cannot_be_shadowed_by_historical_rules (test_package_marimo_pages.PackagingTests.test_canonical_index_urls_cannot_be_shadowed_by_historical_rules) ... ok
+test_capacity_limit_includes_redirects_exact_boundary (test_package_marimo_pages.PackagingTests.test_capacity_limit_includes_redirects_exact_boundary) ... ok
+test_cli_capacity_failure_exit_code (test_package_marimo_pages.PackagingTests.test_cli_capacity_failure_exit_code) ... ok
+test_collision_and_shadow_rules_fail_closed (test_package_marimo_pages.PackagingTests.test_collision_and_shadow_rules_fail_closed) ... ok
+test_different_disjoint_subset_superset_assets_are_not_deduplicated (test_package_marimo_pages.PackagingTests.test_different_disjoint_subset_superset_assets_are_not_deduplicated) ... ok
+test_existing_destination_never_removed (test_package_marimo_pages.PackagingTests.test_existing_destination_never_removed) ... ok
+test_existing_rewrite_and_unrelated_comments_retained_byte_for_byte (test_package_marimo_pages.PackagingTests.test_existing_rewrite_and_unrelated_comments_retained_byte_for_byte) ... ok
+test_explicit_reviewed_addition_and_no_auto_discovery (test_package_marimo_pages.PackagingTests.test_explicit_reviewed_addition_and_no_auto_discovery) ... ok
+test_identical_complete_tree_only_and_approved_html_bytes (test_package_marimo_pages.PackagingTests.test_identical_complete_tree_only_and_approved_html_bytes) ... ok
+test_legacy_fallback_preserved_and_cannot_be_silently_restored (test_package_marimo_pages.PackagingTests.test_legacy_fallback_preserved_and_cannot_be_silently_restored) ... ok
+test_output_and_receipt_cannot_overwrite_inputs (test_package_marimo_pages.PackagingTests.test_output_and_receipt_cannot_overwrite_inputs) ... ok
+test_pinned_source_missing_or_mutated_is_not_replaced_from_outputs (test_package_marimo_pages.PackagingTests.test_pinned_source_missing_or_mutated_is_not_replaced_from_outputs) ... ok
+test_post_copy_corruption_never_leaves_upload_directory (test_package_marimo_pages.PackagingTests.test_post_copy_corruption_never_leaves_upload_directory) ... ok
+test_real_20000_file_limit_fails_with_20002_nonidentical_files (test_package_marimo_pages.PackagingTests.test_real_20000_file_limit_fails_with_20002_nonidentical_files) ... ok
+test_redirect_capacity_is_bounded (test_package_marimo_pages.PackagingTests.test_redirect_capacity_is_bounded) ... ok
+test_repeated_packaging_with_next_catalog_retains_all_rewrites (test_package_marimo_pages.PackagingTests.test_repeated_packaging_with_next_catalog_retains_all_rewrites) ... ok
+test_retained_rule_wrong_target_changed_tree_and_cycle_fail (test_package_marimo_pages.PackagingTests.test_retained_rule_wrong_target_changed_tree_and_cycle_fail) ... ok
+test_served_asset_and_html_hashes_with_offline_rewrite_fixture (test_package_marimo_pages.PackagingTests.test_served_asset_and_html_hashes_with_offline_rewrite_fixture) ... ok
+test_symlink_traversal_mount_overlap_and_routing_files_rejected (test_package_marimo_pages.PackagingTests.test_symlink_traversal_mount_overlap_and_routing_files_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.727s
+
+OK
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /Users/djm/edgelesslab.com/.worktrees/t_d607345c
+
+
+ Test Files  2 passed (2)
+      Tests  88 passed (88)
+   Start at  11:28:08
+   Duration  182ms (transform 85ms, setup 0ms, import 116ms, tests 41ms, environment 0ms)
+
+npm notice run edgeless-scaffold@0.1.0 check:design-system
+npm notice run node scripts/design-system/check.mjs && node --test scripts/design-system/check.test.mjs && tsc --noEmit --incremental false
+Design system AST gate passed (1 Support source file(s), paired catalog and exact adapter boundary).
+TAP version 13
+# Subtest: known catalog tokens and semantic primitives pass
+ok 1 - known catalog tokens and semantic primitives pass
+  ---
+  duration_ms: 26.286375
+  type: 'test'
+  ...
+# Subtest: consumer rejects unknown typography token
+ok 2 - consumer rejects unknown typography token
+  ---
+  duration_ms: 0.673583
+  type: 'test'
+  ...
+# Subtest: consumer rejects known raw color
+ok 3 - consumer rejects known raw color
+  ---
+  duration_ms: 0.295958
+  type: 'test'
+  ...
+# Subtest: consumer rejects raw color through token prop
+ok 4 - consumer rejects raw color through token prop
+  ---
+  duration_ms: 0.297125
+  type: 'test'
+  ...
+# Subtest: consumer rejects known raw spacing
+ok 5 - consumer rejects known raw spacing
+  ---
+  duration_ms: 0.290042
+  type: 'test'
+  ...
+# Subtest: consumer rejects numeric spacing
+ok 6 - consumer rejects numeric spacing
+  ---
+  duration_ms: 0.465375
+  type: 'test'
+  ...
+# Subtest: consumer rejects arbitrary className
+ok 7 - consumer rejects arbitrary className
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: consumer rejects style object
+ok 8 - consumer rejects style object
+  ---
+  duration_ms: 0.261459
+  type: 'test'
+  ...
+# Subtest: consumer rejects css prop
+ok 9 - consumer rejects css prop
+  ---
+  duration_ms: 0.467292
+  type: 'test'
+  ...
+# Subtest: consumer rejects dangerouslySetInnerHTML
+ok 10 - consumer rejects dangerouslySetInnerHTML
+  ---
+  duration_ms: 0.591709
+  type: 'test'
+  ...
+# Subtest: consumer rejects JSX spread
+ok 11 - consumer rejects JSX spread
+  ---
+  duration_ms: 0.310083
+  type: 'test'
+  ...
+# Subtest: consumer rejects spread children
+ok 12 - consumer rejects spread children
+  ---
+  duration_ms: 0.19125
+  type: 'test'
+  ...
+# Subtest: consumer rejects literal raw tag
+ok 13 - consumer rejects literal raw tag
+  ---
+  duration_ms: 0.174708
+  type: 'test'
+  ...
+# Subtest: consumer rejects style injection
+ok 14 - consumer rejects style injection
+  ---
+  duration_ms: 0.165667
+  type: 'test'
+  ...
+# Subtest: consumer rejects head stylesheet injection
+ok 15 - consumer rejects head stylesheet injection
+  ---
+  duration_ms: 0.169666
+  type: 'test'
+  ...
+# Subtest: consumer rejects raw anchor
+ok 16 - consumer rejects raw anchor
+  ---
+  duration_ms: 0.175
+  type: 'test'
+  ...
+# Subtest: consumer rejects polymorphic as
+ok 17 - consumer rejects polymorphic as
+  ---
+  duration_ms: 0.178292
+  type: 'test'
+  ...
+# Subtest: consumer rejects href on paragraph
+ok 18 - consumer rejects href on paragraph
+  ---
+  duration_ms: 0.173667
+  type: 'test'
+  ...
+# Subtest: consumer rejects namespace tag
+ok 19 - consumer rejects namespace tag
+  ---
+  duration_ms: 0.17475
+  type: 'test'
+  ...
+# Subtest: consumer rejects namespace prop
+ok 20 - consumer rejects namespace prop
+  ---
+  duration_ms: 0.199542
+  type: 'test'
+  ...
+# Subtest: consumer rejects missing required semantic kind
+ok 21 - consumer rejects missing required semantic kind
+  ---
+  duration_ms: 0.173916
+  type: 'test'
+  ...
+# Subtest: consumer rejects duplicate token
+ok 22 - consumer rejects duplicate token
+  ---
+  duration_ms: 0.175708
+  type: 'test'
+  ...
+# Subtest: consumer rejects unsafe target
+ok 23 - consumer rejects unsafe target
+  ---
+  duration_ms: 0.176666
+  type: 'test'
+  ...
+# Subtest: consumer rejects protocol-relative target
+ok 24 - consumer rejects protocol-relative target
+  ---
+  duration_ms: 0.205083
+  type: 'test'
+  ...
+# Subtest: consumer rejects typed JSX
+ok 25 - consumer rejects typed JSX
+  ---
+  duration_ms: 0.171708
+  type: 'test'
+  ...
+# Subtest: consumer rejects type assertion
+ok 26 - consumer rejects type assertion
+  ---
+  duration_ms: 0.223791
+  type: 'test'
+  ...
+# Subtest: consumer rejects angle type assertion
+ok 27 - consumer rejects angle type assertion
+  ---
+  duration_ms: 0.39875
+  type: 'test'
+  ...
+# Subtest: consumer rejects satisfies expression
+ok 28 - consumer rejects satisfies expression
+  ---
+  duration_ms: 0.219209
+  type: 'test'
+  ...
+# Subtest: consumer rejects non-null assertion
+ok 29 - consumer rejects non-null assertion
+  ---
+  duration_ms: 0.207084
+  type: 'test'
+  ...
+# Subtest: consumer rejects unknown helper import
+ok 30 - consumer rejects unknown helper import
+  ---
+  duration_ms: 0.121042
+  type: 'test'
+  ...
+# Subtest: consumer rejects other component import
+ok 31 - consumer rejects other component import
+  ---
+  duration_ms: 0.094292
+  type: 'test'
+  ...
+# Subtest: consumer rejects primitive internal import
+ok 32 - consumer rejects primitive internal import
+  ---
+  duration_ms: 0.05775
+  type: 'test'
+  ...
+# Subtest: consumer rejects side effect CSS import
+ok 33 - consumer rejects side effect CSS import
+  ---
+  duration_ms: 0.051667
+  type: 'test'
+  ...
+# Subtest: consumer rejects namespace import
+ok 34 - consumer rejects namespace import
+  ---
+  duration_ms: 0.082208
+  type: 'test'
+  ...
+# Subtest: consumer rejects aliased import
+ok 35 - consumer rejects aliased import
+  ---
+  duration_ms: 0.135
+  type: 'test'
+  ...
+# Subtest: consumer rejects re-export
+ok 36 - consumer rejects re-export
+  ---
+  duration_ms: 0.195125
+  type: 'test'
+  ...
+# Subtest: consumer rejects type declaration escape
+ok 37 - consumer rejects type declaration escape
+  ---
+  duration_ms: 0.255541
+  type: 'test'
+  ...
+# Subtest: consumer rejects ts-ignore
+ok 38 - consumer rejects ts-ignore
+  ---
+  duration_ms: 0.296833
+  type: 'test'
+  ...
+# Subtest: consumer rejects ts-nocheck
+ok 39 - consumer rejects ts-nocheck
+  ---
+  duration_ms: 0.350916
+  type: 'test'
+  ...
+# Subtest: consumer rejects ts-expect-error
+ok 40 - consumer rejects ts-expect-error
+  ---
+  duration_ms: 0.136625
+  type: 'test'
+  ...
+# Subtest: consumer rejects lint suppression
+ok 41 - consumer rejects lint suppression
+  ---
+  duration_ms: 0.228958
+  type: 'test'
+  ...
+# Subtest: consumer rejects factory
+ok 42 - consumer rejects factory
+  ---
+  duration_ms: 0.204959
+  type: 'test'
+  ...
+# Subtest: consumer rejects dynamic import
+ok 43 - consumer rejects dynamic import
+  ---
+  duration_ms: 0.14725
+  type: 'test'
+  ...
+# Subtest: consumer rejects require
+ok 44 - consumer rejects require
+  ---
+  duration_ms: 0.135875
+  type: 'test'
+  ...
+# Subtest: consumer rejects IIFE
+ok 45 - consumer rejects IIFE
+  ---
+  duration_ms: 0.318375
+  type: 'test'
+  ...
+# Subtest: consumer rejects mutating call
+ok 46 - consumer rejects mutating call
+  ---
+  duration_ms: 0.17625
+  type: 'test'
+  ...
+# Subtest: consumer rejects function parameter injection
+ok 47 - consumer rejects function parameter injection
+  ---
+  duration_ms: 0.154459
+  type: 'test'
+  ...
+# Subtest: consumer rejects local code before return
+ok 48 - consumer rejects local code before return
+  ---
+  duration_ms: 0.150542
+  type: 'test'
+  ...
+# Subtest: consumer rejects top-level execution
+ok 49 - consumer rejects top-level execution
+  ---
+  duration_ms: 0.387292
+  type: 'test'
+  ...
+# Subtest: consumer rejects metadata arbitrary call
+ok 50 - consumer rejects metadata arbitrary call
+  ---
+  duration_ms: 0.156417
+  type: 'test'
+  ...
+# Subtest: consumer rejects metadata spread
+ok 51 - consumer rejects metadata spread
+  ---
+  duration_ms: 0.169375
+  type: 'test'
+  ...
+# Subtest: consumer rejects legacy shell style
+ok 52 - consumer rejects legacy shell style
+  ---
+  duration_ms: 0.113834
+  type: 'test'
+  ...
+# Subtest: consumer rejects legacy shell children
+ok 53 - consumer rejects legacy shell children
+  ---
+  duration_ms: 0.116375
+  type: 'test'
+  ...
+# Subtest: consumer rejects syntax error
+ok 54 - consumer rejects syntax error
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: adapter rejects inline raw value
+ok 55 - adapter rejects inline raw value
+  ---
+  duration_ms: 6.257833
+  type: 'test'
+  ...
+# Subtest: adapter rejects raw class
+ok 56 - adapter rejects raw class
+  ---
+  duration_ms: 3.737208
+  type: 'test'
+  ...
+# Subtest: adapter rejects extra helper execution
+ok 57 - adapter rejects extra helper execution
+  ---
+  duration_ms: 4.158666
+  type: 'test'
+  ...
+# Subtest: adapter rejects type broadening
+ok 58 - adapter rejects type broadening
+  ---
+  duration_ms: 3.785625
+  type: 'test'
+  ...
+# Subtest: adapter rejects consumer spread
+ok 59 - adapter rejects consumer spread
+  ---
+  duration_ms: 3.025459
+  type: 'test'
+  ...
+# Subtest: adapter rejects suppression
+ok 60 - adapter rejects suppression
+  ---
+  duration_ms: 0.961167
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects raw known color
+ok 61 - CSS parser rejects raw known color
+  ---
+  duration_ms: 3.927458
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects raw known spacing
+ok 62 - CSS parser rejects raw known spacing
+  ---
+  duration_ms: 5.39
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects unknown variable
+ok 63 - CSS parser rejects unknown variable
+  ---
+  duration_ms: 6.436959
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects extra selector
+ok 64 - CSS parser rejects extra selector
+  ---
+  duration_ms: 3.623916
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects at-rule
+ok 65 - CSS parser rejects at-rule
+  ---
+  duration_ms: 3.694708
+  type: 'test'
+  ...
+# Subtest: CSS parser rejects important override
+ok 66 - CSS parser rejects important override
+  ---
+  duration_ms: 4.766375
+  type: 'test'
+  ...
+# Subtest: catalog requires theme pairs and data-only values
+ok 67 - catalog requires theme pairs and data-only values
+  ---
+  duration_ms: 0.572958
+  type: 'test'
+  ...
+# Subtest: actual CLI: recursive files, extensions, boundary changes, exit codes and no scope overrides
+ok 68 - actual CLI: recursive files, extensions, boundary changes, exit codes and no scope overrides
+  ---
+  duration_ms: 5455.1335
+  type: 'test'
+  ...
+# Subtest: TypeScript fixtures enforce derived token props and semantic attributes
+ok 69 - TypeScript fixtures enforce derived token props and semantic attributes
+  ---
+  duration_ms: 6502.14125
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12375.9625
+npm notice run edgeless-scaffold@0.1.0 test:font-preloads
+npm notice run node --test scripts/critters-font-preloads.test.mjs
+TAP version 13
+# Subtest: real Critters preloads resolve to exported font files on root and nested routes
+ok 1 - real Critters preloads resolve to exported font files on root and nested routes
+  ---
+  duration_ms: 20.842708
+  type: 'test'
+  ...
+# Subtest: font sources are resolved per stylesheet, retaining query and fragment
+ok 2 - font sources are resolved per stylesheet, retaining query and fragment
+  ---
+  duration_ms: 5.407208
+  type: 'test'
+  ...
+# Subtest: already absolute, remote and data font URLs retain their meaning
+ok 3 - already absolute, remote and data font URLs retain their meaning
+  ---
+  duration_ms: 3.134292
+  type: 'test'
+  ...
+# Subtest: inline style font URLs stay in document context
+ok 4 - inline style font URLs stay in document context
+  ---
+  duration_ms: 1.90425
+  type: 'test'
+  ...
+# Subtest: font URL rebasing leaves unrelated CSS and source files untouched
+ok 5 - font URL rebasing leaves unrelated CSS and source files untouched
+  ---
+  duration_ms: 2.204083
+  type: 'test'
+  ...
+# Subtest: CSS escapes are decoded before resolving and serializing font URLs
+ok 6 - CSS escapes are decoded before resolving and serializing font URLs
+  ---
+  duration_ms: 2.180959
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.331458
+npm notice run edgeless-scaffold@0.1.0 test:launch
+npm notice run node --test scripts/launch-readiness.test.mjs scripts/launch-readiness-source.test.mjs scripts/launch-readiness-gallery.test.mjs scripts/gumroad-csp.test.mjs workers/ingest/worker.test.mjs
+TAP version 13
+# Subtest: Gumroad loader bundle, overlay styles and fonts have explicit asset permissions
+ok 1 - Gumroad loader bundle, overlay styles and fonts have explicit asset permissions
+  ---
+  duration_ms: 0.776417
+  type: 'test'
+  ...
+# Subtest: overlay iframe permits the catalog merchant, not just the apex domain
+ok 2 - overlay iframe permits the catalog merchant, not just the apex domain
+  ---
+  duration_ms: 0.916792
+  type: 'test'
+  ...
+# Subtest: marimo previews have only an explicit frame-origin permission
+ok 3 - marimo previews have only an explicit frame-origin permission
+  ---
+  duration_ms: 0.551792
+  type: 'test'
+  ...
+# Subtest: unrelated policy restrictions and ingestion permissions remain intact
+ok 4 - unrelated policy restrictions and ingestion permissions remain intact
+  ---
+  duration_ms: 0.083209
+  type: 'test'
+  ...
+# Subtest: gallery loads lazy thumbnails with intrinsic dimensions and links to each original
+ok 5 - gallery loads lazy thumbnails with intrinsic dimensions and links to each original
+  ---
+  duration_ms: 3.349875
+  type: 'test'
+  ...
+# Subtest: gallery previews fit the transfer budget and preserve original masters
+ok 6 - gallery previews fit the transfer budget and preserve original masters
+  ---
+  duration_ms: 626.466583
+  type: 'test'
+  ...
+# Subtest: crosspost uses the complete verified historical original and its own compact preview
+ok 7 - crosspost uses the complete verified historical original and its own compact preview
+  ---
+  duration_ms: 3.997292
+  type: 'test'
+  ...
+# Subtest: standalone HTML does not install the placeholder Google Analytics tracker
+ok 8 - standalone HTML does not install the placeholder Google Analytics tracker
+  ---
+  duration_ms: 305.09375
+  type: 'test'
+  ...
+# Subtest: knowledge-base series link resolves to its published blog slug
+ok 9 - knowledge-base series link resolves to its published blog slug
+  ---
+  duration_ms: 0.795583
+  type: 'test'
+  ...
+# Subtest: every selectable Excalidraw diagram has a public SVG
+ok 10 - every selectable Excalidraw diagram has a public SVG
+  ---
+  duration_ms: 0.646916
+  type: 'test'
+  ...
+# Subtest: both Tartanism field-note copies reference the existing social image
+ok 11 - both Tartanism field-note copies reference the existing social image
+  ---
+  duration_ms: 1.587834
+  type: 'test'
+  ...
+# Subtest: marimo demo attribution uses the reviewed wigglystuff repository
+ok 12 - marimo demo attribution uses the reviewed wigglystuff repository
+  ---
+  duration_ms: 0.268125
+  type: 'test'
+  ...
+# Subtest: agent kit follows the RSS feed without collecting email or reporting false delivery
+ok 13 - agent kit follows the RSS feed without collecting email or reporting false delivery
+  ---
+  duration_ms: 0.271459
+  type: 'test'
+  ...
+# Subtest: Maison keeps its audience dialog hidden, labelled, keyboard accessible and honest about email handoff
+ok 14 - Maison keeps its audience dialog hidden, labelled, keyboard accessible and honest about email handoff
+  ---
+  duration_ms: 0.39875
+  type: 'test'
+  ...
+# Subtest: light-theme relay and Support shell use readable foreground/background pairs
+ok 15 - light-theme relay and Support shell use readable foreground/background pairs
+  ---
+  duration_ms: 1.982875
+  type: 'test'
+  ...
+# Subtest: gallery captions and the live artifact header retain readable surfaces
+ok 16 - gallery captions and the live artifact header retain readable surfaces
+  ---
+  duration_ms: 0.605166
+  type: 'test'
+  ...
+# Subtest: published development fixtures resolve their shared dependencies without requesting a public HMR server
+ok 17 - published development fixtures resolve their shared dependencies without requesting a public HMR server
+  ---
+  duration_ms: 3.454208
+  type: 'test'
+  ...
+# Subtest: development fixture catalog entries resolve to existing artwork
+ok 18 - development fixture catalog entries resolve to existing artwork
+  ---
+  duration_ms: 2.027167
+  type: 'test'
+  ...
+# Subtest: the template's shared classic scripts parse before browser initialization
+ok 19 - the template's shared classic scripts parse before browser initialization
+  ---
+  duration_ms: 3.155542
+  type: 'test'
+  ...
+# Subtest: restored archive assets retain verified bytes, correct served formats, and cannot return to the known-missing list
+ok 20 - restored archive assets retain verified bytes, correct served formats, and cannot return to the known-missing list
+  ---
+  duration_ms: 2008.419917
+  type: 'test'
+  ...
+# Subtest: Maison sends at most eight recent valid history entries within the actual UTF-8 body limit, without trimming the transcript
+ok 21 - Maison sends at most eight recent valid history entries within the actual UTF-8 body limit, without trimming the transcript
+  ---
+  duration_ms: 3.208125
+  type: 'test'
+  ...
+# Subtest: Maison does not poll rejected or missing chat IDs and clears composing state after failure
+ok 22 - Maison does not poll rejected or missing chat IDs and clears composing state after failure
+  ---
+  duration_ms: 1.243167
+  type: 'test'
+  ...
+# Subtest: export audit rejects stripped Maison interactive state styles
+ok 23 - export audit rejects stripped Maison interactive state styles
+  ---
+  duration_ms: 8.524375
+  type: 'test'
+  ...
+# Subtest: adds static metadata from existing text while keeping body intact; second repair is idempotent
+ok 24 - adds static metadata from existing text while keeping body intact; second repair is idempotent
+  ---
+  duration_ms: 0.428083
+  type: 'test'
+  ...
+# Subtest: preserves every crafted tag and reuses authored image for missing twitter image
+ok 25 - preserves every crafted tag and reuses authored image for missing twitter image
+  ---
+  duration_ms: 0.183375
+  type: 'test'
+  ...
+# Subtest: explicit field-note descriptions outrank nearby UI paragraphs
+ok 26 - explicit field-note descriptions outrank nearby UI paragraphs
+  ---
+  duration_ms: 1.029209
+  type: 'test'
+  ...
+# Subtest: preserves verification content, existing noindex redirects, and development fixtures
+ok 27 - preserves verification content, existing noindex redirects, and development fixtures
+  ---
+  duration_ms: 0.520625
+  type: 'test'
+  ...
+# Subtest: references include relative images, srcsets, CSS and social assets; ignore inline data and script text
+ok 28 - references include relative images, srcsets, CSS and social assets; ignore inline data and script text
+  ---
+  duration_ms: 0.356292
+  type: 'test'
+  ...
+# Subtest: new missing references fail even with existing precisely allowlisted blockers
+ok 29 - new missing references fail even with existing precisely allowlisted blockers
+  ---
+  duration_ms: 3.898625
+  type: 'test'
+  ...
+# Subtest: route normalization deduplicates index aliases consistently
+ok 30 - route normalization deduplicates index aliases consistently
+  ---
+  duration_ms: 0.414958
+  type: 'test'
+  ...
+# Subtest: encoded inline style and SVG data URLs do not create false external references
+ok 31 - encoded inline style and SVG data URLs do not create false external references
+  ---
+  duration_ms: 0.455
+  type: 'test'
+  ...
+# Subtest: exact development/error fixtures gain noindex; preexisting fixture index is corrected and crafted ordinary robots are kept
+ok 32 - exact development/error fixtures gain noindex; preexisting fixture index is corrected and crafted ordinary robots are kept
+  ---
+  duration_ms: 0.429833
+  type: 'test'
+  ...
+# Subtest: all conflicting robots tags on exported Next error pages are corrected
+ok 33 - all conflicting robots tags on exported Next error pages are corrected
+  ---
+  duration_ms: 0.184042
+  type: 'test'
+  ...
+# (node:29531) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/djm/edgelesslab.com/.worktrees/t_d607345c/workers/ingest/worker.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/djm/edgelesslab.com/.worktrees/t_d607345c/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: malformed, null, array, number payloads return 400 with no upstream request
+ok 34 - malformed, null, array, number payloads return 400 with no upstream request
+  ---
+  duration_ms: 24.040375
+  type: 'test'
+  ...
+# Subtest: oversized byte body and declared size rejected before forwarding
+ok 35 - oversized byte body and declared size rejected before forwarding
+  ---
+  duration_ms: 1.486583
+  type: 'test'
+  ...
+# Subtest: untrusted, missing, or null origins rejected; CORS reflects only allowed origin
+ok 36 - untrusted, missing, or null origins rejected; CORS reflects only allowed origin
+  ---
+  duration_ms: 1.276
+  type: 'test'
+  ...
+# Subtest: newsletter deliberately unavailable and unknown events rejected without forwarding
+ok 37 - newsletter deliberately unavailable and unknown events rejected without forwarding
+  ---
+  duration_ms: 0.9195
+  type: 'test'
+  ...
+# Subtest: missing or malformed stable identity is rejected; IP cannot create person identity
+ok 38 - missing or malformed stable identity is rejected; IP cannot create person identity
+  ---
+  duration_ms: 0.923167
+  type: 'test'
+  ...
+# Subtest: valid service CTA forwards allowed fields with stable ID and no IP/PII/reserved profile mutation
+ok 39 - valid service CTA forwards allowed fields with stable ID and no IP/PII/reserved profile mutation
+  ---
+  duration_ms: 0.760583
+  type: 'test'
+  ...
+# Subtest: valid purchase preserves product/price and actual upstream acknowledgment
+ok 40 - valid purchase preserves product/price and actual upstream acknowledgment
+  ---
+  duration_ms: 0.634084
+  type: 'test'
+  ...
+# Subtest: missing event-specific field or invalid property type rejected
+ok 41 - missing event-specific field or invalid property type rejected
+  ---
+  duration_ms: 1.01625
+  type: 'test'
+  ...
+# Subtest: upstream failure/network rejection returns controlled 502 rather than false success
+ok 42 - upstream failure/network rejection returns controlled 502 rather than false success
+  ---
+  duration_ms: 1.63275
+  type: 'test'
+  ...
+# Subtest: health read and allowed preflight available, other methods denied
+ok 43 - health read and allowed preflight available, other methods denied
+  ---
+  duration_ms: 1.645083
+  type: 'test'
+  ...
+# Subtest: missing upstream configuration fails closed
+ok 44 - missing upstream configuration fails closed
+  ---
+  duration_ms: 0.556458
+  type: 'test'
+  ...
+# Subtest: upstream HTTP 200 must also acknowledge PostHog status 1
+ok 45 - upstream HTTP 200 must also acknowledge PostHog status 1
+  ---
+  duration_ms: 0.918708
+  type: 'test'
+  ...
+# Subtest: current PostHog Ok acknowledgment accepted and forwarded events remain anonymous
+ok 46 - current PostHog Ok acknowledgment accepted and forwarded events remain anonymous
+  ---
+  duration_ms: 0.564958
+  type: 'test'
+  ...
+# Subtest: 31st POST is limited before parsing, independent callers work, window resets
+ok 47 - 31st POST is limited before parsing, independent callers work, window resets
+  ---
+  duration_ms: 6.006625
+  type: 'test'
+  ...
+# Subtest: malformed POSTs count; health and OPTIONS do not consume quota
+ok 48 - malformed POSTs count; health and OPTIONS do not consume quota
+  ---
+  duration_ms: 0.507291
+  type: 'test'
+  ...
+# Subtest: missing trusted CF client address fails closed, spoofable forwarded header ignored
+ok 49 - missing trusted CF client address fails closed, spoofable forwarded header ignored
+  ---
+  duration_ms: 0.139583
+  type: 'test'
+  ...
+# Subtest: rate-limit memory is bounded with expiry and LRU eviction
+ok 50 - rate-limit memory is bounded with expiry and LRU eviction
+  ---
+  duration_ms: 0.079459
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2411.288417
+npm notice run edgeless-scaffold@0.1.0 test:plotter
+npm notice run node --test scripts/pen-plotter-performance.test.mjs scripts/pen-plotter-accessibility.test.mjs
+TAP version 13
+# Subtest: public/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+ok 1 - public/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+  ---
+  duration_ms: 0.681291
+  type: 'test'
+  ...
+# Subtest: public/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+ok 2 - public/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+  ---
+  duration_ms: 0.280875
+  type: 'test'
+  ...
+# Subtest: standalone plotter preserves dynamic CSS and defers noncritical resources
+ok 3 - standalone plotter preserves dynamic CSS and defers noncritical resources
+  ---
+  duration_ms: 0.580959
+  type: 'test'
+  ...
+# Subtest: font declarations retain styles, weights, subsets and local licensed files
+ok 4 - font declarations retain styles, weights, subsets and local licensed files
+  ---
+  duration_ms: 2.698417
+  type: 'test'
+  ...
+# Subtest: static art reserves dimensions and keeps the lead image eager
+ok 5 - static art reserves dimensions and keeps the lead image eager
+  ---
+  duration_ms: 0.790291
+  type: 'test'
+  ...
+# Subtest: static export retains catalog state styles and local fonts
+ok 6 - static export retains catalog state styles and local fonts # SKIP
+  ---
+  duration_ms: 0.049459
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 52.135167
+▲ Next.js 16.3.0 (Turbopack)
+✓ Running next.config.ts took 103ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.5s
+  Running TypeScript ...
+  Finished TypeScript in 2.8s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/158) ...
+  Generating static pages using 7 workers (39/158) 
+  Generating static pages using 7 workers (78/158) 
+  Generating static pages using 7 workers (118/158) 
+✓ Generating static pages using 7 workers (158/158) in 1574ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /.well-known/security.txt
+├ ○ /about
+├ ○ /agents
+├ ○ /api/souls
+├ ○ /blog
+├   /blog/[slug]
+│ ├ ● /blog/what-a-proof-does-not-check
+│ ├ ● /blog/openai-math-breakthroughs-december-12-2026
+│ ├ ● /blog/jev-field-guide
+│ └ ● [+91 more paths]
+├ ○ /blog/soul-memo
+├ ○ /blog/soul-memo/mark-cuban-effort
+├ ○ /creative
+├ ○ /creative/gesture-swarm
+├ ○ /demos/nga
+├ ○ /feed.xml
+├ ○ /field-index
+├ ○ /field-notes
+├ ○ /humans.txt
+├ ○ /knowledge
+├ ○ /lab
+├   /lab/[slug]
+│ ├ ● /lab/flow-viz
+│ ├ ● /lab/strange-attractors
+│ ├ ● /lab/knowledge-graph
+│ └ ● [+8 more paths]
+├ ○ /lab/kit
+├ ○ /lab/marimo
+├ ○ /lab/prompt-engine
+├ ○ /lab/swarm-specimen
+├ ○ /llms.txt
+├ ○ /play
+├ ○ /play/move-like-a-bug
+├ ○ /privacy
+├ ○ /products
+├   /products/[slug]
+│ ├ ● /products/claude-code-cheat-sheet
+│ ├ ● /products/multi-agent-blueprint
+│ ├ ● /products/gen-art-starter
+│ └ ● [+6 more paths]
+├ ○ /projects
+├   /projects/[slug]
+│ ├ ● /projects/safety-hooks
+│ ├ ● /projects/mcp-servers
+│ ├ ● /projects/pen-plotter-art
+│ └ ● [+3 more paths]
+├ ○ /rev-photomerge-privacy
+├ ○ /robots.txt
+├ ○ /search
+├ ○ /series/agentic-os
+├ ○ /services/private-ai-systems
+├ ○ /sitemap.xml
+├ ○ /studio
+├ ○ /support
+└ ○ /terms
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+npm notice run edgeless-scaffold@0.1.0 postbuild
+npm notice run node scripts/build-lia-longform.mjs && node scripts/run-critters.mjs && find out -name '*.js.map' -delete && find out -name '*.css.map' -delete && ./scripts/preserve-standalone.sh restore && mkdir -p out/pen-plotter/assets && rsync -a --exclude=medium --exclude=mediums-all pen-plotter/assets/ out/pen-plotter/assets/ && ([ -d pen-plotter/fxhash ] && cp -r pen-plotter/fxhash out/pen-plotter/ || true) && ([ -d pen-plotter/kandinsky-to-canvas ] && cp -r pen-plotter/kandinsky-to-canvas out/pen-plotter/ || true) && npm run repair:launch && npm run check:launch && npm run check:agent-readiness && npx pagefind --site out && npm run test:plotter:export
+LIA longform: 56,462 main-text words, 236 min at 240 wpm, 38 contents links, 61 endnotes, 9 figures, 47 manifest plates (1 hero, 45 headings)
+critters: found 555 html files
+  404/index.html: html 36.8KB -> 63.5KB
+  404.html: html 36.8KB -> 63.5KB
+  _not-found/index.html: html 36.8KB -> 63.5KB
+  about/index.html: html 44.2KB -> 72.8KB
+  agent-kit.html: html 11.5KB -> 11.4KB
+  agents/index.html: html 76.3KB -> 103.4KB
+  blinkless/index.html: html 5.4KB -> 5.3KB
+  blinkless/privacy/index.html: html 3.7KB -> 3.6KB
+  blog/12-dollar-ai-operations-team/index.html: html 80.3KB -> 110.2KB
+  blog/agent-grounding-problem-hermes/index.html: html 57.1KB -> 85.3KB
+  blog/agent-lost-252-dollars/index.html: html 56.7KB -> 85.3KB
+  blog/agentic-engineering-resource-collision/index.html: html 68.2KB -> 96.4KB
+  blog/agentic-engineering-week/index.html: html 62.1KB -> 89.9KB
+  blog/agents-that-improve-themselves/index.html: html 68.5KB -> 96.6KB
+  blog/agents-that-talk-to-each-other/index.html: html 61.6KB -> 90.2KB
+  blog/ai-agent-never-sleeps-hermes-vps/index.html: html 58.1KB -> 86.0KB
+  blog/ai-newsletter-reads-like-database-dump/index.html: html 55.6KB -> 83.4KB
+  blog/anthropic-enterprise-agent-playbook-multi-agent-systems/index.html: html 58.9KB -> 86.5KB
+  blog/arxiv-to-interactive-demo-marimo/index.html: html 61.5KB -> 89.8KB
+  blog/autonomous-perp-trading-stack/index.html: html 71.7KB -> 99.7KB
+  blog/building-ai-agent-infrastructure-solo/index.html: html 57.1KB -> 85.0KB
+  blog/chladni-waveform-visualizer/index.html: html 56.7KB -> 85.0KB
+  blog/claude-code-hooks-harness-engineering/index.html: html 57.2KB -> 85.3KB
+  blog/claude-dynamic-workflows/index.html: html 55.4KB -> 83.3KB
+  blog/cli-tools-week/index.html: html 65.0KB -> 93.1KB
+  blog/creative-demos-collection/index.html: html 50.5KB -> 78.4KB
+  blog/crt-shader-webgl-crt/index.html: html 52.7KB -> 82.5KB
+  blog/cursor-swarm-brush/index.html: html 50.2KB -> 77.8KB
+  blog/edgeless-memory-v1-passive-recall/index.html: html 58.9KB -> 87.2KB
+  blog/enterprise-ai-bottleneck-around-the-model/index.html: html 66.5KB -> 94.4KB
+  blog/generation-left-the-screen/index.html: html 76.9KB -> 105.1KB
+  blog/generative-art-algorithms-that-work/index.html: html 61.6KB -> 89.6KB
+  blog/generative-art-pen-plotters/index.html: html 69.6KB -> 99.4KB
+  blog/google-agentic-stack/index.html: html 56.0KB -> 83.8KB
+  blog/harness-is-the-moat/index.html: html 60.1KB -> 87.8KB
+  blog/hermes-curator-skill-lifecycle/index.html: html 56.7KB -> 84.8KB
+  blog/hermes-heartbeat-forgery/index.html: html 51.6KB -> 79.3KB
+  blog/how-claude-code-memory-works/index.html: html 55.5KB -> 83.7KB
+  blog/how-we-debugged-a-stuck-multi-agent-swarm-without-touching-the-production-pipeline/index.html: html 50.1KB -> 77.7KB
+  blog/index.html: html 218.5KB -> 246.7KB
+  blog/infrastructure-nightmare/index.html: html 54.6KB -> 82.3KB
+  blog/jev-field-guide/index.html: html 65.5KB -> 93.5KB
+  blog/kanban-crash-wave/index.html: html 47.4KB -> 75.8KB
+  blog/kb-audit-circulation/index.html: html 57.2KB -> 84.8KB
+  blog/kimi-k3-post/index.html: html 64.8KB -> 92.7KB
+  blog/kinetic-type-physics/index.html: html 50.0KB -> 77.8KB
+  blog/knowledge-base-loop/index.html: html 69.3KB -> 97.6KB
+  blog/latent-information-archaeology/index.html: html 65.5KB -> 93.4KB
+  blog/longcapharness-breakdown/index.html: html 69.0KB -> 98.8KB
+  blog/mcp-servers-break-in-production/index.html: html 59.6KB -> 88.8KB
+  blog/mcp-servers-unix-pipes-of-ai/index.html: html 58.6KB -> 86.4KB
+  blog/meta-ai-style-guide/index.html: html 70.7KB -> 98.5KB
+  blog/modernize-for-excavability/index.html: html 74.6KB -> 103.8KB
+  blog/monolith-drummer/index.html: html 49.7KB -> 77.5KB
+  blog/multi-agent-goal-loops-theory-and-practice/index.html: html 47.9KB -> 75.6KB
+  blog/multi-agent-orchestration-week/index.html: html 65.7KB -> 93.6KB
+  blog/multi-model-routing/index.html: html 68.5KB -> 97.0KB
+  blog/n8n-workflows-ai-business/index.html: html 57.2KB -> 85.6KB
+  blog/ninety-six-algorithms-one-constraint/index.html: html 63.7KB -> 91.3KB
+  blog/one-file-memory-system/index.html: html 57.2KB -> 85.6KB
+  blog/openai-math-breakthroughs-december-12-2026/index.html: html 57.1KB -> 84.9KB
+  blog/oss-saas-replacements/index.html: html 51.9KB -> 79.6KB
+  blog/percussive-archaeology/index.html: html 49.9KB -> 77.4KB
+  blog/plan-with-opus-build-with-gemini/index.html: html 56.8KB -> 84.6KB
+  blog/poetry-packaging-week/index.html: html 64.6KB -> 92.7KB
+  blog/pretext-typography-that-thinks/index.html: html 56.9KB -> 85.0KB
+  blog/pricing-ai-agent-services-solo-studio/index.html: html 56.0KB -> 83.7KB
+  blog/prove-it-economy/index.html: html 56.3KB -> 84.0KB
+  blog/real-cost-ai-agents-production-2026/index.html: html 78.2KB -> 106.5KB
+  blog/reality-mux-iterative-planning/index.html: html 48.9KB -> 76.6KB
+  blog/rescuing-an-ai-product-from-a-dying-platform/index.html: html 73.9KB -> 102.4KB
+  blog/scroll-chromatic-excavation/index.html: html 50.5KB -> 78.3KB
+  blog/scroll-isometric-dissolution/index.html: html 50.0KB -> 77.7KB
+  blog/self-healing-ai-infrastructure/index.html: html 83.2KB -> 113.2KB
+  blog/serial-permutation-canvas/index.html: html 52.9KB -> 80.7KB
+  blog/shipped-7-products-in-7-days/index.html: html 62.2KB -> 91.7KB
+  blog/six-dispatchers-where-one-is-law/index.html: html 55.5KB -> 83.2KB
+  blog/skillopt-self-evolving-agent-skills/index.html: html 69.8KB -> 99.0KB
+  blog/soul-memo/index.html: html 27.1KB -> 50.6KB
+  blog/soul-memo/mark-cuban-effort/index.html: html 33.7KB -> 56.3KB
+  blog/stanford-genai-worth-2026/index.html: html 59.3KB -> 86.8KB
+  blog/studio-notes-correctness-before-speed/index.html: html 58.6KB -> 86.3KB
+  blog/superdark-factory/index.html: html 84.7KB -> 112.7KB
+  blog/swarm-tried-to-bankrupt-itself/index.html: html 60.7KB -> 88.6KB
+  blog/tartan-weave-synth/index.html: html 56.9KB -> 85.3KB
+  blog/the-bot-that-was-online-but-couldnt-talk/index.html: html 55.2KB -> 83.3KB
+  blog/the-bottleneck-that-wasnt/index.html: html 54.0KB -> 81.7KB
+  blog/the-gateway-that-broke-and-the-expensive-models-we-didnt-need/index.html: html 68.6KB -> 97.7KB
+  blog/the-hook-that-saved-my-codebase/index.html: html 53.7KB -> 81.5KB
+  blog/the-monitor-that-cried-wolf/index.html: html 56.9KB -> 84.8KB
+  blog/the-right-definition/index.html: html 66.4KB -> 94.6KB
+  blog/the-router-that-timed-out-on-everything/index.html: html 55.3KB -> 83.4KB
+  blog/the-sky-already-recorded-it/index.html: html 70.6KB -> 100.1KB
+  blog/vending-bench-astra-quindecillion/index.html: html 58.8KB -> 86.8KB
+  blog/verification-chain-crisis/index.html: html 72.2KB -> 100.3KB
+  blog/wei-name-service-edgeless-wei/index.html: html 49.0KB -> 76.7KB
+  blog/what-a-proof-does-not-check/index.html: html 55.9KB -> 83.5KB
+  blog/what-fun-is-made-of/index.html: html 88.2KB -> 116.2KB
+  blog/what-portland-businesses-need-from-ai/index.html: html 55.1KB -> 82.5KB
+  blog/when-a-warning-is-a-working-boundary/index.html: html 57.3KB -> 84.7KB
+  blog/when-empty-output-is-not-an-outage/index.html: html 56.5KB -> 84.3KB
+  blog/when-plaid-becomes-tartan/index.html: html 60.5KB -> 88.7KB
+  blog/when-the-grader-gets-it-wrong/index.html: html 70.8KB -> 98.5KB
+  blog/writing-prompts-that-survive-production/index.html: html 57.5KB -> 85.8KB
+  blog/youtube-mining-ai-agents/index.html: html 83.1KB -> 111.2KB
+  blog-embeds/gaia-1227155036451758208-sim.html: html 22.7KB -> 21.3KB
+  blog-embeds/modernize-for-excavability-sim.html: html 18.9KB -> 17.6KB
+  chladni-visualizer/index.html: html 28.0KB -> 25.9KB
+  creative/gesture-swarm/index.html: html 32.6KB -> 57.0KB
+  creative/index.html: html 32.8KB -> 59.0KB
+  creative-demos/algorithmic-fluid-plotter/index.html: html 14.6KB -> 14.5KB
+  creative-demos/alphabet-glacier/index.html: html 3.2KB -> 3.2KB
+  creative-demos/amber-growth/index.html: html 12.7KB -> 12.4KB
+  creative-demos/bespoke-emotion-ledger/index.html: html 12.5KB -> 12.2KB
+  creative-demos/borrow-the-creative-loop/index.html: html 18.6KB -> 18.7KB
+  creative-demos/coral-specimen/index.html: html 11.1KB -> 9.9KB
+  creative-demos/current-atlas/index.html: html 14.5KB -> 14.2KB
+  creative-demos/cursor-swarm-brush/index.html: html 15.9KB -> 15.7KB
+  creative-demos/dalang-shadow-grid/index.html: html 27.8KB -> 27.4KB
+  creative-demos/demo-dot-matrix-cylinder-scroll/index.html: html 7.7KB -> 7.1KB
+  creative-demos/demo-fractal-type/index.html: html 9.3KB -> 8.8KB
+  creative-demos/demo-ghost-sashiko-weaver/index.html: html 16.4KB -> 16.1KB
+  creative-demos/demo-mitosis-editorial/index.html: html 6.9KB -> 6.8KB
+  creative-demos/demo-noise-jukebox/index.html: html 18.5KB -> 18.3KB
+  creative-demos/difference-flows/index.html: html 13.1KB -> 12.9KB
+  creative-demos/ditto/cosmos.html: html 156.7KB -> 153.0KB
+  creative-demos/ditto/excalidraw.html: html 124.0KB -> 120.9KB
+  creative-demos/ditto/index.html: html 2.6KB -> 2.4KB
+  creative-demos/ditto/linear.html: html 791.9KB -> 779.8KB
+  creative-demos/ditto/pudding-cool.html: html 188.4KB -> 184.7KB
+  creative-demos/ditto/replicate.html: html 965.9KB -> 955.3KB
+  creative-demos/driving-wheel/index.html: html 13.4KB -> 13.3KB
+  creative-demos/editorial-silk/index.html: html 5.1KB -> 5.0KB
+  creative-demos/elastic-feedback-stage/index.html: html 11.6KB -> 11.1KB
+  creative-demos/elastic-shader-type/index.html: html 10.5KB -> 9.9KB
+  creative-demos/embroidered-kinetic-type/index.html: html 12.8KB -> 12.8KB
+  creative-demos/euclidean-toussaint/index.html: html 3.8KB -> 3.8KB
+  creative-demos/floral-stroke-garden/index.html: html 7.7KB -> 7.4KB
+  creative-demos/flow-field-calligraphy/index.html: html 14.7KB -> 14.5KB
+  creative-demos/flow-field-particle-ecosystem/index.html: html 18.9KB -> 18.6KB
+  creative-demos/flow-field-typography/index.html: html 6.9KB -> 6.9KB
+  creative-demos/fold-jelly-loaf/index.html: html 33.0KB -> 32.2KB
+  creative-demos/garden-of-letters/index.html: html 11.0KB -> 10.7KB
+  creative-demos/generative-editorial-topography/index.html: html 14.2KB -> 13.4KB
+  creative-demos/ghost-letter-particle-morph/index.html: html 11.8KB -> 11.5KB
+  creative-demos/glitch-grid-type-machine/index.html: html 5.2KB -> 5.1KB
+  creative-demos/glyph-skeleton-cursor/index.html: html 23.7KB -> 23.4KB
+  creative-demos/gray-scott-munafo/index.html: html 3.7KB -> 3.7KB
+  creative-demos/harmonic-particle-atmosphere/index.html: html 6.7KB -> 6.7KB
+  creative-demos/harmonograph-lissajous/index.html: html 3.7KB -> 3.7KB
+  creative-demos/hilbert-curve/index.html: html 3.6KB -> 3.6KB
+  creative-demos/ink-trails-typewriter/index.html: html 9.8KB -> 9.8KB
+  creative-demos/invisible-wind/index.html: html 12.6KB -> 12.4KB
+  creative-demos/kinetic-particle-text/index.html: html 10.3KB -> 10.2KB
+  creative-demos/kinetic-type-physics/index.html: html 2.3KB -> 1.2KB
+  creative-demos/labyrinth-chaos/index.html: html 3.7KB -> 3.8KB
+  creative-demos/line-monument-valley/index.html: html 11.5KB -> 11.1KB
+  creative-demos/liquid-decryption/index.html: html 11.6KB -> 11.4KB
+  creative-demos/living-globs/index.html: html 15.8KB -> 15.7KB
+  creative-demos/lsystem-lindenmayer/index.html: html 3.7KB -> 3.7KB
+  creative-demos/luxury-procedural-product/index.html: html 26.1KB -> 25.5KB
+  creative-demos/manifest-cloth/index.html: html 3.2KB -> 3.2KB
+  creative-demos/mondrian-time-grid/index.html: html 13.1KB -> 12.8KB
+  creative-demos/monolith-drummer/index.html: html 10.6KB -> 10.6KB
+  creative-demos/morphing-font-terrain/index.html: html 10.5KB -> 10.3KB
+  creative-demos/paper-atmosphere/index.html: html 10.3KB -> 10.1KB
+  creative-demos/parametric-type-wave/index.html: html 8.0KB -> 7.1KB
+  creative-demos/pen-plotter-decryption/index.html: html 8.4KB -> 8.4KB
+  creative-demos/percussive-archaeology/index.html: html 11.3KB -> 11.3KB
+  creative-demos/phantom-script/index.html: html 29.0KB -> 28.8KB
+  creative-demos/phonetic-flow-field/index.html: html 15.1KB -> 14.8KB
+  creative-demos/phyllotaxis-vogel/index.html: html 3.7KB -> 3.7KB
+  creative-demos/plotter-typewriter/index.html: html 14.8KB -> 14.7KB
+  creative-demos/postcard-matrix/index.html: html 11.0KB -> 10.5KB
+  creative-demos/regret-scroll/index.html: html 37.7KB -> 37.1KB
+  creative-demos/router-failover-lab/index.html: html 26.6KB -> 25.5KB
+  creative-demos/rule30-wolfram/index.html: html 3.7KB -> 3.7KB
+  creative-demos/sashiko-weather/index.html: html 7.1KB -> 7.0KB
+  creative-demos/sedimentary-kinetic-type/index.html: html 6.5KB -> 6.3KB
+  creative-demos/segregation-engine/index.html: html 11.4KB -> 10.8KB
+  creative-demos/serial-permutation-canvas/index.html: html 12.3KB -> 11.6KB
+  creative-demos/shadertoy-clockwork-city/index.html: html 11.5KB -> 11.2KB
+  creative-demos/site-studies/curation-space.html: html 158.6KB -> 154.9KB
+  creative-demos/site-studies/data-narrative.html: html 190.1KB -> 186.3KB
+  creative-demos/site-studies/index.html: html 2.9KB -> 2.8KB
+  creative-demos/site-studies/infinite-board.html: html 125.6KB -> 122.5KB
+  creative-demos/site-studies/model-gallery.html: html 969.4KB -> 958.8KB
+  creative-demos/site-studies/playground.html: html 79.0KB -> 76.5KB
+  creative-demos/site-studies/product-canvas.html: html 795.6KB -> 783.4KB
+  creative-demos/soft-reactor/index.html: html 4.5KB -> 4.4KB
+  creative-demos/spring-reaction-canvas/index.html: html 19.4KB -> 19.4KB
+  creative-demos/sticky-magnetic-blueprint/index.html: html 8.9KB -> 8.8KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/style.css
+  creative-demos/swarm-narrative/index.html: html 9.0KB -> 9.0KB
+  creative-demos/synesthetic-math-grid/index.html: html 7.9KB -> 7.8KB
+  creative-demos/synesthetic-weather-typewriter/index.html: html 24.0KB -> 23.6KB
+  creative-demos/tessellated-breath/index.html: html 8.2KB -> 8.2KB
+  creative-demos/tessellated-swarm-letterform/index.html: html 13.2KB -> 13.0KB
+  creative-demos/topographic-ascii/index.html: html 9.4KB -> 9.2KB
+  creative-demos/trail-puppet/index.html: html 6.2KB -> 6.1KB
+  creative-demos/truchet-smith/index.html: html 3.7KB -> 3.7KB
+  creative-demos/turing-braille/index.html: html 27.8KB -> 27.3KB
+  creative-demos/typographic-coral-reef/index.html: html 19.2KB -> 19.0KB
+  creative-demos/variable-font-synapse/index.html: html 7.6KB -> 7.6KB
+  creative-demos/variant-deflation-lab/index.html: html 26.7KB -> 25.6KB
+  creative-demos/vector-field-type/index.html: html 8.5KB -> 8.5KB
+  creative-demos/vol-yield-gauge/index.html: html 23.0KB -> 22.1KB
+  creative-demos/volumetric-liquid-glyph/index.html: html 5.8KB -> 5.6KB
+  demos/deid-demo.html: html 6.7KB -> 5.0KB
+  demos/nga/index.html: html 22.1KB -> 42.3KB
+  field-index/index.html: html 50.6KB -> 86.3KB
+  field-notes/index.html: html 162.1KB -> 194.5KB
+  flow-viz/demos/bitcoin-mempool/index.html: html 6.3KB -> 6.0KB
+  flow-viz/demos/github/index.html: html 6.1KB -> 5.8KB
+  flow-viz/demos/polymarket/index.html: html 7.2KB -> 6.7KB
+  flow-viz/index.html: html 3.8KB -> 3.5KB
+  flow-viz/shared-engine/prototype-multi-source.html: html 9.2KB -> 8.8KB
+  flow-viz/shared-engine/prototype-v1.html: html 9.0KB -> 8.9KB
+  flow-viz/shared-engine/prototype-v2.html: html 5.3KB -> 5.0KB
+  gallery.html: html 68.4KB -> 68.0KB
+  index.html: html 105.9KB -> 139.6KB
+  knowledge/index.html: html 111.4KB -> 139.4KB
+  lab/3d-generative-art.html: html 203.5KB -> 199.0KB
+  lab/chladni-visualizer/index.html: html 49.7KB -> 77.1KB
+  lab/excalidraw-diagrams/index.html: html 86.8KB -> 114.5KB
+  lab/flow-viz/index.html: html 49.1KB -> 76.4KB
+  lab/generative-ascii/index.html: html 45.4KB -> 72.7KB
+  lab/index.html: html 80.1KB -> 108.7KB
+  lab/kit/index.html: html 39.2KB -> 69.4KB
+  lab/knowledge-graph/index.html: html 46.8KB -> 74.1KB
+  lab/marimo/index.html: html 321.7KB -> 349.4KB
+  lab/mastra-dashboard/index.html: html 48.0KB -> 75.3KB
+  lab/pen-plotter-autoresearch/01_tuning_playground.html: html 1871.1KB -> 1866.7KB
+  lab/pen-plotter-autoresearch/02_audit_dashboard.html: html 75.5KB -> 71.1KB
+  lab/pen-plotter-autoresearch/03_ab_compare.html: html 59.2KB -> 54.8KB
+  lab/pen-plotter-autoresearch/04_human_judge.html: html 60.9KB -> 56.5KB
+  lab/pen-plotter-autoresearch/05_plot_queue.html: html 65.9KB -> 61.5KB
+  lab/pen-plotter-autoresearch/06_cycle_dashboard.html: html 91.4KB -> 87.0KB
+  lab/pen-plotter-autoresearch/07_bottleneck_explorer.html: html 3424.7KB -> 3420.3KB
+  lab/pen-plotter-autoresearch/08_param_sweep.html: html 2617.8KB -> 2613.4KB
+  lab/pen-plotter-autoresearch/09_live_judges.html: html 1064.8KB -> 1060.5KB
+  lab/pen-plotter-autoresearch/index.html: html 51.9KB -> 79.3KB
+  lab/pen-plotter-pipeline/index.html: html 65.0KB -> 93.8KB
+  lab/prompt-engine/index.html: html 45.7KB -> 73.7KB
+  lab/strange-attractors/index.html: html 51.1KB -> 78.8KB
+  lab/swarm-specimen/index.html: html 36.9KB -> 63.4KB
+  lab/tartanism/index.html: html 51.5KB -> 79.4KB
+  lab/total-serialism/index.html: html 48.8KB -> 76.1KB
+  lia/building-an-instrument-that-can-say-no/index.html: html 26.3KB -> 20.0KB
+  lia/changes/index.html: html 26.3KB -> 19.7KB
+  lia/founding-text/index.html: html 33.6KB -> 27.5KB
+  lia/index.html: html 28.2KB -> 26.0KB
+  lia/record/index.html: html 95.2KB -> 89.7KB
+  marimo-demos/3d-generative-art.html: html 203.5KB -> 199.0KB
+  marimo-demos/index.html: html 7.3KB -> 5.8KB
+  marimo-demos/traveling-salesman-slider.html: html 61.3KB -> 56.9KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-excalidraw-demos/algorithm-whiteboard.html: html 35.0KB -> 34.8KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-excalidraw-demos/bandit-decision-canvas.html: html 35.0KB -> 34.8KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-excalidraw-demos/curve-editor-lab.html: html 32.0KB -> 31.9KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-excalidraw-demos/gaussian-sketch-lab.html: html 31.5KB -> 31.3KB
+  marimo-excalidraw-demos/index.html: html 6.4KB -> 5.8KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-excalidraw-demos/tsp-excalidraw.html: html 35.8KB -> 35.7KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-gaussian-demo/gaussian-slider.html: html 36.6KB -> 36.4KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-gaussian-demo/index.html: html 37.7KB -> 37.5KB
+  marimo-mlb-demos/index.html: html 7.1KB -> 6.4KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/cells-jmgGt1lS.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/markdown-renderer-DdDKmWlR.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/JsonOutput-B7vuddcd.css
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/index-DH00kbhV.css
+Merging inline stylesheets into a single <style> tag skipped, no inline stylesheets to merge
+  marimo-reactive-slider/index.html: html 36.5KB -> 36.3KB
+  marimo-sports-demos/index.html: html 6.0KB -> 5.4KB
+  otel-dashboard.html: html 32.1KB -> 27.0KB
+  pen-plotter/addendum.html: html 21.7KB -> 19.0KB
+  pen-plotter/kandinsky-to-canvas.html: html 25.5KB -> 24.6KB
+  play/index.html: html 31.0KB -> 57.5KB
+1 rules skipped due to selector errors:
+  .crumb-run-module__1ZSliW__modes label:has() -> Empty sub-selector
+  play/move-like-a-bug/index.html: html 50.9KB -> 79.5KB
+  privacy/index.html: html 42.3KB -> 69.0KB
+  products/agent-safety-patterns/index.html: html 34.2KB -> 60.5KB
+  products/agent-starter-kit/index.html: html 34.3KB -> 60.6KB
+  products/claude-code-cheat-sheet/index.html: html 34.1KB -> 60.4KB
+  products/gen-art-starter/index.html: html 34.1KB -> 60.4KB
+  products/hooks-deep-dive/index.html: html 34.2KB -> 60.4KB
+  products/index.html: html 49.6KB -> 76.8KB
+  products/launch-toolkit/index.html: html 34.2KB -> 60.4KB
+  products/multi-agent-blueprint/index.html: html 34.2KB -> 60.5KB
+  products/n8n-ai-workflows/index.html: html 34.2KB -> 60.4KB
+  products/production-mcp-kit/index.html: html 34.2KB -> 60.4KB
+  projects/index.html: html 53.6KB -> 81.3KB
+  projects/knowledge-api/index.html: html 45.7KB -> 72.8KB
+  projects/llm-client/index.html: html 44.4KB -> 71.5KB
+  projects/mastra-orchestrator/index.html: html 45.6KB -> 72.7KB
+  projects/mcp-servers/index.html: html 45.8KB -> 72.9KB
+  projects/pen-plotter-art/index.html: html 50.8KB -> 78.6KB
+  projects/safety-hooks/index.html: html 45.8KB -> 73.0KB
+  rev-photomerge-privacy/index.html: html 45.8KB -> 72.5KB
+  scoop-scout/cart.html: html 11.8KB -> 11.8KB
+  scoop-scout/checkout.html: html 19.3KB -> 19.3KB
+  scoop-scout/gate.html: html 4.1KB -> 3.7KB
+  scoop-scout/index.html: html 8.6KB -> 8.5KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/assets/vendor/leaflet/leaflet.css
+  scoop-scout/map.html: html 13.0KB -> 11.9KB
+  scoop-scout/menu.html: html 16.8KB -> 16.8KB
+  scoop-scout/order-success.html: html 12.3KB -> 12.1KB
+  scoop-scout/phone.html: html 6.1KB -> 5.4KB
+  scoop-scout/truck-qr.html: html 4.6KB -> 4.6KB
+  search/index.html: html 31.5KB -> 57.5KB
+  series/agentic-os/index.html: html 21.9KB -> 42.2KB
+  services/private-ai-systems/index.html: html 94.0KB -> 123.5KB
+  studio/index.html: html 101.8KB -> 128.9KB
+  support/index.html: html 41.5KB -> 70.7KB
+  tartanism/app/404.html: html 1.3KB -> 1.1KB
+  tartanism/app/index.html: html 1.9KB -> 4.8KB
+  tartanism/field-notes/index.html: html 100.0KB -> 92.8KB
+  tartanism/index.html: html 5.0KB -> 4.9KB
+  terms/index.html: html 40.2KB -> 66.9KB
+  threejs/attractor-field/index.html: html 14.6KB -> 14.3KB
+  threejs/reaction-diffusion/index.html: html 15.2KB -> 14.9KB
+  tortilla-chip-factory/capacity-planning.html: html 73.5KB -> 62.7KB
+  tortilla-chip-factory/equipment-sizing.html: html 58.4KB -> 55.2KB
+  tortilla-chip-factory/mass-energy-balance.html: html 57.0KB -> 52.4KB
+  tortilla-chip-factory/process-animation.html: html 95.6KB -> 88.6KB
+  total-serialism/app/algorithms/advanced/chladni-patterns-gui.html: html 21.9KB -> 21.3KB
+  total-serialism/app/algorithms/advanced/parametric-surfaces-gui.html: html 18.8KB -> 18.3KB
+  total-serialism/app/algorithms/advanced/sound-waveform-gui.html: html 21.0KB -> 20.1KB
+  total-serialism/app/algorithms/advanced/vortex-street-gui.html: html 31.1KB -> 30.4KB
+  total-serialism/app/algorithms/ai/ml5-patterns-gui.html: html 25.6KB -> 24.8KB
+  total-serialism/app/algorithms/cellular-automata/elementary-ca-layers.html: html 25.4KB -> 23.9KB
+  total-serialism/app/algorithms/cellular-automata/elementary-ca.html: html 17.5KB -> 16.5KB
+  total-serialism/app/algorithms/cellular-automata/game-of-life-gui.html: html 20.5KB -> 19.8KB
+  total-serialism/app/algorithms/cellular-automata/game-of-life-layers.html: html 30.1KB -> 28.3KB
+  total-serialism/app/algorithms/chemical/belousov-zhabotinsky-gui.html: html 20.8KB -> 20.1KB
+  total-serialism/app/algorithms/chemical/chromatography-gui.html: html 27.9KB -> 26.2KB
+  total-serialism/app/algorithms/chemical/convection-cells-gui.html: html 27.0KB -> 25.5KB
+  total-serialism/app/algorithms/chemical/crystallization-gui.html: html 22.8KB -> 22.2KB
+  total-serialism/app/algorithms/chemical/liesegang-rings-gui.html: html 33.1KB -> 31.5KB
+  total-serialism/app/algorithms/chemical/mixing-patterns-gui.html: html 26.7KB -> 25.2KB
+  total-serialism/app/algorithms/flow-fields/flow-field-collision.html: html 24.8KB -> 23.5KB
+  total-serialism/app/algorithms/flow-fields/flow-field-p5-gui.html: html 17.7KB -> 17.3KB
+  total-serialism/app/algorithms/geometric/10print-gui.html: html 16.1KB -> 15.4KB
+  total-serialism/app/algorithms/geometric/circle-rays-gui.html: html 24.4KB -> 23.8KB
+  total-serialism/app/algorithms/geometric/circle-twist-gui.html: html 22.7KB -> 22.1KB
+  total-serialism/app/algorithms/geometric/grid-landscape-gui.html: html 29.4KB -> 28.6KB
+  total-serialism/app/algorithms/geometric/hash-tiles-gui.html: html 22.4KB -> 21.8KB
+  total-serialism/app/algorithms/geometric/perlin-circles-gui.html: html 20.2KB -> 19.6KB
+  total-serialism/app/algorithms/geometric/perlin-landscape-gui.html: html 22.8KB -> 22.0KB
+  total-serialism/app/algorithms/geometric/perlin-spiral-gui.html: html 21.6KB -> 21.0KB
+  total-serialism/app/algorithms/geometric/snowflakes-gui.html: html 21.5KB -> 20.8KB
+  total-serialism/app/algorithms/geometric/spiral-fill.html: html 25.9KB -> 24.7KB
+  total-serialism/app/algorithms/geometric/spirotron-gui.html: html 20.6KB -> 19.9KB
+  total-serialism/app/algorithms/hybrid/hybrid-composer-gui.html: html 53.6KB -> 49.9KB
+  total-serialism/app/algorithms/image-processing/halftone.html: html 21.6KB -> 20.1KB
+  total-serialism/app/algorithms/image-processing/hatching.html: html 23.8KB -> 22.2KB
+  total-serialism/app/algorithms/image-processing/squigglecam.html: html 16.8KB -> 15.2KB
+  total-serialism/app/algorithms/natural/astronomy-gui.html: html 37.5KB -> 36.0KB
+  total-serialism/app/algorithms/natural/coral-growth-gui.html: html 24.2KB -> 22.7KB
+  total-serialism/app/algorithms/natural/crystal-growth-gui.html: html 24.1KB -> 22.5KB
+  total-serialism/app/algorithms/natural/lightning-gui.html: html 21.8KB -> 20.5KB
+  total-serialism/app/algorithms/physics/particle-system-gui.html: html 33.9KB -> 32.8KB
+  total-serialism/app/algorithms/reaction-diffusion/reaction-diffusion-enhanced.html: html 34.1KB -> 32.8KB
+  total-serialism/app/algorithms/reaction-diffusion/reaction-diffusion-gui.html: html 25.3KB -> 24.3KB
+  total-serialism/app/algorithms/reaction-diffusion/reaction-diffusion-layers.html: html 36.0KB -> 34.4KB
+  total-serialism/app/algorithms/symmetry/kumiko-pattern.html: html 26.7KB -> 25.7KB
+  total-serialism/app/algorithms/symmetry/zellige-pattern.html: html 21.8KB -> 20.8KB
+  total-serialism/app/algorithms/textures/hatching-demo.html: html 16.0KB -> 15.3KB
+  total-serialism/app/algorithms/tools/debug-preview-gui.html: html 20.7KB -> 18.9KB
+  total-serialism/app/algorithms/tools/path-optimizer-gui.html: html 24.6KB -> 22.4KB
+  total-serialism/app/algorithms/tools/plotter-export-gui.html: html 26.6KB -> 23.9KB
+  total-serialism/app/algorithms/trees-lsystems/lsystem-simple.html: html 11.3KB -> 10.9KB
+  total-serialism/app/algorithms/trees-lsystems/tree-gui.html: html 19.8KB -> 19.3KB
+  total-serialism/app/algorithms/trees-lsystems/tree-working.html: html 8.0KB -> 7.6KB
+  total-serialism/app/browse.html: html 39.3KB -> 23.5KB
+  total-serialism/app/debug.html: html 3.1KB -> 2.9KB
+  total-serialism/app/examples/collapsible-sections-example.html: html 20.0KB -> 18.6KB
+  total-serialism/app/examples/gif-export-demo.html: html 15.4KB -> 13.9KB
+  total-serialism/app/index-dev.html: html 18.4KB -> 13.3KB
+  total-serialism/app/index.html: html 34.0KB -> 22.9KB
+  total-serialism/app/path-optimizer-tool.html: html 18.0KB -> 14.0KB
+  total-serialism/app/pen-plotter/algorithms/advanced/chladni-patterns-gui.html: html 26.4KB -> 26.4KB
+  total-serialism/app/pen-plotter/algorithms/advanced/lorenz-attractor-gui.html: html 17.2KB -> 17.2KB
+  total-serialism/app/pen-plotter/algorithms/advanced/parametric-surfaces-gui.html: html 26.9KB -> 27.0KB
+  total-serialism/app/pen-plotter/algorithms/advanced/sound-waveform-gui.html: html 30.4KB -> 30.4KB
+  total-serialism/app/pen-plotter/algorithms/advanced/strange-attractors-gui.html: html 39.5KB -> 39.3KB
+  total-serialism/app/pen-plotter/algorithms/advanced/vortex-street-gui.html: html 38.2KB -> 38.2KB
+  total-serialism/app/pen-plotter/algorithms/ai/ml5-patterns-gui.html: html 40.0KB -> 39.4KB
+  total-serialism/app/pen-plotter/algorithms/ai/neural-network-art-gui.html: html 20.2KB -> 19.5KB
+  total-serialism/app/pen-plotter/algorithms/cellular-automata/elementary-ca-layers.html: html 29.3KB -> 27.8KB
+  total-serialism/app/pen-plotter/algorithms/cellular-automata/elementary-ca.html: html 26.2KB -> 25.4KB
+  total-serialism/app/pen-plotter/algorithms/cellular-automata/game-of-life-gui.html: html 29.8KB -> 29.3KB
+  total-serialism/app/pen-plotter/algorithms/cellular-automata/game-of-life-layers.html: html 38.7KB -> 36.9KB
+  total-serialism/app/pen-plotter/algorithms/chemical/belousov-zhabotinsky-gui.html: html 25.8KB -> 25.8KB
+  total-serialism/app/pen-plotter/algorithms/chemical/chromatography-gui.html: html 33.3KB -> 33.2KB
+  total-serialism/app/pen-plotter/algorithms/chemical/convection-cells-gui.html: html 34.1KB -> 34.1KB
+  total-serialism/app/pen-plotter/algorithms/chemical/crystallization-gui.html: html 28.1KB -> 28.2KB
+  total-serialism/app/pen-plotter/algorithms/chemical/liesegang-rings-gui.html: html 39.8KB -> 39.8KB
+  total-serialism/app/pen-plotter/algorithms/chemical/mixing-patterns-gui.html: html 31.6KB -> 31.6KB
+  total-serialism/app/pen-plotter/algorithms/curves/harmonograph-datgui.html: html 15.7KB -> 15.0KB
+  total-serialism/app/pen-plotter/algorithms/curves/harmonograph-gui.html: html 27.5KB -> 26.7KB
+  total-serialism/app/pen-plotter/algorithms/curves/hilbert-curve-gui.html: html 28.9KB -> 27.7KB
+  total-serialism/app/pen-plotter/algorithms/curves/lissajous-gui.html: html 23.4KB -> 22.8KB
+  total-serialism/app/pen-plotter/algorithms/curves/rose-curves-gui.html: html 23.0KB -> 22.4KB
+  total-serialism/app/pen-plotter/algorithms/curves/space-filling-curves-gui.html: html 17.6KB -> 17.4KB
+  total-serialism/app/pen-plotter/algorithms/curves/space-filling-expanded-gui.html: html 45.6KB -> 44.0KB
+  total-serialism/app/pen-plotter/algorithms/flow-fields/flow-field-collision.html: html 25.4KB -> 24.4KB
+  total-serialism/app/pen-plotter/algorithms/flow-fields/flow-field-p5-gui.html: html 19.5KB -> 19.4KB
+  total-serialism/app/pen-plotter/algorithms/fluid-dynamics/fluid-dynamics-gui.html: html 36.3KB -> 35.9KB
+  total-serialism/app/pen-plotter/algorithms/fractals/mandelbrot-julia-gui.html: html 27.1KB -> 26.9KB
+  total-serialism/app/pen-plotter/algorithms/geometric/10print-gui.html: html 29.6KB -> 29.1KB
+  total-serialism/app/pen-plotter/algorithms/geometric/10print-simple.html: html 8.8KB -> 8.7KB
+  total-serialism/app/pen-plotter/algorithms/geometric/circle-rays-gui.html: html 27.6KB -> 27.4KB
+  total-serialism/app/pen-plotter/algorithms/geometric/circle-twist-gui.html: html 24.6KB -> 24.5KB
+  total-serialism/app/pen-plotter/algorithms/geometric/circuit-pattern-gui.html: html 26.6KB -> 26.5KB
+  total-serialism/app/pen-plotter/algorithms/geometric/grid-landscape-gui.html: html 34.0KB -> 33.2KB
+  total-serialism/app/pen-plotter/algorithms/geometric/hash-tiles-gui.html: html 24.6KB -> 24.5KB
+  total-serialism/app/pen-plotter/algorithms/geometric/islamic-patterns-gui.html: html 33.6KB -> 32.6KB
+  total-serialism/app/pen-plotter/algorithms/geometric/maze-generator-gui.html: html 21.6KB -> 21.5KB
+  total-serialism/app/pen-plotter/algorithms/geometric/moire-patterns-gui.html: html 16.6KB -> 16.6KB
+  total-serialism/app/pen-plotter/algorithms/geometric/penrose-tiling-gui.html: html 26.1KB -> 24.8KB
+  total-serialism/app/pen-plotter/algorithms/geometric/perlin-circles-gui.html: html 25.8KB -> 25.1KB
+  total-serialism/app/pen-plotter/algorithms/geometric/perlin-landscape-gui.html: html 32.6KB -> 31.8KB
+  total-serialism/app/pen-plotter/algorithms/geometric/perlin-spiral-gui.html: html 27.0KB -> 26.3KB
+  total-serialism/app/pen-plotter/algorithms/geometric/snowflakes-gui.html: html 24.8KB -> 24.6KB
+  total-serialism/app/pen-plotter/algorithms/geometric/spiral-burst-gui.html: html 41.3KB -> 40.9KB
+  total-serialism/app/pen-plotter/algorithms/geometric/spiral-fill.html: html 29.8KB -> 28.9KB
+  total-serialism/app/pen-plotter/algorithms/geometric/spirotron-gui.html: html 27.6KB -> 26.9KB
+  total-serialism/app/pen-plotter/algorithms/geometric/string-art-gui.html: html 21.8KB -> 21.7KB
+  total-serialism/app/pen-plotter/algorithms/geometric/topographic-contours-gui.html: html 32.6KB -> 31.4KB
+  total-serialism/app/pen-plotter/algorithms/hybrid/hybrid-composer-gui.html: html 33.6KB -> 31.4KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/ascii-art-gui.html: html 21.1KB -> 20.3KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/contour-lines-gui.html: html 43.5KB -> 41.8KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/dithering-gui.html: html 21.5KB -> 21.0KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/flow-hatching-gui.html: html 46.8KB -> 43.6KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/halftone.html: html 31.1KB -> 29.6KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/hatching.html: html 28.7KB -> 26.8KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/image-to-ascii-gui.html: html 24.9KB -> 24.0KB
+  total-serialism/app/pen-plotter/algorithms/image-processing/squigglecam.html: html 21.5KB -> 19.6KB
+  total-serialism/app/pen-plotter/algorithms/natural/astronomy-gui.html: html 47.4KB -> 46.3KB
+  total-serialism/app/pen-plotter/algorithms/natural/coral-growth-gui.html: html 40.1KB -> 37.7KB
+  total-serialism/app/pen-plotter/algorithms/natural/crystal-growth-gui.html: html 32.5KB -> 31.4KB
+  total-serialism/app/pen-plotter/algorithms/natural/differential-growth-gui.html: html 23.1KB -> 20.7KB
+  total-serialism/app/pen-plotter/algorithms/natural/dla-gui.html: html 37.2KB -> 36.4KB
+  total-serialism/app/pen-plotter/algorithms/natural/lightning-gui.html: html 32.3KB -> 31.0KB
+  total-serialism/app/pen-plotter/algorithms/natural/phyllotaxis-gui.html: html 46.7KB -> 44.8KB
+  total-serialism/app/pen-plotter/algorithms/natural/physarum-gui.html: html 39.7KB -> 38.2KB
+  total-serialism/app/pen-plotter/algorithms/natural/space-colonization-gui.html: html 46.4KB -> 45.5KB
+  total-serialism/app/pen-plotter/algorithms/packing/arrows-gui.html: html 32.1KB -> 31.0KB
+  total-serialism/app/pen-plotter/algorithms/packing/circle-packing-gui.html: html 30.0KB -> 28.5KB
+  total-serialism/app/pen-plotter/algorithms/physics/boids-flocking-gui.html: html 31.0KB -> 29.4KB
+  total-serialism/app/pen-plotter/algorithms/physics/cloth-simulation-gui.html: html 49.3KB -> 47.6KB
+  total-serialism/app/pen-plotter/algorithms/physics/magnetic-field-gui.html: html 45.4KB -> 43.8KB
+  total-serialism/app/pen-plotter/algorithms/physics/particle-system-gui.html: html 43.0KB -> 42.2KB
+  total-serialism/app/pen-plotter/algorithms/physics/wave-interference-gui.html: html 22.6KB -> 21.3KB
+  total-serialism/app/pen-plotter/algorithms/reaction-diffusion/reaction-diffusion-enhanced.html: html 42.0KB -> 40.0KB
+  total-serialism/app/pen-plotter/algorithms/reaction-diffusion/reaction-diffusion-gui.html: html 42.7KB -> 41.1KB
+  total-serialism/app/pen-plotter/algorithms/reaction-diffusion/reaction-diffusion-layers.html: html 42.3KB -> 39.9KB
+  total-serialism/app/pen-plotter/algorithms/symmetry/aperiodic-tilings-gui.html: html 42.1KB -> 42.1KB
+  total-serialism/app/pen-plotter/algorithms/symmetry/kumiko-pattern.html: html 39.0KB -> 37.6KB
+  total-serialism/app/pen-plotter/algorithms/symmetry/quilting-patterns-gui.html: html 36.2KB -> 34.8KB
+  total-serialism/app/pen-plotter/algorithms/symmetry/truchet-tiles-gui.html: html 28.3KB -> 26.4KB
+  total-serialism/app/pen-plotter/algorithms/symmetry/zellige-pattern.html: html 31.4KB -> 30.0KB
+  total-serialism/app/pen-plotter/algorithms/textures/hatching-demo.html: html 20.7KB -> 20.7KB
+  total-serialism/app/pen-plotter/algorithms/tools/algorithm-validator.html: html 19.6KB -> 17.1KB
+  total-serialism/app/pen-plotter/algorithms/tools/canvas-runner.html: html 10.1KB -> 9.5KB
+  total-serialism/app/pen-plotter/algorithms/tools/debug-preview-gui.html: html 28.5KB -> 26.7KB
+  total-serialism/app/pen-plotter/algorithms/tools/functional-validator.html: html 24.2KB -> 20.9KB
+  total-serialism/app/pen-plotter/algorithms/tools/path-optimizer-gui.html: html 22.6KB -> 21.1KB
+  total-serialism/app/pen-plotter/algorithms/tools/plot-simulator.html: html 23.0KB -> 21.6KB
+  total-serialism/app/pen-plotter/algorithms/tools/plotter-export-gui.html: html 24.0KB -> 22.4KB
+  total-serialism/app/pen-plotter/algorithms/tools/plotter-prep.html: html 32.3KB -> 28.5KB
+  total-serialism/app/pen-plotter/algorithms/trees-lsystems/lsystem-simple.html: html 13.7KB -> 13.4KB
+  total-serialism/app/pen-plotter/algorithms/trees-lsystems/tree-gui.html: html 22.5KB -> 22.0KB
+  total-serialism/app/pen-plotter/algorithms/trees-lsystems/tree-working.html: html 12.2KB -> 11.8KB
+  total-serialism/app/pen-plotter/algorithms/voronoi/tsp-art-gui.html: html 33.6KB -> 32.1KB
+  total-serialism/app/pen-plotter/algorithms/voronoi/voronoi-stippling-gui.html: html 29.5KB -> 29.1KB
+  total-serialism/app/pen-plotter/export-formats-demo.html: html 13.4KB -> 12.4KB
+  total-serialism/app/pen-plotter/index-dev.html: html 18.4KB -> 13.3KB
+  total-serialism/app/pen-plotter/index.html: html 0.9KB -> 0.8KB
+  total-serialism/app/pen-plotter/optimization-demo.html: html 16.9KB -> 15.5KB
+  total-serialism/app/pen-plotter/prototype-sticky-zoom.html: html 29.3KB -> 25.3KB
+  total-serialism/app/pen-plotter/qt-bags.html: html 12.1KB -> 9.3KB
+  total-serialism/app/pen-plotter/tools/plotter-preview-gui.html: html 41.7KB -> 37.4KB
+Unable to locate stylesheet: /Users/djm/edgelesslab.com/.worktrees/t_d607345c/out/preset-manager.css
+  total-serialism/app/preset-manager-demo.html: html 12.1KB -> 10.9KB
+  total-serialism/app/qt-bags.html: html 12.1KB -> 9.3KB
+  total-serialism/app/templates/algorithm-template.html: html 12.1KB -> 12.1KB
+  total-serialism/app/total-serialism-fidenza-v2.html: html 11.4KB -> 9.6KB
+  total-serialism/app/total-serialism-fidenza.html: html 24.9KB -> 24.4KB
+  total-serialism/app/total-serialism-generative-art.html: html 12.6KB -> 12.4KB
+  total-serialism/app/total-serialism-v2-fixed.html: html 19.7KB -> 18.2KB
+  total-serialism/app/total-serialism-v3-fixed.html: html 16.6KB -> 13.5KB
+  total-serialism/app/total-serialism-v3.html: html 15.4KB -> 12.4KB
+  total-serialism/app/v3-debug.html: html 4.2KB -> 4.0KB
+  total-serialism/app/v3-inline.html: html 5.8KB -> 5.4KB
+  total-serialism/app/v3-minimal.html: html 6.0KB -> 5.5KB
+  total-serialism/field-notes/index.html: html 81.0KB -> 73.8KB
+  wheel/index.html: html 12.6KB -> 11.2KB
+critters: 488 files inlined, 67 unchanged, 0 empty css removed, 0 failures
+[preserve] Restored and verified lab/pen-plotter-autoresearch before indexing.
+[preserve] Verifying standalone source after build...
+  verified pen-plotter
+  verified tartanism
+  verified total-serialism
+[preserve] Done.
+npm notice run edgeless-scaffold@0.1.0 repair:launch
+npm notice run node scripts/launch-readiness.mjs --repair --known-blockers scripts/launch-readiness-known-blockers.json --report .next/launch-readiness-report.json
+{"status":"structural-checks-pass-with-unresolved-archive-blockers","htmlFiles":587,"uniqueRoutes":587,"sitemapRaw":271,"sitemapUnique":271,"metadataExclusions":31,"changedFiles":418,"missingReferenceInstances":7,"knownBlockedInstances":7,"failures":0}
+npm notice run edgeless-scaffold@0.1.0 check:launch
+npm notice run node scripts/launch-readiness.mjs --known-blockers scripts/launch-readiness-known-blockers.json
+{"status":"structural-checks-pass-with-unresolved-archive-blockers","htmlFiles":587,"uniqueRoutes":587,"sitemapRaw":271,"sitemapUnique":271,"metadataExclusions":31,"changedFiles":0,"missingReferenceInstances":7,"knownBlockedInstances":7,"failures":0}
+npm notice run edgeless-scaffold@0.1.0 check:agent-readiness
+npm notice run node scripts/check-agent-readiness.mjs out
+agent-readiness: ok (llms.txt internal links=107, ai-catalog entries=6, head links present)
+npm notice run edgeless-scaffold@0.1.0 npx
+npm notice run 'pagefind' --site out
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "/Users/djm/edgelesslab.com/.worktrees/t_d607345c"
+Source:       "out"
+Output:       "out/pagefind"
+
+[Walking source directory]
+Found 587 files matching **/*.{html}
+
+[Parsing files]
+Did not find a data-pagefind-body element on the site.
+↳ Indexing all <body> elements on the site.
+1 page found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+
+[Reading languages]
+Discovered 2 languages: en, unknown
+71 pages found without an html lang attribute. 
+Merging these pages with the en language, as that is the main language on this site. 
+Run Pagefind with --verbose for more information.
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 519 pages
+  Indexed 17077 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.648 seconds
+npm notice run edgeless-scaffold@0.1.0 test:plotter:export
+npm notice run PLOTTER_TEST_EXPORT=1 node --test scripts/pen-plotter-performance.test.mjs scripts/pen-plotter-accessibility.test.mjs
+TAP version 13
+# Subtest: public/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+ok 1 - public/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+  ---
+  duration_ms: 0.949541
+  type: 'test'
+  ...
+# Subtest: public/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+ok 2 - public/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+  ---
+  duration_ms: 0.383625
+  type: 'test'
+  ...
+# Subtest: out/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+ok 3 - out/pen-plotter/index.html: one main landmark contains the editorial sections, not the header or overlay
+  ---
+  duration_ms: 0.3265
+  type: 'test'
+  ...
+# Subtest: out/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+ok 4 - out/pen-plotter/index.html: small VIEW ALL label meets WCAG AA contrast on ink
+  ---
+  duration_ms: 0.143166
+  type: 'test'
+  ...
+# Subtest: standalone plotter preserves dynamic CSS and defers noncritical resources
+ok 5 - standalone plotter preserves dynamic CSS and defers noncritical resources
+  ---
+  duration_ms: 0.841166
+  type: 'test'
+  ...
+# Subtest: font declarations retain styles, weights, subsets and local licensed files
+ok 6 - font declarations retain styles, weights, subsets and local licensed files
+  ---
+  duration_ms: 3.679125
+  type: 'test'
+  ...
+# Subtest: static art reserves dimensions and keeps the lead image eager
+ok 7 - static art reserves dimensions and keeps the lead image eager
+  ---
+  duration_ms: 0.810125
+  type: 'test'
+  ...
+# Subtest: static export retains catalog state styles and local fonts
+ok 8 - static export retains catalog state styles and local fonts
+  ---
+  duration_ms: 0.342583
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.168875

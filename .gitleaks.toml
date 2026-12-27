@@ -1,0 +1,10 @@
+# Gitleaks configuration
+# Exclude generated marimo bundles - these are built from source and may contain
+# false positives for common words like "secret" and "key" in component names
+[allowlist]
+paths = [
+  "public/marimo",
+]
+
+[extend]
+useDefault = true

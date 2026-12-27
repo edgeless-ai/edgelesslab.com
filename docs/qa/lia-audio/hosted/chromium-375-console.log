@@ -1,0 +1,35 @@
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855
+chromium 375 part 0 00-prologue.mp3: duration=595.52s (9.93 min, manifest 9.9) play+1.05s seek target=297.76 landed=297.76 after2s=299.80 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325
+chromium 375 part 1 01-part-one-the-backlog.mp3: duration=3571.37s (59.52 min, manifest 59.5) play+1.17s seek target=1785.69 landed=1785.69 after2s=1787.79 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf
+chromium 375 part 2 02-part-two-what-is-latent.mp3: duration=3554.75s (59.25 min, manifest 59.2) play+1.01s seek target=1777.37 landed=1777.37 after2s=1779.44 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167
+chromium 375 part 3 03-part-three-excavations.mp3: duration=7335.63s (122.26 min, manifest 122.3) play+1.03s seek target=3667.81 landed=3667.81 after2s=3669.84 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855 net::ERR_ABORTED
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf net::ERR_ABORTED
+chromium 375 part 4 04-part-four-the-discipline.mp3: duration=4302.83s (71.71 min, manifest 71.7) play+1.16s seek target=2151.41 landed=2151.41 after2s=2153.44 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3 PASS
+[response] 302 https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5 net::ERR_ABORTED
+[response] 206 https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5
+[requestfailed] https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167 net::ERR_ABORTED
+chromium 375 part 5 05-coda.mp3: duration=203.12s (3.39 min, manifest 3.4) play+1.12s seek target=101.56 landed=101.57 after2s=103.59 paused=false readyState=4 src=https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3 PASS
+chromium 375: console errors = 0

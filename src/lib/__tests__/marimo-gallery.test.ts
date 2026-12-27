@@ -12,6 +12,23 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("never publishes a gallery card for a slug that only has a catalog fallback", () => {
+    // A catalog.fallbacks slug has no bundle mount: its URL returns HTTP 200 with
+    // the root SPA (another notebook). Such a card must stay withdrawn until a
+    // real `sources` mount replaces the fallback (t_2fe6e99e).
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    const fallbackSlugs = Object.keys(catalog.fallbacks);
+    const mounted = new Set(catalog.sources.map((s: { mount: string }) => s.mount));
+    expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
+    expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
+    for (const slug of [
+      "2606.04781-pass-semantics", "2608.11227-directional-side-effects",
+      "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
+    ]) {
+      expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    }
+  });
+
   it("pins the exact live-witnessed CARE-LoRA mechanism bundle", () => {
     const slug = "2607.11940-care-lora";
     expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
@@ -65,6 +82,23 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+  it("registers live-verified authority diff gate with the exact frozen bundle", () => {
+    const slug = "2612.03914-authority-diff-gate";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Put an Authority Diff Between a Draft and Its Effects",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["ai-evaluation", "instruction-following", "authority", "evidence-gating", "contracts"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "9d3eb4f79d8fbe8f5bd90f8aca2d951780918204c5c460c19ceeea3fc2cd9cb3",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
   it("registers live-verified Docling snapshot frontier with the exact frozen bundle", () => {
     const slug = "2611.37727-docling-snapshot-frontier";
     const entry = publishedMarimoDemos.find(d => d.slug === slug);
@@ -102,10 +136,10 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "985adb881e3fca995d3dc0a5daca262912457a47fbcc7906e6d6a0d3be15fc6b",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "3f688c81cd325cc9757c116618773a691bf0a57f4a2a07c6c5f2b0e04df3bdec",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
   });
   it("pins the critic-approved LIFT scoped-constraints sensitivity bundle", () => {
     const slug = "2610.28819-lift-scoped-constraints";
@@ -137,10 +171,10 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((source: { mount: string }) => source.mount === slug)).toEqual([{
-      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "f62af79ff49d4526f35a98ec7ae85da02c1685262104dca1548566d1a47c496f",
+      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "22891061f41fdfa09545f41d5596aa97be08a07ab3be38e5f09013fedcf95895",
     }]);
-    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+
     // The already-deployed sibling must survive the full-project upload.
     expect(catalog.sources.find((source: { mount: string }) => source.mount === "2611.05665-construct-mixture-rank")).toMatchObject({
       files: 483, sha256: "336f1f2099ec22e8cdb5c1c2bcc6e569cfabb60d1163475b714d867026b5846c",
@@ -397,13 +431,33 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("hallucination");
   });
 
-  it("registers the 2609.27051 anytime-valid-referee notebook after live verification", () => {
+  it("keeps the withdrawn 2609.27051 anytime-valid-referee record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2609.27051-anytime-valid-referee");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2609.27051-anytime-valid-referee/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("The Evidence Wait Behind an Anytime-Valid Referee");
     expect(entry?.tags).toContain("anytime-valid-inference");
     expect(entry?.tags).toContain("sensitivity-analysis");
+  });
+
+  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount and published entry", () => {
+    const slug = "2607.00908-tasa-knapsack";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "When Perplexity Protects the Wrong Layers",
+      category: "Research",
+      description: expect.stringContaining("3.5-bit layer budget"),
+      published_url: "https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/",
+      tags: ["quantization", "mixed precision", "reasoning", "optimization", "model deployment"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 758, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894",
+    }]);
   });
 
   it("registers the google-routing-failure-price notebook after live verification", () => {
@@ -414,10 +468,12 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("model-routing");
   });
 
-  it("registers the 2606.04781-pass-semantics notebook after live verification", () => {
+  it("keeps the withdrawn 2606.04781-pass-semantics record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2606.04781-pass-semantics");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2606.04781-pass-semantics/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("One Benchmark Packet, Two Pass Rates");
     expect(entry?.tags).toContain("denominators");
   });
@@ -429,6 +485,167 @@ describe("published marimo gallery", () => {
     expect(entry?.title).toBe("A Runnable Edit Is Not a Promotable Harness");
     expect(entry?.tags).toContain("harness-evolution");
     expect(entry?.tags).toContain("governance");
+  });
+
+  it("registers the critic-approved 2609.10739 perfect aliasing probes bundle after live verification", () => {
+    const slug = "2609.10739-perfect-aliasing-probes";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Perfect aliasing: when a truth probe cannot identify truth",
+      category: "AI evaluation",
+      published_url: "https://marimo.edgelesslab.com/2609.10739-perfect-aliasing-probes/",
+      tags: ["interpretability", "truth-probes", "construct-validity", "evaluation", "synthetic-mechanism"],
+    });
+    expect(entry?.description).toContain("activation-space");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: "public/marimo/2609.10739-perfect-aliasing-probes",
+      root: "repository",
+      sha256: "fcb0e39a7bc1ba80ca07d30902b71968a60c30d0b40a0389b04a1d9f07511b06",
+    }]);
+  });
+
+  it("pins the exact live-witnessed unlearning recovery ladder bundle", () => {
+    const slug = "2409.18025-unlearning-adversarial";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "The Unlearning Recovery Ladder",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["machine-unlearning", "ai-safety", "adaptive-evaluation", "benchmarking"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("arXiv:2409.18025v6");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "1d0dc6e455a4e10059770be3e3f5b43dd078dfd5a05de1466d698c9910e90aa5",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("pins the exact live-witnessed flow-stock-quotient bundle", () => {
+    const slug = "2211.04325-flow-stock-quotient";
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "Flow is not stock",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      tags: ["measurement", "token-economics", "uncertainty", "evidence-boundaries"],
+    });
+    expect(marimoDemos.find(d => d.slug === slug)?.description).toContain("flow-to-stock");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "300fc7dada8347a80ca87a42e747a9c31496d4a21718790df1c89fd96d827f89",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("stages the critic-approved AuthGate action-anchoring bundle for publication", () => {
+    const slug = "2610.16426-authgate-action-anchoring";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "AuthGateBench: Context Must Change the Gate",
+      category: "Research",
+      tags: ["agent-security", "authorization", "policy", "contrast-pairs", "evaluation"],
+    });
+    expect(entry?.description).toContain("explicit governing policy changes action-anchoring");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 710, mount: slug, path: `public/marimo/${slug}`,
+      root: "repository",
+      sha256: "37a2d5c490b3f6a8f0d439b565628bd8ddbea1f7f4cd85194052398925b745a9",
+    }]);
+  });
+
+  it("stages the critic-approved InfiniteDiffusion query-order contract bundle for publication", () => {
+    const slug = "2512.08309-query-order-contract";
+    expect(marimoDemos.find(d => d.slug === slug)).toMatchObject({
+      title: "InfiniteDiffusion: Query Order Should Not Matter",
+      category: "Research",
+      tags: ["diffusion", "procedural-generation", "caching", "reproducibility"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "f7df6ca3bafe5a7d9170c6ac6a6d7ac9c840b2415d1133790c98b6b180fc4336",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("registers the live-verified valid-prefix salvage bundle with its exact approved payload", () => {
+    const slug = "2612.21833-valid-prefix-salvage";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Valid-prefix salvage",
+      category: "Research",
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("No claim that the paper's model, benchmarks, or results were reproduced");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "04e1df006acc250a10134fda2c2d8c3ae03dcf8d0584d1a32701fddfb019a917",
+    }]);
+  });
+
+  it("registers the live-witnessed conditional evidence boundary at its exact frozen bundle", () => {
+    const slug = "2612.17446-conditional-evidence-boundary";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "A Proof-Valid Statistic Is Still Conditional",
+      category: "Research",
+      tags: ["formal methods", "statistics", "hypothesis testing", "evidence boundaries"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("theorem validity, posted assumptions, and scientific-world adequacy separate");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "217fbb2ca0fef1db42f8630963b3a61bfe960e027e4bab6f674808c4b1bd1ae6",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+
+  it("registers the live-verified HBM power underbound bundle with its exact approved payload", () => {
+    const slug = "2610.14244-hbm-power-underbound";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "HBM Power Envelope Gap",
+      category: "Research",
+      tags: ["HBM", "hardware", "power", "reproducibility"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("exceeded the strongest JEDEC current-measurement loop");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "a5db174cb63e068e86811b4402b16c1af783afa8ac0e2899ee007dc3294f23ee",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+it("registers the critic-approved One Pass Stage Accounting notebook with its exact frozen bundle", () => {
+    const slug = "2611.24738-one-pass-stage-accounting";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "One Pass Stage Accounting",
+      description: expect.stringContaining("one-pass language"),
+      category: "Research",
+      published_url: "https://marimo.edgelesslab.com/2611.24738-one-pass-stage-accounting/",
+      tags: ["one-pass", "language", "evaluation", "stage", "accounting"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "d6027d6c27a8c491358d087f926561d4163c8c65d25e42264fce0ca6bae6f257",
+    }]);
   });
 });
 

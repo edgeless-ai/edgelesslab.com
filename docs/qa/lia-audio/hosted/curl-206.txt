@@ -1,0 +1,133 @@
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/4765289
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=2000000-2001023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/00-prologue.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/97664a55-3217-400f-a9a6-080cd8360855?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 2000000-2001023/4765289
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/28572163
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=20000000-20001023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/01-part-one-the-backlog.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/94ca9e11-ca97-472b-a6d9-1718b8a37325?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 20000000-20001023/28572163
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/28439113
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=20000000-20001023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/02-part-two-what-is-latent.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/e2806aeb-9924-43f4-8975-0abd4c392ecf?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 20000000-20001023/28439113
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/58686215
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=20000000-20001023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/03-part-three-excavations.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/39587658-0114-488b-ac77-64ec01d06167?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 20000000-20001023/58686215
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/34423755
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=20000000-20001023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/04-part-four-the-discipline.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/fce0c511-3d9a-4921-baeb-b952fe5d15a1?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 20000000-20001023/34423755
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=0-1023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 0-1023/1626081
+content-length: 1024
+
+$ curl -sIL -H 'Range: bytes=800000-801023' https://github.com/thedavidmurray/latent-information-archaeology/releases/download/audio-spero-f1-v1/05-coda.mp3 | grep -iE '^(HTTP|location|accept-ranges|content-range|content-length|content-type)'
+HTTP/2 302
+content-type: text/html; charset=utf-8
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1472685506/c5b9b7cf-3a03-455a-8cb3-37cff3b22ee5?<signed query redacted>
+content-length: 0
+HTTP/2 206
+accept-ranges: bytes
+content-type: application/octet-stream
+content-range: bytes 800000-801023/1626081
+content-length: 1024
+
+Wed Dec  9 05:12:43 UTC 2026

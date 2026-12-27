@@ -98,6 +98,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install LIA graph Python deps (fontTools for lia-graph.test.mjs)
+        run: python3 -m pip install --user --break-system-packages fonttools==4.61.1 brotli==1.2.0
+
       - name: Build static export
         run: pnpm run build
         env:
@@ -114,6 +117,14 @@ jobs:
           FILE_COUNT=$(find out -type f | wc -l)
           echo "Static export produced $FILE_COUNT files"
           echo "file_count=$FILE_COUNT" >> $GITHUB_OUTPUT
+
+      # Each marimo WASM notebook ships a ~25 MB frontend bundle, mostly
+      # byte-identical. Without deduplication the artifact exceeds the 1 GB
+      # GitHub Pages limit and the deploy fails ("Deployment failed, try again later").
+      - name: Deduplicate marimo asset bundles
+        run: |
+          node scripts/dedupe-marimo-assets.mjs out
+          du -sh out
 
       # upload-pages-artifact@v4 tars with --exclude=".[^/]*", which silently drops
       # out/.well-known/ (ai-catalog.json, security.txt). Build the identical archive

@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -43,17 +44,16 @@ test('sugar-rationing intake #5 retains its candidate scope and discriminating t
   assert.match(added.note, /#4 remains intellectual lineage only/);
 });
 
-test('intakes #6-#9 are the only new records, with their scoped statuses', () => {
-  assert.equal(entries.length, 9);
-  const byId = Object.fromEntries(entries.slice(4).map(e => [e.id, e]));
-  assert.deepEqual(entries.slice(4).map(e => [e.id, e.status]), [
+test('intakes #6-#9 keep their scoped statuses', () => {
+  const byId = Object.fromEntries(entries.slice(4, 9).map(e => [e.id, e]));
+  assert.deepEqual(entries.slice(4, 9).map(e => [e.id, e.status]), [
     ['lia-agent-constant-weight-code-633-001', 'validated'],
     ['lia-chantless-capability-extraction-001', 'candidate'],
     ['lia-schumann-spacecraft-generators-001', 'rejected'],
     ['lia-schumann-health-coupling-001', 'unresolved'],
     ['lia-constant-weight-code-improvements-001', 'validated'],
   ]);
-  for (const e of entries.slice(4)) assert.equal(e.type, 'example');
+  for (const e of entries.slice(4, 9)) assert.equal(e.type, 'example');
   const dot = byId['lia-agent-constant-weight-code-633-001'];
   assert.match(dot.claim, /A\(32,12,15\) >= 633.*optimality is not claimed/);
   assert.match(dot.validation, /200,028 pairs.*mutation control/);
@@ -66,12 +66,117 @@ test('intakes #6-#9 are the only new records, with their scoped statuses', () =>
   const cwc = byId['lia-constant-weight-code-improvements-001'];
   assert.match(cwc.claim, />= 641.*>= 305.*>= 240.*>= 122.*superseded/);
   assert.match(cwc.note, /not yet in the table/);
+  const text = JSON.stringify(entries.slice(4, 9)).replace(/https?:\/\/[^"\s]+/g, '');
+  assert.doesNotMatch(text, /Stapleton|Echols|Roemmele|tokenbender|Brouwer|\bAllen\b|David/);
+});
+
+test('intakes #10-#11 are practice examples with no status', () => {
+  const r9 = JSON.stringify(entries.slice(0, 9), null, 2) + '\n';
+  assert.ok(read('public/lia/data/entries.json').startsWith(r9.trimEnd().slice(0, -1).trimEnd()));
+  assert.deepEqual(entries.slice(9, 11).map(e => [e.id, e.type, e.status, e.latency_class]), [
+    ['lia-stacks-research-practice-001', 'practice', '', 'archival, relational'],
+    ['lia-orellana-route-practice-001', 'practice', '', 'archival, contextual'],
+  ]);
+  const [stacks, route] = entries.slice(9, 11);
+  assert.match(stacks.claim, /No claim about the world/);
+  assert.match(stacks.validation + stacks.limitations.join(' '), /self-reported/);
+  assert.match(route.claim, /No new finding/);
+  assert.match(route.next_test, /new ID/);
   for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
-    assert.match(read(page), /9 record entries, 12 class links/);
     assert.doesNotMatch(read(page), /\d+ candidates, \d+ class links/);
   }
-  const text = JSON.stringify(entries.slice(4)).replace(/https?:\/\/[^"\s]+/g, '');
-  assert.doesNotMatch(text, /Stapleton|Echols|Roemmele|tokenbender|Brouwer|\bAllen\b|David/);
+  const record = read('public/lia/record/index.html');
+  for (const e of entries.slice(9, 11)) {
+    assert.ok(record.includes(`<span class="label">${e.date_added} / practice example</span><br><a href="#${e.id}">`), e.id);
+    const article = record.split(`<article class="reading founding-text" id="${e.id}">`)[1].split('</article>')[0];
+    assert.doesNotMatch(article, /<dt>status<\/dt>/);
+  }
+  // IDs are fixed public keys; scan prose and metadata with URLs and IDs removed.
+  const text = JSON.stringify(entries.slice(9, 11)).replace(/https?:\/\/[^"\s]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
+  assert.doesNotMatch(text, /Morozov|Evgeny|byornoste|Orellana|Carvajal|David|Murray/i);
+});
+
+test('intakes #14-#17 are the only new records: appended without renumbering', () => {
+  assert.equal(entries.length, 15);
+  const r11 = JSON.stringify(entries.slice(0, 11), null, 2) + '\n';
+  assert.ok(read('public/lia/data/entries.json').startsWith(r11.trimEnd().slice(0, -1).trimEnd()));
+  const added = entries.slice(11);
+  assert.deepEqual(added.map(e => [e.id, e.type, e.status, e.latency_class]), [
+    ['lia-near-field-switching-cost-001', 'example', 'candidate', 'relational, contextual'],
+    ['lia-medicaid-fraud-bounty-001', 'practice', '', 'archival, relational'],
+    ['lia-overlay-ocr-proofing-practice-001', 'practice', '', 'archival, representational'],
+    ['lia-claude-conjectures-genome-gazing-001', 'example', 'candidate', 'archival, relational'],
+  ]);
+  const n14 = added[0];
+  assert.match(n14.note, /^Intake #14; #12\/#13 reserved\./);
+  assert.match(n14.validation, /None yet/);
+  assert.match(n14.novelty_check, /Not done/);
+  assert.match(n14.next_test, /label-shuffle mutation control.*rejected or unresolved/);
+  assert.deepEqual(n14.sources.map(s => s.reference), [
+    'https://doi.org/10.1353/pbm.1986.0087',
+    'https://pubmed.ncbi.nlm.nih.gov/8137688/',
+    'https://doi.org/10.1073/pnas.1424329112',
+  ]);
+  for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
+    assert.match(read(page), /15 record entries, 24 class links/);
+  }
+  const record = read('public/lia/record/index.html');
+  assert.ok(record.includes('<span class="label">2026-12-18 / practice example</span><br><a href="#lia-medicaid-fraud-bounty-001">'));
+  assert.ok(record.includes('<span class="label">2026-12-19 / practice example</span><br><a href="#lia-overlay-ocr-proofing-practice-001">'));
+  // Only the cited sources' own authors may be named; scan without URLs, IDs and source citations.
+  const prose = JSON.stringify({ ...n14, sources: n14.sources.map(s => s.available_at) })
+    .replace(/https?:\/\/[^\s"]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
+  assert.doesNotMatch(prose, /David|Murray|Nicolas|Cole|Discord|\bX post\b/i);
+});
+
+test('candidate #17 preserves the prior raw record and the primary-paper limits', () => {
+  // The site checkout need not have the public repository alongside it in CI.
+  // Pin the previous snapshot's exact prefix hash instead (calculated before append).
+  const raw = read('public/lia/data/entries.json');
+  const prefix = raw.slice(0, raw.indexOf(',\n  {\n    "lia_version": "0.1",\n    "id": "lia-claude-conjectures-genome-gazing-001"'));
+  assert.equal(createHash('sha256').update(prefix + '\n]\n').digest('hex'), '01024f4ee7e329334261ab4e2f1c8c114eec36750604fc196a72a7cc4f0b80a7');
+  const entry = entries.at(-1);
+  assert.equal(entry.id, 'lia-claude-conjectures-genome-gazing-001');
+  assert.match(entry.validation, /in-house, not independent corroboration/);
+  assert.match(entry.validation, /three of the four came from older models/);
+  assert.match(entry.limitations.join(' '), /Model 7 rated the leads itself/);
+  assert.match(entry.limitations.join(' '), /provisional patent applications related to FRIDGE and Ebg/);
+  assert.match(entry.claim, /amino-acid candidate remains untested experimentally/);
+  assert.doesNotMatch(JSON.stringify(entry), /instagram|reel|David|Murray|Discord/i);
+});
+
+test('dropping candidate #17 membership fails the real R1 edge check in both layouts', () => {
+  const result = spawnSync('python3', ['-c', `
+import importlib.util, json, pathlib, tempfile
+from xml.etree import ElementTree as ET
+root = pathlib.Path.cwd()
+path = root / 'scripts/lia-graph/record/verify_record_graph.py'
+spec = importlib.util.spec_from_file_location('verify_r1', path)
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+data = json.loads((path.parent / 'record-graph-input.json').read_text())
+m.check_pin(path, data)
+classes, statuses = m.vocabulary()
+folder = root / 'public/lia/figures'
+alt = json.loads((folder / 'alt.json').read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    for name in m.FIGURES:
+        svg = ET.fromstring((folder / (name + '.svg')).read_text())
+        edges = m.group(svg, 'edges')
+        edge = next(e for e in edges if e.get('data-entry') == 'lia-claude-conjectures-genome-gazing-001' and e.get('data-class') == 'relational')
+        edges.remove(edge)
+        mutated = pathlib.Path(tmp) / (name + '.svg')
+        mutated.write_text(ET.tostring(svg, encoding='unicode'))
+        try:
+            m.verify_svg(mutated, data, classes, statuses, alt[name])
+        except m.Invalid as exc:
+            assert str(exc).startswith('record-class edges differ:'), str(exc)
+            print(name + ': #17 missing relational edge rejected: ' + str(exc))
+        else:
+            raise AssertionError(name + ': missing #17 edge escaped')
+`], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /R1: #17 missing relational edge rejected/);
+  assert.match(result.stdout, /R1-mobile: #17 missing relational edge rejected/);
 });
 
 test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {
@@ -80,7 +185,13 @@ test('both responsive graphs derive memberships, labels, counts and status from 
     const edges = [...svg.matchAll(/data-entry="([^"]+)" data-class="([^"]+)"/g)].map(m => `${m[1]}:${m[2]}`).sort();
     const expected = entries.flatMap(e => e.latency_class.split(', ').map(c => `${e.id}:${c}`)).sort();
     assert.deepEqual(edges, expected);
-    for (const e of entries) assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    for (const e of entries) {
+      if (e.type === 'practice') {
+        assert.ok(svg.includes(`data-id="${e.id}" data-type="practice"`), e.id);
+        assert.ok(!svg.includes(`data-id="${e.id}" data-status`), e.id);
+      } else assert.ok(svg.includes(`data-id="${e.id}" data-status="${e.status}" data-type="${e.type}"`));
+    }
+    assert.match(svg, /practice example, no status/);
     for (const c of ['archival','relational','inferential','contextual','representational']) assert.ok(svg.includes(`data-id="${c}"`));
     assert.match(svg, /data-id="lovecraft-1928"/);
     assert.match(svg, /data-id="swanson-1986"/);

@@ -1,0 +1,12 @@
+$ node scripts/verify-lia-audio-parity.mjs
+cmp HEAD:content/lia/LIA.md content/lia/LIA.md: exit 0, output ""
+cmp HEAD:public/lia/founding-text/LIA.md public/lia/founding-text/LIA.md: exit 0, output ""
+cmp HEAD:content/lia/lia-longform-v2.md content/lia/lia-longform-v2.md: exit 0, output ""
+Generated manuscript, endnotes and appendix: byte-identical to HEAD renderer
+exit=0
+$ cmp content/lia/LIA.md <(git show HEAD:content/lia/LIA.md)
+exit=0
+$ cmp public/lia/founding-text/LIA.md <(git show HEAD:public/lia/founding-text/LIA.md)
+exit=0
+$ git diff --stat HEAD -- content/lia/LIA.md public/lia/founding-text/LIA.md content/lia/lia-longform-v2.md
+(empty = unchanged)

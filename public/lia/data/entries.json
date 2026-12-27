@@ -392,5 +392,256 @@
     "type": "example",
     "title": "Four constant-weight code bounds above the public table",
     "note": "Intake #9; own excavation following intake #6. Submitted to the table maintainer on 2026-12-05; not yet in the table. Append a new ID for revised evidence or status."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-stacks-research-practice-001",
+    "claim": "No claim about the world is made. This records a working excavation tool as a practice example: research software, built over two years by an essayist, for testing and rejecting hypotheses and studying citation patterns across one scholar's corpus. Its author says a 400-page multilingual essay with more than 1,800 footnotes would not have been possible without it.",
+    "corpus": "One scholar's published texts as loaded into the tool; the screenshots show 71 texts from 1972 to 2025 and the references they cite. The essay itself is not part of this entry.",
+    "cutoff": "2026-12-06, the date of the post and its four screenshots. The tool's own corpus dates are as shown in the screenshots; nothing later was examined.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://x.com/evgenymorozov/status/2129533030402531358",
+        "evidence": "Post with four screenshots of the tool. They show a citation universe (4,251 references, 8,740 citation events, 1,367 people, 71 texts 1972-2025), citations split by placement (body, footnote, endnote, reference list) and graded central, substantive, supporting or passing; dated revisions of where a position moved; 301 positions and 58 debates re-examined against 1,191 claims; a tested correction kept as a negative result (\"No position is corrected\"); and per-footnote evidence bundles with a staleness flag.",
+        "available_at": "Public post, read 2026-12-06."
+      }
+    ],
+    "inference": "The tool practises the section 7 cycle on one corpus: preserve the texts, map entities, claims and citations, detect gaps, then challenge and reject. It keeps provenance per footnote (section 6.2), treats time as evidence through dated position revisions (section 6.7) and retains negative results (section 6.8). It belongs beside the section 9 lineage of archival scholarship and information retrieval. It serves archival latency (what a corpus actually cites) and relational latency (citation patterns across texts and decades).",
+    "alternatives": [
+      "The tool may function mainly as a reading and note-keeping aid rather than as a system that rejects more than it accepts; four screenshots cannot show how it is used day to day."
+    ],
+    "contradictory_evidence": [
+      "None found. The screenshots show the tool's interface and counts, not the essay or the essay's use of it."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding. No search for comparable tools was performed.",
+    "status": "",
+    "validation": "None performed. The counts are self-reported in the screenshots and were transcribed, not checked. The tool is not public, so its behaviour cannot be reproduced.",
+    "limitations": [
+      "All counts are self-reported in screenshots and were not independently checked.",
+      "The screenshots do not show the essay; the page and footnote counts are the author's own statement.",
+      "The tool is not public, so neither its outputs nor its methods can be reproduced."
+    ],
+    "next_test": "If the tool or its exports become public, check one footnote bundle and one dated position revision against the cited texts, and record the result under a new ID.",
+    "date_added": "2026-12-08",
+    "type": "practice",
+    "title": "A citation and position research tool behind a long footnoted essay",
+    "note": "Intake #10; practice example, no section 8 status. Append a new ID for any later evidence."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-orellana-route-practice-001",
+    "claim": "No new finding is claimed. This records a method sighting as a practice example: a language model (Claude) was used to turn a 1542 eyewitness account of the first recorded descent of the Amazon, in its 1894 printed edition, into a geolocated route dataset that quotes every settlement sighting word for word with page references and an English translation.",
+    "corpus": "The 1542 account as printed in the 1894 edition, with later editions and placements of its stops; published as a public dataset (CC BY 4.0, built 2026-12-06).",
+    "cutoff": "2026-12-06, the dataset's build date and the date of the post. The dataset page was read on 2026-12-06 and rechecked on 2026-12-08.",
+    "latency_class": "archival, contextual",
+    "sources": [
+      {
+        "reference": "https://x.com/byornoste/status/2129676001382670558",
+        "evidence": "Post presenting a 3D map of the route, made with Claude from the 1542 account.",
+        "available_at": "Public post, read 2026-12-06."
+      },
+      {
+        "reference": "https://app.arkhub.co/datasets/orellana-route",
+        "evidence": "Dataset page: a 6,511 km route line, a methods table, a section on what is not certain (only the river mouths and the two ends are firm; a minority reading has the boats on a different river), 72 sightings quoted from the 1894 Spanish with page numbers, and sources including archaeology from 1996 and 2017.",
+        "available_at": "Public dataset page, CC BY 4.0, built 2026-12-06; read 2026-12-06 and 2026-12-08."
+      }
+    ],
+    "inference": "Section 4 holds that latency is relative to a corpus, a historical boundary and a method of investigation: M in L(C, t, M). Here a newer method re-reads an old archive and makes it easier to test. Section 2's economic thesis applies: better machine reasoning lowers the cost of organising and geolocating such an account. The underlying case is archival and contextual: a recorded observation of dense riverbank populations, long read as a traveller's tale, later given weight by new evidence.",
+    "alternatives": [
+      "The re-reading that gave the account weight was done by archaeologists over decades, not by the model; the model's contribution may be organisation and presentation rather than any new inference."
+    ],
+    "contradictory_evidence": [
+      "The dataset itself cites earlier archaeology (1996 and 2017) that already corroborates the dense populations, so the dataset does not make a new finding.",
+      "The dataset states that most stop placements are uncertain by hundreds of kilometres and follow today's rivers."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding, and the dataset's own sources show that the corroboration predates it.",
+    "status": "",
+    "validation": "None performed. The quotes, page references and placements were not checked against the 1894 edition.",
+    "limitations": [
+      "Quotes, page references and placements were not checked against the 1894 edition.",
+      "Only the river mouths and the two ends of the route are firm; the line is a reconstruction along modern rivers.",
+      "No evidence of any advantage of the model over earlier methods is claimed."
+    ],
+    "next_test": "A candidate entry would need a new claim drawn from the text, for example sighting density per river reach compared against known archaeological site maps and tested against the 2017 study, recorded under a new ID.",
+    "date_added": "2026-12-08",
+    "type": "practice",
+    "title": "A 1542 Amazon river account mapped as a geolocated route",
+    "note": "Intake #11; practice example (method sighting), no section 8 status. Append a new ID for any later evidence."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-near-field-switching-cost-001",
+    "claim": "Part of the relational and contextual backlog exists because of switching costs between adjacent fields. Reading a neighbouring literature costs vocabulary, methods and standing, so near-field connections go unmade (left buried) or are re-derived independently at full cost (excavated twice), and delayed recognition should cross adjacent-subfield boundaries more than chance.",
+    "corpus": "OpenAlex works 1950–2005 (test pending). The three sources below are illustrative cases and a prior large-scale study, not the test corpus.",
+    "cutoff": "No frozen historical replay has been performed. The illustrative sources were published in 1986, 1994 and 2015; the proposed test would use works published 1950–2005.",
+    "latency_class": "relational, contextual",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1353/pbm.1986.0087",
+        "evidence": "Swanson, D. R. (1986), 'Fish oil, Raynaud's syndrome, and undiscovered public knowledge', Perspectives in Biology and Medicine 30(1):7–18. Two adjacent biomedical literatures that are 'logically connected but noninteractive', with no joint articles, together supported the fish-oil/Raynaud hypothesis.",
+        "available_at": "1986 (volume 30, issue 1; PubMed lists 1986-09-01)."
+      },
+      {
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/8137688/",
+        "evidence": "Tai, M. M. (1994), 'A mathematical model for the determination of total area under glucose tolerance and other metabolic curves', Diabetes Care 17(2):152–4. The trapezoidal rule re-derived inside medicine and presented as a new model; published replies the same year identified it as the trapezoidal rule.",
+        "available_at": "February 1994 (volume 17, issue 2), as dated by PubMed."
+      },
+      {
+        "reference": "https://doi.org/10.1073/pnas.1424329112",
+        "evidence": "Ke, Ferrara, Radicchi & Flammini (2015), 'Defining and identifying Sleeping Beauties in science', PNAS 112(24):7426–31. In 22 million papers, delayed recognition is common, and many papers achieve delayed importance 'in disciplines different from those where they were originally published'. Near and far fields are not separated.",
+        "available_at": "Published online 2015-05-26; issue 112(24), June 2015."
+      }
+    ],
+    "inference": "If switching cost drives latency, it should be largest at middle distance (close enough to assume coverage, far enough not to read), showing up as longer sleep and as awakenings carried by authors who already crossed.",
+    "alternatives": [
+      "The receiving field did not exist yet when the work was published, so the delay reflects absence rather than friction.",
+      "Later recognition reflects new instruments or data rather than the cost of reading across fields.",
+      "Citation is attention, not proof that a discovery was prevented or delayed."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "Not done. The literature-based discovery and science-of-science literatures, including Swanson's noninteractive literatures, are the nearest prior work; no LIA novelty is claimed.",
+    "status": "candidate",
+    "validation": "None yet.",
+    "limitations": [
+      "The sources are illustrative; none measures switching cost directly.",
+      "The large-scale study does not separate near from far fields.",
+      "Field distance depends on the classification used, and adjacent-field labels can be ambiguous."
+    ],
+    "next_test": "A pending OpenAlex study: the share of sleeping-beauty awakenings by field distance and the share carried by bridging authors, against matched controls and a label-shuffle mutation control. A null or reversed result moves this entry to rejected or unresolved. Append a new ID for revised evidence or status.",
+    "date_added": "2026-12-09",
+    "type": "example",
+    "title": "Near-field switching cost: connections left buried or excavated twice",
+    "note": "Intake #14; #12/#13 reserved. Candidate pending the field-distance test; no result yet. Append a new ID for revised evidence or status."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-medicaid-fraud-bounty-001",
+    "claim": "No new finding is claimed. This records a method sighting as a practice example: an agent was pointed at a public federal payment file (HHS Medicaid Provider Spending by HCPCS, T-MSIS 2018-2024, published 2026-02-09, about 238M rows; earlier the SBA PPP FOIA CSVs) with a flag rule shown on screen: paid per patient more than 4 times the state median, in 6 or more months, peers being same code, same state, same month (example code 97153, ABA therapy, 2024). A second agent then acted as defense counsel for every provider in the list, with the job of proving they were innocent, and only the rows the defense could not explain were to go to a lawyer for a False Claims Act qui tam filing.",
+    "corpus": "The published HHS file and the earlier SBA PPP FOIA CSVs; the on-screen example is code 97153 (ABA therapy), 2024. The providers and rows shown are redacted and are not part of the public record.",
+    "cutoff": "2026-12-18, the date of the post. The file's own publication date (2026-02-09) is as stated on screen; nothing later was examined.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://www.instagram.com/reel/DhGLhRxygSl/",
+        "evidence": "Reel by Angus Sewell (@angus.sewell), \"Batman plus an abliterated model\", showing four steps: the agent on the public payment file with the per-patient flag rule; the defense-counsel pass over the flagged providers; a lawyer for the rows the defense cannot explain; and on-screen redactions of every provider. The AI panel itself says: \"Every row is an anomaly, unverified ... I haven't called anyone a fraud.\"",
+        "available_at": "Public post, read 2026-12-18."
+      }
+    ],
+    "inference": "Section 7 holds that excavation should reject more than it accepts: here the adversarial defense pass is the rejection step, and the rows that survive it are the only ones left for a filing. Section 6.8 keeps negative results: defended rows are retained as explained rather than dropped. The case is archival (the payment file) and relational (payment records joined to registries and reviews, and to the defense's evidence about each provider).",
+    "alternatives": [
+      "The reel's workflow may be a presentation rather than a validated pipeline: no hit counts, false-positive count or per-row outcome are shown, so nothing supports the claim that the method finds more than it accepts."
+    ],
+    "contradictory_evidence": [
+      "The \"$700K for country clubs/HOAs\" relator is a named person in the source's primary material (FCA suits against 43 Florida clubs/HOAs, S.D. Fla.), but the four club settlements were undisclosed and no public figure for his share was found, so \"$700K\" is not shown. Defendants moved to dismiss him as a \"prototypical opportunistic relator\" whose case rests \"exclusively\" on the public record, which is the FCA public-disclosure bar; that is the main risk for public-data excavation, and the reel does not mention it. The reel also walks back its own PPP example on screen (\"these loans have already been thoroughly ran through\")."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding.",
+    "status": "",
+    "validation": "None performed. The flag rule, the defense prompt and the file description were taken from the reel's on-screen text; no row was re-run and no provider list was checked.",
+    "limitations": [
+      "The \"$700K\" figure is not shown: the relator's share is undisclosed and no public figure was found.",
+      "The public-disclosure bar is the main risk for this method, and the reel does not address it.",
+      "The reel walks back its own PPP example on screen.",
+      "No counts or hit rates are given, so the method's yield is unmeasured."
+    ],
+    "next_test": "A candidate entry would need a new claim from the file, for example the share of flagged rows that survive a defense pass, computed on a pinned extract with a stated flag rule and a published false-positive count, recorded under a new ID.",
+    "date_added": "2026-12-18",
+    "type": "practice",
+    "title": "A Medicaid payment-file anomaly hunt run as an adversarial defense exercise",
+    "note": "Intake #15; practice example (method sighting), no section 8 status. Source: reel by Angus Sewell (@angus.sewell)."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-overlay-ocr-proofing-practice-001",
+    "claim": "No new finding is claimed. This records a tool sighting as a practice example: Overlay (https://overlay.johnhboyer.com, MIT, github.com/johnhboyer-sys/OCR-overlay-proof) learns a scanned book's typeface from about five pages, sets the OCR/LLM transcription in that font (red) over the scan (blue), so agreement prints black and mismatches stay red/blue; the check is model-free and a human reviews only coloured lines.",
+    "corpus": "A scanned book's pages (about five for the typeface sample) and its OCR/LLM transcription, as demonstrated on the author's examples. The cited counts are self-reported and were not re-run.",
+    "cutoff": "2026-12-19, the date of the post and the tool page. The tool's own build date is not stated on screen.",
+    "latency_class": "archival, representational",
+    "sources": [
+      {
+        "reference": "https://x.com/johnhboyer/status/2134361281607901300",
+        "evidence": "Post describing Overlay and its counts: planted errors 461/461, 471/473, 425/430; Bonitz p.218 LLM read 21/22 errors flagged and 27/100 correct lines false-flagged. The author's own limit: an OCR error repeated on every page is learned as correct.",
+        "available_at": "Public post, read 2026-12-19."
+      },
+      {
+        "reference": "https://x.com/johnhboyer/status/2133321165984649621",
+        "evidence": "The idea post that the demo post answers.",
+        "available_at": "Public post, read 2026-12-19."
+      },
+      {
+        "reference": "https://overlay.johnhboyer.com",
+        "evidence": "Tool page: Overlay, MIT, with the repository github.com/johnhboyer-sys/OCR-overlay-proof.",
+        "available_at": "Public tool page, read 2026-12-19."
+      }
+    ],
+    "inference": "Section 7's reject-more-than-it-accepts cycle is embodied in a model-free check: the tool produces a disagreement set, not a verdict, and a human reviews only coloured lines. It belongs beside the section 9 lineage of tools that make a prior corpus checkable (section 6.2 provenance, section 6.8 negative results): a false flag stays visible rather than being silently corrected. It serves representational latency (what the transcription says relative to the page) and archival latency (old printed scholarship).",
+    "alternatives": [
+      "The tool may be mainly a readability aid: colouring disagreements does not show that the transcriptions are correct, and the author's own limit is that an OCR error repeated on every page is learned as correct.",
+      "The counts are self-reported demonstrations, not a benchmark, and cannot show performance on other books or scripts."
+    ],
+    "contradictory_evidence": [
+      "The author's stated limit: an OCR error repeated on every page is learned as correct, so the check cannot catch systematic errors.",
+      "The counts are self-reported and were not re-run; no independent measurement is available."
+    ],
+    "novelty_check": "Not applicable: a practice example claims no finding.",
+    "status": "",
+    "validation": "None performed. The counts (planted errors 461/461, 471/473, 425/430; Bonitz p.218 LLM read 21/22 errors flagged, 27/100 correct lines false-flagged) were transcribed from the post and not re-run.",
+    "limitations": [
+      "An OCR error repeated on every page is learned as correct (author's own limit).",
+      "Counts are self-reported demonstrations, not a benchmark, and were not re-run.",
+      "The tool was not installed or run."
+    ],
+    "next_test": "A candidate entry would need a new claim, for example the false-positive rate on a held-out book with a known error set, measured by running the tool and its checker, recorded under a new ID.",
+    "date_added": "2026-12-19",
+    "type": "practice",
+    "title": "Learning a scanned book's typeface to proof OCR and LLM transcriptions",
+    "note": "Intake #16; practice example (tool sighting), no section 8 status. Source: post by John Boyer (@johnhboyer)."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-claude-conjectures-genome-gazing-001",
+    "claim": "Teams of Claude agents exploring existing public biological archives recorded approximately 2.3 million leads and 270 curated conjectures, according to the source paper. Candidates include a proposed 23rd genetically encoded amino acid: GAA-associated residues with the mass of homocysteate in existing public soil proteomics from Solirubrobacterales. The paper reports in-house experimental support for four other conjectures; the amino-acid candidate remains untested experimentally.",
+    "corpus": "Public genome/metagenome, transcriptome, proteome and protein-structure archives staged for the paper's campaigns (Figure 1): approximately 600 billion bases from 530,000 genomes and contigs, approximately 130,000 FLSHclust protein clusters, and protein structures compared using the agent-built VIA-align tool.",
+    "cutoff": "2026-12-17, the source paper's publication date. This is not a frozen historical replay; individual archive acquisition dates and model-training cutoffs have not been independently audited for this entry.",
+    "latency_class": "archival, relational",
+    "sources": [
+      {
+        "reference": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+        "evidence": "Yoon, Kallenbach, Peng, Molina et al., Scaling agentic discovery reveals anomalous biological phenomena (2026): Figure 1 and the research-campaign section report the corpus and lead funnel; Figure 3 describes four experimental checks; Figure 5 describes six conjectures awaiting experiments, including the candidate amino acid. Discussion, rating methods and competing-interest disclosures state the older-model, self-rating and patent limits.",
+        "available_at": "2026-12-17, as dated by the source publication; bioRxiv DOI 10.64898/2026.12.17.774882."
+      },
+      {
+        "reference": "https://conjectures.claude.com",
+        "evidence": "The claimant's public conjecture catalog supplies supporting evidence and invites further testing; catalog inclusion is not independent verification or a guarantee of novelty.",
+        "available_at": "Public catalog associated with the December 2026 release; recorded 2026-12-19."
+      },
+      {
+        "reference": "https://www.anthropic.com/conjectures",
+        "evidence": "The Claude Conjectures program invites outside-lab tests through grants, with review starting January 2027 and results, including nulls, due within six months of award. Planned outside testing is not a completed replication.",
+        "available_at": "December 2026 program announcement; recorded 2026-12-19."
+      }
+    ],
+    "inference": "Archival latency lies in biological observations already recorded in public archives but overlooked; relational latency lies in connecting sequence, protein structure and proteomic evidence across those archives. Agents propose interpretations that still require empirical tests. In the paper's rederivation control, withholding the data left Model 7 stating the central claim of only one conjecture, which the authors interpret as evidence of reasoning from data rather than recall; this is not an independent training-contamination audit.",
+    "alternatives": [
+      "Some conjectures may already be known to specialists or recoverable from model training rather than newly inferred from the staged data.",
+      "Sequence annotation errors, proteomic mass ambiguity or other biological mechanisms may explain individual patterns without the proposed mechanism.",
+      "Selected successful experiments and model-assigned significance ratings may overstate the validity or yield of the full conjecture set."
+    ],
+    "contradictory_evidence": [],
+    "novelty_check": "Published source findings, not discoveries made by this record. No independent priority search has been performed here. The catalog warns that some conjectures may be false or already known to specialists; novelty and validity remain separate questions.",
+    "status": "candidate",
+    "validation": "Claimant-run experiments support four of 270 curated conjectures: FRIDGE RNA-guided nucleases, an Ebg natural substrate, a coral restriction-like nuclease and animal inteins. All four checks are in-house, not independent corroboration, and three of the four came from older models. No experiments or independent reproductions were performed for this entry; the proposed 23rd amino acid is not one of the four experimentally supported cases.",
+    "limitations": [
+      "The four experimental checks were performed by the claimant; they do not establish the accuracy of the remaining conjectures or independent corroboration.",
+      "Three of the four experimentally supported conjectures came from older models, not the latest model used in the campaigns.",
+      "Model 7 rated the leads itself, blind to the source model and guided by approximately 50 scientist-assessed examples. The rating assumes the broadest supported claim is true and scores significance, not empirical validity.",
+      "All authors are Anthropic employees and may hold equity; Anthropic reports provisional patent applications related to FRIDGE and Ebg.",
+      "Some catalog entries may be false or already known to specialists. Neither an empty contradictory-evidence list nor the paper's data-withheld control establishes the absence of competing explanations or training contamination."
+    ],
+    "next_test": "Seek outside-lab replication of precisely specified conjectures under the Claude Conjectures grant program (review from January 2027; report results including nulls within six months of award). Check source independence, prior articulation and alternative mechanisms before changing status. The separate excavation-versus-transfer experiment t_c6fa0500 addresses the broader elicitation-versus-information-transfer distinction; it does not validate these biological claims.",
+    "date_added": "2026-12-19",
+    "type": "example",
+    "title": "Claude Conjectures: excavating public biology archives",
+    "note": "Intake #17; a finding claim with status candidate, not a practice example. In-house experimental support is attributed to the paper, not counted as independent corroboration. Future evidence or status changes require a new appended ID."
   }
 ]

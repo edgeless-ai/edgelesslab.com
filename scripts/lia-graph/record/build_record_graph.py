@@ -17,7 +17,7 @@ from plate import ACCENT, INK, INK_FAINT, PAPER, RULE, Plate, rasterize, width, 
 
 CLASSES = ('Archival', 'Relational', 'Inferential', 'Contextual', 'Representational')
 CLASS_IDS = tuple(name.lower() for name in CLASSES)
-TYPES = ('example', 'counterfactual', 'submission', 'rediscovery')
+TYPES = ('example', 'counterfactual', 'submission', 'rediscovery', 'practice')
 STATUSES = ('candidate', 'corroborated', 'validated', 'rediscovered', 'rejected', 'unresolved')
 
 
@@ -50,7 +50,9 @@ def read_record(path):
         raise ValueError('Duplicate node ID')
     for node in entries:
         class_ids(node)
-        if node['type'] not in TYPES or node['status'] not in STATUSES:
+        # Practice examples make no §8 finding and carry no status.
+        allowed = ('',) if node['type'] == 'practice' else STATUSES
+        if node['type'] not in TYPES or node['status'] not in allowed:
             raise ValueError(f"Invalid entry type or status on {node['id']}")
     for node in lineage:
         class_ids(node)
@@ -79,6 +81,11 @@ def heading(p, x, y, label):
 
 def entry_mark(p, x, y, node):
     status, kind = node['status'], node['type']
+    if kind == 'practice':
+        # No status ring: a faint dotted outline around an open square.
+        p.circle(x, y, 10, PAPER, INK_FAINT, 1.2, dash='1 2.5')
+        p.rect(x-3.2, y-3.2, 6.4, 6.4, PAPER, INK, 1)
+        return
     solid = status in ('corroborated', 'validated')
     foreground = PAPER if solid else INK
     p.circle(x, y, 10, INK if solid else PAPER, INK, 1.5, dash='3 2' if status == 'unresolved' else None)
@@ -132,7 +139,7 @@ def draw_entry(p, row, x, port_x, port_y, pending, mobile):
     for i, line in enumerate(row['title']):
         p.text(x, row['title_y']+i*row['step'], line, 'serif-md', 19 if mobile else 24)
     y = row['meta_y']
-    meta = n['type'] + '  ·  ' + n['status']
+    meta = 'practice example' if n['type'] == 'practice' else n['type'] + '  ·  ' + n['status']
     p.text(x, y, meta, 'mono', 11, INK_FAINT)
     if n['id'] in pending:
         p.text(x+width(meta, 'mono', 11)+12, y, 'pending', 'mono', 11)
@@ -164,7 +171,8 @@ def caption(entries, pending, lineage, experiments):
     for n in entries:
         names = ' and '.join(c.title() for c in class_ids(n))
         state = 'pending ' if n['id'] in pending else ''
-        sentences.append(f"{n['title']} ({state}{n['type']}, {n['status']}) connects to {names}.")
+        kind = 'practice example, no status' if n['type'] == 'practice' else f"{n['type']}, {n['status']}"
+        sentences.append(f"{n['title']} ({state}{kind}) connects to {names}.")
     empty = [c for c in CLASSES if not any(c.lower() in class_ids(n) for n in entries)]
     if empty:
         sentences.append('Empty classes: ' + ', '.join(empty) + '.')
@@ -268,11 +276,15 @@ def render(record, mobile):
     with group(p, id='entries'):
         for row, port_y in zip(rows, port_ys):
             n = row['node']
-            with group(p, **{'data-id': n['id'], 'data-status': n['status'], 'data-type': n['type']}):
+            attrs = {'data-id': n['id'], 'data-type': n['type']}
+            if n['type'] != 'practice':
+                attrs = {'data-id': n['id'], 'data-status': n['status'], 'data-type': n['type']}
+            with group(p, **attrs):
                 draw_entry(p, row, m, port_x, port_y, pending, mobile)
     draw_experiments(p, rows, m, port_x)
 
-    key = 'Inner shapes mark entry types. Outer rings mark status. Dashed lines trace intellectual lineage.'
+    key = ('Inner shapes mark entry types. Outer rings mark status; faint dotted rings mark practice examples, '
+           'which carry none. Dashed lines trace intellectual lineage.')
     if mobile:
         bottom = p.para(m, next_y+9, key, right-m, size=15, lead=20)
         height = math.ceil(bottom+32)

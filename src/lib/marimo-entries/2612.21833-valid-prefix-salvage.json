@@ -1,0 +1,8 @@
+{
+  "slug": "2612.21833-valid-prefix-salvage",
+  "title": "Valid-prefix salvage",
+  "description": "Deterministic illustration of prefix-salvage semantics under an explicit validity predicate, comparing two 8-event sequences. No claim that the paper's model, benchmarks, or results were reproduced.",
+  "category": "Research",
+  "tags": ["prefix-salvage", "agent-architecture", "deterministic-illustration", "arxiv:2612.21833"],
+  "published_url": "https://marimo.edgelesslab.com/2612.21833-valid-prefix-salvage/"
+}

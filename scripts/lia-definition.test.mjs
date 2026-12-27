@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 test('LIA definition stays cross-field in hero, intro, metadata and agent index', () => {
   const landing = readFileSync('public/lia/index.html', 'utf8');
-  const canonicalDef = 'Latent Information Archaeology is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.';
+  const canonicalDef = 'Latent Information Archaeology (also written <em>archeology</em>) is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.';
   const heroDef = 'Latent Information Archaeology studies the intersections between fields: useful, defensible connections across bodies of knowledge.';
   // Hero deck uses the cross-field framing
   assert.ok(landing.includes(`<h1>Latent Information<br><em>Archaeology.</em></h1><p class="deck">${heroDef}</p>`));

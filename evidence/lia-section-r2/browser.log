@@ -1,0 +1,359 @@
+{
+  "base": "http://127.0.0.1:8896",
+  "views": [
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    }
+  ],
+  "filters": [
+    {
+      "width": 390,
+      "filter": "intro",
+      "visible": 1,
+      "expected": 1
+    },
+    {
+      "width": 390,
+      "filter": "field note",
+      "visible": 4,
+      "expected": 4
+    },
+    {
+      "width": 390,
+      "filter": "methods",
+      "visible": 1,
+      "expected": 1
+    },
+    {
+      "width": 390,
+      "filter": "case study",
+      "visible": 3,
+      "expected": 3
+    },
+    {
+      "width": 390,
+      "filter": "all",
+      "visible": 9,
+      "expected": 9
+    },
+    {
+      "width": 1440,
+      "filter": "intro",
+      "visible": 1,
+      "expected": 1
+    },
+    {
+      "width": 1440,
+      "filter": "field note",
+      "visible": 4,
+      "expected": 4
+    },
+    {
+      "width": 1440,
+      "filter": "methods",
+      "visible": 1,
+      "expected": 1
+    },
+    {
+      "width": 1440,
+      "filter": "case study",
+      "visible": 3,
+      "expected": 3
+    },
+    {
+      "width": 1440,
+      "filter": "all",
+      "visible": 9,
+      "expected": 9
+    }
+  ],
+  "cards": [
+    {
+      "width": 390,
+      "href": "/lia/founding-text/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/founding-text/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/lia/read/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/read/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/lia/building-an-instrument-that-can-say-no/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/building-an-instrument-that-can-say-no/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/blog/latent-information-archaeology/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/latent-information-archaeology/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/blog/the-right-definition/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/the-right-definition/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/blog/the-sky-already-recorded-it/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/the-sky-already-recorded-it/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/blog/modernize-for-excavability/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/modernize-for-excavability/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/lia/record/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/record/",
+      "taps": 1
+    },
+    {
+      "width": 390,
+      "href": "/lia/changes/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/changes/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/lia/founding-text/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/founding-text/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/lia/read/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/read/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/lia/building-an-instrument-that-can-say-no/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/building-an-instrument-that-can-say-no/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/blog/latent-information-archaeology/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/latent-information-archaeology/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/blog/the-right-definition/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/the-right-definition/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/blog/the-sky-already-recorded-it/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/the-sky-already-recorded-it/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/blog/modernize-for-excavability/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/blog/modernize-for-excavability/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/lia/record/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/record/",
+      "taps": 1
+    },
+    {
+      "width": 1440,
+      "href": "/lia/changes/",
+      "status": 200,
+      "url": "http://127.0.0.1:8896/lia/changes/",
+      "taps": 1
+    }
+  ],
+  "links": [
+    {
+      "href": "http://127.0.0.1:8896/lia/#main-content",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/#main-content"
+    },
+    {
+      "href": "http://127.0.0.1:8896/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/field-notes/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/field-notes/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/"
+    },
+    {
+      "href": "https://shop.edgelesslab.com/",
+      "status": 200,
+      "finalUrl": "https://shop.edgelesslab.com/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/read/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/read/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/record/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/record/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/changes/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/changes/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/latent-information-archaeology/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/latent-information-archaeology/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/building-an-instrument-that-can-say-no/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/building-an-instrument-that-can-say-no/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/founding-text/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/founding-text/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/the-right-definition/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/the-right-definition/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/the-sky-already-recorded-it/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/the-sky-already-recorded-it/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/modernize-for-excavability/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/modernize-for-excavability/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/source/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/source/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/blog/latent-information-archaeology/#five-kinds-of-latent",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/blog/latent-information-archaeology/#five-kinds-of-latent"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/record/#entries",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/record/#entries"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/figures/R1.svg",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/figures/R1.svg"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/figures/R1-mobile.svg",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/figures/R1-mobile.svg"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/read/#figure-f3",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/read/#figure-f3"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/figures/F3.svg",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/figures/F3.svg"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/read/#figure-f5",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/read/#figure-f5"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/figures/F5.svg",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/figures/F5.svg"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/read/#figure-f7",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/read/#figure-f7"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/figures/F7.svg",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/figures/F7.svg"
+    },
+    {
+      "href": "http://127.0.0.1:8896/lia/read/#audio",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/lia/read/#audio"
+    },
+    {
+      "href": "http://127.0.0.1:8896/creative-demos/code-as-a-field-of-relation/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/creative-demos/code-as-a-field-of-relation/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/creative-demos/the-rule-and-the-machine/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/creative-demos/the-rule-and-the-machine/"
+    },
+    {
+      "href": "http://127.0.0.1:8896/about/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8896/about/"
+    }
+  ],
+  "consoleErrors": [],
+  "failures": []
+}

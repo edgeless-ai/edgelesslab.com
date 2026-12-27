@@ -1,0 +1,14 @@
+{
+  "project_id": 356459,
+  "host": "https://us.posthog.com",
+  "feature_flags": {
+    "status": 200,
+    "pages": 1,
+    "matches": []
+  },
+  "experiments": {
+    "status": 200,
+    "pages": 1,
+    "matches": []
+  }
+}

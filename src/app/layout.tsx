@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
 import { PostHogProvider } from "@/components/posthog-provider";
+import { LandingMessageArrival } from "@/components/landing-message";
 import { PerformancePreload } from "@/components/performance-preload";
 import { ThemeProvider } from "@/components/theme-provider";
 import dynamic from "next/dynamic";
@@ -171,6 +172,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <PostHogProvider>
+          <LandingMessageArrival />
           <ThemeProvider>
             {children}
           </ThemeProvider>

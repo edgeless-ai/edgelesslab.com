@@ -254,6 +254,93 @@ h1, h2, h3 {
   background: var(--relay-muted);
 }
 
+/* Inline shop pick (src/lib/blog-shop-picks.ts). One per post at most. */
+.prose-custom .shop-pick {
+  margin: 2.25rem 0;
+}
+.prose-custom .shop-pick__link {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 1.125rem;
+  align-items: center;
+  padding: 0.875rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.prose-custom .shop-pick__link:hover,
+.prose-custom .shop-pick__link:focus-visible {
+  border-color: var(--accent);
+  color: inherit;
+}
+.prose-custom .shop-pick__img {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #000;
+  outline: 1px solid var(--border-subtle);
+  outline-offset: -1px;
+  margin: 0;
+}
+.prose-custom .shop-pick__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.prose-custom .shop-pick__eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prose-custom .shop-pick__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.prose-custom .shop-pick__meta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+.prose-custom .shop-pick__by {
+  white-space: nowrap;
+}
+.prose-custom .shop-pick__why {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.prose-custom .shop-pick__cta {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.prose-custom .shop-pick__note {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+@media (max-width: 480px) {
+  .prose-custom .shop-pick__link {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .prose-custom .shop-pick__img {
+    width: 100%;
+    height: auto;
+    max-width: 220px;
+    aspect-ratio: 1 / 1;
+  }
+}
+
 /* Blog prose styles */
 .prose-custom h2 {
   color: var(--text-primary);

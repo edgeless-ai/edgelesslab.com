@@ -1,0 +1,27 @@
+{
+  "as_of_utc": "2026-12-27T16:41:35.954835+00:00",
+  "stop_utc": "2027-03-09T00:00:00+00:00",
+  "counts": {
+    "control": {
+      "recruited": 0,
+      "mature": 0,
+      "conversions": 0,
+      "wilson_95": null,
+      "immature": 0
+    },
+    "treatment": {
+      "recruited": 0,
+      "mature": 0,
+      "conversions": 0,
+      "wilson_95": null,
+      "immature": 0
+    }
+  },
+  "recruitment_close_utc": "2027-03-02T00:00:00+00:00",
+  "conflicting_visitors_excluded": 0,
+  "two_sided_p": null,
+  "treatment_minus_control": null,
+  "decision": "status only \u2014 no early winner",
+  "treatment_minus_control_newcombe_95": null,
+  "metric": "7-day service-page arrival intent proxy; not leads/revenue"
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { posts } from "@/lib/blog";
+import { renderBlogFigureBlock } from "@/lib/blog-figures";
 import { products } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { BlogArticle } from "@/components/blog-article";
 import { RelatedPosts } from "@/components/related-posts";
 import { EtsyCallout } from "@/components/etsy-callout";
 import { DataStory } from "@/components/data-story";
+import { insertShopPick } from "@/lib/blog-shop-picks";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -67,7 +69,7 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
-  const html = renderMarkdown(post.content);
+  const html = insertShopPick(renderMarkdown(post.content), post.slug);
 
   return (
     <div className="flex flex-col min-h-full" style={{ background: "var(--bg-base)" }}>
@@ -348,6 +350,13 @@ function renderMarkdown(content: string): string {
 
   while (i < lines.length) {
     const line = lines[i];
+
+    const figure = renderBlogFigureBlock(line);
+    if (figure) {
+      blocks.push(figure);
+      i++;
+      continue;
+    }
 
     // Data viz blocks: :::bar-chart, :::flow, :::metric
     const vizMatch = line.trimStart().match(/^:::(bar-chart|flow|metric)\s*(.*)?$/);

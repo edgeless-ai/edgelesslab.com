@@ -12,6 +12,23 @@ const fixture = (slug = "test-notebook"): MarimoDemo => ({
 });
 
 describe("published marimo gallery", () => {
+  it("never publishes a gallery card for a slug that only has a catalog fallback", () => {
+    // A catalog.fallbacks slug has no bundle mount: its URL returns HTTP 200 with
+    // the root SPA (another notebook). Such a card must stay withdrawn until a
+    // real `sources` mount replaces the fallback (t_2fe6e99e).
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    const fallbackSlugs = Object.keys(catalog.fallbacks);
+    const mounted = new Set(catalog.sources.map((s: { mount: string }) => s.mount));
+    expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
+    expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
+    for (const slug of [
+      "2606.04781-pass-semantics", "2608.11227-directional-side-effects",
+      "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
+    ]) {
+      expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    }
+  });
+
   it("pins the exact live-witnessed CARE-LoRA mechanism bundle", () => {
     const slug = "2607.11940-care-lora";
     expect(publishedMarimoDemos.find(d => d.slug === slug)).toMatchObject({
@@ -414,13 +431,33 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("hallucination");
   });
 
-  it("registers the 2609.27051 anytime-valid-referee notebook after live verification", () => {
+  it("keeps the withdrawn 2609.27051 anytime-valid-referee record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2609.27051-anytime-valid-referee");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2609.27051-anytime-valid-referee/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("The Evidence Wait Behind an Anytime-Valid Referee");
     expect(entry?.tags).toContain("anytime-valid-inference");
     expect(entry?.tags).toContain("sensitivity-analysis");
+  });
+
+  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount and published entry", () => {
+    const slug = "2607.00908-tasa-knapsack";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "When Perplexity Protects the Wrong Layers",
+      category: "Research",
+      description: expect.stringContaining("3.5-bit layer budget"),
+      published_url: "https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/",
+      tags: ["quantization", "mixed precision", "reasoning", "optimization", "model deployment"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 758, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894",
+    }]);
   });
 
   it("registers the google-routing-failure-price notebook after live verification", () => {
@@ -431,10 +468,12 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("model-routing");
   });
 
-  it("registers the 2606.04781-pass-semantics notebook after live verification", () => {
+  it("keeps the withdrawn 2606.04781-pass-semantics record for restoration", () => {
     const entry = marimoDemos.find(d => d.slug === "2606.04781-pass-semantics");
     expect(entry).toBeDefined();
-    expect(entry?.published_url).toBe("https://marimo.edgelesslab.com/2606.04781-pass-semantics/");
+    // Withdrawn (t_2fe6e99e): the bundle is missing and the route serves the
+    // root SPA fallback, so the record stays for restoration without a URL.
+    expect(entry?.published_url).toBeNull();
     expect(entry?.title).toBe("One Benchmark Packet, Two Pass Rates");
     expect(entry?.tags).toContain("denominators");
   });
@@ -590,6 +629,23 @@ describe("published marimo gallery", () => {
       sha256: "a5db174cb63e068e86811b4402b16c1af783afa8ac0e2899ee007dc3294f23ee",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
+it("registers the critic-approved One Pass Stage Accounting notebook with its exact frozen bundle", () => {
+    const slug = "2611.24738-one-pass-stage-accounting";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "One Pass Stage Accounting",
+      description: expect.stringContaining("one-pass language"),
+      category: "Research",
+      published_url: "https://marimo.edgelesslab.com/2611.24738-one-pass-stage-accounting/",
+      tags: ["one-pass", "language", "evaluation", "stage", "accounting"],
+    });
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "d6027d6c27a8c491358d087f926561d4163c8c65d25e42264fce0ca6bae6f257",
+    }]);
   });
 });
 

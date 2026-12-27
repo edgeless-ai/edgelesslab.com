@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LandingHeadline } from "@/components/landing-message";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -75,17 +76,7 @@ export default function Home() {
                 Public research studio / live
               </div>
 
-              <h1 className="max-w-3xl text-[clamp(3.65rem,7vw,7.2rem)] font-semibold leading-[0.86] tracking-[-0.055em]">
-                Systems that
-                <br />
-                work.
-                <br />
-                <span className="font-editorial font-normal italic" style={{ color: "var(--accent)" }}>
-                  Studies that
-                  <br />
-                  show why.
-                </span>
-              </h1>
+              <LandingHeadline />
 
               <p
                 className="mt-8 max-w-xl text-base leading-7 sm:text-lg"

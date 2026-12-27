@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -95,31 +96,87 @@ test('intakes #10-#11 are practice examples with no status', () => {
   assert.doesNotMatch(text, /Morozov|Evgeny|byornoste|Orellana|Carvajal|David|Murray/i);
 });
 
-test('intake #14 is the only new record: a candidate appended without renumbering', () => {
-  assert.equal(entries.length, 12);
+test('intakes #14-#17 are the only new records: appended without renumbering', () => {
+  assert.equal(entries.length, 15);
   const r11 = JSON.stringify(entries.slice(0, 11), null, 2) + '\n';
   assert.ok(read('public/lia/data/entries.json').startsWith(r11.trimEnd().slice(0, -1).trimEnd()));
-  const added = entries[11];
-  assert.deepEqual([added.id, added.type, added.status, added.latency_class],
-    ['lia-near-field-switching-cost-001', 'example', 'candidate', 'relational, contextual']);
-  assert.match(added.note, /^Intake #14; #12\/#13 reserved\./);
-  assert.match(added.validation, /None yet/);
-  assert.match(added.novelty_check, /Not done/);
-  assert.match(added.next_test, /label-shuffle mutation control.*rejected or unresolved/);
-  assert.deepEqual(added.sources.map(s => s.reference), [
+  const added = entries.slice(11);
+  assert.deepEqual(added.map(e => [e.id, e.type, e.status, e.latency_class]), [
+    ['lia-near-field-switching-cost-001', 'example', 'candidate', 'relational, contextual'],
+    ['lia-medicaid-fraud-bounty-001', 'practice', '', 'archival, relational'],
+    ['lia-overlay-ocr-proofing-practice-001', 'practice', '', 'archival, representational'],
+    ['lia-claude-conjectures-genome-gazing-001', 'example', 'candidate', 'archival, relational'],
+  ]);
+  const n14 = added[0];
+  assert.match(n14.note, /^Intake #14; #12\/#13 reserved\./);
+  assert.match(n14.validation, /None yet/);
+  assert.match(n14.novelty_check, /Not done/);
+  assert.match(n14.next_test, /label-shuffle mutation control.*rejected or unresolved/);
+  assert.deepEqual(n14.sources.map(s => s.reference), [
     'https://doi.org/10.1353/pbm.1986.0087',
     'https://pubmed.ncbi.nlm.nih.gov/8137688/',
     'https://doi.org/10.1073/pnas.1424329112',
   ]);
   for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
-    assert.match(read(page), /12 record entries, 18 class links/);
+    assert.match(read(page), /15 record entries, 24 class links/);
   }
   const record = read('public/lia/record/index.html');
-  assert.ok(record.includes(`<span class="label">2026-12-09 / example / candidate</span><br><a href="#${added.id}">`));
+  assert.ok(record.includes('<span class="label">2026-12-18 / practice example</span><br><a href="#lia-medicaid-fraud-bounty-001">'));
+  assert.ok(record.includes('<span class="label">2026-12-19 / practice example</span><br><a href="#lia-overlay-ocr-proofing-practice-001">'));
   // Only the cited sources' own authors may be named; scan without URLs, IDs and source citations.
-  const prose = JSON.stringify({ ...added, sources: added.sources.map(s => s.available_at) })
-    .replace(/https?:\/\/[^"\s]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
+  const prose = JSON.stringify({ ...n14, sources: n14.sources.map(s => s.available_at) })
+    .replace(/https?:\/\/[^\s"]+/g, '').replace(/lia-[a-z0-9-]+/g, '');
   assert.doesNotMatch(prose, /David|Murray|Nicolas|Cole|Discord|\bX post\b/i);
+});
+
+test('candidate #17 preserves the prior raw record and the primary-paper limits', () => {
+  // The site checkout need not have the public repository alongside it in CI.
+  // Pin the previous snapshot's exact prefix hash instead (calculated before append).
+  const raw = read('public/lia/data/entries.json');
+  const prefix = raw.slice(0, raw.indexOf(',\n  {\n    "lia_version": "0.1",\n    "id": "lia-claude-conjectures-genome-gazing-001"'));
+  assert.equal(createHash('sha256').update(prefix + '\n]\n').digest('hex'), '01024f4ee7e329334261ab4e2f1c8c114eec36750604fc196a72a7cc4f0b80a7');
+  const entry = entries.at(-1);
+  assert.equal(entry.id, 'lia-claude-conjectures-genome-gazing-001');
+  assert.match(entry.validation, /in-house, not independent corroboration/);
+  assert.match(entry.validation, /three of the four came from older models/);
+  assert.match(entry.limitations.join(' '), /Model 7 rated the leads itself/);
+  assert.match(entry.limitations.join(' '), /provisional patent applications related to FRIDGE and Ebg/);
+  assert.match(entry.claim, /amino-acid candidate remains untested experimentally/);
+  assert.doesNotMatch(JSON.stringify(entry), /instagram|reel|David|Murray|Discord/i);
+});
+
+test('dropping candidate #17 membership fails the real R1 edge check in both layouts', () => {
+  const result = spawnSync('python3', ['-c', `
+import importlib.util, json, pathlib, tempfile
+from xml.etree import ElementTree as ET
+root = pathlib.Path.cwd()
+path = root / 'scripts/lia-graph/record/verify_record_graph.py'
+spec = importlib.util.spec_from_file_location('verify_r1', path)
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+data = json.loads((path.parent / 'record-graph-input.json').read_text())
+m.check_pin(path, data)
+classes, statuses = m.vocabulary()
+folder = root / 'public/lia/figures'
+alt = json.loads((folder / 'alt.json').read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    for name in m.FIGURES:
+        svg = ET.fromstring((folder / (name + '.svg')).read_text())
+        edges = m.group(svg, 'edges')
+        edge = next(e for e in edges if e.get('data-entry') == 'lia-claude-conjectures-genome-gazing-001' and e.get('data-class') == 'relational')
+        edges.remove(edge)
+        mutated = pathlib.Path(tmp) / (name + '.svg')
+        mutated.write_text(ET.tostring(svg, encoding='unicode'))
+        try:
+            m.verify_svg(mutated, data, classes, statuses, alt[name])
+        except m.Invalid as exc:
+            assert str(exc).startswith('record-class edges differ:'), str(exc)
+            print(name + ': #17 missing relational edge rejected: ' + str(exc))
+        else:
+            raise AssertionError(name + ': missing #17 edge escaped')
+`], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /R1: #17 missing relational edge rejected/);
+  assert.match(result.stdout, /R1-mobile: #17 missing relational edge rejected/);
 });
 
 test('both responsive graphs derive memberships, labels, counts and status from pinned entries', () => {

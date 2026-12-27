@@ -7,6 +7,8 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  // Only the offline Playwright production-origin proxy needs cross-origin HMR.
+  ...(process.env.LANDING_MESSAGE_OFFLINE_TEST === "1" ? { allowedDevOrigins: ["edgelesslab.com"] } : {}),
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },

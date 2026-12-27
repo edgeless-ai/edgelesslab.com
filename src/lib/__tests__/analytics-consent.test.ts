@@ -36,6 +36,17 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 describe("optional analytics consent", () => {
+  test("experiment validity is rechecked after asynchronous SDK preparation", async () => {
+    const consent = await import("../analytics-consent");
+    consent.setAnalyticsConsent("accepted");
+    let valid = true;
+    const pending = consent.captureConsentedEvent("stale_experiment", {}, () => valid);
+    valid = false;
+    await pending;
+    expect(sdk.capture).not.toHaveBeenCalled();
+    await consent.captureConsentedEvent("valid_experiment", {}, () => true);
+    expect(sdk.capture).toHaveBeenCalledWith("valid_experiment", {});
+  });
   test("no choice, invalid choice and rejection send no events or beacons", async () => {
     const consent = await import("../analytics-consent");
     const analytics = await import("../analytics");
@@ -90,10 +101,13 @@ describe("optional analytics consent", () => {
     window.localStorage.setItem("ph_project_posthog", "identifier");
     window.sessionStorage.setItem("ph_project_posthog", "identifier");
     window.localStorage.setItem("theme", "dark");
+    window.localStorage.setItem("edgeless.landing-message-01", JSON.stringify({ id: "stable-anonymous-id", variant: "control" }));
+    window.sessionStorage.setItem("edgeless.landing-message-01", "stable-anonymous-id");
     expect(consent.setAnalyticsConsent("rejected")).toBe(true);
     expect(signal.aborted).toBe(true);
     expect(sdk.opt_out_capturing).toHaveBeenCalledOnce();
     expect(window.localStorage.getItem("ph_project_posthog")).toBeNull();
+    expect(window.localStorage.getItem("edgeless.landing-message-01")).toBeNull();
     expect(window.sessionStorage.length).toBe(0);
     expect(window.localStorage.getItem("theme")).toBe("dark");
     expect(beforeSend({ event: "queued" })).toBeNull();

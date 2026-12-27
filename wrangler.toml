@@ -1,0 +1,11 @@
+name = "edgeless-marimo"
+account_id = "ae4279904a9110de9f5bd770c41718da"
+pages_project = "edgeless-marimo"
+compatibility_date = "2024-01-01"
+
+[build]
+command = "echo 'Marimo Pages deployment'"
+publish_directory = "."
+
+[env.production]
+branch = "main"

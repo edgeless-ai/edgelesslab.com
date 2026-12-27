@@ -7,6 +7,27 @@
   },
   "entries": [
     {
+      "identifier": "urn:ai:edgelesslab.com:blog:creative-coding-tutorials-approach",
+      "displayName": "Creative Coding Tutorials: Start With a Constraint",
+      "type": "text/html",
+      "url": "https://edgelesslab.com/blog/creative-coding-tutorials-approach",
+      "description": "A practice route through existing browser experiments."
+    },
+    {
+      "identifier": "urn:ai:edgelesslab.com:blog:generative-art-pen-plotter-process",
+      "displayName": "Generative Art With a Pen Plotter: Inspect Before You Ink",
+      "type": "text/html",
+      "url": "https://edgelesslab.com/blog/generative-art-pen-plotter-process",
+      "description": "Preparation checklist; previews are not physical validation."
+    },
+    {
+      "identifier": "urn:ai:edgelesslab.com:blog:touchdesigner-generative-art-pipeline",
+      "displayName": "TouchDesigner Generative Art: Browser References, Not a TOX Download",
+      "type": "text/html",
+      "url": "https://edgelesslab.com/blog/touchdesigner-generative-art-pipeline",
+      "description": "Existing browser references and the limits of an unverified TouchDesigner port."
+    },
+    {
       "identifier": "urn:ai:edgelesslab.com:docs:llms-txt",
       "displayName": "llms.txt",
       "type": "text/markdown",

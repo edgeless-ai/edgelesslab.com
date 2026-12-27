@@ -87,6 +87,12 @@ ${fieldNotes.map(fieldNoteLine).join("\n")}
 
 ${publishedMarimoDemos.map(marimoLine).join("\n")}
 
+## Creative coding guides
+
+- [Creative Coding Tutorials: Start With a Constraint](${SITE_URL}/blog/creative-coding-tutorials-approach): a practice route through existing browser experiments
+- [Generative Art With a Pen Plotter: Inspect Before You Ink](${SITE_URL}/blog/generative-art-pen-plotter-process): preparation checklist; previews are not physical validation
+- [TouchDesigner Generative Art: Browser References, Not a TOX Download](${SITE_URL}/blog/touchdesigner-generative-art-pipeline): existing browser references and the limits of an unverified port
+
 ## Recent posts
 
 ${recent.map((p) => postLine(p, p.editorial ? "editorial" : "field-note")).join("\n")}

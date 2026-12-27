@@ -17,6 +17,10 @@ ctaHook: Production MCP server templates with auth, rate limiting, and Docker de
 
 # Why MCP Servers Are the Unix Pipes of AI
 
+<!-- aeo-answer -->
+MCP servers resemble Unix pipes because a standard interface makes small, focused tools composable. MCP exposes tools through JSON-RPC over stdio or HTTP; compatible clients can discover and call them without bespoke integrations. Unlike a shell pipeline, the model chooses and combines tool calls in its reasoning.
+<!-- /aeo-answer -->
+
 In 1978, Doug McIlroy wrote the Unix philosophy in three sentences. The one that matters: "Write programs that do one thing and do it well. Write programs to work together."
 
 Forty-eight years later, we're rediscovering this idea for AI agents, and calling it MCP.

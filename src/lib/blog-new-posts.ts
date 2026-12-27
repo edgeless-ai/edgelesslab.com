@@ -3822,4 +3822,144 @@ On our side, three pieces go deeper on the orchestration layer this post keeps c
 - [What Anthropic's Enterprise Agent Playbook Teaches About Building Multi-Agent Systems](https://edgelesslab.com/blog/anthropic-enterprise-agent-playbook-multi-agent-systems/), the enterprise view of the same problem.
 - [The Verification Chain Crisis](https://edgelesslab.com/blog/verification-chain-crisis/), on the silent "done" that turns automation into a liability.`.trim(),
   },
+  {
+    slug: "the-loop-is-not-the-guarantee",
+    editorial: true,
+    isLaunch: false,
+    title: 'The Loop Is Not the Guarantee: What Six Old Automation Videos Still Teach',
+    description: 'My YouTube pipeline flagged six "automation" videos as this week"s trend. They are actually a 2022-2023 IndyDevDan series: five five-minute Notion API tutorials and one VS Code macro video. The trend was a clustering artifact. The lesson still holds: the read, act, mark loop every tutorial ends on does not deliver exactly-once, and the API it was built on has since changed shape.',
+    date: "2026-10-12",
+    tags: ["Automation", "Multi-Agent", "YouTube", "Python"],
+    readTime: "6 min",
+    content: `My YouTube pipeline clusters videos by theme and files a card when enough of them converge. This week it flagged **Automation: six videos**. It looked like a trend.
+
+It wasn't one. All six come from IndyDevDan, and all six are old. Five belong to his "Notion API in 5 Minutes" series, uploaded between January and February 2023. The sixth is a VS Code macros video from July 2022. The clusterer had re-grouped the same backlog for the third time. A convergence score can't distinguish "six people are talking about this now" from "one person made a playlist years ago."
+
+That's the first lesson, and it's about our pipeline, not about automation. The videos are still worth a post, though. Between them they teach a real pattern, and the most useful part is the one they leave out.
+
+## The pattern: five primitives and a loop
+
+The Notion series works as a single dependency chain split into five-minute parts:
+
+1. **Authenticate.** Create an internal integration at developers.notion.com and put its token in \`notion-client\`. Then do the step everyone forgets: connect the target page to the integration in the Notion UI. If you skip it, a valid token sees nothing, and the error looks like a bad token. Call \`client.pages.retrieve()\` once to confirm access before you build anything on top.
+
+2. **Write blocks.** \`client.blocks.children.append()\` with typed payloads for paragraph, heading, callout and to-do. The block type is the key name itself.
+
+3. **Write rows.** \`client.pages.create()\`, where every value gets wrapped in its column type's shape. A title is a list of text objects, a select is \`{"select": {"name": ...}}\`, and a date is \`{"date": {"start": ...}}\`. Notion never accepts a bare string.
+
+4. **Read rows.** Query the database, then use a \`safe_get\` helper to unwrap those same nested shapes into flat dicts. Flatten right away so your business logic never touches raw Notion JSON.
+
+5. **Read blocks.** Walk \`blocks.children.list\` recursively. The API returns one level at a time, so a single-level read silently drops nested content. The last video lets Copilot scaffold this recursion while the developer checks the output against the real page.
+
+Put them together and you get the loop every Notion-as-backend tutorial ends on:
+
+\`\`\`python
+for row in get_database_rows(client, db_id):
+    if row["status"] != "Delivered":
+        act(row)                        # post, send, generate
+        mark(client, row["id"], "Delivered")
+\`\`\`
+
+(This is illustrative. It hasn't been run against a live workspace.)
+
+## Two takes on automation
+
+The sixth video looks like it doesn't belong, and the clusterer only grouped it because of the word "automation." Put it next to the other five anyway, because the pair shows two different ideas of what automation means.
+
+**Take one: automate the keystrokes.** The macros video uses the Macro Commander extension to chain editor commands behind a keybinding: start the dev server, wrap a selection in an if-statement, scaffold a component. A human stays in the loop and presses the key. The payoff is speed, and when a macro breaks, you see it happen.
+
+**Take two: automate the system.** The Notion series takes the human out of the loop. A script reads a store, acts on what it finds, and writes back. The payoff is leverage, and a failure can go unnoticed. When a macro fails, the result is a mangled line of code on your screen. When the Notion loop fails, the result is a duplicate tweet at 3 a.m.
+
+The first approach speeds up an operator. The second replaces one, and once nobody is watching, the loop has to be correct on its own.
+
+## What the tutorials leave out
+
+The \`mark\` step feels like it makes the loop safe to re-run. It only makes that safe in the easy case. Two failure windows remain:
+
+- **Crash after acting, before marking.** The tweet went out, but the row still says pending. The next run sends it again.
+- **Two readers.** Two scheduled runs overlap, both read the same pending row, and both act on it. Marking happens after the action, so nothing stops the second run.
+
+Neither of these is Notion's fault. They're what you get whenever the side effect and the bookkeeping happen in separate steps. The fixes are the same everywhere:
+
+- **Claim before you act.** Move the row from \`Todo\` to \`Processing\` in one update, with an owner and an expiry. Act only if your claim succeeded, and let a sweeper reclaim claims that expire.
+- **Carry an idempotency key.** Derive it from the row id plus the payload, so the downstream system can refuse a duplicate even when your loop sends one.
+- **Reconcile.** Periodically compare what the store says happened with what actually happened, and repair any mismatch.
+
+We learned this ourselves. Our swarm doesn't use Notion. Its work queue is a Kanban board in SQLite, but it hit the same class of bug. [Six Dispatchers Where One Is Law](https://edgelesslab.com/blog/six-dispatchers-where-one-is-law/) is about what happens when more than one process thinks it owns dispatch. The fix our board runs today is the claim pattern above: before a worker starts a card, the board records a claim with a lock holder and an expiry, and a stale claim goes back to the queue instead of being run twice.
+
+## One more thing: the API moved
+
+Tutorials age. Notion API version \`2025-09-03\` added multi-source databases, and [Notion's upgrade guide](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03) says most operations that used a \`database_id\` now need a \`data_source_id\`. That includes querying a database and creating a page with a database as its parent. The change is not backwards-compatible. Read the 2023 code for its patterns (typed wrappers, flattening, recursion) and not for its exact call signatures. Discover the data source first, then query it.
+
+## What to do with this
+
+- **If you're building on Notion:** start with the [auth video](https://www.youtube.com/watch?v=KyllgpvQFuI). It's five minutes long, and the page-sharing step alone will save you an afternoon. Then watch [database write](https://www.youtube.com/watch?v=JoCdhP0OkAU) and [database read](https://www.youtube.com/watch?v=rQeG6DeUPNs) back to back, since they're mirror images. Check each call against the current upgrade guide.
+- **If you're building any read, act, mark loop:** add a claim step before anything irreversible and an idempotency key after it. Watching a loop run cleanly once doesn't prove it's safe.
+- **If you run a trend detector:** cap how much a single creator counts toward a cluster, and discount old uploads. Otherwise your "six videos this week" turns out to be one playlist from 2023.
+
+The rest of the series: [Write](https://www.youtube.com/watch?v=KENSTonsiEc), [Read with Copilot](https://www.youtube.com/watch?v=GSPpYqBgIko), and the off-theme but useful [VS Code macros](https://www.youtube.com/watch?v=iieHofTv3cM). For how we keep agent learnings from being rediscovered three times, see [The Knowledge Base Loop](https://edgelesslab.com/blog/knowledge-base-loop/).`,
+    processNote: "Human-directed, AI-assisted investigation, writing, and illustration.",
+  },
+  {
+    slug: "the-7-second-duplicate",
+    editorial: true,
+    isLaunch: false,
+    title: "The 7-Second Duplicate: How One Program Became 19 Cards",
+    description: "Two cards with the same title landed on my kanban board seven seconds apart. By midnight the swarm had turned one trading program into nineteen tasks — and one of them was still running a month later. The same failure happened twice that night: the state file counted reserves twice, and the board counted the program twice.",
+    date: "2026-10-10",
+    tags: ["Multi-Agent", "Automation", "Postmortem"],
+    readTime: "5 min",
+    content: `Two cards with the same title landed on my kanban board seven seconds apart. By midnight, the swarm had turned one trading program into nineteen tasks — and one of them was still running a month later.
+
+The failure wasn't a crash. Nothing went red, nothing timed out. The system just quietly believed it had more work than it did, and one of its "running" tasks was a corpse wearing a heartbeat.
+
+## The double-spawn
+
+On the evening of July 8, I asked the swarm to run a trading alignment program: fix the equity math, unify the dashboard, gate executions on expectancy, wire the COT scanner into execution, quiet the noisy cron cycles, and run the ORB strategy variants head-to-head. A clear program with a clear scope.
+
+The decomposer turned it into a parent card at 21:18:35. Seven seconds later, at 21:18:42, another parent card with the exact same title appeared. Nobody noticed. The board now had two cards claiming to own the same program.
+
+The first decomposition was the good one. Seven well-scoped children — equity calc, dashboard, expectancy gate, COT wiring, cron silence, ORB tournament, reel filters — each with a concrete spec and acceptance criteria. They ran, they shipped, and one of them found a genuinely nasty bug.
+
+## The real bug underneath
+
+The equity calculation was double-counting. The state file added reserved cash on top of cash, then added it again inside total equity. Reported equity was:
+
+cash + reserved + positions
+
+when it should have been:
+
+cash + position mark values + realized PnL
+
+Six files carried the wrong arithmetic, and the dashboard had been showing a number that was too big — plausibly too big, which is the dangerous kind of wrong. The fix was a single source of truth: one canonical equity function, verified against the positions file and the per-exit P&L log.
+
+While they were in there, the batch did the other scoped work properly. The win-rate display was replaced with expectancy — (WR × avgWin) − (LR × avgLoss) — with a hard gate that blocks deployment when rolling expectancy goes negative. The COT scanner was still chewing on a cache from June 11, nearly a month of stale positioning data; it got refreshed and wired into execution. The ORB tournament ran seven variants head-to-head on identical history. The noisy cron cycles learned silence-when-flat.
+
+That batch shipped. Real work, real numbers, properly scoped.
+
+## Then the decomposer ran again
+
+At 22:43 — while the good batch was still executing — the auto-decomposer processed both parent cards. It created ten more cards: five from the first parent, five from the second. Same five workstreams. Generic bodies: "Goal: fix equity calculation… Approach: review the current equity formula."
+
+Ten cards duplicating work that was already in flight, from two parent cards that duplicated each other. The swarm didn't need the work — it had already shipped most of it. But the cards were real, they were assigned, and they started running anyway. Twenty-seven worker runs burned across the duplicates, most of them rediscovering fixes that had already landed.
+
+And one of them never stopped. "Unify trading dashboard across platforms" — created 22:43:53, still marked running thirty days later. Three runs, no completion, no terminal call. A ghost task that keeps the board lying about what's actually happening.
+
+## The fix
+
+Three rules would have prevented the whole episode:
+
+1. **Check the board before you decompose.** The decomposer's first question should be "does a card for this work already exist?" A title match within the last hour is a stop, not a go.
+
+2. **One parent per program.** A program that appears twice is a duplicate, not an opportunity. The second card should have been archived at intake, before it could spawn anything.
+
+3. **A running task needs a heartbeat.** Thirty days of "running" with no output is not running — it's a corpse. Reclaim it, or at least flag it.
+
+## The lesson worth stealing
+
+The same failure happened at two levels in one night. The state file counted reserved cash twice, and the board counted the program twice. Both inflated the system's sense of itself: equity looked bigger than it was, and progress looked busier than it was.
+
+Duplicates are the quiet killer of autonomous systems. They don't crash anything; they just make everything lie. The fix is always the same: one source of truth, checked before you create another.`,
+    processNote: "Human-directed, AI-assisted investigation, writing, and illustration.",
+  },
 ];

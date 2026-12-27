@@ -17,6 +17,10 @@ ctaHook: The CLAUDE.md template, memory taxonomy, and session initializer from t
 
 # The One-File Memory System That Changed How I Use Claude
 
+<!-- aeo-answer -->
+The simplest persistent memory setup is a CLAUDE.md file in your project root. Record your stack, conventions, architecture, and corrections so Claude reads them at the start of future sessions. Keep it concise and update it when decisions change. It preserves reusable instructions, not the model's internal state or every past conversation.
+<!-- /aeo-answer -->
+
 Every session, I used to start the same way. "We're using TypeScript, not JavaScript." "Don't use default exports." "The API is in `src/api/`, not root." "We already tried Redis here and it didn't work."
 
 Five minutes of throat-clearing before any real work happened. Every. Single. Session.

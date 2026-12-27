@@ -1,0 +1,3 @@
+# Session log
+
+- 2026-12-07 — builder, t_c5ff318c: partial AEO tooling foundation only. Added fail-closed cite diagnostics and no-agent decay/explicit citation ledger; 16 tests pass including three broken-page CLI controls. December 5 snapshot: 7/87 structural passes, no model run; decay 72 old/23 candidates with 3 bounded real curl checks. Historical November 29 probes ingested, truncated captures preserved as unknown. No site edits, publish-gate wiring, canaries, cron activation, deployment, browser acceptance, or ≥7-day result; see status.md for provenance, limitations, rollback and follow-up.

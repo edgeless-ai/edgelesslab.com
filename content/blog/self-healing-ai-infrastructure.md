@@ -33,6 +33,8 @@ This is the specific failure mode nobody warns you about: **registration without
 
 A crash is a gift. It gives you a timestamp, an error, a stack trace. Silent failures give you a slowly degrading baseline you mistake for normal.
 
+Edgeless Lab's November 2026 crash ledger counted 1652 run attempts ending with the recorded outcome crashed, not 1652 distinct tasks.
+
 The ghost agent problem is structurally invisible to most monitoring setups. Health checks verify that an agent *can* respond. They don't verify that the agent has *been called*. I had agents that would respond fine to a ping but hadn't been called in production in weeks. The distinction matters. It's a cousin of [the agent grounding problem](/blog/agent-grounding-problem-hermes/): the system reports a state that has quietly drifted from reality.
 
 A cron job that stops running doesn't send a notification. An agent that can't reach an API just stops. A backlog that grows by 500 items over a week looks like business as usual until you actually count it.

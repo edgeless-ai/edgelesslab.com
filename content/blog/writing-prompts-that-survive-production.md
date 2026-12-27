@@ -17,6 +17,10 @@ ctaHook: Production prompt templates, lint rules, and the full system behind thi
 
 # Writing Prompts That Survive Production
 
+<!-- aeo-answer -->
+Production prompts need explicit output formats, concrete examples, edge-case handling, and a clear way to abstain when information is missing. Treat a prompt as an interface contract rather than a clever sentence. Test it on difficult inputs, validate the output in code, and version changes instead of trusting a successful demo.
+<!-- /aeo-answer -->
+
 Demo prompts work great in demos. "Summarize this article" returns a clean summary. "Extract the key entities" returns a nice list. Ship that to production and watch it break on the first malformed input.
 
 The gap between demo prompts and production prompts is the same gap between a script and a system. One handles the happy path. The other handles everything.

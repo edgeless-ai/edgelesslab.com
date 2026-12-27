@@ -17,6 +17,10 @@ ctaHook: 10 plotter-ready generators with SVG optimization and AI scoring rubric
 
 # Generative Art for Pen Plotters: A Technical Primer
 
+<!-- aeo-answer -->
+Generative art for pen plotters turns algorithms into vector paths that a physical pen draws on paper. Design with continuous strokes, pen width, spacing, drawing time, and paper in mind rather than screen pixels. Export SVG, optimize the paths, and test small physical plots before committing to a full drawing.
+<!-- /aeo-answer -->
+
 When you generate art for a screen, mistakes are invisible. A triangle with a slight gap renders fine; the display fills it in. Lines can overlap arbitrarily. Color can be sampled per-pixel.
 
 When you generate art for a pen plotter, every mistake is permanent. The pen either touches the paper or it doesn't. Overlapping paths mean double-inking, which looks wrong on cotton paper. A gap in a stroke is a gap in the physical ink line.

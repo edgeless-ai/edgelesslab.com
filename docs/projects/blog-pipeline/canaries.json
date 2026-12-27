@@ -1,0 +1,35 @@
+[
+  {
+    "id": "swarm-november-2026-crashed-runs",
+    "phrase": "Edgeless Lab's November 2026 crash ledger counted 1652 run attempts ending with the recorded outcome crashed, not 1652 distinct tasks.",
+    "url": "https://edgelesslab.com/blog/self-healing-ai-infrastructure/",
+    "post_file": "content/blog/self-healing-ai-infrastructure.md",
+    "published_date": null,
+    "source_query": "SELECT count(*) AS runs FROM task_runs WHERE ended_at >= unixepoch('2026-11-01T00:00:00Z') AND ended_at < unixepoch('2026-12-01T00:00:00Z') AND outcome = 'crashed';",
+    "source_result": [{"runs": 1652}],
+    "window": {"start_inclusive": "2026-11-01T00:00:00Z", "end_exclusive": "2026-12-01T00:00:00Z", "basis": "task_runs.ended_at UTC"},
+    "computed_at": "2026-12-08T10:53:02Z"
+  },
+  {
+    "id": "swarm-november-2026-blocked-runs",
+    "phrase": "Edgeless Lab's November 2026 blocker ledger counted 1362 run attempts ending with the recorded outcome blocked, not 1362 distinct tasks.",
+    "url": "https://edgelesslab.com/blog/how-we-debugged-a-stuck-multi-agent-swarm-without-touching-the-production-pipeline/",
+    "post_file": "content/blog/how-we-debugged-a-stuck-multi-agent-swarm-without-touching-the-production-pipeline.md",
+    "published_date": null,
+    "source_query": "SELECT count(*) AS runs FROM task_runs WHERE ended_at >= unixepoch('2026-11-01T00:00:00Z') AND ended_at < unixepoch('2026-12-01T00:00:00Z') AND outcome = 'blocked';",
+    "source_result": [{"runs": 1362}],
+    "window": {"start_inclusive": "2026-11-01T00:00:00Z", "end_exclusive": "2026-12-01T00:00:00Z", "basis": "task_runs.ended_at UTC"},
+    "computed_at": "2026-12-08T10:53:02Z"
+  },
+  {
+    "id": "swarm-november-2026-reclaimed-runs",
+    "phrase": "Edgeless Lab's November 2026 reclaim ledger counted 472 run attempts ending with the recorded outcome reclaimed, not 472 distinct tasks.",
+    "url": "https://edgelesslab.com/blog/the-loop-is-not-the-guarantee/",
+    "post_file": "content/blog/the-loop-is-not-the-guarantee.md",
+    "published_date": null,
+    "source_query": "SELECT count(*) AS runs FROM task_runs WHERE ended_at >= unixepoch('2026-11-01T00:00:00Z') AND ended_at < unixepoch('2026-12-01T00:00:00Z') AND outcome = 'reclaimed';",
+    "source_result": [{"runs": 472}],
+    "window": {"start_inclusive": "2026-11-01T00:00:00Z", "end_exclusive": "2026-12-01T00:00:00Z", "basis": "task_runs.ended_at UTC"},
+    "computed_at": "2026-12-08T10:53:02Z"
+  }
+]

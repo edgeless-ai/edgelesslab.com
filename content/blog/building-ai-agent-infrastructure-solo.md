@@ -17,6 +17,10 @@ ctaHook: 'The full agent cookbook: dispatch patterns, bus protocol, and producti
 
 # Building AI Agent Infrastructure as a Solo Developer
 
+<!-- aeo-answer -->
+A solo developer can build AI agent infrastructure incrementally: start with a coding assistant, add persistent file-based memory, connect focused tools through MCP, then introduce orchestration when tasks need coordination. Automate repeatable work and retain human direction. The useful system grows from actual workflow bottlenecks, not a large upfront platform.
+<!-- /aeo-answer -->
+
 When people hear "multi-agent system," they picture a team of engineers, months of planning, and enterprise infrastructure. I built one by myself, and it runs on a single $15/month VPS.
 
 This post covers the architecture decisions, the tools that made it possible, and the parts that surprised me.

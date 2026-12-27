@@ -170,9 +170,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: note.curated ? 0.7 : 0.55,
   }));
 
-  return [
-    ...staticPages,
-    { url: 'https://edgelesslab.com/lia/', changeFrequency: 'monthly', priority: 0.8 },
+  const liaPages: MetadataRoute.Sitemap = [
+    { url: 'https://edgelesslab.com/lia/', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: 'https://edgelesslab.com/lia/read/', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: 'https://edgelesslab.com/lia/founding-text/', lastModified: new Date('2026-11-25'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: 'https://edgelesslab.com/lia/building-an-instrument-that-can-say-no/', lastModified: new Date('2026-11-18'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: 'https://edgelesslab.com/lia/record/', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: 'https://edgelesslab.com/lia/changes/', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 },
+  ];
+
+  const sitemap = [
+    ...liaPages,
+    ...staticPages.filter((p) => !p.url?.startsWith('https://edgelesslab.com/lia/')),
     ...researchFieldNotes.map((note) => ({
       url: `https://edgelesslab.com${note.href}`,
       lastModified: new Date(note.date),
@@ -185,4 +194,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...productPages,
     ...fieldNotePages,
   ];
+
+  const seen = new Set<string>();
+  return sitemap.filter((p) => (seen.has(p.url) ? false : (seen.add(p.url), true)));
 }

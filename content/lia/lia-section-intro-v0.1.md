@@ -1,6 +1,6 @@
 ## What is LIA?
 
-**Latent Information Archaeology is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.**
+**Latent Information Archaeology (also written *archeology*) is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts.**
 
 LIA seeks to discover what is effectively already known by civilization, but not known by any individual within it.
 

@@ -342,6 +342,20 @@ function renderMetric(rows: string[]): string {
   return `<div class="blog-viz blog-metrics">${metrics}</div>`;
 }
 
+// Deliberately bounded pipe-table support; cells are plain escaped text, not HTML.
+function tableCells(line: string): string[] {
+  return line.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "")
+    .split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|"));
+}
+
+function isTableStart(lines: string[], index: number): boolean {
+  if (!lines[index]?.includes("|") || !lines[index + 1]?.includes("|")) return false;
+  const headers = tableCells(lines[index]);
+  const dividers = tableCells(lines[index + 1]);
+  return headers.length > 1 && headers.length === dividers.length
+    && dividers.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
 function renderMarkdown(content: string): string {
   const lines = content.split("\n");
   const blocks: string[] = [];
@@ -382,6 +396,25 @@ function renderMarkdown(content: string): string {
       }
       i++; // skip closing ```
       blocks.push(`<pre><code>${codeLines.join("\n")}</code></pre>`);
+      continue;
+    }
+
+    // Semantic pipe tables, only after fenced blocks have been handled.
+    if (isTableStart(lines, i)) {
+      const headers = tableCells(line);
+      const dividers = tableCells(lines[i + 1]);
+      const alignment = dividers.map((cell) => cell.endsWith(":")
+        ? (cell.startsWith(":") ? ' class="table-center"' : ' class="table-right"') : "");
+      const head = headers.map((cell, column) => `<th scope="col"${alignment[column]}>${escapeHtml(cell)}</th>`).join("");
+      const rows: string[] = [];
+      i += 2;
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        const cells = tableCells(lines[i]);
+        if (cells.length !== headers.length) break;
+        rows.push(`<tr>${cells.map((cell, column) => `<td${alignment[column]}>${escapeHtml(cell)}</td>`).join("")}</tr>`);
+        i++;
+      }
+      blocks.push(`<div class="blog-table"><table><thead><tr>${head}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`);
       continue;
     }
 
@@ -445,7 +478,7 @@ function renderMarkdown(content: string): string {
 
     // Paragraphs: collect consecutive non-empty, non-special lines
     const paraLines: string[] = [];
-    while (i < lines.length && lines[i].trim() && !lines[i].startsWith("#") && !lines[i].trimStart().startsWith("```") && !lines[i].trimStart().startsWith("> ") && !lines[i].trimStart().startsWith("- ") && !/^\d+\.\s/.test(lines[i].trimStart())) {
+    while (i < lines.length && lines[i].trim() && !isTableStart(lines, i) && !lines[i].startsWith("#") && !lines[i].trimStart().startsWith("```") && !lines[i].trimStart().startsWith("> ") && !lines[i].trimStart().startsWith("- ") && !/^\d+\.\s/.test(lines[i].trimStart())) {
       paraLines.push(lines[i]);
       i++;
     }

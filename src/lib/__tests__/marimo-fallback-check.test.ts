@@ -16,10 +16,6 @@ describe("isKnownMarimoFallback", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2606.04781-pass-semantics/")).toBe(true);
     });
 
-    it("returns true for 2607.00908-tasa-knapsack", () => {
-      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/")).toBe(true);
-    });
-
     it("returns true for 2608.11227-directional-side-effects", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2608.11227-directional-side-effects/")).toBe(true);
     });
@@ -36,16 +32,18 @@ describe("isKnownMarimoFallback", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2609.38201-speculative-tool-exec/")).toBe(true);
     });
 
-    it("returns true for 2610.14244-hbm-power-underbound", () => {
-      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2610.14244-hbm-power-underbound/")).toBe(true);
-    });
-
     it("returns true for 2610.40221-dissipation-plateau", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2610.40221-dissipation-plateau/")).toBe(true);
     });
 
     it("returns true for borwein-falsifier", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/borwein-falsifier/")).toBe(true);
+    });
+  });
+
+  describe("restored-route denial", () => {
+    it("denies TASA while the legacy host still serves the placeholder index", () => {
+      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/")).toBe(true);
     });
   });
 
@@ -70,6 +68,10 @@ describe("isKnownMarimoFallback", () => {
   });
 
   describe("does not deny unrelated routes", () => {
+    it("returns false for HBM which serves the approved real index", () => {
+      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2610.14244-hbm-power-underbound/")).toBe(false);
+    });
+
     it("returns false for primary-domain slug match", () => {
       // Same slug but on primary domain /marimo/ or edgelesslab.com root
       expect(isKnownMarimoFallback("https://edgelesslab.com/marimo/2609.38201-speculative-tool-exec")).toBe(false);

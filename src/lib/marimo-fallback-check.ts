@@ -14,12 +14,16 @@ import { marimoFallbackKeys } from "./marimo-pages-catalog.gen";
  * catalog's `fallbacks` map, but their `published_url` still points at the
  * legacy host, which still answers those routes with the fallback identity
  * (browser-confirmed on t_6928f9f2). They stay denied until their published_url
- * is moved to the repository-hosted bundle and re-verified. Live HTTP cannot
- * settle this today: every legacy route currently returns the same 81-byte
- * stub, including admitted controls, so only the catalog record plus the
- * captured browser evidence speaks to identity.
+ * is moved to the repository-hosted bundle and re-verified. The original
+ * browser evidence covers those routes; newer restored routes below carry
+ * their own live identity evidence and re-verification conditions.
  */
 export const RESTORED_ROUTES_STILL_ON_LEGACY_HOST = [
+  // 2026-12-27: live index SHA-256 is the placeholder
+  // 813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb.
+  // Re-verify after PR #229 deploys; admit only when it serves approved index
+  // 0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894.
+  "2607.00908-tasa-knapsack",
   "2609.38201-speculative-tool-exec",
   "borwein-falsifier",
 ] as const;

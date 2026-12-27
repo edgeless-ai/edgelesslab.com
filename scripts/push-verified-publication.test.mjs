@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { pushVerifiedPublication } from './push-verified-publication.mjs';
 
 function harness({ dirty = false, fail = false, moved = false, switched = false, branch = 'publish/fixture' } = {}) {
@@ -17,6 +18,12 @@ function harness({ dirty = false, fail = false, moved = false, switched = false,
   return { calls, run };
 }
 const pushes = (calls) => calls.filter(([cmd, args]) => cmd === 'git' && args[0] === 'push');
+
+test('publication verification requires included-model AEO gate after build', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url)));
+  assert.equal(pkg.scripts['check:aeo'], 'python3 scripts/aeo/cite_test.py --included-model');
+  assert.match(pkg.scripts['verify:publication'], /^npm run build && npm run check:aeo &&/);
+});
 
 test('pushes only the verified commit to the canonical repo after the complete gate', () => {
   const { calls, run } = harness();

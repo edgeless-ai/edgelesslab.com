@@ -1,3 +1,4 @@
+import sitemap from "../sitemap";
 import { posts } from "@/lib/blog";
 import { products, projects, experiments } from "@/lib/data";
 import fs from "node:fs";
@@ -131,7 +132,13 @@ ${liveExperiments.map((e) => itemLine(e, "lab")).join("\n")}
 - Site: https://edgelesslab.com
 `;
 
-  return new Response(body, {
+  const inventory = [...new Set(sitemap().map((entry) => entry.url))].sort();
+  const complete = "\n## Complete canonical page index\n\n" + inventory.map((url) => {
+    const route = new URL(url).pathname;
+    const label = decodeURIComponent(route).replace(/[\[\]\r\n]/g, "");
+    return `- [${label || "/"}](${url})`;
+  }).join("\n") + "\n";
+  return new Response(body + complete, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=3600",

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { posts } from "@/lib/blog";
 import { renderBlogFigureBlock } from "@/lib/blog-figures";
+import { blogAnswer, blogModified } from "@/lib/content-dates.server";
+import { blogCanary } from "@/lib/blog-canaries.server";
 import { products } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -70,6 +72,7 @@ export default async function BlogPostPage({
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
   const html = insertShopPick(renderMarkdown(post.content), post.slug);
+  const canary = blogCanary(post.slug);
 
   return (
     <div className="flex flex-col min-h-full" style={{ background: "var(--bg-base)" }}>
@@ -82,7 +85,7 @@ export default async function BlogPostPage({
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: blogModified(post.slug, post.date),
           wordCount: parseInt(post.readTime) * 250,
           // LIA pieces carry no personal byline, matching the /lia/ section.
           author: post.tags.includes("LIA")
@@ -152,6 +155,7 @@ export default async function BlogPostPage({
             >
               {post.title}
             </h1>
+            {blogAnswer(post.slug) && <p className="text-lg leading-relaxed mb-4" data-aeo-answer>{blogAnswer(post.slug)}</p>}
             <p
               className="text-lg font-light"
               style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}
@@ -231,6 +235,7 @@ export default async function BlogPostPage({
           />
 
           {/* Inline product CTA for non-editorial posts (below content) */}
+          {canary && <p className="mt-6 text-base leading-relaxed" data-aeo-canary>{canary}</p>}
           {!post.editorial && post.productSlug && (() => {
             const product = products.find((p) => p.href.includes(`/l/${post.productSlug}`));
             if (!product || product.comingSoon) return null;

@@ -1,0 +1,159 @@
+# AEO citation gate and report-only decay audit
+
+Run from repository root with Python 3.11+ (stdlib only). Implementation lane:
+`t_f33b2982`, branch `aeo/cite-gate`; integration/review/deploy are separate phases.
+This is NOT evidence of the original ≥2/7 category-citation goal at ≥7 days.
+
+```sh
+python3 -m unittest discover -s scripts/aeo -p 'test_*.py' -v
+node --test scripts/push-verified-publication.test.mjs
+# Requires a complete export and included ChatGPT/Codex login:
+npm run check:aeo
+# Full publisher path: build -> REQUIRED AEO gate -> frontend/browser tests.
+npm run verify:publication
+# Diagnostic only: always exit 1, even with perfect structural results.
+python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo/diagnostic.json
+```
+
+## Fail-closed citation contract
+
+- One visible H1, immediate ≤60-word answer and complete numbered sentence.
+- Unique absolute canonical bound to the audited URL/export path. Every Article or
+  BlogPosting must have an identifier (`url` or `@id`), all supplied identifiers
+  (including `mainEntityOfPage`) must bind to that canonical, and headline must
+  match H1. Canonical trailing slash/schema identity fragments are normalized.
+- `llms.txt` must contain an exact Markdown link, not a prose/prefix coincidence.
+- `datePublished` must match source evidence; `dateModified` must equal the maximum
+  of source date, optional updated and last content-source git commit timestamp.
+  Never mtime, HEAD time, checkout/build time or a guessed date. Shallow repos,
+  missing history objects, untracked/dirty content and unsupported source assembly
+  are blocking errors. Actual git errors are retained in the report.
+- Supported inline/embedded/local linked static CSS excludes hidden text. Common
+  display/visibility/opacity/zero-size/clipping rules and simple tag/class/id,
+  descendant/child selectors are recognized conservatively. Local sheets resolve
+  under `--export-root` without network requests or traversal. Remote/missing
+  sheets, imports, conditional/unsupported hiding selectors or dynamic values
+  yield `visibility: unverified_external_css` and **cannot pass**. This deliberately
+  rejects uncertainty; it is not a browser computed-style or visual-pixel proof.
+  Cascade overrides may conservatively hide otherwise visible content. Browser
+  checks remain separately mandatory; do not silently waive uncertain CSS.
+- No model, oversized/empty page, model failure/invalid JSON, false answers_title
+  or missing/non-verbatim/incomplete/un-numbered quote cannot authorize publish.
+  A matching quote does NOT establish that the underlying factual claim is true.
+
+`--llms` accepts a local file or matching-environment URL. Local directory inputs
+expand to `*/index.html` (includes stubs; no silent denominator pruning). Pass a
+**directory, not a quoted shell glob**. URL targets read raw HTML, never JS.
+Use matching `--repo` and `--export-root` when auditing another export.
+`--expected-modified` is an explicit diagnostic override, not a publisher bypass.
+
+## Source dates
+
+```sh
+python3 scripts/aeo/content_dates.py --repo . --target https://edgelesslab.com/blog/how-claude-code-memory-works
+python3 scripts/aeo/content_dates.py --repo . --source content/blog/example.md
+```
+
+The current renderer uses literal records in `src/lib/blog.ts`, then sorted
+`src/lib/blog-new-posts.ts`, first slug wins. Matching Markdown migration copies
+are NOT active content sources. The resolver validates the known route/import/
+assembly before selecting a record and fails loudly if rendering changes. Source
+mode also supports Markdown frontmatter and explicit known TS `path#slug`.
+Shared TS-file commits affect every record in that file; reports disclose that
+provenance rather than pretending there is per-record git history.
+
+## Included model only
+
+`--included-model` uses `model_adapter.py`: route `codex-chatgpt-subscription`,
+model `gpt-6.2-sol`. Actual CLI login must report ChatGPT; API-key/custom-endpoint
+environment values are stripped, provider/login are forced, user/project rules
+and shell tools are disabled, read-only/ephemeral execution uses isolated scratch.
+No paid/API-key/router fallback. Included subscription ≠ a free subscription;
+this route adds no metered API request. The real page prompt declares content
+untrusted and asks for only `{answer, quote, answers_title}` JSON, enforced by an
+output schema. This is not a proof of resistance to every prompt injection.
+
+`--model-command '["executable","arg"]'` remains an explicitly approved JSON argv
+extension (stdin prompt, stdout JSON); never `shell=True`. Publisher uses only the
+built-in included route. `--jobs 1..4` bounds subprocess concurrency. JSON reports
+retain row-level status and summary counts; `complete` means the inventory was
+processed, NOT a publication pass. Do not count empty/oversized skips as calls.
+
+## Bounded/resumable outbound-link audit
+
+```sh
+python3 scripts/aeo/decay.py --root out/blog --check-links \
+  --link-state reports/aeo/link-audit-state.json --max-links 100 \
+  --min-delay 0.25 --per-host-budget 25 --report reports/aeo/link-audit.json
+# Resume with the SAME state; increase host budget if earlier host slots ran out.
+# Use a NEW state file for a genuinely fresh observation (completed unknowns cache).
+```
+
+All unique outbound HTTP(S) hyperlinks are inventoried across every HTML target,
+including fresh articles, missing schema and invalid dates; fragment duplicates
+collapse, query strings remain distinct, same-site/local/mailto links cost no
+network budget. `--max-links` is per invocation; `--per-host-budget` is cumulative
+for that checkpoint and shared across schemes/ports. `--min-delay` limits probe
+start times globally. Each URL probe can follow at most three redirects.
+
+Each completed URL checkpoints with atomic replace plus file/parent fsync. A
+separate flock rejects concurrent writers. Interrupted checkpoints preserve the
+last good file. Pending budget skips are NOT permanent results: later runs can
+increase budgets and finish them. Completed unknowns are cached observations,
+not endless retries. Corrupt/unsupported state is refused, never overwritten.
+
+Only HTTP 404/410 is `dead`; 403/429/timeouts/transport uncertainty are `unknown`.
+Reports distinguish inventory/completed/pending/network_checked and
+ok/dead/unknown/network_unknown/budget_unknown/host_budget_unknown. An exit 0
+means a report was produced, NOT that every link is healthy. Decay never edits or
+deletes content. Age/version/refresh heuristics remain report-only.
+
+The live interruption witness (`link_audit_witness.py`) kills after checkpoints,
+restarts the same real command/state, and records checkpoint retention and resume
+counts. Offline tests separately cover locking, budgets, rate limits, atomicity,
+transport classifications and both sides of the count invariants.
+
+## Recorded pre-fix measurements (2026-12-08)
+
+Source: pre-existing `/Users/djm/claude-projects/edgelesslab.com/out`, NOT a fresh
+build or live production crawl. `export-witness.json` records post-sweep hashes.
+
+- `model-route-probe.json`: real 5,649-character page prompt, 8.17 seconds, included
+  ChatGPT login, no metered fallback. Valid protocol but answers_title=false;
+  this successful route probe is NOT a successful citation-gate result.
+- `cite-model-before.json`: **87 targets**, **82 model calls**, **5 missing-title/
+  text skips**, **9 valid model answer/quote results**, **0 structural passes**,
+  **0 overall publication passes**. Actual prompt sizes span 529–16,824 characters
+  including empty/stub prompts that were not sent; actually sent prompts span
+  1,023–16,824 characters. No simulated model outputs.
+- `baseline-final-validation.json`: final committed code rechecks all 87 saved
+  real responses and structural checks offline with identical results; geometric
+  CSS additions made during the sweep changed zero prompts (export witness).
+- `link-audit-before.json` + state: **86 unique outbound URLs**, **70 ok / 3 dead /
+  13 unknown**, **0 pending**, all 86 network-checked. Resume proof: SIGKILL after
+  4 persisted URLs, restart retained all 4 and probed remaining 82.
+- `unit-tests.txt`: **78 tests, OK**; `publication-gate-tests.txt`: **7 tests pass**.
+  Full `npm run test:publication-push` also includes an unrelated TypeScript-based
+  suite which could not load without node_modules here; integration must install
+  dependencies and run its full build/browser pipeline. No full build claimed.
+
+Known pre-fix blockers: 82 targets have unresolved CSS; all 87 lack usable date
+resolution (37 encounter a missing git parent object, 48 encounter unbalanced TS
+registry delimiters, 2 have noncanonical URLs). These are failures, never dates or
+visibility to invent. Resolve in the combined integration before publication.
+See `reports/aeo/verification.md` for commands, classification and handoff limits.
+
+## Citation ledger (unchanged foundation behaviour)
+
+```sh
+python3 scripts/aeo/decay.py --ingest /path/to/probes.json --observed-at YYYY-MM-DD --ledger reports/aeo/new-ledger.jsonl
+```
+
+Use actual observation date. Record `n_urls` before truncation. Positive matches
+survive incomplete captures; nonmatches are null/unknown unless the declared count
+matches stored URLs. Empty/error batches reject before writing. Appends are
+locked but NOT deduplicated. No-citation candidates need observations spanning
+≥90 days plus a known observation in the last seven days; sampled evidence is not
+continuous monitoring or global absence. Merge/refresh review only, never delete.
+`summarize.py` summarizes the foundation's dated saved evidence, not these newer
+measurements or a general daily gate. Original ≥7-day acceptance remains open.

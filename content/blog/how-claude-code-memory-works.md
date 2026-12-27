@@ -16,6 +16,10 @@ ctaHook: CLAUDE.md template, 4-type memory taxonomy, and the session initializer
 
 # How Claude Code Memory Actually Works
 
+<!-- aeo-answer -->
+Claude Code carries context between sessions through files: project instructions in CLAUDE.md and persistent memory notes organized as user, feedback, project, and reference memory. The model reads these files into its context rather than remembering previous conversations internally. Keep notes concise, review them regularly, and remove stale instructions.
+<!-- /aeo-answer -->
+
 Every Claude Code session starts the same way: a blank slate. No memory of yesterday's architecture decisions. No recall of your coding conventions. No idea that you spent three hours debugging that OAuth flow last week.
 
 This is the single biggest friction point in AI-assisted development. Not model capability. Not context windows. Memory.

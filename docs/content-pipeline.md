@@ -116,6 +116,44 @@ A reader who lands on a blog post about a problem and then clicks through to a p
 3. If it does not: add a note in `processNote` or the post body explaining why the template was skipped (e.g., "This post is a pure engineering postmortem — linking to the product as a reference, not as a close.")
 4. Posts that fail the gate without documentation will be rejected at review.
 
+### Required critic → verifier citation gate (all Blog publications)
+
+The critic records the changed canonical post URLs and reviews the raw exported
+HTML, source claims, opening answer and numbered sentence. The verifier MUST run
+`npm run check:aeo` on the **same full export and exact candidate** before publish.
+It is a required step in `npm run verify:publication` (after build, before UI tests);
+`scripts/push-verified-publication.mjs` already runs that pipeline before pushing.
+The verifier must retain the JSON report, candidate SHA and command/exit status.
+
+- [ ] Exactly one visible H1, an immediate ≤60-word opening answer, and a complete
+      visible numbered sentence; the model must answer the title and quote that
+      sentence verbatim. A quotation is **not independent verification of a claim**.
+- [ ] Absolute unique canonical equals the audited target; every Article/BlogPosting
+      URL/@id/mainEntityOfPage points to it and headline equals the visible H1.
+- [ ] `datePublished` matches the source and `dateModified` equals the maximum of
+      source date/updated and the content file's last git commit date. Shallow or
+      missing/corrupt history is a blocking error, never build time.
+- [ ] Visibility is verified for the supported static CSS subset. Same-origin local
+      linked CSS is resolved beneath `--export-root`; missing/remote sheets, imports,
+      dynamic values or unsupported hiding rules produce
+      `visibility: unverified_external_css` and **cannot pass**. A browser check alone
+      does not erase that result; resolve the uncertainty in the gate/content first.
+- [ ] Canonical is an exact Markdown entry in matching export `llms.txt`.
+- [ ] Included-model JSON protocol succeeds. No model, timeout, invalid response,
+      wrong quote, or unknown visibility is exit 1. `--structural-only` is diagnostic
+      and **never authorizes publication**, even if all structural checks pass.
+- [ ] A clean-browser interaction/console check on the exact export remains required;
+      this conservative raw-HTML/static-CSS gate does not replace the browser gate.
+
+The built-in `--included-model` uses authenticated ChatGPT-subscription Codex with
+API keys/custom endpoints stripped, no paid fallback, no user/project rules or shell
+tools, and page data explicitly untrusted. `--model-command` is an approved JSON
+argv extension for manual diagnostics, never `shell=True`. Do not use arbitrary
+model commands or `--expected-modified` overrides to bypass the publish pipeline.
+CI without the included login must fail/hold, not silently downgrade to diagnostics.
+Integration/deploy remain separately reviewed; adding this gate does not deploy.
+See `scripts/aeo/README.md` for the bounded link audit and evidence protocol.
+
 ### Exceptions
 
 - Editorial posts that mention a product in passing (not as the main subject) do not need the template.

@@ -26,6 +26,8 @@ The issue was marked `in_progress`. A related recovery ticket showed the origina
 ## 2. Look at the dependency graph
 The recovery ticket listed blocked-by relationships and showed those were resolved. The next question was whether any downstream reviews were still open. A productivity review was in flight, but that is not an execution blocker; it is a process checkpoint.
 
+Edgeless Lab's November 2026 blocker ledger counted 1362 run attempts ending with the recorded outcome blocked, not 1362 distinct tasks.
+
 ## 3. Stop iterating on ticket state; switch to deliverable mode
 When the workflow state is ambiguous, the worst move is to keep toggling the same tickets. Instead, we picked the concrete goal behind the ticket: improve the website. We chose a deliverable that could be verified independently — adding new content and confirming it appears in the built output.
 

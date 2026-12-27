@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { renderBlogFigureBlock } from "../blog-figures";
 import { theCensusThatCancelledTheBuildPost as census } from "../the-census-that-cancelled-the-build-post";
 
 // Exercise the actual route's pure renderer without importing Next's server runtime.
@@ -10,9 +11,18 @@ const renderer = source.slice(source.indexOf("function renderBarChart("));
 const { outputText } = ts.transpileModule(renderer, {
   compilerOptions: { target: ts.ScriptTarget.ES2020 },
 });
-const renderMarkdown = runInNewContext(`${outputText}\nrenderMarkdown`) as (input: string) => string;
+// The source slice excludes route imports; supply the real pure figure renderer.
+const renderMarkdown = runInNewContext(`${outputText}\nrenderMarkdown`, {
+  renderBlogFigureBlock,
+}) as (input: string) => string;
 
 describe("blog markdown", () => {
+  it("renders trusted figures through the route's imported renderer", () => {
+    const figure = '![Example figure](/images/blog/example/chart.svg)';
+    expect(renderMarkdown(figure)).toBe(renderBlogFigureBlock(figure));
+    expect(renderMarkdown(figure)).toContain('<figure class="blog-figure">');
+  });
+
   it("renders the approved census as three semantic lane rows", () => {
     const html = renderMarkdown(census.content);
     expect(html).toContain('<thead><tr><th scope="col">Lane</th>');

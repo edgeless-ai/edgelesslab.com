@@ -11,10 +11,8 @@
  */
 export const marimoFallbackKeys = [
   "2606.04781-pass-semantics",
-  "2607.00908-tasa-knapsack",
   "2608.11227-directional-side-effects",
   "2609.04379-tsne-symmetry-sectors",
   "2609.27051-anytime-valid-referee",
-  "2610.14244-hbm-power-underbound",
   "2610.40221-dissipation-plateau",
 ] as const;

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog/soul-memo/mark-cuban-effort/" },
   title: "The Last Man Who Believes in Hustle | Soul Memo #001",
   description: "Mark Cuban's philosophy is deceptively simple: outwork everyone. But what happens when a man who believes effort is the only variable discovers that passion is overrated?",
   openGraph: {

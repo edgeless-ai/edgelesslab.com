@@ -317,6 +317,21 @@ export function auditExport(
       metadataIssues: issues,
       changes: repair ? result.changes : [],
     });
+    // Check actual iframe elements, not examples inside comments or scripts.
+    if (!fixturePaths.has(route)) {
+      const staticHtml = html
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1</script>");
+      for (const match of staticHtml.matchAll(/<iframe\b[^>]*>/gi)) {
+        const a = attrs(match[0]);
+        if (/\bsrcdoc\s*=/i.test(match[0]) || !a.src?.startsWith("/") || a.src.startsWith("//")) continue;
+        const target = localPath(root, new URL(a.src, SITE));
+        if (!target)
+          failures.push({ route, kind: "iframe-missing-target", src: a.src });
+        else if (target === file)
+          failures.push({ route, kind: "iframe-self-embed", src: a.src });
+      }
+    }
     // Fixture references have literal build tokens/dev-server URLs and are not product navigation.
     if (!fixturePaths.has(route))
       for (const ref of internalReferences(html, route)) {
@@ -352,9 +367,18 @@ export function auditExport(
       kind: "duplicate-sitemap-routes",
       count: raw.length - sitemapUnique.size,
     });
-  for (const u of raw)
-    if (u.origin !== SITE || !localPath(root, u))
+  for (const u of raw) {
+    const target = u.origin === SITE ? localPath(root, u) : null;
+    if (!target) {
       failures.push({ kind: "missing-sitemap-target", url: u.href });
+      continue;
+    }
+    const canonical = headMetadata(fs.readFileSync(target, "utf8")).links
+      .find((x) => x.rel?.split(/\s+/).includes("canonical"))?.href;
+    // Only a trailing slash is optional; foreign hosts, queries and literal .html differ.
+    if (!canonical || canonical.replace(/\/$/, "") !== u.href.replace(/\/$/, ""))
+      failures.push({ kind: "sitemap-canonical", url: u.href, canonical: canonical ?? null });
+  }
   for (const doc of documents)
     if (doc.exclusion && sitemapUnique.has(doc.route))
       failures.push({
@@ -402,6 +426,8 @@ export function auditExport(
     changedFiles: documents.filter((x) => x.changes.length).length,
     missingReferenceInstances: missing.length,
     knownBlockedInstances: blocked.length,
+    sitemapCanonicalFailures: failures.filter((x) => x.kind === "sitemap-canonical").length,
+    iframeIntegrityFailures: failures.filter((x) => x.kind === "iframe-self-embed" || x.kind === "iframe-missing-target").length,
     failures: failures.length,
   };
   return {

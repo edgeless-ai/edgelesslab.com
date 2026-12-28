@@ -10,7 +10,7 @@
   <meta property="og:description" content="A 6-part series on building autonomous AI infrastructure: multi-agent orchestration, knowledge pipelines, security, and self-healing systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://edgelesslab.com/series/agentic-os/">
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://edgelesslab.com/series/agentic-os/">
   <style>
     :root{--color-bg:#0a0a0f;--color-surface:#111118;--color-surface-2:#1a1a24;--color-border:#2a2a35;--color-text:#f0f0f5;--color-muted:#aaa;--color-accent:#00d4ff;--color-accent-purple:#a855f7;--color-accent-green:#10b981;--font-mono:'SF Mono',Monaco,Inconsolata,monospace}
@@ -62,7 +62,7 @@
     <div class="nav-container">
       <a href="/" class="logo">Edgeless Lab</a>
       <ul class="nav-links">
-        <li><a href="/work/">Work</a></li>
+        <li><a href="/projects/">Projects</a></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/products/">Products</a></li>
         <li><a href="/blog/">Blog</a></li>
@@ -90,37 +90,37 @@
     <div class="timeline">
       <div class="episode" data-episode="1">
         <div class="topic">Architecture & Cost</div>
-        <h3><a href="/blog/post-1-12-dollar-ai-team.html">Your $12/Month AI Team That Works While You Sleep</a></h3>
+        <h3><a href="/blog/12-dollar-ai-operations-team/">Your $12/Month AI Team That Works While You Sleep</a></h3>
         <p>The economics of autonomous AI infrastructure. How to build a multi-agent system on Hetzner VPS hosting for $12/month — model routing, cost optimization, and the architectural decisions that make it feasible. Covers the 8-bot swarm topology, Discord gateway collision patterns, and why open-weight models beat API calls at scale.</p>
       </div>
 
       <div class="episode" data-episode="2">
         <div class="topic">Model Routing</div>
-        <h3><a href="/blog/post-2-multi-model-routing.html">Intelligent Multi-Model Routing</a></h3>
+        <h3><a href="/blog/multi-model-routing/">Intelligent Multi-Model Routing</a></h3>
         <p>The routing layer that directs queries to the right model — Kimi K2.5 for reasoning, Qwen for auxiliary tasks, specialized models for vision and compression. Covers the adapter pattern, provider fallback chains, and why routing quality matters more than individual model quality in production systems.</p>
       </div>
 
       <div class="episode" data-episode="3">
         <div class="topic">Knowledge Architecture</div>
-        <h3><a href="/blog/post-3-kb-loop.html">The Knowledge Base Loop</a></h3>
+        <h3><a href="/blog/knowledge-base-loop/">The Knowledge Base Loop</a></h3>
         <p>How autonomous agents research, enrich, and cross-reference knowledge across a 12,000+ file vault. The enrichment pipeline: RSS triage scoring, YouTube transcript clustering, NotebookLM synthesis, ChromaDB embeddings. Covers the KB score system (0-15 scale), auto-promotion thresholds, and how agents avoid confabulation through cross-referencing.</p>
       </div>
 
       <div class="episode" data-episode="4">
         <div class="topic">System Communication</div>
-        <h3><a href="/blog/post-4-file-comms.html">File-Based Inter-Agent Communication</a></h3>
+        <h3><a href="/blog/agents-that-talk-to-each-other/">File-Based Inter-Agent Communication</a></h3>
         <p>Why we replaced HTTP API calls with filesystem-based messaging for agent coordination. The queue JSONL pattern, atomic file claims, and how shared directories become message buses. Covers inbox dispatching, content-based routing with grep pattern matching, and why this architecture is more resilient than microservices for single-host multi-agent systems.</p>
       </div>
 
       <div class="episode" data-episode="5">
         <div class="topic">Security Deep Dive</div>
-        <h3><a href="/blog/post-5-session-poisoning.html">Session Poisoning & Prompt Injection</a></h3>
+        <h3>Session Poisoning & Prompt Injection</h3>
         <p>How prompt injection attacks work on agent systems, why they're harder to defend against than traditional exploits, and the specific hardening measures we deployed: tiered skill loading, redaction filters, fail-closed security defaults, and the Tirith security framework. Real examples of injection attempts and the defense layers that caught them.</p>
       </div>
 
       <div class="episode" data-episode="6">
         <div class="topic">Creative Engineering</div>
-        <h3><a href="/blog/post-6-reaction-diffusion-shader.html">Real-Time Reaction Diffusion via WebGPU Compute Shaders</a></h3>
+        <h3>Real-Time Reaction Diffusion via WebGPU Compute Shaders</h3>
         <p>Pushing the visual frontier: building a biological simulation in the browser using WebGPU compute shaders. The reaction-diffusion algorithm, tile-based texture optimization, and how creative output validates that autonomous research produces genuinely novel results, not just assembled documentation.</p>
       </div>
     </div>

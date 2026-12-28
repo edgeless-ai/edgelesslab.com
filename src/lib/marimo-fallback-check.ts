@@ -19,11 +19,10 @@ import { marimoFallbackKeys } from "./marimo-pages-catalog.gen";
  * their own live identity evidence and re-verification conditions.
  */
 export const RESTORED_ROUTES_STILL_ON_LEGACY_HOST = [
-  // 2026-12-27: live index SHA-256 is the placeholder
-  // 813c7d42b411ff7563fcc172bac93678dd8d1093ca9ad4eb0122bbcb4f5f4fbb.
-  // Re-verify after PR #229 deploys; admit only when it serves approved index
-  // 0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894.
-  "2607.00908-tasa-knapsack",
+  // 2607.00908-tasa-knapsack was removed here on 2026-12-28 (t_0e7b0e7a): the
+  // full-catalog deploy (canonical 8a9fc6b0, main 2d0df62e) serves its approved
+  // index 0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894 and
+  // verifyMarimoLive passed, so the route is admitted again.
   "2609.38201-speculative-tool-exec",
   "borwein-falsifier",
 ] as const;

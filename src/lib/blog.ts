@@ -6,6 +6,7 @@ import { jevFieldGuidePost } from "./jev-field-guide-post";
 import { openaiMathDec12Post } from "./openai-math-dec-12-post";
 import { whatAProofDoesNotCheckPost } from "./what-a-proof-does-not-check-post";
 import { theCensusThatCancelledTheBuildPost } from "./the-census-that-cancelled-the-build-post";
+import { right51PercentAndStillBrokePost } from "./right-51-percent-and-still-broke-post";
 import type { BlogPost } from "./blog-types";
 
 // Re-exported so existing `@/lib/blog` consumers keep importing the type from here.
@@ -13,6 +14,7 @@ export type { BlogPost };
 
 const allPosts: BlogPost[] = [
   theCensusThatCancelledTheBuildPost,
+  right51PercentAndStillBrokePost,
   whatAProofDoesNotCheckPost,
   openaiMathDec12Post,
   jevFieldGuidePost,

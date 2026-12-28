@@ -442,16 +442,22 @@ describe("published marimo gallery", () => {
     expect(entry?.tags).toContain("sensitivity-analysis");
   });
 
-  it("pins the critic-approved 2607.00908-tasa-knapsack sources mount and published entry", () => {
+  it("keeps the withdrawn 2607.00908-tasa-knapsack record for restoration", () => {
+    // Withdrawn (t_09cb3759): the live canonical deployment 043b34a6 is the
+    // 2026-12-17 catalog package, where this slug was still a fallback and the
+    // route serves the root Taylor placeholder. The record stays for
+    // restoration without a URL until a full-catalog deploy serves the
+    // approved bundle.
     const slug = "2607.00908-tasa-knapsack";
-    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    const entry = marimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
       title: "When Perplexity Protects the Wrong Layers",
       category: "Research",
       description: expect.stringContaining("3.5-bit layer budget"),
-      published_url: "https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/",
       tags: ["quantization", "mixed precision", "reasoning", "optimization", "model deployment"],
     });
+    expect(entry?.published_url).toBeNull();
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
@@ -630,16 +636,21 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
-it("registers the critic-approved One Pass Stage Accounting notebook with its exact frozen bundle", () => {
+it("keeps the withdrawn 2611.24738-one-pass-stage-accounting record for restoration", () => {
+    // Withdrawn (t_09cb3759): the live canonical deployment 043b34a6 predates
+    // this mount (2026-12-17), and the 2026-12-21 single-notebook upload
+    // c9ad9a8c never claimed the marimo.edgelesslab.com alias; the route
+    // serves the root Taylor placeholder.
     const slug = "2611.24738-one-pass-stage-accounting";
-    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    const entry = marimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
       title: "One Pass Stage Accounting",
       description: expect.stringContaining("one-pass language"),
       category: "Research",
-      published_url: "https://marimo.edgelesslab.com/2611.24738-one-pass-stage-accounting/",
       tags: ["one-pass", "language", "evaluation", "stage", "accounting"],
     });
+    expect(entry?.published_url).toBeNull();
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{

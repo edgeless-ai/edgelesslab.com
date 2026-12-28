@@ -14,8 +14,17 @@ describe('trusted blog figures', () => {
     expect(html).toContain('<figcaption>');
     expect(html).not.toContain('<script>');
   });
+  it('renders and escapes a local /blog-images/ field-note chart', () => {
+    const html = renderBlogFigureBlock('![Chart "one" & two](/blog-images/right-51-percent-01-hit-rate-vs-net-return.png)');
+    expect(html).toContain('<figure class="blog-figure">');
+    expect(html).toContain('src="/blog-images/right-51-percent-01-hit-rate-vs-net-return.png"');
+    expect(html).toContain('alt="Chart &quot;one&quot; &amp; two"');
+  });
   it.each([
     '![remote](https://example.org/file.svg)',
+    '![bad](/blog-images/../private.png)',
+    '![bad](/blog-images/a.html)',
+    '![bad](/blog-images/a.png" onerror="alert(1))',
     '![bad](/images/blog/../private.svg)',
     '![bad](/images/blog/a.svg" onerror="alert(1))',
     '![bad](javascript:alert(1))',

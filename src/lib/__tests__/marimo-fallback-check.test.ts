@@ -41,9 +41,9 @@ describe("isKnownMarimoFallback", () => {
     });
   });
 
-  describe("restored-route denial", () => {
-    it("denies TASA while the legacy host still serves the placeholder index", () => {
-      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/")).toBe(true);
+  describe("restored-route admission", () => {
+    it("admits TASA after the full-catalog deploy serves its approved index", () => {
+      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/")).toBe(false);
     });
   });
 

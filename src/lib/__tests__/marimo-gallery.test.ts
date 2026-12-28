@@ -461,8 +461,8 @@ describe("published marimo gallery", () => {
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
-      files: 758, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "0d31b0b6f87c7ba838f000f335d0a5842a9220b80b83a1ac3422857039efe894",
+      files: 758, mount: slug, path: `public/marimo/${slug}`, root: "repository",
+      sha256: "c6bdd5db280abd28caddac3a5aebe89832984021b3d1a34276b1441c626d3673",
     }]);
   });
 

@@ -682,21 +682,21 @@ describe("published marimo gallery", () => {
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 
-  it("stages the critic-approved social-influence-attention bundle pending live witnesses", () => {
+  it("registers the live-witnessed social-influence-attention bundle at its exact approved payload", () => {
     // Critic card t_5838cab4 approved source b1f5cdd2..., index 9a81d479...
-    // and this catalog pin on 2026-12-28; published_url stays null until the
-    // live slug serves this app and the 50 -> 100 popularity-slider witness
-    // passes (t_140d0fc0).
+    // and this catalog pin on 2026-12-28. Verifier publication (t_140d0fc0)
+    // witnessed canonical deployment 57079a3c serving <title>
+    // 2609.22408-social-influence-attention and the 50 -> 100 popularity
+    // exposure slider control.
     const slug = "2609.22408-social-influence-attention";
-    const entry = marimoDemos.find(d => d.slug === slug);
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
       title: "When Popularity Becomes Part of the Evidence",
       category: "AI evaluation",
       tags: ["multi-agent systems", "social influence", "scientific attention", "evaluation"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
     });
     expect(entry?.description).toContain("measured endpoints and interpolated sensitivity");
-    expect(entry?.published_url ?? null).toBeNull();
-    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{

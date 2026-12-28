@@ -681,6 +681,30 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers the live-witnessed social-influence-attention bundle at its exact approved payload", () => {
+    // Critic card t_5838cab4 approved source b1f5cdd2..., index 9a81d479...
+    // and this catalog pin on 2026-12-28. Verifier publication (t_140d0fc0)
+    // witnessed canonical deployment 57079a3c serving <title>
+    // 2609.22408-social-influence-attention and the 50 -> 100 popularity
+    // exposure slider control.
+    const slug = "2609.22408-social-influence-attention";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "When Popularity Becomes Part of the Evidence",
+      category: "AI evaluation",
+      tags: ["multi-agent systems", "social influence", "scientific attention", "evaluation"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("measured endpoints and interpolated sensitivity");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "f93c40220aacc52a30ff10101ab5a0d2d2cb4f8e590510e8a6a215e768cef934",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

@@ -658,6 +658,29 @@ describe("published marimo gallery", () => {
       sha256: "d6027d6c27a8c491358d087f926561d4163c8c65d25e42264fce0ca6bae6f257",
     }]);
   });
+
+  it("stages the critic-approved memorization-window bundle pending live witnesses", () => {
+    // Critic card t_ea1392b0 approved source 3ec60c2b..., index 6c45d465...
+    // and this catalog pin on 2026-12-28; published_url stays null until the
+    // live slug serves this app and the control witness passes (t_8f7376f5).
+    const slug = "2505.17638-memorization-window";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Diffusion Training Has Two Clocks",
+      category: "Research",
+      tags: ["diffusion-models", "memorization", "early-stopping"],
+    });
+    expect(entry?.description).toContain("dataset-invariant early-stopping policy");
+    expect(entry?.published_url ?? null).toBeNull();
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 758, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "dbf614fd2b8c06bf59d5c82cdfe13f9c3a67d3231e3c443573095adc6614f6c4",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

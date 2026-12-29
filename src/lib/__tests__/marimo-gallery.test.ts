@@ -705,6 +705,30 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("stages the critic-approved nmr-verifier-ablation bundle pending live witnesses", () => {
+    // Critic card t_cf9716c7 approved source 6e0db7e1..., index 39db51f0...
+    // and this catalog pin on 2026-12-28; published_url stays null until the
+    // live slug serves this app and the 19/20 -> 14/20 slider witness passes
+    // (t_00e4a01f).
+    const slug = "2612.28288-nmr-verifier-ablation";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "NMR Agents: Separate the Verifier from the Headline",
+      category: "Research",
+      tags: ["scientific agents", "NMR", "verification", "uncertainty", "ablation"],
+    });
+    expect(entry?.description).toContain("generator-verifier ablation");
+    expect(entry?.published_url ?? null).toBeNull();
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "905da339c96d335948d5cbf298e81422e022112006dd2db710b4c57b6408597d",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

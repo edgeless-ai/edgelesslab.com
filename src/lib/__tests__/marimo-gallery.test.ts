@@ -705,6 +705,30 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers the live-witnessed nmr-verifier-ablation bundle at its exact approved payload", () => {
+    // Critic card t_cf9716c7 approved source 6e0db7e1..., index 39db51f0...
+    // and this catalog pin on 2026-12-28. Verifier publication (t_00e4a01f)
+    // witnessed canonical deployment 5197878c serving <title>
+    // 2612.28288-nmr-verifier-ablation and the 19/20 -> 14/20 operating-point
+    // slider control.
+    const slug = "2612.28288-nmr-verifier-ablation";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "NMR Agents: Separate the Verifier from the Headline",
+      category: "Research",
+      tags: ["scientific agents", "NMR", "verification", "uncertainty", "ablation"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("generator-verifier ablation");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "905da339c96d335948d5cbf298e81422e022112006dd2db710b4c57b6408597d",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

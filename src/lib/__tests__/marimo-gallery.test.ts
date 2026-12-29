@@ -729,6 +729,30 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("stages the critic-approved Waterlines bundle pending live witnesses", () => {
+    // Critic card t_a5169038 approved source 936c20cc..., index 80601d19...
+    // and this catalog pin on 2026-12-28; published_url stays null until the
+    // live slug serves this app and the Station / Month controls are witnessed
+    // with matching values (t_5606cb27).
+    const slug = "waterlines";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Waterlines",
+      category: "Research",
+      tags: ["noaa", "tide-gauge", "time-series", "geojson", "data-story"],
+    });
+    expect(entry?.description).toContain("local mean sea level");
+    expect(entry?.published_url ?? null).toBeNull();
+    expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 709, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "3a8477e865a34a5e297d56d34a4a70acef0aa30abc4df466482f700a63d119bc",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

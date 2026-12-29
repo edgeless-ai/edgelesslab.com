@@ -1,0 +1,14 @@
+{
+  "slug": "waterlines",
+  "title": "Waterlines",
+  "description": "Two places, thirty-six years, one month at a time: explore monthly mean water level at Astoria and Seattle relative to each station's local mean sea level, with the selected point exported as GeoJSON.",
+  "category": "Research",
+  "tags": [
+    "noaa",
+    "tide-gauge",
+    "time-series",
+    "geojson",
+    "data-story"
+  ],
+  "published_url": null
+}

@@ -729,6 +729,33 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
+
+  it("registers the live-witnessed Waterlines bundle at its exact approved payload", () => {
+    // Critic card t_a5169038 approved source 936c20cc..., index 80601d19...
+    // Verifier publication (t_5606cb27) witnessed canonical deployment
+    // 68947e01-5a25-4229-a435-d3a40a5a6816 (source 45e7994, 2026-12-29): 200 with
+    // byte-identical index, 198/198 referenced files matching the package
+    // manifest, and Station / Month controls driven through 20 states at
+    // 1440 and 375 px (Astoria 1990-01 +0.138 m, 2024-07 -0.155 m; Seattle
+    // 1990-01 +0.065 m, 2024-07 +0.005 m; index 432 -> 2026-01 No observation),
+    // 20 valid GeoJSON downloads, zero page/console errors, zero disallowed hosts.
+    const slug = "waterlines";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Waterlines",
+      category: "Research",
+      tags: ["noaa", "tide-gauge", "time-series", "geojson", "data-story"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("local mean sea level");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 709, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "3a8477e865a34a5e297d56d34a4a70acef0aa30abc4df466482f700a63d119bc",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

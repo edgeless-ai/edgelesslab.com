@@ -1,0 +1,12 @@
+{
+  "slug": "emergence-logistic-feigenbaum-ca",
+  "title": "Feigenbaum's convergence ladder",
+  "description": "Reveal successive logistic-map spacing ratios and watch their numerical convergence toward Feigenbaum's universal constant.",
+  "category": "Research",
+  "tags": [
+    "chaos theory",
+    "logistic map",
+    "period doubling",
+    "numerical methods"
+  ]
+}

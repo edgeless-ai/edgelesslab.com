@@ -756,6 +756,30 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
   });
+
+  it("stages the critic-approved Feigenbaum bundle pending live witnesses", () => {
+    // Critic card t_7e17858f approved source f8c70947..., index 122c6363...
+    // (759 files / 47,488,220 bytes). The earlier Feigenbaum route served the
+    // unrelated Taylor-attention fallback, so published_url stays unset until a
+    // full-catalog deployment serves this exact index and the slider witness
+    // passes.
+    const slug = "emergence-logistic-feigenbaum-ca";
+    const entry = marimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Feigenbaum's convergence ladder",
+      category: "Research",
+      tags: ["chaos theory", "logistic map", "period doubling", "numerical methods"],
+    });
+    expect(entry?.description).toContain("logistic-map spacing ratios");
+    expect(entry?.published_url).toBeUndefined();
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "35f54c0892fff38473a63b9c8f01f52fa1a90f357a65f366bdf10c60991bdc20",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

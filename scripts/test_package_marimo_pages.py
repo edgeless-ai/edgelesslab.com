@@ -34,7 +34,7 @@ class PackagingTests(unittest.TestCase):
         self.put("root/assets/main.js", b"export const value = 42;\n")
         self.put("root/assets/nested/style.css", b"body{color:red}")
         self.catalog = {"version": 1, "sources": [self.record("", "root")],
-                        "redirects": "", "fallbacks": {}}
+                        "redirects": "", "fallbacks": {}, "routing": "not-found-v1"}
         self.out = self.root / "package"
         self.receipt = self.root / "receipt.json"
 
@@ -149,12 +149,12 @@ class PackagingTests(unittest.TestCase):
 
     def test_capacity_limit_includes_redirects_exact_boundary(self):
         self.bundle()
-        result = self.run_package(file_limit=5)
-        self.assertEqual(result["packaged_files"], 5)
+        result = self.run_package(file_limit=6)
+        self.assertEqual(result["packaged_files"], 6)
         self.assertEqual(result["remaining_files"], 0)
         self.out = self.root / "too-large"
         with self.assertRaisesRegex(p.PackagingError, "Capacity exceeded"):
-            self.run_package(file_limit=4)
+            self.run_package(file_limit=5)
         self.assertFalse(self.out.exists())
         self.assertEqual(json.loads(self.receipt.read_text())["status"], "capacity-exceeded")
         with self.assertRaises(p.PackagingError):
@@ -165,7 +165,7 @@ class PackagingTests(unittest.TestCase):
         for i in range(19999):
             self.put(f"root/data/{i}.txt", str(i).encode())
         self.catalog["sources"][0] = self.record("", "root")
-        with self.assertRaisesRegex(p.PackagingError, "20002 > 20000"):
+        with self.assertRaisesRegex(p.PackagingError, "20003 > 20000"):
             self.run_package()
         self.assertFalse(self.out.exists())
 
@@ -188,7 +188,7 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(result["rewrites"], {"next/assets": "assets"})
         self.assertTrue((self.out / "next/index.html").is_file())
 
-    def test_legacy_fallback_preserved_and_cannot_be_silently_restored(self):
+    def test_legacy_missing_slug_cannot_be_silently_restored(self):
         self.catalog["fallbacks"] = {"legacy": p.digest((self.repo / "root/index.html").read_bytes())}
         site = self.outputs / "legacy/site"
         shutil.copytree(self.repo / "root", site)
@@ -196,7 +196,17 @@ class PackagingTests(unittest.TestCase):
             self.run_package(additions=[("legacy", p.manifest_digest(p.inventory(site)[0]))])
         self.run_package()
         self.assertFalse((self.out / "legacy").exists())
-        self.assertFalse((self.out / "404.html").exists())
+        self.assertEqual((self.out / "404.html").read_bytes(), p.NOT_FOUND_HTML)
+
+    def test_routing_migration_is_explicit_and_404_cannot_be_shadowed(self):
+        del self.catalog["routing"]
+        with self.assertRaisesRegex(p.PackagingError, "explicitly select"):
+            self.run_package()
+        self.catalog["routing"] = "not-found-v1"
+        self.catalog["redirects"] = "/404.html /index.html 200\n"
+        with self.assertRaisesRegex(p.PackagingError, "shadows preserved"):
+            self.run_package()
+        self.assertFalse(self.out.exists())
 
     def test_symlink_traversal_mount_overlap_and_routing_files_rejected(self):
         self.put("root/assets/link.js").unlink()
@@ -262,7 +272,7 @@ class PackagingTests(unittest.TestCase):
             def translate_path(self, path):
                 path = path.split("?", 1)[0].lstrip("/")
                 path = p.delivered_path(path, result["rewrites"])
-                if path in ("", "legacy/"):
+                if path == "":
                     path = "index.html"
                 return str(output / path)
             def log_message(self, format, *args):
@@ -276,8 +286,10 @@ class PackagingTests(unittest.TestCase):
                     self.assertEqual(p.digest(response.read()), sha)
                     if path.endswith(".js"):
                         self.assertNotIn("text/html", response.headers["Content-Type"])
-            with urlopen(f"http://127.0.0.1:{server.server_port}/legacy/") as response:
-                self.assertEqual(p.digest(response.read()), self.catalog["fallbacks"]["legacy"])
+            from urllib.error import HTTPError
+            with self.assertRaises(HTTPError) as missing:
+                urlopen(f"http://127.0.0.1:{server.server_port}/legacy/")
+            self.assertEqual(missing.exception.code, 404)
         finally:
             server.shutdown()
             server.server_close()

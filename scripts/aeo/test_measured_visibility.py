@@ -7,10 +7,19 @@ a remote stylesheet, a 404/ unresolved linked stylesheet, an open disclosure con
 that voids the nav exception, and the untouched static gate for ineligible issues —
 plus one control per hiding technique the probe now detects (opacity, nested effective
 opacity, clip-path, legacy clip, off-screen, transparent colour, transparent text
-fill, negative text-indent, font-size:0, visibility:hidden, sr-only prose), the
-narrow exemption classes (sr-only control label passes; closed nav with any
-non-"false" aria-expanded, long label or block content fails), and a JavaScript-off
-control proving scripts never run during measurement.
+fill, negative text-indent, font-size:0, visibility:hidden, sr-only prose).
+
+Hidden text is accounted in the SAME audited scope the static gate reads: the first
+<article>, else the first <main>, else the document root, plus every <h1>
+document-wide. There is NO page-wide visually-hidden tolerance: an sr-only clip
+inside that scope (control label, prose or long link, inside a closed nav or not) is
+hidden text and fails. The single exemption is the structural closed-nav disclosure:
+a layout-hidden short control label inside a <nav> whose every button[aria-expanded]
+reads exactly "false". sr-only chrome and other chrome hidden OUTSIDE the audited
+scope is reported in `chrome_hidden` with samples and is not hidden article text.
+The scope controls prove that mapping: `chrome`, `mainarticle`, `mainclean`,
+`rootonly` pass (scope-bound), `chromehidden` reports chrome, `h1hiddenout`,
+`mainonly`, `rootprose` fail.
 
 Node is REQUIRED: the browser classes raise instead of skipping when `node` is
 missing, so a green suite always means the controls actually ran.
@@ -57,7 +66,8 @@ class VerdictTest(unittest.TestCase):
     def facts(self, width=1440, route=ROUTE):
         return {'route': route, 'widths': {str(width): {'route': route, 'width': width, 'observed_width': width,
                                                         'text_nodes': 10, 'visible_text_nodes': 10,
-                                                        'hidden_count': 0, 'a11y_label_nodes': 0, 'failed_responses': [],
+                                                        'hidden_count': 0, 'chrome_hidden': 0, 'text_scope': 'article',
+                                                        'failed_responses': [],
                                                         'failed_requests': [], 'remote_requests': [], 'sheets_unloaded': [],
                                                         'console_errors': [], 'page_errors': [], 'navigated_away': None, 'error': None}}}
 
@@ -78,7 +88,7 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(mv.verdict(facts, route='')[0])
 
     def test_missing_measurement_fields_fail_closed(self):
-        for key in ('hidden_count', 'text_nodes', 'visible_text_nodes', 'observed_width', 'a11y_label_nodes'):
+        for key in ('hidden_count', 'chrome_hidden', 'text_nodes', 'visible_text_nodes', 'observed_width'):
             with self.subTest(missing=key):
                 facts = self.facts(1440)
                 facts['widths'].update(self.facts(375)['widths'])
@@ -113,13 +123,33 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn('missing_field:1440:observed_width', reasons)
 
-    def test_a11y_label_nodes_does_not_count_as_hidden_nor_as_exemption(self):
+    def test_chrome_hidden_does_not_count_as_hidden_article_text(self):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
-        facts['widths']['1440']['a11y_label_nodes'] = 2
+        facts['widths']['1440']['chrome_hidden'] = 2
         self.assertEqual(self.verdict(facts), (True, []))
         facts['widths']['1440']['hidden_count'] = 1
         self.assertFalse(self.verdict(facts)[0])
+
+    def test_text_scope_must_be_one_of_the_audited_scopes(self):
+        for bad in (None, '', 'body', 'ARTICLE', 'div'):
+            with self.subTest(scope=bad):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                if bad is None:
+                    del facts['widths']['375']['text_scope']
+                else:
+                    facts['widths']['375']['text_scope'] = bad
+                ok, reasons = self.verdict(facts)
+                self.assertFalse(ok)
+                self.assertIn('missing_field:375:text_scope', reasons)
+        for scope in ('article', 'main', 'document'):
+            with self.subTest(good=scope):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                facts['widths']['1440']['text_scope'] = scope
+                facts['widths']['375']['text_scope'] = scope
+                self.assertEqual(self.verdict(facts), (True, []))
 
     def test_missing_width_fails_closed(self):
         ok, reasons = self.verdict(self.facts(1440))
@@ -278,11 +308,12 @@ CONTROLS.update({
 
 _CLOSED_NAV = '<span class="ctl">Visible control text.</span><nav><button type="button" aria-expanded="%s">Menu</button>%s</nav>'
 CONTROLS.update({
-    # sr-only idiom: exempt only as a short interactive control label, never as prose.
+    # sr-only is hidden text wherever it sits inside the audited scope: prose, a
+    # clipped long link, or the accessible name of a control, inside a closed nav or
+    # outside it. There is NO page-wide visually-hidden tolerance.
     'srprose': (BASE_CSS + SR_ONLY_CSS, '<span class="sr">Article prose clipped to a single pixel.</span>', 'false', ''),
-    # sr-only accessible name of a control is tolerated ONLY inside the closed-nav
-    # chrome scope; outside it (article body, plain nav without a disclosure
-    # control, or beside an open disclosure) it is hidden text and fails.
+    'srlonglink': (BASE_CSS + SR_ONLY_CSS,
+                   '<a class="sr" href="/x">A clipped link label long enough to read as prose rather than an accessible name</a>', 'false', ''),
     'srlabel': (BASE_CSS + SR_ONLY_CSS,
                 '<nav><button type="button" aria-expanded="false">Menu</button>'
                 '<button type="button"><span class="sr">Toggle theme</span></button></nav>', 'false', ''),
@@ -299,13 +330,18 @@ CONTROLS.update({
     'srproseinnav': (BASE_CSS + SR_ONLY_CSS,
                 '<nav><button type="button" aria-expanded="false">Menu</button>'
                 '<p class="sr">Hidden sentence inside the closed navigation.</p></nav>', 'false', ''),
-    # An sr-only clip on a long link label is hidden text, not a control's accessible name.
-    'srlonglink': (BASE_CSS + SR_ONLY_CSS,
-                   '<a class="sr" href="/x">A clipped link label long enough to read as prose rather than an accessible name</a>', 'false', ''),
     # JavaScript is disabled during measurement: a script that hides text and throws
     # must neither run nor contribute a page error.
     'jsoff': (BASE_CSS, '<span class="ctl">Visible control text.</span>'
                         '<script>document.querySelector(".ctl").style.display="none";throw new Error("script ran")</script>', 'false', ''),
+    # The closed-nav exemption (in scope, inside the article) tolerates a layout-hidden
+    # short control label in a closed nav and nothing else.
+    'innavclosed': (BASE_CSS + ' nav .m{display:none}',
+                    '<nav><button type="button" aria-expanded="false">Menu</button><a class="m" href="/lia">LIA</a></nav>', 'false', ''),
+    'innavopen': (BASE_CSS + ' nav .m{display:none}',
+                  '<nav><button type="button" aria-expanded="true">Menu</button><a class="m" href="/lia">LIA</a></nav>', 'false', ''),
+    'innavnoclosed': (BASE_CSS + ' nav .m{display:none}',
+                      '<nav><button type="button">Menu</button><a class="m" href="/lia">LIA</a></nav>', 'false', ''),
     # A nav exemption is void unless every button[aria-expanded] in that nav reads "false".
     'expandedempty': (BASE_CSS + ' nav .m{display:none}', _CLOSED_NAV % ('', '<a class="m" href="/lia">LIA</a>'), 'false', ''),
     'expandedtrue': (BASE_CSS + ' nav .m{display:none}', _CLOSED_NAV % ('TRUE', '<a class="m" href="/lia">LIA</a>'), 'false', ''),
@@ -316,6 +352,59 @@ CONTROLS.update({
         'false', '<a class="m" href="/z"><div>Block text inside a nav label</div></a>'), 'false', ''),
 })
 
+def _scope_page(css, body):
+    return css, ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scope control</title>\n'
+                 '<link rel="stylesheet" href="/css/scope.css"></head>\n<body>%s</body></html>' % body)
+
+
+# Scope controls: the audited text scope is the first <article>, else the first
+# <main>, else the document root (exactly what the static gate reads), plus every
+# <h1> document-wide. Each page is a full document so the scope choice is explicit.
+SCOPE_PAGES = {
+    'chrome': _scope_page(
+        SR_ONLY_CSS + '@media (max-width:767px){nav .desk{display:none}}\n',
+        '<a class="sr" href="#main-content">Skip to main content</a>\n'
+        '<header><nav><button type="button" aria-expanded="false">Menu</button>'
+        '<a class="desk" href="/lia">LIA<span class="sr">, opens in a new tab</span></a>'
+        '<button type="button"><span class="sr">Search</span></button>'
+        '<button type="button"><span class="sr">Switch to light mode</span></button></nav></header>\n'
+        '<article><h1>Chrome control article</h1><p>Article text stays readable at every width.</p></article>'),
+    'chromehidden': _scope_page(
+        '.ghost{display:none}\n',
+        '<article><h1>Chrome control article</h1><p>Article text stays readable at every width.</p></article>\n'
+        '<footer><p class="ghost">Hidden footer prose outside the article scope.</p></footer>'),
+    'h1hiddenout': _scope_page(
+        '.ghost{display:none}\n',
+        '<header><h1 class="ghost">Hidden heading outside the article</h1></header>\n'
+        '<article><h1>Visible article heading</h1><p>Article text stays readable at every width.</p></article>'),
+    'mainclean': _scope_page(
+        'nav .desk{display:none}\n',
+        '<header><nav><button type="button" aria-expanded="false">Menu</button>'
+        '<a class="desk" href="/lia">LIA</a></nav></header>\n'
+        '<main><h1>Main heading</h1><p>Main text stays readable.</p></main>'),
+    'mainonly': _scope_page(
+        '.ghost{display:none}\n',
+        '<main><h1>Main heading</h1><p>Main text stays readable.</p>'
+        '<p class="ghost">Hidden prose inside main.</p></main>'),
+    'mainarticle': _scope_page(
+        '.ghost{display:none}\n',
+        '<main><p class="ghost">Hidden main prose before the article.</p>'
+        '<article><h1>Article heading</h1><p>Article text stays readable.</p></article></main>'),
+    'rootonly': _scope_page(
+        '@media (max-width:767px){nav .desk{display:none}}\n',
+        '<nav><button type="button" aria-expanded="false">Menu</button>'
+        '<a class="desk" href="/lia">LIA</a></nav>\n'
+        '<h1>Root heading</h1><p>Body text stays readable.</p>'),
+    'rootprose': _scope_page(
+        '.ghost{display:none}\n',
+        '<h1>Root heading</h1><p>Body text stays readable.</p>'
+        '<p class="ghost">Hidden prose at the document root.</p>'),
+}
+
+
+def scope_route(name):
+    return '/scope/%s/' % name
+
 
 def build_export(root):
     root = Path(root)
@@ -325,8 +414,12 @@ def build_export(root):
         directory.mkdir(parents=True, exist_ok=True)
         (root / 'css' / ('%s.css' % name)).write_text(css, encoding='utf-8')
         (directory / 'index.html').write_text(PAGE.format(name=name, body=body, nav=NAV.format(expanded=expanded), extra_links=extra_links), encoding='utf-8')
-    return sorted(route(name) for name in CONTROLS)
-
+    for name, (css, html) in SCOPE_PAGES.items():
+        directory = root / 'scope' / name
+        directory.mkdir(parents=True, exist_ok=True)
+        (root / 'css' / ('scope-%s.css' % name)).write_text(css, encoding='utf-8')
+        (directory / 'index.html').write_text(html.replace('/css/scope.css', '/css/scope-%s.css' % name), encoding='utf-8')
+    return sorted([route(name) for name in CONTROLS] + [scope_route(name) for name in SCOPE_PAGES])
 
 class BrowserControlTest(unittest.TestCase):
     @classmethod
@@ -342,11 +435,17 @@ class BrowserControlTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    @staticmethod
+    def route_of(name):
+        # control pages and scope pages share one facts map but different routes
+        return scope_route(name) if name in SCOPE_PAGES else route(name)
+
     def verdict(self, name):
-        return mv.verdict(self.facts[route(name)], route=route(name))
+        path = self.route_of(name)
+        return mv.verdict(self.facts[path], route=path)
 
     def width(self, name, width):
-        return self.facts[route(name)]['widths'][str(width)]
+        return self.facts[self.route_of(name)]['widths'][str(width)]
 
     def test_none_control_passes_with_only_the_closed_nav_exemption(self):
         ok, reasons = self.verdict('none')
@@ -406,11 +505,24 @@ class BrowserControlTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any('remote_request' in reason or 'unloaded_stylesheet' in reason for reason in reasons), reasons)
 
-    def test_open_disclosure_voids_the_nav_exemption(self):
+    def test_open_disclosure_outside_the_scope_is_chrome_but_inside_it_fails(self):
+        # The site header sits outside the audited article scope, so a hidden header
+        # link label is reported as chrome and never counted as hidden article text.
         self.assertEqual(self.width('openmenu', 1440)['hidden_count'], 0)
-        self.assertGreater(self.width('openmenu', 375)['hidden_count'], 0)
-        self.assertEqual(self.width('openmenu', 375)['exempt_chrome_hidden'], 0)
-        self.assertFalse(self.verdict('openmenu')[0])
+        self.assertEqual(self.width('openmenu', 1440)['chrome_hidden'], 0)
+        narrow = self.width('openmenu', 375)
+        self.assertEqual(narrow['hidden_count'], 0)
+        self.assertGreaterEqual(narrow['chrome_hidden'], 1)
+        self.assertEqual(narrow['exempt_chrome_hidden'], 0, 'an open disclosure voids the exemption')
+        self.assertIn('LIA', {sample['text'] for sample in narrow['chrome_samples']})
+        self.assertEqual(self.verdict('openmenu'), (True, []))
+        # Inside the audited scope the same open disclosure is hidden article text.
+        for width in (1440, 375):
+            item = self.width('innavopen', width)
+            self.assertGreater(item['hidden_count'], 0, width)
+            self.assertIn('LIA', {sample['text'] for sample in item['hidden_samples']}, width)
+            self.assertFalse(any(sample['element'] == 'a.m' for sample in item['exempt_samples']), width)
+        self.assertFalse(self.verdict('innavopen')[0])
 
     def test_hidden_prose_inside_a_closed_nav_is_not_exempt(self):
         narrow = self.width('navprose', 375)
@@ -431,51 +543,93 @@ class BrowserControlTest(unittest.TestCase):
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
 
-    def test_sr_only_prose_and_a_long_link_are_hidden_text_but_a_scoped_control_label_is_not(self):
-        for name in ('srprose', 'srlonglink'):
-            with self.subTest(control=name):
-                for width in (1440, 375):
-                    self.assertGreater(self.width(name, width)['hidden_count'], 0, (name, width))
-                    self.assertEqual(self.width(name, width)['a11y_label_nodes'], 0, (name, width))
-                ok, reasons = self.verdict(name)
-                self.assertFalse(ok, name)
-                self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
-        # A screen-reader-only accessible name is reported separately (neither hidden
-        # text nor an exemption) ONLY inside the closed-nav chrome scope.
-        for width in (1440, 375):
-            for name, text in (('srlabel', 'Toggle theme'), ('srlabelnavhidden', 'Search')):
-                item = self.width(name, width)
-                self.assertEqual(item['hidden_count'], 0, (name, width))
-                self.assertFalse(any(text in str(s.get('text')) for s in item['exempt_samples']), (name, width))
-                self.assertEqual({s['exemption'] for s in item['exempt_samples']} - {'nav-closed-disclosure'}, set(), (name, width))
-                self.assertGreaterEqual(item['a11y_label_nodes'], 1, (name, width))
-                self.assertIn(text, [s['text'] for s in item['a11y_label_samples']], (name, width))
-            self.assertEqual(self.verdict('srlabel'), (True, []))
-            self.assertEqual(self.verdict('srlabelnavhidden'), (True, []))
-
-    def test_sr_only_tolerance_is_void_outside_the_closed_nav_scope(self):
-        # Article body, a nav without a disclosure control, an open disclosure, and
-        # sr-only prose inside the closed scope are all hidden text and fail.
-        for name, needle in (('srlabelbody', 'Toggle theme'), ('srlabelnoexpanded', 'Toggle theme'),
-                             ('srlabelopen', 'Toggle theme'), ('srproseinnav', 'Hidden sentence')):
+    def test_sr_only_inside_the_audited_scope_is_hidden_text_everywhere(self):
+        # No page-wide visually-hidden tolerance: clipped prose, a clipped long link
+        # and an sr-only accessible name are hidden text wherever they sit inside the
+        # audited scope — inside a closed nav, an open nav or outside any nav.
+        for name, needle in (('srprose', 'Article prose'), ('srlonglink', 'clipped link label'),
+                             ('srlabel', 'Toggle theme'), ('srlabelbody', 'Toggle theme'),
+                             ('srlabelopen', 'Toggle theme'), ('srlabelnoexpanded', 'Toggle theme'),
+                             ('srlabelnavhidden', 'Search'), ('srproseinnav', 'Hidden sentence')):
             with self.subTest(control=name):
                 for width in (1440, 375):
                     item = self.width(name, width)
                     self.assertGreater(item['hidden_count'], 0, (name, width))
-                    self.assertEqual(item['a11y_label_nodes'], 0, (name, width))
-                    self.assertFalse(any(needle in str(s.get('text')) for s in item['exempt_samples']), (name, width))
+                    self.assertFalse(any(needle in str(sample.get('text')) for sample in item['exempt_samples']), (name, width))
                 ok, reasons = self.verdict(name)
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
 
-    def test_sr_only_clip_inside_the_closed_nav_never_borrows_the_nav_exemption(self):
-        # At the narrow width the sr-only control label sits inside a layout-hidden
-        # nav item: it must stay an a11y label, not become exempt chrome.
-        narrow = self.width('srlabelnavhidden', 375)
+    def test_scope_outside_chrome_sr_only_is_reported_not_failed(self):
+        # The reviewed article keeps sr-only node 1 (skip link) and 3 (nav control
+        # labels) outside <article>: chrome, counted in chrome_hidden with samples.
+        for width in (1440, 375):
+            item = self.width('chrome', width)
+            self.assertEqual(item['text_scope'], 'article', width)
+            self.assertEqual(item['hidden_count'], 0, width)
+            texts = {sample['text'] for sample in item['chrome_samples']}
+            self.assertTrue({'Skip to main content', 'Search', 'Switch to light mode'} <= texts, (width, texts))
+            self.assertTrue(any('opens in a new tab' in text for text in texts), (width, texts))
+            self.assertGreaterEqual(item['chrome_hidden'], 4, width)
+        self.assertEqual(self.verdict('chrome'), (True, []))
+
+    def test_hidden_chrome_outside_the_scope_is_counted_but_is_not_article_text(self):
+        for width in (1440, 375):
+            item = self.width('chromehidden', width)
+            self.assertEqual(item['text_scope'], 'article', width)
+            self.assertEqual(item['hidden_count'], 0, width)
+            self.assertEqual(item['chrome_hidden'], 1, width)
+            self.assertIn('Hidden footer prose', item['chrome_samples'][0]['text'])
+        self.assertEqual(self.verdict('chromehidden'), (True, []))
+
+    def test_hidden_h1_outside_the_scope_still_fails(self):
+        for width in (1440, 375):
+            item = self.width('h1hiddenout', width)
+            self.assertEqual(item['text_scope'], 'article', width)
+            self.assertGreater(item['hidden_count'], 0, width)
+            self.assertIn('Hidden heading', item['hidden_samples'][0]['text'])
+        ok, reasons = self.verdict('h1hiddenout')
+        self.assertFalse(ok)
+        self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
+
+    def test_text_scope_mirrors_the_static_gate(self):
+        self.assertEqual(self.verdict('mainclean'), (True, []))
+        self.assertEqual(self.width('mainclean', 1440)['text_scope'], 'main')
+        self.assertEqual(self.width('mainclean', 1440)['hidden_count'], 0)
+        self.assertEqual(self.verdict('mainarticle'), (True, []))
+        self.assertEqual(self.width('mainarticle', 1440)['text_scope'], 'article')
+        self.assertEqual(self.width('mainarticle', 1440)['hidden_count'], 0)
+        self.assertGreaterEqual(self.width('mainarticle', 1440)['chrome_hidden'], 1)
+        self.assertEqual(self.width('mainonly', 1440)['text_scope'], 'main')
+        self.assertGreater(self.width('mainonly', 1440)['hidden_count'], 0)
+        self.assertFalse(self.verdict('mainonly')[0])
+        self.assertEqual(self.verdict('rootonly'), (True, []))
+        narrow = self.width('rootonly', 375)
+        self.assertEqual(narrow['text_scope'], 'document')
         self.assertEqual(narrow['hidden_count'], 0)
-        self.assertTrue(any(s['text'] == 'Search' for s in narrow['a11y_label_samples']), narrow)
-        self.assertTrue(all('sr' not in s['element'] for s in narrow['exempt_samples']), narrow['exempt_samples'])
-        self.assertGreaterEqual(narrow['exempt_chrome_hidden'], 1, 'the plain closed nav link label is still the exempt chrome')
+        self.assertGreaterEqual(narrow['exempt_chrome_hidden'], 1, 'closed-nav exemption applies inside the document scope')
+        self.assertEqual(self.width('rootprose', 1440)['text_scope'], 'document')
+        self.assertGreater(self.width('rootprose', 1440)['hidden_count'], 0)
+        self.assertFalse(self.verdict('rootprose')[0])
+
+    def test_closed_nav_exemption_inside_the_scope_is_structural(self):
+        for width in (1440, 375):
+            item = self.width('innavclosed', width)
+            self.assertEqual(item['hidden_count'], 0, width)
+            # at 375 the page header's own closed-nav link label is exempt chrome too
+            self.assertEqual(item['exempt_chrome_hidden'], 1 if width == 1440 else 2, width)
+            self.assertEqual({sample['exemption'] for sample in item['exempt_samples']}, {'nav-closed-disclosure'}, width)
+            in_scope = [sample for sample in item['exempt_samples'] if sample['element'] == 'a.m']
+            self.assertEqual([sample['text'] for sample in in_scope], ['LIA'], width)
+        self.assertEqual(self.verdict('innavclosed'), (True, []))
+        for name in ('innavopen', 'innavnoclosed'):
+            with self.subTest(control=name):
+                for width in (1440, 375):
+                    item = self.width(name, width)
+                    self.assertGreater(item['hidden_count'], 0, (name, width))
+                    self.assertIn('LIA', {sample['text'] for sample in item['hidden_samples']}, (name, width))
+                    self.assertFalse(any(sample['element'] == 'a.m' for sample in item['exempt_samples']), (name, width))
+                self.assertFalse(self.verdict(name)[0], name)
 
     def test_closed_nav_exemption_needs_every_aria_expanded_exactly_false(self):
         for name in ('expandedempty', 'expandedtrue'):

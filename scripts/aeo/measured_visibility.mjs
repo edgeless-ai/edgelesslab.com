@@ -10,7 +10,11 @@
 // It reports FACTS ONLY and never decides pass/fail: it serves a built export on
 // loopback, loads each route in headless Chromium with JavaScript DISABLED at both
 // required viewport tiers, and reports every hidden text node plus every network /
-// console / sheet failure it saw. A crash, timeout, missing tier or unparsable
+// console / sheet failure it saw. Hidden text is accounted inside the SAME audited
+// scope the static gate reads (first <article>, else first <main>, else the
+// document root, plus every <h1> document-wide); hidden text outside that scope is
+// page chrome (`chrome_hidden`) and the closed-nav layout exemption is the only
+// exemption. A crash, timeout, missing tier or unparsable
 // answer is therefore a fail-closed measurement failure, not a pass.
 //
 // stdin:  {"exportRoot": "<abs path>", "widths": [1440, 375], "routes": ["/blog/x/", ...]}
@@ -214,7 +218,8 @@ function measureInPage() {
   // transparent text paint, negative text-indent, or an effective opacity < 0.1 —
   // i.e. the text is not painted at this viewport without JavaScript running.
   // The 1px + clip-path idiom (visually-hidden / sr-only) is reported separately as
-  // `sr-only-clip@` so it can only ever be exempted as a short control label.
+  // `sr-only-clip@` so it is never exemptible: sr-only text in the audited scope is
+  // hidden text (outside the scope it is chrome, reported in chrome_hidden).
   function hiddenReasons(node, el) {
     const reasons = [];
     let effectiveOpacity = 1;
@@ -266,31 +271,35 @@ function measureInPage() {
     return reasons;
   }
 
-  // Every hidden text node that is not an a11y label of a control must be
-  // counted in hidden_count, EXCEPT the single allowed exception, which is
-  // structural and never keyed on a route, a class or a label value:
+  // Audited text scope — the SAME scope the static gate reads its text from
+  // (scripts/aeo/cite_test.py): the first <article> in document order, else the
+  // first <main>, else the document root. The static gate also counts <h1>
+  // visibility DOCUMENT-WIDE, so a hidden <h1> is audited wherever it sits.
+  // Hidden text INSIDE this scope (or on a hidden <h1>) is hidden article text
+  // and fails; hidden text outside the scope is page chrome, counted in
+  // chrome_hidden with samples, never counted as hidden article text.
+  const scopeElement = document.querySelector('article') || document.querySelector('main');
+  const textScope = scopeElement ? scopeElement.tagName.toLowerCase() : 'document';
+  function inAuditedScope(el) {
+    if (!scopeElement) return true;
+    return scopeElement === el || scopeElement.contains(el);
+  }
+  function isHeadingText(el) {
+    return !!(el.closest && el.closest('h1'));
+  }
+
+  // The single allowed exemption is structural and never keyed on a route, a
+  // class or a label value:
   //  * nav-closed-disclosure — a LAYOUT-hidden short label of an interactive
   //    control (a link/button/summary) inside a <nav> whose every
   //    button[aria-expanded] reads exactly "false"; any other value (missing,
-  //    "true", "", "mixed") voids the exception, and the label may not contain
-  //    block-level content. The exception is strictly layout-only: an sr-only
-  //    clip inside that scope never borrows it (sr-only stays hidden regardless
-  //    of the menu state, so the closed menu does not explain it).
-  // A screen-reader-only control label is not an exemption and not hidden text:
-  //  * a11y-label — the standard visually-hidden (1px box + clip) accessible
-  //    name of ONE interactive control (a/button/summary): a label of <=40 chars
-  //    inside a label whose own text is <=40 chars, with no block-level content,
-  //    hidden ONLY by the 1px clip idiom (plus, optionally, the layout hiding of
-  //    an ancestor) — no opacity, visibility, off-screen, transparent paint or
-  //    text-indent reason. It is reported as `a11y_label_nodes` (never silently
-  //    dropped). The tolerance is SCOPED to the same structural chrome that
-  //    carries the one allowed exception: the label must sit inside a <nav> whose
-  //    every button[aria-expanded] reads exactly "false", and any other value
-  //    (missing button, "true", "", "mixed") voids it. An sr-only control label
-  //    in article body, inside a nav with no disclosure control, or beside an
-  //    open disclosure is hidden text and fails. An sr-only clip on non-control
-  //    text (<p class=sr-only>, a long clipped link, a clipped block) is still
-  //    hidden text and fails.
+  //    "true", "", "mixed") voids the exemption, and the label may not contain
+  //    block-level content. The exemption is strictly layout-only: an sr-only
+  //    clip inside that scope never borrows it.
+  // There is NO page-wide visually-hidden tolerance: the 1px + clip-path sr-only
+  // idiom is hidden text. Inside the audited scope, or on an <h1>, an sr-only
+  // control label, clipped prose or a clipped long link is hidden text and
+  // fails; outside the scope it is chrome and lands in chrome_hidden.
   function closedNavScope(el) {
     const nav = el.closest('nav');
     if (!nav) return null;
@@ -307,11 +316,9 @@ function measureInPage() {
     if (label.querySelector('p, div, article, section, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, pre, td, th, dd, dt, figcaption, main, header, footer, nav')) return null;
     const isLayout = (r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box';
     const isSrOnly = (r) => r.startsWith('sr-only-clip@');
-    if (!reasons.every((r) => isLayout(r) || isSrOnly(r))) return null;
-    const scope = closedNavScope(el);
-    if (reasons.some(isSrOnly)) return scope ? 'a11y-label' : null;
-    if (!scope) return null;
-    return 'nav-closed-disclosure';
+    if (reasons.some(isSrOnly)) return null;
+    if (!reasons.every(isLayout)) return null;
+    return closedNavScope(el) ? 'nav-closed-disclosure' : null;
   }
 
 
@@ -323,8 +330,9 @@ function measureInPage() {
     gate_excluded_text_nodes: 0,
     hidden_samples: [],
     exempt_samples: [],
-    a11y_label_nodes: 0,
-    a11y_label_samples: [],
+    chrome_hidden: 0,
+    chrome_samples: [],
+    text_scope: textScope,
     observed_width: window.innerWidth,
     sheets_total: document.styleSheets.length,
     sheets_unloaded: [],
@@ -345,8 +353,8 @@ function measureInPage() {
       gate_excluded_text_nodes: 0,
       hidden_samples: [],
       exempt_samples: [],
-      a11y_label_nodes: 0,
-      a11y_label_samples: [],
+      chrome_hidden: 0,
+      chrome_samples: [],
     };
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -365,14 +373,14 @@ function measureInPage() {
         continue;
       }
       const kind = classifyHidden(el, text, reasons);
-      if (kind === 'a11y-label') {
-        found.a11y_label_nodes += 1;
-        if (found.a11y_label_samples.length < MAX_SAMPLES) found.a11y_label_samples.push({ text: text.slice(0, 80), element: describe(el) });
-        continue;
-      }
       if (kind === 'nav-closed-disclosure') {
         found.exempt_chrome_hidden += 1;
         if (found.exempt_samples.length < MAX_SAMPLES) found.exempt_samples.push({ text: text.slice(0, 80), exemption: kind, element: describe(el) });
+        continue;
+      }
+      if (!inAuditedScope(el) && !isHeadingText(el)) {
+        found.chrome_hidden += 1;
+        if (found.chrome_samples.length < MAX_SAMPLES) found.chrome_samples.push({ text: text.slice(0, 80), reasons: reasons.slice(0, 4), element: describe(el) });
         continue;
       }
       found.hidden_count += 1;
@@ -440,9 +448,9 @@ function measureInPage() {
   const maxExempt = Math.max(...states.map((state) => state.exempt_chrome_hidden));
   facts.exempt_samples = (states.find((state) => state.exempt_chrome_hidden === maxExempt) || states[0]).exempt_samples;
   facts.gate_excluded_text_nodes = Math.max(...states.map((state) => state.gate_excluded_text_nodes));
-  facts.a11y_label_nodes = Math.max(...states.map((state) => state.a11y_label_nodes));
-  const maxA11y = facts.a11y_label_nodes;
-  facts.a11y_label_samples = (states.find((state) => state.a11y_label_nodes === maxA11y) || states[0]).a11y_label_samples;
+  facts.chrome_hidden = Math.max(...states.map((state) => state.chrome_hidden));
+  const maxChrome = facts.chrome_hidden;
+  facts.chrome_samples = (states.find((state) => state.chrome_hidden === maxChrome) || states[0]).chrome_samples;
   return facts;
 }
 
@@ -458,11 +466,12 @@ function blankFacts(route, width) {
     hidden_count: 0,
     exempt_chrome_hidden: 0,
     gate_excluded_text_nodes: 0,
-    a11y_label_nodes: 0,
+    chrome_hidden: 0,
+    text_scope: null,
     observed_width: null,
     hidden_samples: [],
     exempt_samples: [],
-    a11y_label_samples: [],
+    chrome_samples: [],
     sheets_total: 0,
     stylesheet_links: 0,
     sheets_unloaded: [],
@@ -486,8 +495,9 @@ function mergeFacts(light, dark) {
     gate_excluded_text_nodes: Math.max(light.gate_excluded_text_nodes, dark.gate_excluded_text_nodes),
     hidden_samples: pick.hidden_samples,
     exempt_samples: dark.exempt_chrome_hidden > light.exempt_chrome_hidden ? dark.exempt_samples : light.exempt_samples,
-    a11y_label_nodes: Math.max(light.a11y_label_nodes || 0, dark.a11y_label_nodes || 0),
-    a11y_label_samples: (dark.a11y_label_nodes || 0) > (light.a11y_label_nodes || 0) ? (dark.a11y_label_samples || []) : (light.a11y_label_samples || []),
+    chrome_hidden: Math.max(light.chrome_hidden || 0, dark.chrome_hidden || 0),
+    chrome_samples: (dark.chrome_hidden || 0) > (light.chrome_hidden || 0) ? (dark.chrome_samples || []) : (light.chrome_samples || []),
+    text_scope: light.text_scope === dark.text_scope ? light.text_scope : null,
     observed_width: light.observed_width === dark.observed_width ? light.observed_width : -1,
     sheets_total: Math.min(light.sheets_total, dark.sheets_total),
     stylesheet_links: Math.max(light.stylesheet_links, dark.stylesheet_links),

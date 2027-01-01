@@ -63,26 +63,35 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   `-columns` or `background-clip`) flags its animated text conservatively at every
   phase, so a hide narrower than a sampled instant still fails. Modern colour
   syntaxes (`oklch(... / 0)`, `color-mix()`, `#rrggbbaa`, `transparent`) are read
-  for alpha (`rgb(0 0 0 / none)` counts as transparent). ONE structural exception
-  only (never keyed on route, class or label value): `nav-closed-disclosure` — a
-  short (<=40 chars) interactive label (a/button/summary) with no block descendants,
-  hidden only by layout (`display:none`/zero box), inside a `<nav>` whose every
-  `button[aria-expanded]` reads exactly `false`. Hidden prose in a closed panel, a
-  long label, a label containing block content or any open/odd disclosure control is
-  never exempt. Separately, a screen-reader-only control label — the standard 1px
-  clip idiom carrying the accessible name of ONE interactive control (a/button/
-  summary), <=40 chars, no block descendants, hidden by the clip alone (no
-  opacity/visibility/off-screen/transparent reason) — is NOT an exemption and NOT
-  hidden text: it is recorded (text + element) as `a11y_label_nodes` and never
-  silently dropped. An sr-only clip on prose, a long link label or block content is
-  still hidden text and fails. The result is
-  `verified_measured_visibility` instead of `visibility_verified`. Any unresolved or
-  remote sheet, `css_import`, malformed CSS or inline dynamic visibility is never
-  measured and still fails. A missing width, mislabelled width, an observed
-  `window.innerWidth` that differs from the declared width, route mismatch,
-  probe error, console/page error, failed or remote request, unloaded sheet,
-  navigation away, zero measured text nodes, zero visible text nodes or a missing
-  or mistyped fact field fails closed (the target keeps
+  for alpha (`rgb(0 0 0 / none)` counts as transparent).
+
+  **Hidden text is accounted in the SAME audited text scope the static gate reads**:
+  the first `<article>` in document order, else the first `<main>`, else the document
+  root, plus every `<h1>` document-wide (the gate checks h1 visibility everywhere).
+  The measured facts carry `text_scope` (`article` / `main` / `document`); a missing
+  or unknown scope fails closed. Hidden text INSIDE that scope (or on any `<h1>`) is
+  hidden article text. Hidden text OUTSIDE it is page chrome: it is counted in
+  `chrome_hidden` with `chrome_samples` (text, element, reasons), never dropped, and
+  it is not hidden article text because the static gate does not read it either.
+  There is NO page-wide visually-hidden tolerance: an sr-only (1px clip) control
+  label, clipped prose or a clipped long link inside the scope is hidden text and
+  fails.
+
+  ONE structural exception only (never keyed on route, class or label value):
+  `nav-closed-disclosure` — a short (<=40 chars) interactive label
+  (a/button/summary) with no block descendants, hidden only by layout
+  (`display:none`/zero box), inside a `<nav>` whose every `button[aria-expanded]`
+  reads exactly `false`. Hidden prose in a closed panel, a long label, a label
+  containing block content, any open/odd disclosure control, or any sr-only clip
+  never qualifies.
+
+  The result is `verified_measured_visibility` instead of `visibility_verified`.
+  Any unresolved or remote sheet, `css_import`, malformed CSS or inline dynamic
+  visibility is never measured and still fails. A missing width, mislabelled width,
+  an observed `window.innerWidth` that differs from the declared width, route
+  mismatch, probe error, console/page error, failed or remote request, unloaded
+  sheet, navigation away, zero measured text nodes, zero visible text nodes or a
+  missing or mistyped fact field fails closed (the target keeps
   `unverified_external_css`). `measured_visibility.mjs` collects facts only;
   `verdict()` in `measured_visibility.py` makes the decision, and facts are bound
   to the loopback route they were measured on — an unbound verdict, a route
@@ -91,15 +100,19 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   chromium are required (Playwright is already a dev dependency); the browser test
   classes FAIL rather than skip when node is missing.
   `--no-measured-visibility` disables the fallback for diagnostics only. Tests in
-  `test_measured_visibility.py` cover the six §2.1 controls,
-  remote/missing/404 sheets, an open disclosure control, one control per hiding
-  technique above (including `filter:opacity(0)`, `top:-9999px`, a delayed keyframe
-  animation ending at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a delayed
-off-screen slide, an infinite `left` cycle, a 10 s opacity transition under a dark-scheme media query, `oklch(... / 0)` and
-  `color-mix()` transparent text, and a dark-scheme display rule), the exemption
-  limits, a clipped long link label (fails) vs a clipped control label (reported as
-  `a11y_label_nodes`), JavaScript-off measurement, route/width binding, the
-  observed-width check, missing-field failures and probe failure.
+  `test_measured_visibility.py` cover the six §2.1 controls, remote/missing/404
+  sheets, an open disclosure control, one control per hiding technique above
+  (including `filter:opacity(0)`, `top:-9999px`, a delayed keyframe animation ending
+  at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a delayed off-screen
+  slide, an infinite `left` cycle, a 10 s opacity transition under a dark-scheme
+  media query, `oklch(... / 0)` and `color-mix()` transparent text, and a dark-scheme
+  display rule), the exemption limits, sr-only text inside the scope (prose, long
+  link and control labels all fail), the scope pages (`chrome` / `mainarticle` /
+  `mainclean` / `rootonly` pass with scope-bound accounting, `chromehidden` is
+  reported as chrome, `h1hiddenout` / `mainonly` / `rootprose` fail, the closed-nav
+  exemption is structural inside the scope), JavaScript-off measurement,
+  route/width binding, the observed-width check, missing-field failures and probe
+  failure.
 - No model, oversized/empty page, model failure/invalid JSON, false answers_title
   or missing/non-verbatim/incomplete/un-numbered quote cannot authorize publish.
   A matching quote does NOT establish that the underlying factual claim is true.

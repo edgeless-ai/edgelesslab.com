@@ -6,14 +6,25 @@ make a whole stylesheet `unverified_external_css`. This module adds the one revi
 fallback agreed for *generic* stylesheet issues only:
 
     measured visibility: headless Chromium, JavaScript DISABLED, at 1440 and 375,
-    zero hidden text nodes except chrome labels withheld by a closed-by-default
-    nav disclosure control (the single exemption, matched by structure), failing
-    closed on any missing tier, remote request, 404/failed stylesheet or document,
-    unloaded stylesheet, console error or page error. A screen-reader-only label
-    of an interactive control (the 1px clip idiom carrying the control's
-    accessible name) is reported separately as `a11y_label_nodes`; it is not
-    hidden text and not an exemption, and an sr-only clip on anything else
-    (prose, a long link, block content) is still counted as hidden text.
+    zero hidden text nodes inside the SAME audited text scope the static gate
+    reads (first <article>, else first <main>, else the document root, plus every
+    <h1> document-wide), failing closed on any missing tier, remote request,
+    404/failed stylesheet or document, unloaded stylesheet, console error or page
+    error.
+
+Two accounting rules, both explicit and both reported as facts:
+
+  * hidden text inside the audited scope (or on an <h1>) is hidden article text.
+    The ONLY exemption is the structural closed-nav disclosure chrome: a
+    layout-hidden short control label inside a <nav> whose every
+    button[aria-expanded] reads exactly "false". It is strictly layout-only, so
+    an sr-only (1px clip) node never borrows it.
+  * hidden text outside the audited scope is page chrome, counted in
+    `chrome_hidden` with samples. It is reported, never silently dropped, and it
+    is not hidden article text because the static gate does not read it either.
+
+There is NO page-wide visually-hidden tolerance: an sr-only control label,
+clipped prose or a clipped long link inside the scope is hidden text and fails.
 
 `measured_visibility.mjs` only collects facts. Every pass/fail decision lives in
 `verdict()` here, so a crashed probe, a missing width or unparsable output is a
@@ -44,9 +55,12 @@ SMUGGLE_TOKENS = ('css_import', 'unresolved_stylesheet', 'malformed_css', 'dynam
 
 # Every measured width must carry these fields with the right type; a missing
 # key is a failed measurement, never an assumed-empty list or zero count.
-REQUIRED_WIDTH_INTS = ('width', 'observed_width', 'text_nodes', 'visible_text_nodes', 'hidden_count', 'a11y_label_nodes')
+REQUIRED_WIDTH_INTS = ('width', 'observed_width', 'text_nodes', 'visible_text_nodes', 'hidden_count', 'chrome_hidden')
 REQUIRED_WIDTH_LISTS = ('failed_responses', 'failed_requests', 'remote_requests', 'sheets_unloaded',
                         'console_errors', 'page_errors')
+# The audited text scope mirrors the static gate; an unknown or missing scope is
+# a failed measurement, never an assumed whole-document pass.
+TEXT_SCOPES = ('article', 'main', 'document')
 
 
 def _eligible_issue(issue):
@@ -132,6 +146,9 @@ def verdict(facts, widths=WIDTHS, route=None):
             if not isinstance(item.get(key), list):
                 reasons.append('missing_field:%s:%s' % (width, key))
                 missing_fields = True
+        if item.get('text_scope') not in TEXT_SCOPES:
+            reasons.append('missing_field:%s:text_scope' % width)
+            missing_fields = True
         for failed in item.get('failed_responses') if isinstance(item.get('failed_responses'), list) else []:
             if not isinstance(failed, dict):
                 reasons.append('malformed_field:%s:failed_responses' % width)

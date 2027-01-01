@@ -287,6 +287,95 @@ class ContentDatesTest(unittest.TestCase):
         with self.assertRaisesRegex(dates.ContentDateError, "assembly changed"):
             dates.resolve_target(URL, self.root)
 
+    def imported_layout(self, main=None, body=None):
+        self.layout(main='examplePost,\n' + (main or record()))
+        path = self.root / "src/lib/blog.ts"
+        path.write_text('import { examplePost } from "./example-post";\n' + path.read_text())
+        self.write("src/lib/example-post.ts", body or (
+            'import type { BlogPost } from "./blog-types";\n'
+            'export const examplePost: BlogPost = ' + record(date="2026-01-09").rstrip(",") + ';\n'))
+        route = self.root / "src/app/blog/[slug]/page.tsx"
+        route.write_text(ROUTE.replace('renderMarkdown(post.content)',
+                                      'insertShopPick(renderMarkdown(post.content), post.slug)'))
+        self.commit(BASE)
+
+    def test_shop_wrapper_preserves_inline_source(self):
+        self.layout()
+        path = self.root / "src/app/blog/[slug]/page.tsx"
+        path.write_text(ROUTE.replace('renderMarkdown(post.content)',
+                                     'insertShopPick(renderMarkdown(post.content), post.slug)'))
+        self.assertEqual(dates.resolve_target(URL, self.root)["source"], "src/lib/blog.ts")
+        path.write_text(path.read_text().replace('post.slug)', 'other.slug)'))
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
+    def test_imported_literal_wins_and_uses_its_own_git_time(self):
+        self.imported_layout()
+        path = self.root / "src/lib/blog.ts"
+        path.write_text(path.read_text() + '\n// unrelated registry update\n')
+        self.commit(LATER)
+        result = dates.resolve_target(URL, self.root)
+        self.assertEqual(result["source"], "src/lib/example-post.ts")
+        self.assertEqual(result["datePublished"], "2026-01-09")
+        self.assertInstantEqual(result["dateModified"], BASE)
+        self.assertFalse(result["source_evidence"]["shared_file_history"])
+        path = self.root / "src/lib/example-post.ts"
+        path.write_text(path.read_text().replace('Prose', 'Changed'))
+        self.assertTrue(dates.resolve_target(URL, self.root)["git"]["dirty"])
+        commit = self.commit(LATER)
+        result = dates.resolve_target(URL, self.root)
+        self.assertInstantEqual(result["dateModified"], LATER)
+        self.assertEqual(result["git"]["commit"], commit)
+        self.assertEqual(dates.resolve_dates("src/lib/blog.ts#example", self.root)["source"],
+                         "src/lib/example-post.ts")
+        self.assertEqual(dates.resolve_dates("src/lib/example-post.ts#example", self.root)["source"],
+                         "src/lib/example-post.ts")
+
+    def test_imported_literal_unknown_or_dynamic_assembly_fails_closed(self):
+        bodies = [
+            'export const examplePost: BlogPost = makePost();',
+            'export const examplePost: BlogPost = {...external, slug: "example", date: "2026-01-09"};',
+            'export const differentPost: BlogPost = ' + record().rstrip(',') + ';',
+            'export const examplePost: BlogPost = ' + record().rstrip(',') + '; examplePost.date = "2099-01-01";',
+        ]
+        for body in bodies:
+            with self.subTest(body=body):
+                self.imported_layout(body=body)
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL, self.root)
+
+    def test_imported_array_order_is_first_slug_wins(self):
+        self.imported_layout()
+        path = self.root / "src/lib/blog.ts"
+        # Move the existing inline record before the import without duplicating it.
+        path.write_text(path.read_text().replace('examplePost,\n', '').replace(
+            record(), record() + '\nexamplePost,\n'))
+        result = dates.resolve_target(URL, self.root)
+        self.assertEqual(result["source"], "src/lib/blog.ts")
+        self.assertEqual(result["datePublished"], "2026-01-10")
+
+    def test_imported_missing_path_and_unknown_import_fail_closed(self):
+        self.imported_layout()
+        source = self.root / "src/lib/example-post.ts"
+        source.unlink()
+        with self.assertRaisesRegex(dates.ContentDateError, "Missing source"):
+            dates.resolve_target(URL, self.root)
+        self.write("src/lib/example-post.ts", 'export const examplePost = execute();')
+        path = self.root / "src/lib/blog.ts"
+        path.write_text(path.read_text().replace('./example-post', '../outside-post'))
+        with self.assertRaisesRegex(dates.ContentDateError, "Unsupported literal post import"):
+            dates.resolve_target(URL, self.root)
+
+    def test_imported_literal_requires_tracked_committed_history(self):
+        self.imported_layout()
+        self.git("rm", "--cached", "src/lib/example-post.ts")
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+        self.git("add", "src/lib/example-post.ts")
+        self.git("reset", "--soft", "HEAD~1")
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
     def test_noncanonical_urls_are_rejected(self):
         bad = ["http://edgelesslab.com/blog/example", "https://evil.invalid/blog/example",
                "https://edgelesslab.com:443/blog/example", "https://edgelesslab.com/blog/example?x=1",

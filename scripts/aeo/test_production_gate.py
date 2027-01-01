@@ -132,6 +132,13 @@ class IdentityVisibilityTests(unittest.TestCase):
         self.assertNotIn('shell', run.call_args.kwargs)
 
 
+class BuildHistoryTests(unittest.TestCase):
+    def test_e2e_build_fetches_complete_content_history(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/e2e-tests.yml').read_text()
+        checkout = workflow.split('- uses: actions/checkout@v5', 1)[1].split('\n      - ', 1)[0]
+        self.assertIn('fetch-depth: 0', checkout)
+
+
 class IncludedAdapterTests(unittest.TestCase):
     def test_strips_paid_keys_and_custom_endpoints(self):
         with patch.dict(adapter.os.environ, {'OPENAI_API_KEY': 'not-a-secret', 'OPENAI_BASE_URL': 'https://paid.test', 'PATH': '/bin'}):
@@ -157,7 +164,7 @@ class IncludedAdapterTests(unittest.TestCase):
         with patch.object(adapter.shutil, 'which', return_value='/bin/codex'), patch.object(adapter.subprocess, 'run', side_effect=execute):
             self.assertTrue(adapter.run_model('untrusted actual prompt')['answers_title'])
         command, kwargs = calls[1]
-        for flag in ['--ignore-user-config', '--ignore-rules', '--ephemeral', '--output-schema', 'read-only', 'forced_login_method="chatgpt"', 'features.shell_tool=false', 'features.exec_tool=false']:
+        for flag in ['--ignore-user-config', '--ignore-rules', '--ephemeral', '--output-schema', 'read-only', 'forced_login_method="chatgpt"', 'features.shell_tool=false', 'features.unified_exec=false']:
             self.assertIn(flag, command)
         self.assertNotIn('shell', kwargs)
         self.assertEqual(kwargs['input'], 'untrusted actual prompt')

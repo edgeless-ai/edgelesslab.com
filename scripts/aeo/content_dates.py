@@ -3,7 +3,8 @@
 
 API: resolve_dates(source, repo=None) -> JSON-serializable dict with datePublished,
 dateModified, source, source_evidence and git. `source` is a Markdown path or
-`src/lib/blog.ts#slug` / `src/lib/blog-new-posts.ts#slug`. Relative paths are
+`src/lib/blog.ts#slug` / `src/lib/blog-new-posts.ts#slug`, or a literal
+`src/lib/*-post.ts#slug`. Relative paths are
 relative to repo, or cwd when repo is omitted. resolve_target(canonical_url, repo)
 adds canonical_url, slug and mapping_evidence, selecting the actual rendered TS
 record, NOT the unwired Markdown migration copies. It validates the current
@@ -13,6 +14,7 @@ Dates retain their source ISO spelling. Date-only values compare at UTC midnight
 timestamps require an explicit offset. dateModified is max(date, updated, last
 source-file committer timestamp). No wall clock, build time, mtime or network is
 used. Shared TS file history is intentionally file-wide, not per-record history.
+Imported literal posts use their defining file's history, not the registry's.
 Dirty source is allowed but explicitly reported: uncommitted edits have no Git
 timestamp. Missing/invalid metadata, untracked files and shallow repos raise
 ContentDateError. CLI emits one JSON object; failures emit JSON to stderr/exit 2.
@@ -218,7 +220,39 @@ def _fields(tokens: list[tuple[str, str]]) -> dict[str, str]:
     return result
 
 
-def _registry(text: str, name: str) -> tuple[list[dict[str, str]], str]:
+def _literal_post(text: str, name: str | None = None) -> dict[str, str]:
+    """Accept only a type import and one exported literal; never execute TS."""
+    tokens = _tokens(text)
+    prefix = _tokens('import type { BlogPost } from "./blog-types";')
+    if tokens[:len(prefix)] == prefix:
+        tokens = tokens[len(prefix):]
+    if (len(tokens) < 9 or tokens[:2] != _tokens('export const') or
+            tokens[2][0] != 'word' or (name is not None and tokens[2][1] != name) or
+            tokens[3:7] != _tokens(': BlogPost = {')):
+        raise ContentDateError("Unsupported imported BlogPost declaration")
+    stop = _end(tokens, 6)
+    if tokens[stop + 1:] != [('punct', ';')]:
+        raise ContentDateError("Unsupported imported BlogPost assembly")
+    return _fields(tokens[7:stop])
+
+
+def _imported_post(tokens: list[tuple[str, str]], name: str, root: Path) -> dict[str, str]:
+    head = _tokens('import { ' + name + ' } from')
+    starts = [i for i in range(len(tokens)) if tokens[i:i + len(head)] == head]
+    if len(starts) != 1:
+        raise ContentDateError(f"Expected one named literal post import: {name}")
+    i = starts[0] + len(head)
+    if (i + 1 >= len(tokens) or tokens[i][0] != 'string' or
+            not re.fullmatch(r'\./[a-z0-9]+(?:-[a-z0-9]+)*-post', tokens[i][1]) or
+            tokens[i + 1] != ('punct', ';')):
+        raise ContentDateError(f"Unsupported literal post import: {name}")
+    path, relative = _source_path(root / 'src/lib' / (tokens[i][1] + '.ts'), root)
+    fields = _literal_post(_read(path), name)
+    fields['_source'] = relative
+    return fields
+
+
+def _registry(text: str, name: str, root: Path | None = None) -> tuple[list[dict[str, str]], str]:
     tokens = _tokens(text)
     starts = [i for i in range(len(tokens) - 1)
               if tokens[i] == ("word", "const") and tokens[i + 1] == ("word", name)]
@@ -232,6 +266,7 @@ def _registry(text: str, name: str) -> tuple[list[dict[str, str]], str]:
     end = _end(tokens, i + 1)
     i += 2
     records = []
+    inline_slugs = set()
     spread = ""
     while i < end:
         if tokens[i] == ("punct", ","):
@@ -239,16 +274,22 @@ def _registry(text: str, name: str) -> tuple[list[dict[str, str]], str]:
             continue
         if tokens[i] == ("punct", "{"):
             stop = _end(tokens, i)
-            records.append(_fields(tokens[i + 1:stop]))
+            fields = _fields(tokens[i + 1:stop])
+            if fields['slug'] in inline_slugs:
+                raise ContentDateError(f"Duplicate slug within {name}; source is ambiguous")
+            inline_slugs.add(fields['slug'])
+            records.append(fields)
             i = stop + 1
         elif tokens[i] == ("word", "..."):
             # The actual blog.ts has exactly one sorted newPosts spread at end.
             spread = "".join(value for _, value in tokens[i:end]).rstrip(",")
             i = end
+        elif (root is not None and name == 'allPosts' and tokens[i][0] == 'word' and
+              (i + 1 == end or tokens[i + 1] == ('punct', ','))):
+            records.append(_imported_post(tokens, tokens[i][1], root))
+            i += 1
         else:
             raise ContentDateError(f"Unsupported {name} array member")
-    if len({record["slug"] for record in records}) != len(records):
-        raise ContentDateError(f"Duplicate slug within {name}; source is ambiguous")
     return records, spread
 
 
@@ -289,11 +330,20 @@ def resolve_dates(source: str | Path, repo: str | Path | None = None) -> dict:
     if relative in _TS_FILES:
         if not sep or not _SLUG.fullmatch(slug):
             raise ContentDateError("Shared TS source requires a valid #slug selector")
-        records, _ = _registry(text, _TS_FILES[relative])
+        records, _ = _registry(text, _TS_FILES[relative], root)
         found = [record for record in records if record["slug"] == slug]
-        if len(found) != 1:
+        if not found:
             raise ContentDateError(f"Unknown or ambiguous slug {slug!r} in {relative}")
+        if '_source' in found[0]:
+            path, relative = _source_path(root / found[0]['_source'], root)
+            return _result(path, relative, root, found[0], 'typescript-literal-post')
         return _result(path, relative, root, found[0], "typescript-record")
+    if (re.fullmatch(r'src/lib/[a-z0-9]+(?:-[a-z0-9]+)*-post\.ts', relative) and
+            sep and _SLUG.fullmatch(slug)):
+        fields = _literal_post(text)
+        if fields['slug'] != slug:
+            raise ContentDateError(f"Unknown slug {slug!r} in {relative}")
+        return _result(path, relative, root, fields, 'typescript-literal-post')
     if sep or path.suffix.lower() not in (".md", ".mdx"):
         raise ContentDateError(f"Unsupported source format/selector: {source}")
     return _result(path, relative, root, _frontmatter(text), "markdown-frontmatter")
@@ -319,15 +369,18 @@ def resolve_target(canonical_url: str, repo: str | Path) -> dict:
     if not re.search(r"import \{ posts \} from @/lib/blog ;", imports):
         raise ContentDateError("Unsupported blog route: active posts import is not @/lib/blog")
     marker = "export default async function BlogPostPage"
-    if marker not in route_text or "const html = renderMarkdown(post.content);" not in route_text:
+    render = re.search(r'const\s+html\s*=\s*(?:renderMarkdown\(post\.content\)|'
+                       r'insertShopPick\(renderMarkdown\(post\.content\),\s*post\.slug\))\s*;',
+                       route_text.split(marker, 1)[-1])
+    if marker not in route_text or render is None:
         raise ContentDateError("Unsupported blog route: missing known page/content rendering")
-    preamble = route_text.split(marker, 1)[1].split("const html = renderMarkdown(post.content);", 1)[0]
+    preamble = route_text.split(marker, 1)[1][:render.start()]
     route_code = "".join(value for _, value in _tokens(preamble))
     if not re.search(r"constpost=posts\.find\(\(?p\)?=>p\.slug===slug\);", route_code):
         raise ContentDateError("Unsupported blog route: no direct posts.find by slug")
     registry, registry_rel = _source_path(root / "src/lib/blog.ts", root)
     text = _read(registry)
-    records, spread = _registry(text, "allPosts")
+    records, spread = _registry(text, "allPosts", root)
     code = "".join(value for _, value in _tokens(text))
     expected_spread = "...newPosts.sort((a:BlogPost,b:BlogPost)=>newDate(b.date).getTime()-newDate(a.date).getTime())"
     if spread != expected_spread or 'import{newPosts}from./blog-new-posts;' not in code:
@@ -347,8 +400,10 @@ def resolve_target(canonical_url: str, repo: str | Path) -> dict:
         source = extra_rel
     if found is None:
         raise ContentDateError(f"Unknown rendered blog slug: {slug}; Markdown copies are not active sources")
+    source = found.get('_source', source)
     path, source = _source_path(root / source, root)
-    result = _result(path, source, root, found, "typescript-record")
+    kind = 'typescript-literal-post' if '_source' in found else 'typescript-record'
+    result = _result(path, source, root, found, kind)
     result.update({"canonical_url": f"https://edgelesslab.com/blog/{slug}", "slug": slug,
                    "mapping_evidence": {"route": route_rel, "registry": registry_rel,
                                         "selection": "allPosts first, then sorted newPosts; first slug wins",

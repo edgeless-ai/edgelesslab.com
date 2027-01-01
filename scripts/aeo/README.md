@@ -54,13 +54,17 @@ python3 scripts/aeo/content_dates.py --repo . --target https://edgelesslab.com/b
 python3 scripts/aeo/content_dates.py --repo . --source content/blog/example.md
 ```
 
-The current renderer uses literal records in `src/lib/blog.ts`, then sorted
-`src/lib/blog-new-posts.ts`, first slug wins. Matching Markdown migration copies
-are NOT active content sources. The resolver validates the known route/import/
-assembly before selecting a record and fails loudly if rendering changes. Source
-mode also supports Markdown frontmatter and explicit known TS `path#slug`.
-Shared TS-file commits affect every record in that file; reports disclose that
-provenance rather than pretending there is per-record git history.
+The current renderer uses literal records and named literal `BlogPost` imports
+in `src/lib/blog.ts`, then sorted `src/lib/blog-new-posts.ts`, first slug wins.
+Imported records use their defining `src/lib/*-post.ts` history. Matching Markdown
+migration copies are NOT active prose sources; `blogAnswer` still reads their
+explicit answer blocks only. The resolver validates the known route/import/
+assembly (including the `insertShopPick` wrapper) before selecting a record and
+fails loudly if rendering changes. Source mode also supports Markdown frontmatter
+and explicit known TS `path#slug`. The renderer and sitemap call this same Python
+resolver and fail closed on errors, so build jobs require Python 3.11+ and full
+Git history (`fetch-depth: 0`). Shared TS-file commits affect every record in that
+file; reports disclose that provenance rather than inventing per-record history.
 
 ## Included model only
 

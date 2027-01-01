@@ -42,7 +42,7 @@ def run_model(prompt, model=MODEL):
                    '-c', 'forced_login_method="chatgpt"',
                    '-c', 'model_provider="openai"',
                    '-c', 'model_reasoning_effort="low"',
-                   '-c', 'features.shell_tool=false', '-c', 'features.exec_tool=false',
+                   '-c', 'features.shell_tool=false', '-c', 'features.unified_exec=false',
                    '-s', 'read-only', '--ephemeral', '--skip-git-repo-check',
                    '-m', model, '--output-schema', str(schema), '-o', str(output), '-']
         run = subprocess.run(command, input=prompt, cwd=root, env=env, capture_output=True, text=True, timeout=210)

@@ -280,7 +280,25 @@ _CLOSED_NAV = '<span class="ctl">Visible control text.</span><nav><button type="
 CONTROLS.update({
     # sr-only idiom: exempt only as a short interactive control label, never as prose.
     'srprose': (BASE_CSS + SR_ONLY_CSS, '<span class="sr">Article prose clipped to a single pixel.</span>', 'false', ''),
-    'srlabel': (BASE_CSS + SR_ONLY_CSS, '<button type="button"><span class="sr">Toggle theme</span></button>', 'false', ''),
+    # sr-only accessible name of a control is tolerated ONLY inside the closed-nav
+    # chrome scope; outside it (article body, plain nav without a disclosure
+    # control, or beside an open disclosure) it is hidden text and fails.
+    'srlabel': (BASE_CSS + SR_ONLY_CSS,
+                '<nav><button type="button" aria-expanded="false">Menu</button>'
+                '<button type="button"><span class="sr">Toggle theme</span></button></nav>', 'false', ''),
+    'srlabelnavhidden': (BASE_CSS + SR_ONLY_CSS + ' nav .desk{display:none}',
+                '<nav><button type="button" aria-expanded="false">Menu</button>'
+                '<a class="desk" href="/search"><span class="sr">Search</span></a></nav>', 'false', ''),
+    'srlabelbody': (BASE_CSS + SR_ONLY_CSS, '<button type="button"><span class="sr">Toggle theme</span></button>', 'false', ''),
+    'srlabelopen': (BASE_CSS + SR_ONLY_CSS,
+                '<nav><button type="button" aria-expanded="true">Menu</button>'
+                '<button type="button"><span class="sr">Toggle theme</span></button></nav>', 'false', ''),
+    'srlabelnoexpanded': (BASE_CSS + SR_ONLY_CSS,
+                '<nav><button type="button">Shop</button>'
+                '<button type="button"><span class="sr">Toggle theme</span></button></nav>', 'false', ''),
+    'srproseinnav': (BASE_CSS + SR_ONLY_CSS,
+                '<nav><button type="button" aria-expanded="false">Menu</button>'
+                '<p class="sr">Hidden sentence inside the closed navigation.</p></nav>', 'false', ''),
     # An sr-only clip on a long link label is hidden text, not a control's accessible name.
     'srlonglink': (BASE_CSS + SR_ONLY_CSS,
                    '<a class="sr" href="/x">A clipped link label long enough to read as prose rather than an accessible name</a>', 'false', ''),
@@ -413,7 +431,7 @@ class BrowserControlTest(unittest.TestCase):
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
 
-    def test_sr_only_prose_and_a_long_link_are_hidden_text_but_a_control_label_is_not(self):
+    def test_sr_only_prose_and_a_long_link_are_hidden_text_but_a_scoped_control_label_is_not(self):
         for name in ('srprose', 'srlonglink'):
             with self.subTest(control=name):
                 for width in (1440, 375):
@@ -422,16 +440,42 @@ class BrowserControlTest(unittest.TestCase):
                 ok, reasons = self.verdict(name)
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
-        # A screen-reader-only accessible name is reported separately: it is neither
-        # hidden text nor an exemption.
+        # A screen-reader-only accessible name is reported separately (neither hidden
+        # text nor an exemption) ONLY inside the closed-nav chrome scope.
         for width in (1440, 375):
-            item = self.width('srlabel', width)
-            self.assertEqual(item['hidden_count'], 0, width)
-            self.assertFalse(any('Toggle theme' in str(s.get('text')) for s in item['exempt_samples']), width)
-            self.assertEqual({s['exemption'] for s in item['exempt_samples']} - {'nav-closed-disclosure'}, set(), width)
-            self.assertGreaterEqual(item['a11y_label_nodes'], 1, width)
-            self.assertEqual(item['a11y_label_samples'][0]['text'], 'Toggle theme')
-        self.assertEqual(self.verdict('srlabel'), (True, []))
+            for name, text in (('srlabel', 'Toggle theme'), ('srlabelnavhidden', 'Search')):
+                item = self.width(name, width)
+                self.assertEqual(item['hidden_count'], 0, (name, width))
+                self.assertFalse(any(text in str(s.get('text')) for s in item['exempt_samples']), (name, width))
+                self.assertEqual({s['exemption'] for s in item['exempt_samples']} - {'nav-closed-disclosure'}, set(), (name, width))
+                self.assertGreaterEqual(item['a11y_label_nodes'], 1, (name, width))
+                self.assertIn(text, [s['text'] for s in item['a11y_label_samples']], (name, width))
+            self.assertEqual(self.verdict('srlabel'), (True, []))
+            self.assertEqual(self.verdict('srlabelnavhidden'), (True, []))
+
+    def test_sr_only_tolerance_is_void_outside_the_closed_nav_scope(self):
+        # Article body, a nav without a disclosure control, an open disclosure, and
+        # sr-only prose inside the closed scope are all hidden text and fail.
+        for name, needle in (('srlabelbody', 'Toggle theme'), ('srlabelnoexpanded', 'Toggle theme'),
+                             ('srlabelopen', 'Toggle theme'), ('srproseinnav', 'Hidden sentence')):
+            with self.subTest(control=name):
+                for width in (1440, 375):
+                    item = self.width(name, width)
+                    self.assertGreater(item['hidden_count'], 0, (name, width))
+                    self.assertEqual(item['a11y_label_nodes'], 0, (name, width))
+                    self.assertFalse(any(needle in str(s.get('text')) for s in item['exempt_samples']), (name, width))
+                ok, reasons = self.verdict(name)
+                self.assertFalse(ok, name)
+                self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
+
+    def test_sr_only_clip_inside_the_closed_nav_never_borrows_the_nav_exemption(self):
+        # At the narrow width the sr-only control label sits inside a layout-hidden
+        # nav item: it must stay an a11y label, not become exempt chrome.
+        narrow = self.width('srlabelnavhidden', 375)
+        self.assertEqual(narrow['hidden_count'], 0)
+        self.assertTrue(any(s['text'] == 'Search' for s in narrow['a11y_label_samples']), narrow)
+        self.assertTrue(all('sr' not in s['element'] for s in narrow['exempt_samples']), narrow['exempt_samples'])
+        self.assertGreaterEqual(narrow['exempt_chrome_hidden'], 1, 'the plain closed nav link label is still the exempt chrome')
 
     def test_closed_nav_exemption_needs_every_aria_expanded_exactly_false(self):
         for name in ('expandedempty', 'expandedtrue'):

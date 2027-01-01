@@ -269,21 +269,36 @@ function measureInPage() {
   // Every hidden text node that is not an a11y label of a control must be
   // counted in hidden_count, EXCEPT the single allowed exception, which is
   // structural and never keyed on a route, a class or a label value:
-  //  * nav-closed-disclosure — a layout-hidden short label of an interactive
+  //  * nav-closed-disclosure — a LAYOUT-hidden short label of an interactive
   //    control (a link/button/summary) inside a <nav> whose every
   //    button[aria-expanded] reads exactly "false"; any other value (missing,
   //    "true", "", "mixed") voids the exception, and the label may not contain
-  //    block-level content.
+  //    block-level content. The exception is strictly layout-only: an sr-only
+  //    clip inside that scope never borrows it (sr-only stays hidden regardless
+  //    of the menu state, so the closed menu does not explain it).
   // A screen-reader-only control label is not an exemption and not hidden text:
-  //  * a11y label — the standard visually-hidden (1px box + clip) accessible
+  //  * a11y-label — the standard visually-hidden (1px box + clip) accessible
   //    name of ONE interactive control (a/button/summary): a label of <=40 chars
   //    inside a label whose own text is <=40 chars, with no block-level content,
-  //    hidden ONLY by the 1px clip idiom (no opacity, visibility, off-screen,
-  //    transparent paint or text-indent reason). It is reported as
-  //    `a11y_label_nodes` (never silently dropped) and is NOT hidden text: it is
-  //    the control's accessible name, exposed to assistive technology, not
-  //    article prose. An sr-only clip on non-control text (<p class=sr-only>,
-  //    a long clipped link, a clipped block) is still hidden text and fails.
+  //    hidden ONLY by the 1px clip idiom (plus, optionally, the layout hiding of
+  //    an ancestor) — no opacity, visibility, off-screen, transparent paint or
+  //    text-indent reason. It is reported as `a11y_label_nodes` (never silently
+  //    dropped). The tolerance is SCOPED to the same structural chrome that
+  //    carries the one allowed exception: the label must sit inside a <nav> whose
+  //    every button[aria-expanded] reads exactly "false", and any other value
+  //    (missing button, "true", "", "mixed") voids it. An sr-only control label
+  //    in article body, inside a nav with no disclosure control, or beside an
+  //    open disclosure is hidden text and fails. An sr-only clip on non-control
+  //    text (<p class=sr-only>, a long clipped link, a clipped block) is still
+  //    hidden text and fails.
+  function closedNavScope(el) {
+    const nav = el.closest('nav');
+    if (!nav) return null;
+    const controls = [...nav.querySelectorAll('button[aria-expanded]')];
+    if (!controls.length) return null;
+    if (!controls.every((c) => String(c.getAttribute('aria-expanded') || '').trim().toLowerCase() === 'false')) return null;
+    return nav;
+  }
   function classifyHidden(el, text, reasons) {
     const label = el.closest('a, button, summary');
     if (!label) return null;
@@ -293,12 +308,9 @@ function measureInPage() {
     const isLayout = (r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box';
     const isSrOnly = (r) => r.startsWith('sr-only-clip@');
     if (!reasons.every((r) => isLayout(r) || isSrOnly(r))) return null;
-    if (reasons.every(isSrOnly)) return 'a11y-label';
-    const nav = el.closest('nav');
-    if (!nav) return null;
-    const controls = [...nav.querySelectorAll('button[aria-expanded]')];
-    if (!controls.length) return null;
-    if (!controls.every((c) => String(c.getAttribute('aria-expanded') || '').trim().toLowerCase() === 'false')) return null;
+    const scope = closedNavScope(el);
+    if (reasons.some(isSrOnly)) return scope ? 'a11y-label' : null;
+    if (!scope) return null;
     return 'nav-closed-disclosure';
   }
 

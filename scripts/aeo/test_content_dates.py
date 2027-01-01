@@ -376,6 +376,101 @@ class ContentDatesTest(unittest.TestCase):
         with self.assertRaises(dates.ContentDateError):
             dates.resolve_target(URL, self.root)
 
+    def nested_layout(self, guides=None):
+        self.layout(main=record("main"), extra='...creativeCodingGuides, superdarkFactoryPost,\n' +
+                    record("example", "2026-01-12") + record("inline"))
+        path = self.root / "src/lib/blog-new-posts.ts"
+        path.write_text('import { creativeCodingGuides } from "./creative-coding-guides";\n'
+                        'import { superdarkFactoryPost } from "./blog-superdark-factory";\n' + path.read_text())
+        self.write("src/lib/creative-coding-guides.ts",
+                   'import type { BlogPost } from "./blog-types";\n'
+                   'export const creativeCodingGuides: BlogPost[] = [\n' +
+                   (guides if guides is not None else record("guide")) + '\n];\n')
+        self.write("src/lib/blog-superdark-factory.ts",
+                   'import type { BlogPost } from "./blog-types";\n'
+                   'export const superdarkFactoryPost: BlogPost = ' +
+                   record("factory").rstrip(',') + ';\n')
+        self.commit(BASE)
+
+    def test_nested_known_imports_preserve_defining_file_history(self):
+        self.nested_layout()
+        path = self.root / "src/lib/blog-new-posts.ts"
+        path.write_text(path.read_text() + '\n// registry-only change\n')
+        self.commit(LATER)
+        for slug, source, shared in [
+            ("guide", "creative-coding-guides.ts", True),
+            ("factory", "blog-superdark-factory.ts", False),
+            ("inline", "blog-new-posts.ts", True),
+        ]:
+            with self.subTest(slug=slug):
+                result = dates.resolve_target(URL.replace('example', slug), self.root)
+                self.assertEqual(result['source'], 'src/lib/' + source)
+                self.assertEqual(result['source_evidence']['shared_file_history'], shared)
+                self.assertInstantEqual(result['dateModified'], LATER if slug == 'inline' else BASE)
+                direct = dates.resolve_dates('src/lib/' + source + '#' + slug, self.root)
+                self.assertEqual(direct['source'], result['source'])
+                via_registry = dates.resolve_dates('src/lib/blog-new-posts.ts#' + slug, self.root)
+                self.assertEqual(via_registry['source'], result['source'])
+
+    def test_new_posts_inline_duplicates_sort_before_first_slug_wins(self):
+        for first, second, expected in [
+            ('2026-01-10', '2026-01-11', '2026-01-11'),
+            ('2026-01-12', '2026-01-11', '2026-01-12'),
+        ]:
+            with self.subTest(first=first):
+                self.layout(main=record('main'), extra=record('example', first) + record('example', second))
+                self.assertEqual(dates.resolve_target(URL, self.root)['datePublished'], expected)
+                self.assertEqual(dates.resolve_dates('src/lib/blog-new-posts.ts#example', self.root)['datePublished'], expected)
+
+    def test_nested_sort_newest_then_stable_first_slug_wins(self):
+        for guide_date, expected_source in [
+            ('2026-01-13', 'creative-coding-guides.ts'),
+            ('2026-01-12', 'creative-coding-guides.ts'),
+            ('2026-01-11', 'blog-new-posts.ts'),
+        ]:
+            with self.subTest(guide_date=guide_date):
+                self.nested_layout(record('example', guide_date))
+                self.assertEqual(dates.resolve_target(URL, self.root)['source'], 'src/lib/' + expected_source)
+        # allPosts precedes even a newer newPosts record.
+        path = self.root / 'src/lib/blog.ts'
+        path.write_text(path.read_text().replace(record('main'), record()))
+        self.assertEqual(dates.resolve_target(URL, self.root)['source'], 'src/lib/blog.ts')
+
+    def test_nested_unknown_dynamic_cyclic_and_mutated_assembly_fail_closed(self):
+        for replacement in [
+            '...unknownGuides', '...creativeCodingGuides.map(transform)',
+            '...newPosts', '...creativeCodingGuides, ...creativeCodingGuides',
+        ]:
+            with self.subTest(replacement=replacement):
+                self.nested_layout()
+                path = self.root / 'src/lib/blog-new-posts.ts'
+                path.write_text(path.read_text().replace('...creativeCodingGuides', replacement))
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL.replace('example', 'main'), self.root)
+        for body in [
+            'export const creativeCodingGuides: BlogPost[] = makeGuides();',
+            'import { newPosts } from "./blog-new-posts";\nexport const creativeCodingGuides: BlogPost[] = [...newPosts];',
+            'export const creativeCodingGuides: BlogPost[] = [' + record('guide') + ']; creativeCodingGuides.reverse();',
+        ]:
+            with self.subTest(body=body):
+                self.nested_layout()
+                self.write('src/lib/creative-coding-guides.ts', body)
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL, self.root)
+
+    def test_nested_import_paths_and_tracking_fail_closed(self):
+        self.nested_layout()
+        path = self.root / 'src/lib/blog-new-posts.ts'
+        original = path.read_text()
+        for target in ['./other-guides', './blog-new-posts', '../creative-coding-guides']:
+            path.write_text(original.replace('./creative-coding-guides', target))
+            with self.subTest(target=target), self.assertRaises(dates.ContentDateError):
+                dates.resolve_target(URL, self.root)
+        path.write_text(original)
+        self.git('rm', '--cached', 'src/lib/creative-coding-guides.ts')
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
     def test_noncanonical_urls_are_rejected(self):
         bad = ["http://edgelesslab.com/blog/example", "https://evil.invalid/blog/example",
                "https://edgelesslab.com:443/blog/example", "https://edgelesslab.com/blog/example?x=1",

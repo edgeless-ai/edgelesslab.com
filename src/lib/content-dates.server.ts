@@ -44,7 +44,7 @@ function resolveBlogDates(slug: string): BlogDates {
       ], { encoding: "utf8", cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"], timeout: 120_000 }));
       if (!result || result.canonical_url !== canonical || result.slug !== slug ||
           typeof result.source !== "string" ||
-          !/^src\/lib\/(?:blog|blog-new-posts|[a-z0-9]+(?:-[a-z0-9]+)*-post)\.ts$/.test(result.source)) {
+          !/^src\/lib\/(?:blog|blog-new-posts|creative-coding-guides|blog-superdark-factory|[a-z0-9]+(?:-[a-z0-9]+)*-post)\.ts$/.test(result.source)) {
         throw new Error("Invalid rendered-source resolver response");
       }
       const published = dateInstant(result.datePublished);

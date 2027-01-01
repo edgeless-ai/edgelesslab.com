@@ -56,7 +56,10 @@ python3 scripts/aeo/content_dates.py --repo . --source content/blog/example.md
 
 The current renderer uses literal records and named literal `BlogPost` imports
 in `src/lib/blog.ts`, then sorted `src/lib/blog-new-posts.ts`, first slug wins.
-Imported records use their defining `src/lib/*-post.ts` history. Matching Markdown
+The latter also supports only the known leaf-literal `creativeCodingGuides`
+array and `superdarkFactoryPost` object imports. Sorting occurs before duplicate
+slug selection; equal dates retain source order, matching the renderer.
+Imported records use their defining module's history. Matching Markdown
 migration copies are NOT active prose sources; `blogAnswer` still reads their
 explicit answer blocks only. The resolver validates the known route/import/
 assembly (including the `insertShopPick` wrapper) before selecting a record and

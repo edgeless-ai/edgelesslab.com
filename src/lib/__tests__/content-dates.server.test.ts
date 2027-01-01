@@ -52,6 +52,13 @@ describe("rendered blog content dates", () => {
     expect(execFileSync).toHaveBeenCalledTimes(1);
   });
 
+  it.each(["creative-coding-guides", "blog-superdark-factory"])("accepts defining source for known nested registry %s", async (name) => {
+    vi.mocked(execFileSync).mockReturnValue(response({ source: `src/lib/${name}.ts` }));
+    const { blogContentSource, blogModified } = await import("../content-dates.server");
+    expect(blogContentSource(slug)).toBe(`src/lib/${name}.ts`);
+    expect(blogModified(slug, published)).toBe("2026-02-03T12:05:06.000Z");
+  });
+
   it("normalizes date-only results to UTC and accepts equivalent publication instants", async () => {
     vi.mocked(execFileSync).mockReturnValue(response({ dateModified: published }));
     const { blogModified } = await import("../content-dates.server");

@@ -236,6 +236,48 @@ def _literal_post(text: str, name: str | None = None) -> dict[str, str]:
     return _fields(tokens[7:stop])
 
 
+# Explicit adapters, not general import evaluation. These modules must remain
+# leaf literals: imports/recursion/dynamic assembly in them are rejected.
+_KNOWN_IMPORTS = {
+    'creativeCodingGuides': './creative-coding-guides',
+    'superdarkFactoryPost': './blog-superdark-factory',
+}
+
+
+def _literal_array(text: str, name: str) -> list[dict[str, str]]:
+    tokens = _tokens(text)
+    prefix = _tokens('import type { BlogPost } from "./blog-types";')
+    if tokens[:len(prefix)] == prefix:
+        tokens = tokens[len(prefix):]
+    head = _tokens('export const ' + name + ': BlogPost[] = [')
+    if tokens[:len(head)] != head:
+        raise ContentDateError(f"Unsupported literal array declaration: {name}")
+    stop = _end(tokens, len(head) - 1)
+    if tokens[stop + 1:] != [('punct', ';')]:
+        raise ContentDateError(f"Unsupported literal array assembly: {name}")
+    records, spread = _registry(text, name)
+    if spread:
+        raise ContentDateError(f"Unsupported literal array spread: {name}")
+    return records
+
+
+def _new_posts_module(tokens: list[tuple[str, str]], start: int, end: int) -> None:
+    """Allow only known imports, one literal array, and no later mutation."""
+    prefix = tokens[:start]
+    allowed = [_tokens('import type { BlogPost } from "./blog-types";')]
+    allowed += [_tokens('import { ' + name + ' } from "' + source + '";')
+                for name, source in _KNOWN_IMPORTS.items()]
+    used = set()
+    while prefix and prefix[0] == ('word', 'import'):
+        match = next((i for i, form in enumerate(allowed) if prefix[:len(form)] == form), None)
+        if match is None or match in used:
+            raise ContentDateError("Unsupported newPosts import assembly")
+        used.add(match)
+        prefix = prefix[len(allowed[match]):]
+    if prefix != [('word', 'export')] or tokens[end + 1:] != [('punct', ';')]:
+        raise ContentDateError("Unsupported newPosts module assembly")
+
+
 def _imported_post(tokens: list[tuple[str, str]], name: str, root: Path) -> dict[str, str]:
     head = _tokens('import { ' + name + ' } from')
     starts = [i for i in range(len(tokens)) if tokens[i:i + len(head)] == head]
@@ -243,7 +285,8 @@ def _imported_post(tokens: list[tuple[str, str]], name: str, root: Path) -> dict
         raise ContentDateError(f"Expected one named literal post import: {name}")
     i = starts[0] + len(head)
     if (i + 1 >= len(tokens) or tokens[i][0] != 'string' or
-            not re.fullmatch(r'\./[a-z0-9]+(?:-[a-z0-9]+)*-post', tokens[i][1]) or
+            not (re.fullmatch(r'\./[a-z0-9]+(?:-[a-z0-9]+)*-post', tokens[i][1]) or
+                 (name == 'superdarkFactoryPost' and tokens[i][1] == _KNOWN_IMPORTS[name])) or
             tokens[i + 1] != ('punct', ';')):
         raise ContentDateError(f"Unsupported literal post import: {name}")
     path, relative = _source_path(root / 'src/lib' / (tokens[i][1] + '.ts'), root)
@@ -264,9 +307,12 @@ def _registry(text: str, name: str, root: Path | None = None) -> tuple[list[dict
     if i + 1 >= len(tokens) or tokens[i + 1] != ("punct", "["):
         raise ContentDateError(f"Unsupported {name} registry initializer")
     end = _end(tokens, i + 1)
+    if name == 'newPosts':
+        _new_posts_module(tokens, starts[0], end)
     i += 2
     records = []
     inline_slugs = set()
+    imported_members = set()
     spread = ""
     while i < end:
         if tokens[i] == ("punct", ","):
@@ -275,17 +321,39 @@ def _registry(text: str, name: str, root: Path | None = None) -> tuple[list[dict
         if tokens[i] == ("punct", "{"):
             stop = _end(tokens, i)
             fields = _fields(tokens[i + 1:stop])
-            if fields['slug'] in inline_slugs:
+            if name == 'allPosts' and fields['slug'] in inline_slugs:
                 raise ContentDateError(f"Duplicate slug within {name}; source is ambiguous")
             inline_slugs.add(fields['slug'])
             records.append(fields)
             i = stop + 1
+        elif (root is not None and name == 'newPosts' and
+              tokens[i:i + 2] == _tokens('...creativeCodingGuides') and
+              (i + 2 == end or tokens[i + 2] == ('punct', ','))):
+            if 'creativeCodingGuides' in imported_members:
+                raise ContentDateError('Repeated creativeCodingGuides spread')
+            imported_members.add('creativeCodingGuides')
+            required = _tokens('import { creativeCodingGuides } from "./creative-coding-guides";')
+            if not any(tokens[j:j + len(required)] == required for j in range(starts[0])):
+                raise ContentDateError('Missing known creativeCodingGuides import')
+            path, relative = _source_path(root / 'src/lib/creative-coding-guides.ts', root)
+            for fields in _literal_array(_read(path), 'creativeCodingGuides'):
+                fields['_source'] = relative
+                fields['_shared'] = 'true'
+                records.append(fields)
+            i += 2
         elif tokens[i] == ("word", "..."):
+            if name != 'allPosts':
+                raise ContentDateError(f'Unsupported {name} spread')
             # The actual blog.ts has exactly one sorted newPosts spread at end.
             spread = "".join(value for _, value in tokens[i:end]).rstrip(",")
             i = end
-        elif (root is not None and name == 'allPosts' and tokens[i][0] == 'word' and
+        elif (root is not None and
+              (name == 'allPosts' or (name == 'newPosts' and tokens[i] == ('word', 'superdarkFactoryPost'))) and
+              tokens[i][0] == 'word' and
               (i + 1 == end or tokens[i + 1] == ('punct', ','))):
+            if tokens[i][1] in imported_members:
+                raise ContentDateError(f'Repeated imported member in {name}')
+            imported_members.add(tokens[i][1])
             records.append(_imported_post(tokens, tokens[i][1], root))
             i += 1
         else:
@@ -331,16 +399,25 @@ def resolve_dates(source: str | Path, repo: str | Path | None = None) -> dict:
         if not sep or not _SLUG.fullmatch(slug):
             raise ContentDateError("Shared TS source requires a valid #slug selector")
         records, _ = _registry(text, _TS_FILES[relative], root)
+        if relative == 'src/lib/blog-new-posts.ts':
+            records.sort(key=lambda record: _instant(record['date'], 'date'), reverse=True)
         found = [record for record in records if record["slug"] == slug]
         if not found:
             raise ContentDateError(f"Unknown or ambiguous slug {slug!r} in {relative}")
         if '_source' in found[0]:
             path, relative = _source_path(root / found[0]['_source'], root)
-            return _result(path, relative, root, found[0], 'typescript-literal-post')
+            kind = 'typescript-record' if found[0].get('_shared') else 'typescript-literal-post'
+            return _result(path, relative, root, found[0], kind)
         return _result(path, relative, root, found[0], "typescript-record")
-    if (re.fullmatch(r'src/lib/[a-z0-9]+(?:-[a-z0-9]+)*-post\.ts', relative) and
+    if relative == 'src/lib/creative-coding-guides.ts' and sep and _SLUG.fullmatch(slug):
+        found = [record for record in _literal_array(text, 'creativeCodingGuides') if record['slug'] == slug]
+        if not found:
+            raise ContentDateError(f"Unknown slug {slug!r} in {relative}")
+        return _result(path, relative, root, found[0], 'typescript-record')
+    if ((re.fullmatch(r'src/lib/[a-z0-9]+(?:-[a-z0-9]+)*-post\.ts', relative) or
+         relative == 'src/lib/blog-superdark-factory.ts') and
             sep and _SLUG.fullmatch(slug)):
-        fields = _literal_post(text)
+        fields = _literal_post(text, 'superdarkFactoryPost' if relative == 'src/lib/blog-superdark-factory.ts' else None)
         if fields['slug'] != slug:
             raise ContentDateError(f"Unknown slug {slug!r} in {relative}")
         return _result(path, relative, root, fields, 'typescript-literal-post')
@@ -389,20 +466,21 @@ def resolve_target(canonical_url: str, repo: str | Path) -> dict:
                      'if(seenSlugs.has(post.slug))returnfalse;seenSlugs.add(post.slug);returntrue;});')
     if not code.endswith(expected_tail):
         raise ContentDateError("Unsupported blog registry: first-slug-wins assembly changed")
+    # Validate the complete active assembly even if allPosts already has the
+    # requested slug. Python's stable sort matches JS newest-first/tie ordering.
+    extra, extra_rel = _source_path(root / "src/lib/blog-new-posts.ts", root)
+    new_records, _ = _registry(_read(extra), "newPosts", root)
+    new_records.sort(key=lambda record: _instant(record['date'], 'date'), reverse=True)
     found = next((record for record in records if record["slug"] == slug), None)
     source = registry_rel
     if found is None:
-        extra, extra_rel = _source_path(root / "src/lib/blog-new-posts.ts", root)
-        new_records, new_spread = _registry(_read(extra), "newPosts")
-        if new_spread:
-            raise ContentDateError("Unsupported nested newPosts spread")
         found = next((record for record in new_records if record["slug"] == slug), None)
         source = extra_rel
     if found is None:
         raise ContentDateError(f"Unknown rendered blog slug: {slug}; Markdown copies are not active sources")
     source = found.get('_source', source)
     path, source = _source_path(root / source, root)
-    kind = 'typescript-literal-post' if '_source' in found else 'typescript-record'
+    kind = 'typescript-literal-post' if '_source' in found and not found.get('_shared') else 'typescript-record'
     result = _result(path, source, root, found, kind)
     result.update({"canonical_url": f"https://edgelesslab.com/blog/{slug}", "slug": slug,
                    "mapping_evidence": {"route": route_rel, "registry": registry_rel,

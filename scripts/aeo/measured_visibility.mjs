@@ -113,7 +113,7 @@ function measureInPage() {
   // a sampled phase cannot pass just because no sampled instant landed on it.
   const RISKY_KEYFRAMES = (() => {
     const names = new Set();
-    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|rotate|height|min-height|max-height|width|min-width|max-width|line-height|overflow|overflow-x|overflow-y|white-space|font-size|color|text-indent|text-fill-color|-webkit-text-fill-color|filter|left|right|top|bottom|inset|margin(-[a-z-]+)?|padding(-[a-z-]+)?|zoom)\s*:/i;
+    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|rotate|height|min-height|max-height|width|min-width|max-width|line-height|overflow|overflow-x|overflow-y|white-space|font-size|color|text-indent|text-fill-color|-webkit-text-fill-color|filter|left|right|top|bottom|inset|margin(-[a-z-]+)?|padding(-[a-z-]+)?|zoom|content-visibility|mask(-[a-z-]+)?|grid-template(-[a-z]+)?|background-clip)\s*:/i;
     const visit = (rules) => {
       for (const rule of rules || []) {
         if (rule.type === 7) {
@@ -223,14 +223,37 @@ function measureInPage() {
   function hiddenReasons(node, el) {
     const reasons = [];
     let effectiveOpacity = 1;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = [...range.getClientRects()];
     for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
       const cs = getComputedStyle(cur);
       if (cs.display === 'none') {
         reasons.push('display:none@' + describe(cur));
         continue;
       }
+      // A closed <details> paints only its own <summary>: every other descendant is
+      // hidden by the UA (not by CSS), so prose parked in a closed details fails.
+      if (cur.tagName === 'DETAILS' && !cur.open) {
+        const own = cur.querySelector(':scope > summary');
+        if (!own || !own.contains(el)) reasons.push('closed-details@' + describe(cur));
+      }
       if (cs.visibility === 'hidden' || cs.visibility === 'collapse') reasons.push('visibility:' + cs.visibility + '@' + describe(cur));
       if (cs.contentVisibility === 'hidden') reasons.push('content-visibility:hidden@' + describe(cur));
+      // Overflow clipping: an ancestor whose overflow-x/y clips and whose box is a
+      // 1px stub (the overflow-only visually-hidden idiom) or does not overlap any
+      // text rect hides the text just as clip/clip-path does.
+      const clipX = cs.overflowX === 'hidden' || cs.overflowX === 'clip';
+      const clipY = cs.overflowY === 'hidden' || cs.overflowY === 'clip';
+      if ((clipX || clipY) && rects.length) {
+        const cb = cur.getBoundingClientRect();
+        if (cb.width <= 1 || cb.height <= 1) {
+          reasons.push('sr-only-overflow@' + describe(cur));
+        } else {
+          const overlaps = rects.some((r) => r.left < cb.right - 1 && r.right > cb.left + 1 && r.top < cb.bottom - 1 && r.bottom > cb.top + 1);
+          if (!overlaps) reasons.push('overflow-clip@' + describe(cur));
+        }
+      }
       const opacity = Number(cs.opacity);
       if (Number.isFinite(opacity)) effectiveOpacity *= Math.min(Math.max(opacity, 0), 1);
       effectiveOpacity *= filterOpacity(cs);
@@ -261,9 +284,6 @@ function measureInPage() {
       if (r.width === 0 || r.height === 0) reasons.push('zero-box@' + describe(cur));
     }
     if (effectiveOpacity < 0.1) reasons.push('effective-opacity:' + effectiveOpacity.toFixed(3));
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const rects = [...range.getClientRects()];
     const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 0;
     if (!rects.length || rects.every((r) => r.width === 0 || r.height === 0)) reasons.push('zero-text-box');
     else if (viewportWidth > 0 && rects.every((r) => r.right <= 0 || r.left >= viewportWidth)) reasons.push('offscreen-horizontal');
@@ -315,7 +335,7 @@ function measureInPage() {
     if (!text || text.length > 40 || labelText.length > 40) return null;
     if (label.querySelector('p, div, article, section, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, pre, td, th, dd, dt, figcaption, main, header, footer, nav')) return null;
     const isLayout = (r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box';
-    const isSrOnly = (r) => r.startsWith('sr-only-clip@');
+    const isSrOnly = (r) => r.startsWith('sr-only-clip@') || r.startsWith('sr-only-overflow@');
     if (reasons.some(isSrOnly)) return null;
     if (!reasons.every(isLayout)) return null;
     return closedNavScope(el) ? 'nav-closed-disclosure' : null;
@@ -363,6 +383,9 @@ function measureInPage() {
       const el = node.parentElement;
       if (!el) continue;
       found.text_nodes += 1;
+      // The static gate reads no text out of a never-rendered tag, the `hidden`
+      // attribute, aria-hidden="true" or an inline display:none / visibility:hidden
+      // subtree; measured accounting mirrors that exclusion exactly.
       if (gateExclusion(el)) {
         found.gate_excluded_text_nodes += 1;
         continue;
@@ -460,7 +483,7 @@ function blankFacts(route, width) {
     width,
     error: null,
     final_url: null,
-    navigated_away: null,
+    navigated_away: false,
     text_nodes: 0,
     visible_text_nodes: 0,
     hidden_count: 0,

@@ -7,7 +7,8 @@ a remote stylesheet, a 404/ unresolved linked stylesheet, an open disclosure con
 that voids the nav exception, and the untouched static gate for ineligible issues —
 plus one control per hiding technique the probe now detects (opacity, nested effective
 opacity, clip-path, legacy clip, off-screen, transparent colour, transparent text
-fill, negative text-indent, font-size:0, visibility:hidden, sr-only prose).
+fill, negative text-indent, font-size:0, visibility:hidden, sr-only prose, sr-only by
+overflow clipping alone, and prose parked in a closed <details> element).
 
 Hidden text is accounted in the SAME audited scope the static gate reads: the first
 <article>, else the first <main>, else the document root, plus every <h1>
@@ -65,11 +66,13 @@ class VerdictTest(unittest.TestCase):
 
     def facts(self, width=1440, route=ROUTE):
         return {'route': route, 'widths': {str(width): {'route': route, 'width': width, 'observed_width': width,
+                                                        'final_url': 'http://127.0.0.1:8000' + (route or '/'),
+                                                        'navigated_away': False, 'error': None,
                                                         'text_nodes': 10, 'visible_text_nodes': 10,
                                                         'hidden_count': 0, 'chrome_hidden': 0, 'text_scope': 'article',
                                                         'failed_responses': [],
                                                         'failed_requests': [], 'remote_requests': [], 'sheets_unloaded': [],
-                                                        'console_errors': [], 'page_errors': [], 'navigated_away': None, 'error': None}}}
+                                                        'console_errors': [], 'page_errors': []}}}
 
     def verdict(self, facts, route=ROUTE):
         return mv.verdict(facts, route=route)
@@ -96,6 +99,22 @@ class VerdictTest(unittest.TestCase):
                 ok, reasons = self.verdict(facts)
                 self.assertFalse(ok)
                 self.assertIn('missing_field:375:%s' % key, reasons)
+        for key in ('final_url', 'navigated_away'):
+            with self.subTest(missing=key):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                del facts['widths']['375'][key]
+                ok, reasons = self.verdict(facts)
+                self.assertFalse(ok)
+                self.assertIn('missing_field:375:%s' % key, reasons)
+        for key in ('final_url', 'navigated_away'):
+            with self.subTest(mistyped=key):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                facts['widths']['1440'][key] = None
+                ok, reasons = self.verdict(facts)
+                self.assertFalse(ok)
+                self.assertIn('missing_field:1440:%s' % key, reasons)
         for key in ('failed_responses', 'console_errors', 'sheets_unloaded'):
             with self.subTest(missing=key):
                 facts = self.facts(1440)
@@ -276,6 +295,8 @@ CONTROLS = {
 }
 
 SR_ONLY_CSS = '.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n'
+# The same 1px stub without clip-path/clip: overflow alone hides the text.
+SR_OVERFLOW_CSS = '.sro{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}\n'
 
 # One control per hiding technique the probe must detect (F1): each hides its `.ctl`
 # text at both widths, so its measured verdict must fail with hidden_count > 0.
@@ -330,6 +351,17 @@ CONTROLS.update({
     'srproseinnav': (BASE_CSS + SR_ONLY_CSS,
                 '<nav><button type="button" aria-expanded="false">Menu</button>'
                 '<p class="sr">Hidden sentence inside the closed navigation.</p></nav>', 'false', ''),
+    # sr-only by overflow clipping alone (no clip-path) is hidden text too: inside
+    # the article and on a closed-nav control label alike.
+    'sroverflow': (BASE_CSS + SR_OVERFLOW_CSS,
+                   '<span class="sro">Article prose clipped to one pixel by overflow alone.</span>', 'false', ''),
+    'srlabeloverflow': (BASE_CSS + SR_OVERFLOW_CSS,
+                '<nav><button type="button" aria-expanded="false">Menu</button>'
+                '<button type="button"><span class="sro">Toggle theme</span></button></nav>', 'false', ''),
+    # Prose parked in a closed <details> is hidden by the user agent, not by CSS.
+    'detailsclosed': (BASE_CSS,
+                '<details><summary>Read more</summary>'
+                '<p>Prose parked in a closed details element.</p></details>', 'false', ''),
     # JavaScript is disabled during measurement: a script that hides text and throws
     # must neither run nor contribute a page error.
     'jsoff': (BASE_CSS, '<span class="ctl">Visible control text.</span>'
@@ -550,7 +582,8 @@ class BrowserControlTest(unittest.TestCase):
         for name, needle in (('srprose', 'Article prose'), ('srlonglink', 'clipped link label'),
                              ('srlabel', 'Toggle theme'), ('srlabelbody', 'Toggle theme'),
                              ('srlabelopen', 'Toggle theme'), ('srlabelnoexpanded', 'Toggle theme'),
-                             ('srlabelnavhidden', 'Search'), ('srproseinnav', 'Hidden sentence')):
+                             ('srlabelnavhidden', 'Search'), ('srproseinnav', 'Hidden sentence'),
+                             ('sroverflow', 'overflow alone'), ('srlabeloverflow', 'Toggle theme')):
             with self.subTest(control=name):
                 for width in (1440, 375):
                     item = self.width(name, width)
@@ -559,6 +592,17 @@ class BrowserControlTest(unittest.TestCase):
                 ok, reasons = self.verdict(name)
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
+
+    def test_prose_in_a_closed_details_is_hidden_text(self):
+        # The user agent hides a closed <details> body without any CSS rule for it:
+        # the measured probe must still count it as hidden text in the audited scope.
+        for width in (1440, 375):
+            item = self.width('detailsclosed', width)
+            self.assertGreater(item['hidden_count'], 0, width)
+            self.assertTrue(any('closed details' in str(sample.get('text')) for sample in item['hidden_samples']), width)
+        ok, reasons = self.verdict('detailsclosed')
+        self.assertFalse(ok)
+        self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
 
     def test_scope_outside_chrome_sr_only_is_reported_not_failed(self):
         # The reviewed article keeps sr-only node 1 (skip link) and 3 (nav control

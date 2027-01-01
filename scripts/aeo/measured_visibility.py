@@ -134,9 +134,15 @@ def verdict(facts, widths=WIDTHS, route=None):
             reasons.append('width_route_mismatch:%s:%s' % (width, str(item.get('route'))[:80]))
         if item.get('error'):
             reasons.append('width_error:%s:%s' % (width, str(item['error'])[:160]))
+        if not isinstance(item.get('navigated_away'), bool):
+            reasons.append('missing_field:%s:navigated_away' % width)
         if item.get('navigated_away'):
             reasons.append('navigated_away:%s' % width)
+        if not isinstance(item.get('final_url'), str) or not item.get('final_url'):
+            reasons.append('missing_field:%s:final_url' % width)
         missing_fields = False
+        if 'missing_field:%s:navigated_away' % width in reasons or 'missing_field:%s:final_url' % width in reasons:
+            missing_fields = True
         for key in REQUIRED_WIDTH_INTS:
             value = item.get(key)
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:

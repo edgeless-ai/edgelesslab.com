@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog/soul-memo/" },
   title: "Soul Memo | Edgeless Lab",
   description: "Deep essays on the thinkers, builders, and visionaries who shape our world.",
 };

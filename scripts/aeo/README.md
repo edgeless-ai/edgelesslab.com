@@ -50,8 +50,14 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   the document top, sits under a CSS keyframe animation whose steps touch a
   visibility-affecting property, paints transparent colour or a transparent
   text-fill colour, or carries a negative `text-indent`. Each page is measured
-  under both `prefers-color-scheme: light` and `dark` and the worst snapshot wins.
-  Two structural exceptions
+  under both `prefers-color-scheme: light` and `dark` and the worst snapshot wins;
+  before each snapshot CSS transitions and animations are finished to their end
+  state (`document.getAnimations().finish()`), so a slow transition triggered by
+  the scheme switch cannot be caught mid-flight, and every keyframe whose body
+  touches a visibility-affecting property (including height/width/line-height/
+  overflow/text-fill) flags its animated text conservatively. Modern colour
+  syntaxes (`oklch(... / 0)`, `color-mix()`, `#rrggbbaa`, `transparent`) are read
+  for alpha. Two structural exceptions
   only (never keyed on route, class or label value): (1) `nav-closed-disclosure` —
   a short (<=40 chars) interactive label (a/button/summary) with no block
   descendants, hidden only by layout (`display:none`/zero box), inside a `<nav>`
@@ -76,7 +82,9 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   `test_measured_visibility.py` cover the six §2.1 controls,
   remote/missing/404 sheets, an open disclosure control, one control per hiding
   technique above (including `filter:opacity(0)`, `top:-9999px`, a delayed keyframe
-  animation ending at `opacity:0`, and a dark-scheme media query), the exemption
+  animation ending at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a
+  10 s opacity transition under a dark-scheme media query, `oklch(... / 0)` and
+  `color-mix()` transparent text, and a dark-scheme display rule), the exemption
   limits, JavaScript-off measurement, route/width binding, missing-field failures
   and probe failure.
 - No model, oversized/empty page, model failure/invalid JSON, false answers_title

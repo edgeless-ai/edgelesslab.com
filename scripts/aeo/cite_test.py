@@ -199,6 +199,7 @@ def apply_measured_visibility(page, measured, route=None):
     bind to it, so measurement of another route (or of nothing) cannot pass this page.
     """
     if measured is None or not route or not measured_eligible(page['visibility'], page['visibility_issues']):
+        page['measured_visibility'] = None  # no measurement this time: never keep a stale pass
         return None
     if measured.get('route') != route:
         page['measured_visibility'] = 'measured_route_mismatch'  # clear any earlier pass

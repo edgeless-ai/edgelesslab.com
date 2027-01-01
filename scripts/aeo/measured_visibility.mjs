@@ -103,11 +103,24 @@ function measureInPage() {
   const NEVER_RENDERED = new Set(['script', 'style', 'template', 'noscript', 'head', 'title']);
   const MAX_SAMPLES = 12;
 
+  // Settle transitions and animations to their end state before sampling: a slow
+  // transition (e.g. one triggered by the colour-scheme switch) must not be caught
+  // mid-flight while it is heading for opacity 0. Infinite animations cannot finish
+  // and stay where they are; risky keyframe names are still flagged below.
+  try {
+    if (typeof document.getAnimations === 'function') {
+      for (const anim of document.getAnimations()) {
+        try { anim.finish(); } catch (error) { /* infinite animation */ }
+      }
+    }
+    void document.documentElement.offsetHeight;
+  } catch (error) { /* unsupported: measure as found */ }
+
   // Keyframe names whose steps can change a visibility-affecting property. An
   // animation is time-dependent: its end state must not be allowed to hide text.
   const RISKY_KEYFRAMES = (() => {
     const names = new Set();
-    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|font-size|color|text-indent|filter)\s*:/i;
+    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|rotate|height|min-height|max-height|width|min-width|max-width|line-height|overflow|overflow-x|overflow-y|white-space|font-size|color|text-indent|-webkit-text-fill-color|text-fill-color|filter)\s*:/i;
     const visit = (rules) => {
       for (const rule of rules || []) {
         if (rule.type === 7) {
@@ -166,16 +179,37 @@ function measureInPage() {
     return name;
   }
 
-  // Alpha of a computed rgb()/rgba()/color() colour string; 1 when unparsable so an
-  // unknown colour syntax never silently counts as transparent.
+  // Alpha of a computed colour string (rgb()/rgba(), modern color()/oklch()/oklab()/lab()
+  // with a /alpha slash, #rrggbbaa, or the transparent keyword); 1 when unparsable so
+  // an unknown colour syntax never silently counts as transparent.
   function alphaOf(color) {
-    const match = /^rgba?\((.+)\)$/.exec(String(color || '').trim());
-    if (!match) return 1;
-    const parts = match[1].split(/[,/]/).map((part) => part.trim()).filter((part) => part !== '');
-    if (parts.length < 4) return 1;
-    const raw = parts[3];
-    const alpha = /%$/.test(raw) ? parseFloat(raw) / 100 : parseFloat(raw);
-    return Number.isFinite(alpha) ? alpha : 1;
+    const text = String(color || '').trim().toLowerCase();
+    if (!text) return 1;
+    if (text === 'transparent') return 0;
+    const parseAlpha = (raw) => {
+      const alpha = /%$/.test(raw) ? parseFloat(raw) / 100 : parseFloat(raw);
+      if (!Number.isFinite(alpha)) return null;
+      return Math.min(1, Math.max(0, alpha));
+    };
+    const rgb = /^rgba?\((.+)\)$/.exec(text);
+    if (rgb) {
+      const parts = rgb[1].split(/[,/]/).map((part) => part.trim()).filter((part) => part !== '');
+      if (parts.length < 4) return 1;
+      const alpha = parseAlpha(parts[3]);
+      return alpha === null ? 1 : alpha;
+    }
+    const slash = text.lastIndexOf('/');
+    if (slash !== -1) {
+      const tail = text.slice(slash + 1).replace(/\)+\s*$/, '').trim();
+      if (/^-?(?:[0-9]*\.)?[0-9]+%?$/.test(tail)) {
+        const alpha = parseAlpha(tail);
+        if (alpha !== null) return alpha;
+      }
+      return 0; // an alpha we cannot parse is treated as fully transparent (fail closed)
+    }
+    const hex = /^#([0-9a-f]{8})$/.exec(text);
+    if (hex) return parseInt(hex[1].slice(6), 16) / 255;
+    return 1;
   }
 
   // A hidden text node: any ancestor (or the text node's own box) has no box, is
@@ -217,9 +251,9 @@ function measureInPage() {
         if (parseFloat(cs.textIndent) < 0) reasons.push('negative-text-indent@' + describe(cur));
         const bgClip = String(cs.webkitBackgroundClip || cs.backgroundClip || '');
         const textPaintedByBackground = /text/.test(bgClip);
-        if (!textPaintedByBackground && alphaOf(cs.color) === 0) reasons.push('transparent-color@' + describe(cur));
+        if (!textPaintedByBackground && alphaOf(cs.color) < 0.1) reasons.push('transparent-color@' + describe(cur));
         const fill = cs.webkitTextFillColor;
-        if (!textPaintedByBackground && fill && alphaOf(fill) === 0) reasons.push('transparent-text-fill@' + describe(cur));
+        if (!textPaintedByBackground && fill && alphaOf(fill) < 0.1) reasons.push('transparent-text-fill@' + describe(cur));
       }
       if (cs.display === 'contents') continue;
       const r = cur.getBoundingClientRect();

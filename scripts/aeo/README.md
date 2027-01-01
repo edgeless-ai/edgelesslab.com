@@ -45,9 +45,13 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   server rooted at `--export-root`. Passing requires zero hidden text nodes at both
   widths. A hidden node means any ancestor (or the text node's own box) has no box,
   is `display:none`, `visibility:hidden`, `content-visibility:hidden`, has an
-  effective (multiplied) opacity below 0.1, is clipped (`clip`/`clip-path`),
-  is pushed off the horizontal viewport, paints transparent colour or a transparent
-  text-fill colour, or carries a negative `text-indent`. Two structural exceptions
+  effective (multiplied) opacity below 0.1 (including `filter:opacity(...)`),
+  is clipped (`clip`/`clip-path`), is pushed off the horizontal viewport or above
+  the document top, sits under a CSS keyframe animation whose steps touch a
+  visibility-affecting property, paints transparent colour or a transparent
+  text-fill colour, or carries a negative `text-indent`. Each page is measured
+  under both `prefers-color-scheme: light` and `dark` and the worst snapshot wins.
+  Two structural exceptions
   only (never keyed on route, class or label value): (1) `nav-closed-disclosure` —
   a short (<=40 chars) interactive label (a/button/summary) with no block
   descendants, hidden only by layout (`display:none`/zero box), inside a `<nav>`
@@ -59,16 +63,22 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   remote sheet, `css_import`, malformed CSS or inline dynamic visibility is never
   measured and still fails. A missing width, mislabelled width, route mismatch,
   probe error, console/page error, failed or remote request, unloaded sheet,
-  navigation away, zero measured text nodes or zero visible text nodes fails closed
-  (the target keeps `unverified_external_css`). `measured_visibility.mjs` collects
-  facts only; `verdict()` in `measured_visibility.py` makes the decision, and facts
-  are bound to the loopback route they were measured on. Node + Playwright chromium
-  are required (Playwright is already a dev dependency); the browser test classes
-  FAIL rather than skip when node is missing. `--no-measured-visibility` disables
-  the fallback for diagnostics only. Tests in `test_measured_visibility.py` cover the
-  six §2.1 controls, remote/missing/404 sheets, an open disclosure control, one
-  control per hiding technique above, the exemption limits, JavaScript-off
-  measurement, route/width binding and probe failure.
+  navigation away, zero measured text nodes, zero visible text nodes or a missing
+  or mistyped fact field fails closed (the target keeps
+  `unverified_external_css`). `measured_visibility.mjs` collects facts only;
+  `verdict()` in `measured_visibility.py` makes the decision, and facts are bound
+  to the loopback route they were measured on — an unbound verdict, a route
+  mismatch, or a static-issue list whose `unsupported_hiding_selector:` suffix does
+  not look like a plain selector is rejected before measurement. Node + Playwright
+  chromium are required (Playwright is already a dev dependency); the browser test
+  classes FAIL rather than skip when node is missing.
+  `--no-measured-visibility` disables the fallback for diagnostics only. Tests in
+  `test_measured_visibility.py` cover the six §2.1 controls,
+  remote/missing/404 sheets, an open disclosure control, one control per hiding
+  technique above (including `filter:opacity(0)`, `top:-9999px`, a delayed keyframe
+  animation ending at `opacity:0`, and a dark-scheme media query), the exemption
+  limits, JavaScript-off measurement, route/width binding, missing-field failures
+  and probe failure.
 - No model, oversized/empty page, model failure/invalid JSON, false answers_title
   or missing/non-verbatim/incomplete/un-numbered quote cannot authorize publish.
   A matching quote does NOT establish that the underlying factual claim is true.

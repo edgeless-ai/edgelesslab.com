@@ -34,9 +34,16 @@ class EligibilityTest(unittest.TestCase):
             'conditional_hiding_rule', 'dynamic_visibility', 'unsupported_hiding_selector:.reveal[data-reveal=pending]']))
 
     def test_any_other_issue_blocks_measurement(self):
-        for blocker in ('unresolved_stylesheet:/x.css', 'css_import', 'malformed_css', 'dynamic_inline_visibility'):
+        for blocker in ('unresolved_stylesheet:/x.css', 'css_import', 'malformed_css', 'dynamic_inline_visibility',
+                        'unsupported_hiding_selector:.a{};css_import',
+                        'unsupported_hiding_selector:.a{};unresolved_stylesheet:/x.css',
+                        'unsupported_hiding_selector:.a{display:none}',
+                        'unsupported_hiding_selector:css_import:.a',
+                        'unsupported_hiding_selector:remote_stylesheet',
+                        'unsupported_hiding_selector:'):
             with self.subTest(blocker=blocker):
                 self.assertFalse(mv.eligible('unverified_external_css', ['conditional_hiding_rule', blocker]))
+                self.assertFalse(mv.eligible('unverified_external_css', [blocker]))
 
     def test_only_the_static_failure_state_is_measured(self):
         for state in ('verified_static_css', 'unsupported_external_css', 'unverified_external_css'):
@@ -45,29 +52,64 @@ class EligibilityTest(unittest.TestCase):
 
 
 class VerdictTest(unittest.TestCase):
-    def facts(self, width=1440, route=None):
+    ROUTE = '/ctl/plain/'
+
+    def facts(self, width=1440, route=ROUTE):
         return {'route': route, 'widths': {str(width): {'route': route, 'width': width, 'text_nodes': 10, 'visible_text_nodes': 10,
                                                         'hidden_count': 0, 'failed_responses': [],
                                                         'failed_requests': [], 'remote_requests': [], 'sheets_unloaded': [],
                                                         'console_errors': [], 'page_errors': [], 'navigated_away': None, 'error': None}}}
 
+    def verdict(self, facts, route=ROUTE):
+        return mv.verdict(facts, route=route)
+
     def test_clean_measurement_passes(self):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
-        self.assertEqual(mv.verdict(facts), (True, []))
+        self.assertEqual(self.verdict(facts), (True, []))
+
+    def test_unbound_verdict_fails_closed(self):
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        ok, reasons = mv.verdict(facts)
+        self.assertFalse(ok)
+        self.assertIn('route_binding_missing', reasons)
+        self.assertFalse(mv.verdict(facts, route='')[0])
+
+    def test_missing_measurement_fields_fail_closed(self):
+        for key in ('hidden_count', 'text_nodes', 'visible_text_nodes'):
+            with self.subTest(missing=key):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                del facts['widths']['375'][key]
+                ok, reasons = self.verdict(facts)
+                self.assertFalse(ok)
+                self.assertIn('missing_field:375:%s' % key, reasons)
+        for key in ('failed_responses', 'console_errors', 'sheets_unloaded'):
+            with self.subTest(missing=key):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                del facts['widths']['375'][key]
+                ok, reasons = self.verdict(facts)
+                self.assertFalse(ok)
+                self.assertIn('missing_field:375:%s' % key, reasons)
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        facts['widths']['1440']['hidden_count'] = None
+        self.assertFalse(self.verdict(facts)[0])
 
     def test_missing_width_fails_closed(self):
-        ok, reasons = mv.verdict(self.facts(1440))
+        ok, reasons = self.verdict(self.facts(1440))
         self.assertFalse(ok)
         self.assertEqual(reasons, ['missing_width:375'])
 
     def test_probe_error_and_missing_measurement_fail_closed(self):
-        self.assertFalse(mv.verdict(None)[0])
-        self.assertFalse(mv.verdict({'error': 'probe_failed:x', 'widths': {}})[0])
+        self.assertFalse(mv.verdict(None, route=self.ROUTE)[0])
+        self.assertFalse(mv.verdict({'error': 'probe_failed:x', 'widths': {}}, route=self.ROUTE)[0])
         broken = self.facts(1440)
         broken['widths'].update(self.facts(375)['widths'])
         broken['widths']['375']['error'] = 'net::ERR_FAILED'
-        self.assertFalse(mv.verdict(broken)[0])
+        self.assertFalse(self.verdict(broken)[0])
 
     def test_each_failure_signal_fails(self):
         signals = {'hidden_count': 2, 'failed_responses': [{'url': '/x.css', 'status': 404}],
@@ -79,7 +121,7 @@ class VerdictTest(unittest.TestCase):
                 facts = self.facts(1440)
                 facts['widths'].update(self.facts(375)['widths'])
                 facts['widths']['1440'][key] = value
-                ok, reasons = mv.verdict(facts)
+                ok, reasons = self.verdict(facts)
                 self.assertFalse(ok)
                 self.assertTrue(reasons, key)
 
@@ -87,13 +129,13 @@ class VerdictTest(unittest.TestCase):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
         facts['widths']['1440']['text_nodes'] = 0
-        self.assertFalse(mv.verdict(facts)[0])
+        self.assertFalse(self.verdict(facts)[0])
 
     def test_no_visible_text_fails(self):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
         facts['widths']['375']['visible_text_nodes'] = 0
-        ok, reasons = mv.verdict(facts)
+        ok, reasons = self.verdict(facts)
         self.assertFalse(ok)
         self.assertIn('no_visible_text:375', reasons)
 
@@ -104,8 +146,8 @@ class VerdictTest(unittest.TestCase):
         ok, reasons = mv.verdict(facts, route='/ctl/other/')
         self.assertFalse(ok)
         self.assertTrue(any(reason.startswith('route_mismatch:') for reason in reasons), reasons)
-        unbound = self.facts(1440)
-        unbound['widths'].update(self.facts(375)['widths'])
+        unbound = self.facts(1440, route=None)
+        unbound['widths'].update(self.facts(375, route=None)['widths'])
         ok, reasons = mv.verdict(unbound, route='/ctl/plain/')
         self.assertFalse(ok)
         self.assertTrue(any(reason.startswith('route_mismatch:') for reason in reasons), reasons)
@@ -114,7 +156,7 @@ class VerdictTest(unittest.TestCase):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
         facts['widths']['375']['width'] = 1440
-        ok, reasons = mv.verdict(facts)
+        ok, reasons = self.verdict(facts)
         self.assertFalse(ok)
         self.assertIn('width_label_mismatch:375:1440', reasons)
 
@@ -190,6 +232,10 @@ HIDDEN_BY = {
     'clippath': ('.ctl{display:inline-block;clip-path:inset(50%)}', ''),
     'cliprect': ('.ctl{position:absolute;clip:rect(0 0 0 0)}', ''),
     'offscreen': ('.ctl{position:absolute;left:-9999px}', ''),
+    'offscreentop': ('.ctl{position:absolute;top:-9999px}', ''),
+    'filteropacity': ('.ctl{filter:opacity(0)}', ''),
+    'animated': ('@keyframes hideit{to{opacity:0}}\n.ctl{animation:hideit 0s 5s forwards}', ''),
+    'darkmode': ('@media (prefers-color-scheme: dark){.ctl{display:none}}', ''),
     'transparent': ('.ctl{color:transparent}', ''),
     'textfill': ('.ctl{-webkit-text-fill-color:transparent}', ''),
     'indent': ('.ctl{display:block;text-indent:-9999px;white-space:nowrap}', ''),

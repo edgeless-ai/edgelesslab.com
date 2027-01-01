@@ -103,6 +103,44 @@ function measureInPage() {
   const NEVER_RENDERED = new Set(['script', 'style', 'template', 'noscript', 'head', 'title']);
   const MAX_SAMPLES = 12;
 
+  // Keyframe names whose steps can change a visibility-affecting property. An
+  // animation is time-dependent: its end state must not be allowed to hide text.
+  const RISKY_KEYFRAMES = (() => {
+    const names = new Set();
+    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|font-size|color|text-indent|filter)\s*:/i;
+    const visit = (rules) => {
+      for (const rule of rules || []) {
+        if (rule.type === 7) {
+          if (risky.test(rule.cssText || '')) names.add(String(rule.name || ''));
+        } else if (rule.cssRules) {
+          visit(rule.cssRules);
+        }
+      }
+    };
+    for (const sheet of document.styleSheets) {
+      try {
+        visit(sheet.cssRules);
+      } catch {
+        /* unreadable sheet: reported by sheets_unloaded / failed resources */
+      }
+    }
+    return names;
+  })();
+
+  // Alpha contributed by filter: opacity(N), multiplied into effective opacity.
+  function filterOpacity(cs) {
+    const raw = String(cs.filter || '');
+    if (!raw || raw === 'none') return 1;
+    let mult = 1;
+    const re = /opacity\(\s*([0-9.]+%?)\s*\)/g;
+    let match;
+    while ((match = re.exec(raw))) {
+      const value = /%$/.test(match[1]) ? parseFloat(match[1]) / 100 : parseFloat(match[1]);
+      if (Number.isFinite(value)) mult *= Math.min(Math.max(value, 0), 1);
+    }
+    return mult;
+  }
+
   // Structural exclusions the static parser also applies before it reads text
   // (visibility.py visible()): never-rendered tags, the `hidden` attribute,
   // aria-hidden="true" and inline display:none / visibility:hidden.
@@ -160,6 +198,11 @@ function measureInPage() {
       if (cs.contentVisibility === 'hidden') reasons.push('content-visibility:hidden@' + describe(cur));
       const opacity = Number(cs.opacity);
       if (Number.isFinite(opacity)) effectiveOpacity *= Math.min(Math.max(opacity, 0), 1);
+      effectiveOpacity *= filterOpacity(cs);
+      const anims = String(cs.animationName || 'none').split(',').map((part) => part.trim()).filter((part) => part && part !== 'none');
+      for (const name of anims) {
+        if (RISKY_KEYFRAMES.has(name)) reasons.push('animated:' + name + '@' + describe(cur));
+      }
       if (cs.clipPath && cs.clipPath !== 'none') {
         const box = cur.getBoundingClientRect();
         const srOnly = box.width <= 1 || box.height <= 1;
@@ -189,6 +232,7 @@ function measureInPage() {
     const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 0;
     if (!rects.length || rects.every((r) => r.width === 0 || r.height === 0)) reasons.push('zero-text-box');
     else if (viewportWidth > 0 && rects.every((r) => r.right <= 0 || r.left >= viewportWidth)) reasons.push('offscreen-horizontal');
+    else if (rects.every((r) => r.bottom <= 0)) reasons.push('offscreen-top');
     return reasons;
   }
 
@@ -295,6 +339,24 @@ function blankFacts(route, width) {
   };
 }
 
+// Merge the light and dark colour-scheme snapshots of one page: worst case wins.
+function mergeFacts(light, dark) {
+  const pick = dark.hidden_count > light.hidden_count ? dark : light;
+  return {
+    ...pick,
+    text_nodes: Math.min(light.text_nodes, dark.text_nodes),
+    visible_text_nodes: Math.min(light.visible_text_nodes, dark.visible_text_nodes),
+    hidden_count: Math.max(light.hidden_count, dark.hidden_count),
+    exempt_chrome_hidden: Math.max(light.exempt_chrome_hidden, dark.exempt_chrome_hidden),
+    gate_excluded_text_nodes: Math.max(light.gate_excluded_text_nodes, dark.gate_excluded_text_nodes),
+    hidden_samples: pick.hidden_samples,
+    exempt_samples: dark.exempt_chrome_hidden > light.exempt_chrome_hidden ? dark.exempt_samples : light.exempt_samples,
+    sheets_total: Math.min(light.sheets_total, dark.sheets_total),
+    stylesheet_links: Math.max(light.stylesheet_links, dark.stylesheet_links),
+    sheets_unloaded: [...new Set([...(light.sheets_unloaded || []), ...(dark.sheets_unloaded || [])])],
+  };
+}
+
 async function measureRoute(context, origin, route, width) {
   const facts = blankFacts(route, width);
   const page = await context.newPage();
@@ -327,7 +389,11 @@ async function measureRoute(context, origin, route, width) {
     await page.waitForTimeout(150);
     facts.final_url = page.url();
     if (facts.final_url !== origin + route) facts.navigated_away = facts.final_url;
-    Object.assign(facts, await page.evaluate(measureInPage));
+    const light = await page.evaluate(measureInPage);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForTimeout(50);
+    const dark = await page.evaluate(measureInPage);
+    Object.assign(facts, mergeFacts(light, dark));
   } catch (error) {
     facts.error = String((error && error.message) || error).slice(0, 500);
   } finally {

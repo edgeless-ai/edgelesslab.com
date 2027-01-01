@@ -20,6 +20,7 @@ measured at all — it simply fails, as before.
 """
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -32,6 +33,33 @@ MEASURED_VISIBILITY = 'verified_measured_visibility'
 # malformed_css, dynamic_inline_visibility) never reaches measurement.
 ELIGIBLE_EXACT = frozenset({'conditional_hiding_rule', 'dynamic_visibility'})
 ELIGIBLE_PREFIX = 'unsupported_hiding_selector:'
+# A selector suffix must look like a selector, never like a smuggled extra issue
+# (e.g. `.a{};css_import`). Conservative whitelist of selector characters.
+SELECTOR_CHARS = re.compile(r"^[A-Za-z0-9_.#\-\[\]=\"'*:>()~+,\s]+$")
+SMUGGLE_TOKENS = ('css_import', 'unresolved_stylesheet', 'malformed_css', 'dynamic_inline_visibility', 'remote_stylesheet')
+
+# Every measured width must carry these fields with the right type; a missing
+# key is a failed measurement, never an assumed-empty list or zero count.
+REQUIRED_WIDTH_INTS = ('width', 'text_nodes', 'visible_text_nodes', 'hidden_count')
+REQUIRED_WIDTH_LISTS = ('failed_responses', 'failed_requests', 'remote_requests', 'sheets_unloaded',
+                        'console_errors', 'page_errors')
+
+
+def _eligible_issue(issue):
+    if issue in ELIGIBLE_EXACT:
+        return True
+    text = str(issue)
+    if not text.startswith(ELIGIBLE_PREFIX):
+        return False
+    suffix = text[len(ELIGIBLE_PREFIX):]
+    if not suffix or not SELECTOR_CHARS.match(suffix):
+        return False
+    lowered = suffix.lower()
+    if any(token in lowered for token in SMUGGLE_TOKENS):
+        return False
+    if any(ch in suffix for ch in '{};\n\r'):
+        return False
+    return True
 
 
 def eligible(visibility, issues):
@@ -41,7 +69,7 @@ def eligible(visibility, issues):
     issues = list(issues or [])
     if not issues:
         return False
-    return all(issue in ELIGIBLE_EXACT or str(issue).startswith(ELIGIBLE_PREFIX) for issue in issues)
+    return all(_eligible_issue(issue) for issue in issues)
 
 
 def route_for(target, export_root):
@@ -61,8 +89,9 @@ def route_for(target, export_root):
 def verdict(facts, widths=WIDTHS, route=None):
     """Fail-closed verdict for one target's measured facts. Returns (ok, reasons).
 
-    `route` binds the facts to the route they must describe: a fact set measured on
-    another route (or a route that was never recorded) is a failed measurement.
+    `route` binds the facts to the route they must describe: an unbound verdict
+    (route is None), a fact set measured on another route, or a route that was
+    never recorded is a failed measurement.
     """
     reasons = []
     if not isinstance(facts, dict):
@@ -70,7 +99,9 @@ def verdict(facts, widths=WIDTHS, route=None):
     measured = facts.get('widths')
     if not isinstance(measured, dict):
         return False, ['missing_measurement']
-    if route is not None and facts.get('route') != route:
+    if not route:
+        reasons.append('route_binding_missing')
+    elif facts.get('route') != route:
         reasons.append('route_mismatch:%s:%s' % (str(facts.get('route'))[:80], str(route)[:80]))
     if facts.get('error'):
         reasons.append('probe_error:' + str(facts['error'])[:160])
@@ -81,31 +112,49 @@ def verdict(facts, widths=WIDTHS, route=None):
             continue
         if str(item.get('width')) != str(width):
             reasons.append('width_label_mismatch:%s:%s' % (width, str(item.get('width'))[:20]))
-        if route is not None and item.get('route') != route:
+        if route and item.get('route') != route:
             reasons.append('width_route_mismatch:%s:%s' % (width, str(item.get('route'))[:80]))
         if item.get('error'):
             reasons.append('width_error:%s:%s' % (width, str(item['error'])[:160]))
         if item.get('navigated_away'):
             reasons.append('navigated_away:%s' % width)
-        for failed in item.get('failed_responses') or []:
+        missing_fields = False
+        for key in REQUIRED_WIDTH_INTS:
+            value = item.get(key)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                reasons.append('missing_field:%s:%s' % (width, key))
+                missing_fields = True
+        for key in REQUIRED_WIDTH_LISTS:
+            if not isinstance(item.get(key), list):
+                reasons.append('missing_field:%s:%s' % (width, key))
+                missing_fields = True
+        for failed in item.get('failed_responses') if isinstance(item.get('failed_responses'), list) else []:
+            if not isinstance(failed, dict):
+                reasons.append('malformed_field:%s:failed_responses' % width)
+                continue
             reasons.append('failed_resource:%s:%s:%s' % (width, failed.get('status'), failed.get('url')))
-        for failed in item.get('failed_requests') or []:
+        for failed in item.get('failed_requests') if isinstance(item.get('failed_requests'), list) else []:
+            if not isinstance(failed, dict):
+                reasons.append('malformed_field:%s:failed_requests' % width)
+                continue
             reasons.append('failed_request:%s:%s' % (width, failed.get('url')))
-        for url in item.get('remote_requests') or []:
+        for url in item.get('remote_requests') if isinstance(item.get('remote_requests'), list) else []:
             reasons.append('remote_request:%s:%s' % (width, url))
-        for href in item.get('sheets_unloaded') or []:
+        for href in item.get('sheets_unloaded') if isinstance(item.get('sheets_unloaded'), list) else []:
             reasons.append('unloaded_stylesheet:%s:%s' % (width, href))
-        for message in item.get('console_errors') or []:
+        for message in item.get('console_errors') if isinstance(item.get('console_errors'), list) else []:
             reasons.append('console_error:%s:%s' % (width, str(message)[:120]))
-        for message in item.get('page_errors') or []:
+        for message in item.get('page_errors') if isinstance(item.get('page_errors'), list) else []:
             reasons.append('page_error:%s:%s' % (width, str(message)[:120]))
-        if not item.get('text_nodes'):
-            reasons.append('no_text_measured:%s' % width)
-        if not item.get('visible_text_nodes'):
-            reasons.append('no_visible_text:%s' % width)
-        if item.get('hidden_count'):
-            sample = (item.get('hidden_samples') or [{}])[0]
-            reasons.append('hidden_text:%s:%s:%s' % (width, item['hidden_count'], str(sample.get('text', ''))[:60]))
+        if not missing_fields:
+            if item['text_nodes'] == 0:
+                reasons.append('no_text_measured:%s' % width)
+            if item['visible_text_nodes'] == 0:
+                reasons.append('no_visible_text:%s' % width)
+            if item['hidden_count']:
+                samples = item.get('hidden_samples')
+                sample = samples[0] if isinstance(samples, list) and samples and isinstance(samples[0], dict) else {}
+                reasons.append('hidden_text:%s:%s:%s' % (width, item['hidden_count'], str(sample.get('text', ''))[:60]))
     return (not reasons), reasons
 
 

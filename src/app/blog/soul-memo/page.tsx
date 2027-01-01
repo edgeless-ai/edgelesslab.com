@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
+import { contentModified } from "@/lib/content-dates.server";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/soul-memo/" },
@@ -31,6 +33,27 @@ const soulMemos: SoulMemo[] = [
 export default function SoulMemoPage() {
   return (
     <main className="min-h-screen bg-[#f7f7f5]">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "https://edgelesslab.com/blog/soul-memo/",
+        url: "https://edgelesslab.com/blog/soul-memo/",
+        name: "Soul Memo",
+        description: metadata.description,
+        // This is a collection, not an Article. Keep the gate hold explicit
+        // until collection applicability has an approved contract.
+        dateModified: contentModified("src/app/blog/soul-memo/page.tsx"),
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: soulMemos.length,
+          itemListElement: soulMemos.map((memo, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `https://edgelesslab.com/blog/soul-memo/${memo.slug}/`,
+            name: memo.title,
+          })),
+        },
+      }} />
       <div className="max-w-3xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="mb-12">

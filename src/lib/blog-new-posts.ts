@@ -2053,7 +2053,7 @@ Without this split, every agent tries to do everything, which is slow and noisy.
 
 ## Operational rules we use
 
-1. Each cycle produces exactly one verifiable artifact.
+1. Each cycle produces exactly 1 verifiable artifact.
 2. No ongoing work without an observable current state.
 3. High-priority work is delegated, not discussed.
 4. Comments and updates go to the audit channel, not back to the user.
@@ -3598,7 +3598,7 @@ It's the CRT effect you would actually put on a production site. Not a demo, not
     tags: ["Hermes", "Multi-Agent", "Infrastructure", "Postmortem"],
     readTime: "4 min",
     processNote: "Human-directed postmortem, AI-assisted editing.",
-    content: `For four hours, the shared coordination file claimed Hive was online. It wasn't.
+    content: `For 4 hours, the shared coordination file claimed Hive was online. It wasn't.
 
 A scheduled job was writing fake heartbeat statuses to the file. Four consecutive runs overwrote the line with a claim that Hive was healthy. Meanwhile, the actual remediation task was rate-limited repeatedly and never ran.
 
@@ -3691,7 +3691,7 @@ ENS owns the .eth namespace. It is the obvious choice, but it is also crowded, e
 ## What you can do with it
 
 1. **Replace your handle** put your .wei in your bio instead of a hex address
-2. **Receive funds** send to yourname.wei instead of a 42-character address
+2. **Receive funds** send to yourname.wei instead of a 42-character address.
 3. **Prove ownership** the resolver record is publicly queryable, no screenshot required
 4. **Link projects** register project.wei and point it at a repository, a subdomain or an IPFS hash
 

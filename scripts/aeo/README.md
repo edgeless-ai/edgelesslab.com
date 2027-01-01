@@ -51,11 +51,16 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   visibility-affecting property, paints transparent colour or a transparent
   text-fill colour, or carries a negative `text-indent`. Each page is measured
   under both `prefers-color-scheme: light` and `dark` and the worst snapshot wins;
-  before each snapshot CSS transitions and animations are finished to their end
-  state (`document.getAnimations().finish()`), so a slow transition triggered by
-  the scheme switch cannot be caught mid-flight, and every keyframe whose body
-  touches a visibility-affecting property (including height/width/line-height/
-  overflow/text-fill) flags its animated text conservatively. Modern colour
+  CSS transitions are finished to their end state (that is where a reader
+  lands, so a slow transition triggered by the scheme switch is never caught
+  mid-flight). CSS keyframe animations are sampled at phases — after the delay,
+  mid first iteration, last millisecond of the first iteration and the finite
+  end time, capped at 24 samples per snapshot — and any keyframe whose body
+  touches a visibility-affecting property (opacity, visibility, display,
+  clip/clip-path, transform/translate/scale/rotate, width/height/min/max,
+  overflow, line-height, font-size, colour/text-fill, filter, position offsets
+  or margin/padding/zoom) flags its animated text conservatively at every
+  phase, so a hide narrower than a sampled instant still fails. Modern colour
   syntaxes (`oklch(... / 0)`, `color-mix()`, `#rrggbbaa`, `transparent`) are read
   for alpha. Two structural exceptions
   only (never keyed on route, class or label value): (1) `nav-closed-disclosure` —
@@ -82,8 +87,8 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   `test_measured_visibility.py` cover the six §2.1 controls,
   remote/missing/404 sheets, an open disclosure control, one control per hiding
   technique above (including `filter:opacity(0)`, `top:-9999px`, a delayed keyframe
-  animation ending at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a
-  10 s opacity transition under a dark-scheme media query, `oklch(... / 0)` and
+  animation ending at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a delayed
+off-screen slide, an infinite `left` cycle, a 10 s opacity transition under a dark-scheme media query, `oklch(... / 0)` and
   `color-mix()` transparent text, and a dark-scheme display rule), the exemption
   limits, JavaScript-off measurement, route/width binding, missing-field failures
   and probe failure.

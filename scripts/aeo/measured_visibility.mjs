@@ -102,25 +102,14 @@ function startServer(root) {
 function measureInPage() {
   const NEVER_RENDERED = new Set(['script', 'style', 'template', 'noscript', 'head', 'title']);
   const MAX_SAMPLES = 12;
+  const MAX_STATES = 24;
 
-  // Settle transitions and animations to their end state before sampling: a slow
-  // transition (e.g. one triggered by the colour-scheme switch) must not be caught
-  // mid-flight while it is heading for opacity 0. Infinite animations cannot finish
-  // and stay where they are; risky keyframe names are still flagged below.
-  try {
-    if (typeof document.getAnimations === 'function') {
-      for (const anim of document.getAnimations()) {
-        try { anim.finish(); } catch (error) { /* infinite animation */ }
-      }
-    }
-    void document.documentElement.offsetHeight;
-  } catch (error) { /* unsupported: measure as found */ }
-
-  // Keyframe names whose steps can change a visibility-affecting property. An
-  // animation is time-dependent: its end state must not be allowed to hide text.
+  // Keyframes that change any property able to hide text are flagged
+  // fail-closed wherever they apply to a text ancestor, so a hide narrower than
+  // a sampled phase cannot pass just because no sampled instant landed on it.
   const RISKY_KEYFRAMES = (() => {
     const names = new Set();
-    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|rotate|height|min-height|max-height|width|min-width|max-width|line-height|overflow|overflow-x|overflow-y|white-space|font-size|color|text-indent|-webkit-text-fill-color|text-fill-color|filter)\s*:/i;
+    const risky = /(^|[;{\s])(opacity|visibility|display|clip|clip-path|transform|translate|scale|rotate|height|min-height|max-height|width|min-width|max-width|line-height|overflow|overflow-x|overflow-y|white-space|font-size|color|text-indent|text-fill-color|-webkit-text-fill-color|filter|left|right|top|bottom|inset|margin(-[a-z-]+)?|padding(-[a-z-]+)?|zoom)\s*:/i;
     const visit = (rules) => {
       for (const rule of rules || []) {
         if (rule.type === 7) {
@@ -133,14 +122,22 @@ function measureInPage() {
     for (const sheet of document.styleSheets) {
       try {
         visit(sheet.cssRules);
-      } catch {
-        /* unreadable sheet: reported by sheets_unloaded / failed resources */
+      } catch (error) {
+        /* unreadable sheet is reported by the stylesheet checks */
       }
     }
     return names;
   })();
 
-  // Alpha contributed by filter: opacity(N), multiplied into effective opacity.
+  // Never let settling hide a failure: sample the page as found, then settle only
+  // CSS transitions (their end state is what a reader ends on), then sample CSS
+  // animations at each phase of their life (start after the delay, mid first
+  // iteration, last millisecond of the first iteration, and the finite end time).
+  // A risky-keyframe animation on a text ancestor is flagged regardless of phase.
+  // Every sample is a vote and the worst one wins, so a transient or animated
+  // hide cannot slip past a snapshot that happened while the text was visible.
+  const states = [];
+
   function filterOpacity(cs) {
     const raw = String(cs.filter || '');
     if (!raw || raw === 'none') return 1;
@@ -178,7 +175,6 @@ function measureInPage() {
     if (cls) name += '.' + cls.split(/\s+/).slice(0, 3).join('.');
     return name;
   }
-
   // Alpha of a computed colour string (rgb()/rgba(), modern color()/oklch()/oklab()/lab()
   // with a /alpha slash, #rrggbbaa, or the transparent keyword); 1 when unparsable so
   // an unknown colour syntax never silently counts as transparent.
@@ -318,33 +314,103 @@ function measureInPage() {
     if (link.sheet === null) facts.sheets_unloaded.push(link.getAttribute('href') || '(inline href)');
   }
 
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const text = node.nodeValue.replace(/\s+/g, ' ').trim();
-    if (!text) continue;
-    const el = node.parentElement;
-    if (!el) continue;
-    facts.text_nodes += 1;
-    if (gateExclusion(el)) {
-      facts.gate_excluded_text_nodes += 1;
-      continue;
+  function sample() {
+    const found = {
+      text_nodes: 0,
+      visible_text_nodes: 0,
+      hidden_count: 0,
+      exempt_chrome_hidden: 0,
+      gate_excluded_text_nodes: 0,
+      hidden_samples: [],
+      exempt_samples: [],
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      const el = node.parentElement;
+      if (!el) continue;
+      found.text_nodes += 1;
+      if (gateExclusion(el)) {
+        found.gate_excluded_text_nodes += 1;
+        continue;
+      }
+      const reasons = hiddenReasons(node, el);
+      if (!reasons.length) {
+        found.visible_text_nodes += 1;
+        continue;
+      }
+      const exempt = exemptChrome(el, text, reasons);
+      if (exempt) {
+        found.exempt_chrome_hidden += 1;
+        if (found.exempt_samples.length < MAX_SAMPLES) found.exempt_samples.push({ text: text.slice(0, 80), exemption: exempt, element: describe(el) });
+        continue;
+      }
+      found.hidden_count += 1;
+      if (found.hidden_samples.length < MAX_SAMPLES) {
+        found.hidden_samples.push({ text: text.slice(0, 80), reasons: reasons.slice(0, 4), element: describe(el) });
+      }
     }
-    const reasons = hiddenReasons(node, el);
-    if (!reasons.length) {
-      facts.visible_text_nodes += 1;
-      continue;
-    }
-    const exempt = exemptChrome(el, text, reasons);
-    if (exempt) {
-      facts.exempt_chrome_hidden += 1;
-      if (facts.exempt_samples.length < MAX_SAMPLES) facts.exempt_samples.push({ text: text.slice(0, 80), exemption: exempt, element: describe(el) });
-      continue;
-    }
-    facts.hidden_count += 1;
-    if (facts.hidden_samples.length < MAX_SAMPLES) {
-      facts.hidden_samples.push({ text: text.slice(0, 80), reasons: reasons.slice(0, 4), element: describe(el) });
-    }
+    return found;
   }
+
+  const isTransition = (anim) => typeof CSSTransition !== 'undefined' && anim instanceof CSSTransition;
+
+  states.push(sample());
+  let anims = [];
+  try {
+    if (typeof document.getAnimations === 'function') {
+      const all = document.getAnimations();
+      for (const anim of all) {
+        if (isTransition(anim)) {
+          try { anim.finish(); } catch (error) { /* ignore */ }
+        }
+      }
+      void document.documentElement.offsetHeight;
+      states.push(sample());
+      anims = all.filter((anim) => !isTransition(anim));
+    }
+  } catch (error) { /* unsupported: keep the as-found sample */ }
+
+  for (const anim of anims) {
+    if (states.length >= MAX_STATES) break;
+    try {
+      const running = anim.playState === 'running';
+      const timing = anim.effect && anim.effect.getComputedTiming ? anim.effect.getComputedTiming() : null;
+      const duration = timing && Number.isFinite(Number(timing.duration)) ? Number(timing.duration) : 0;
+      const delay = timing && Number.isFinite(Number(timing.delay)) ? Number(timing.delay) : 0;
+      const base = Math.max(0, delay);
+      const times = new Set();
+      if (duration > 0) {
+        times.add(base);
+        times.add(base + duration * 0.5);
+        times.add(Math.max(base, base + duration - 1));
+      } else {
+        times.add(base);
+      }
+      if (timing && Number.isFinite(timing.endTime)) times.add(Math.max(0, timing.endTime));
+      for (const time of [...times].sort((x, y) => x - y)) {
+        try {
+          anim.pause();
+          anim.currentTime = time;
+        } catch (error) { /* ignore single phase */ }
+        void document.documentElement.offsetHeight;
+        states.push(sample());
+        if (states.length >= MAX_STATES) break;
+      }
+      if (running) { try { anim.play(); } catch (error) { /* ignore */ } }
+    } catch (error) { /* ignore single animation */ }
+  }
+
+  const worst = states.reduce((best, cur) => (cur.hidden_count > best.hidden_count ? cur : best), states[0]);
+  facts.text_nodes = Math.min(...states.map((state) => state.text_nodes));
+  facts.visible_text_nodes = Math.min(...states.map((state) => state.visible_text_nodes));
+  facts.hidden_count = worst.hidden_count;
+  facts.hidden_samples = worst.hidden_samples;
+  facts.exempt_chrome_hidden = Math.max(...states.map((state) => state.exempt_chrome_hidden));
+  const maxExempt = Math.max(...states.map((state) => state.exempt_chrome_hidden));
+  facts.exempt_samples = (states.find((state) => state.exempt_chrome_hidden === maxExempt) || states[0]).exempt_samples;
+  facts.gate_excluded_text_nodes = Math.max(...states.map((state) => state.gate_excluded_text_nodes));
   return facts;
 }
 

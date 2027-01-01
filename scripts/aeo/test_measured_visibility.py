@@ -240,6 +240,8 @@ HIDDEN_BY = {
     'geomkeyframe': ('@keyframes shrink{to{max-height:0;overflow:hidden}}\n.ctl{display:inline-block;max-height:200px;overflow:hidden;animation:shrink 0s 5s forwards}', ''),
     'oklchalpha': ('.ctl{color:oklch(0.5 0.1 200 / 0)}', ''),
     'colormix': ('.ctl{color:color-mix(in srgb, black 0%, transparent)}', ''),
+    'delayedslide': ('@keyframes slidein{from{left:-9999px}to{left:0}}\n.ctl{position:relative;left:-9999px;animation:slidein 1s 30s both}', ''),
+    'infinitecycle': ('@keyframes out{0%,10%{left:0}90%,to{left:-9999px}}\n.ctl{position:relative;animation:out 10s linear infinite}', ''),
     'transparent': ('.ctl{color:transparent}', ''),
     'textfill': ('.ctl{-webkit-text-fill-color:transparent}', ''),
     'indent': ('.ctl{display:block;text-indent:-9999px;white-space:nowrap}', ''),

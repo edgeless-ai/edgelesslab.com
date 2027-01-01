@@ -759,7 +759,7 @@ describe("published marimo gallery", () => {
 
   it("migrates the 2608.11227-directional-side-effects fallback to its critic-approved bundle after live witnesses", () => {
     // Verifier publication (t_607eaf12) witnessed canonical deployment
-    // 160471d1-7c46-4585-999f-1eb2625d1257 (2026-12-31T21:25Z): 200 with
+    // 160471d1-7c46-4585-999f-1eb2625d1257 (2027-01-01T05:25Z): 200 with
     // byte-identical index f7e4bcf4..., 525/525 logical payload files matching
     // the package manifest, 66/66 catalog mounts and 4/4 remaining fallbacks
     // matching, slider 25 -> 100 at both widths with the exact operating-point

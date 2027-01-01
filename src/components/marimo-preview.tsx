@@ -1,6 +1,48 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { MARIMO_PREVIEW_SETTLE_MS, selectMarimoPreviews } from "@/lib/marimo-preview-admission";
+
+const Admission = createContext<ReadonlySet<string>>(new Set());
+
+/** One owner across categories: retain visible frames, admit only after scrolling settles. */
+export function MarimoPreviewGallery({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [admitted, setAdmitted] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const candidates = () => Array.from(el.querySelectorAll<HTMLElement>("[data-marimo-admission-id]")).map((node) => {
+      const r = node.getBoundingClientRect();
+      return { id: node.dataset.marimoAdmissionId!, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+    });
+    const update = (allowNew: boolean) => {
+      const rects = candidates();
+      setAdmitted((previous) => {
+        const next = new Set(selectMarimoPreviews(allowNew ? rects : rects.filter((r) => previous.has(r.id)), innerWidth, innerHeight));
+        return previous.size === next.size && [...previous].every((id) => next.has(id)) ? previous : next;
+      });
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      update(false);
+      timer = setTimeout(() => update(true), MARIMO_PREVIEW_SETTLE_MS);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(el);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      clearTimeout(timer);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+  return <Admission.Provider value={admitted}><div ref={root}>{children}</div></Admission.Provider>;
+}
 import { isKnownMarimoFallback } from "@/lib/marimo-fallback-check";
 
 /**
@@ -22,21 +64,10 @@ export function MarimoPreview({
   isFallback?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-
+  const id = useId();
+  const admitted = useContext(Admission);
   const denied = isFallback || isKnownMarimoFallback(url);
-
-  useEffect(() => {
-    if (denied) return;
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "150px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [denied]);
+  const inView = admitted.has(id);
 
   if (denied) {
     return (
@@ -67,6 +98,7 @@ export function MarimoPreview({
   return (
     <div
       ref={ref}
+      data-marimo-admission-id={id}
       className="group/preview relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-md border"
       style={{ borderColor: "var(--border-subtle)", background: "var(--bg-base)" }}
     >

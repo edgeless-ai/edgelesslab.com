@@ -166,13 +166,13 @@ describe("published marimo gallery", () => {
       sha256: "fee168e92040fe432d39afc53852d053d82d6dbfff421aa3a42dd088c4d8af45",
     }]);
   });
-  it("pins the critic-approved SRQ reconstruction instead of its legacy fallback", () => {
+  it("pins the newer approved SRQ bundle (t_e1df65e1), never the superseded recovery", () => {
     const slug = "2610.20838-srq-endpoint-weight";
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((source: { mount: string }) => source.mount === slug)).toEqual([{
-      files: 710, mount: slug, path: `public/marimo/${slug}`, root: "repository",
-      sha256: "22891061f41fdfa09545f41d5596aa97be08a07ab3be38e5f09013fedcf95895",
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "f62af79ff49d4526f35a98ec7ae85da02c1685262104dca1548566d1a47c496f",
     }]);
 
     // The already-deployed sibling must survive the full-project upload.

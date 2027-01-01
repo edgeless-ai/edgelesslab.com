@@ -1,5 +1,19 @@
 import type { PublishedMarimoDemo } from "../../src/lib/marimo-demos";
 
+/** Run on the actual upload preview and production host before promotion. */
+export async function verifyMarimoNotFound(origin = "https://marimo.edgelesslab.com", fetcher: typeof fetch = fetch) {
+  for (const path of ["/bogus-slug-zz/", "/bogus-slug-zz/assets/missing.js"]) {
+    const response = await fetcher(new URL(path, origin).href, { redirect: "error", signal: AbortSignal.timeout(20_000) });
+    if (response.status !== 404) {
+      throw new Error(`Notebook not-found routing failed: ${path} HTTP ${response.status}`);
+    }
+    const html = await response.text();
+    if (/<marimo-(?:wasm|code)\b/i.test(html)) {
+      throw new Error(`Notebook fallback served as not-found: ${path}`);
+    }
+  }
+}
+
 /** Publisher-only network check. CI validates the manifest and built UI offline.
  * Reject 404s, soft-404 HTML, redirects, a different notebook served under this
  * slug, and missing/incorrect entry bundles. A marimo export titles itself with

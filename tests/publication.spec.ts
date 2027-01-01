@@ -4,7 +4,7 @@ import path from "node:path";
 import { marimoDemos } from "../src/lib/marimo-demos";
 import { validateMarimoCatalog } from "../src/lib/marimo-gallery-contract";
 import { changedPublications, legacyPublicationEntries, publicationEntries } from "../scripts/marimo-publication-diff.mjs";
-import { verifyMarimoLive } from "./helpers/verify-marimo-live";
+import { verifyMarimoLive, verifyMarimoNotFound } from "./helpers/verify-marimo-live";
 
 const published = validateMarimoCatalog(marimoDemos);
 const entriesDir = "src/lib/marimo-entries";
@@ -30,6 +30,12 @@ function catalogAt(rev: string) {
 const slugs = changedPublications(catalogAt(base), catalogAt("HEAD"));
 const changed = published.filter((demo) => slugs.includes(demo.slug));
 const selected = process.env.PUBLICATION_AUDIT_ALL === "1" ? published : changed;
+
+if (selected.length || process.env.PUBLICATION_AUDIT_ALL === "1") {
+  test("publication host rejects unknown notebook and asset paths", async () => {
+    await verifyMarimoNotFound();
+  });
+}
 
 test("publisher selection covers every changed opted-in notebook", () => {
   expect(changed.map((demo) => demo.slug)).toEqual(slugs);

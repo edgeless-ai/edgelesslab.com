@@ -730,7 +730,7 @@ describe("published marimo gallery", () => {
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 
-  it("registers the live-witnessed Waterlines bundle at its exact approved payload", () => {
+  it("retains the approved Waterlines payload but holds its non-slug title from the gallery", () => {
     // Critic card t_a5169038 approved source 936c20cc..., index 80601d19...
     // Verifier publication (t_5606cb27) witnessed canonical deployment
     // 68947e01-5a25-4229-a435-d3a40a5a6816 (source 45e7994, 2026-12-29): 200 with
@@ -740,12 +740,16 @@ describe("published marimo gallery", () => {
     // 1990-01 +0.065 m, 2024-07 +0.005 m; index 432 -> 2026-01 No observation),
     // 20 valid GeoJSON downloads, zero page/console errors, zero disallowed hosts.
     const slug = "waterlines";
-    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    // t_52adb8e2: current HTML title is `Waterlines`, not the required slug.
+    // Preserve approved bytes and historical runtime evidence; do not certify
+    // publication until the strict served-title contract has been resolved.
+    expect(publishedMarimoDemos.some(d => d.slug === slug)).toBe(false);
+    const entry = marimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
       title: "Waterlines",
       category: "Research",
       tags: ["noaa", "tide-gauge", "time-series", "geojson", "data-story"],
-      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+      published_url: null,
     });
     expect(entry?.description).toContain("local mean sea level");
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));

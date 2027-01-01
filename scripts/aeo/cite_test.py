@@ -192,11 +192,18 @@ def read_target(target):
     return Path(target).read_text()
 
 
-def apply_measured_visibility(page, measured):
-    """Measured fallback for generic stylesheet issues only; never for a resolved hide."""
-    if measured is None or not measured_eligible(page['visibility'], page['visibility_issues']):
+def apply_measured_visibility(page, measured, route=None):
+    """Measured fallback for generic stylesheet issues only; never for a resolved hide.
+
+    `route` is the loopback route of this exact target and is required: the facts must
+    bind to it, so measurement of another route (or of nothing) cannot pass this page.
+    """
+    if measured is None or not route or not measured_eligible(page['visibility'], page['visibility_issues']):
         return None
-    ok, reasons = measured_verdict(measured)
+    if measured.get('route') != route:
+        page['measured_visibility'] = 'measured_route_mismatch'  # clear any earlier pass
+        return None  # a fact set measured on another route never stands in for this one
+    ok, reasons = measured_verdict(measured, route=route)
     page['measured_visibility'] = MEASURED_VISIBILITY if ok else 'measured_visibility_failed'
     return {'verdict': 'passed' if ok else 'failed', 'reasons': reasons, 'facts': measured}
 
@@ -227,7 +234,7 @@ def plan_measurement(targets, export_root):
 
 def audit_target(target, llms, command=None, expected_modified=None, repo=None, export_root=None, measured=None):
     page = parse_page(read_target(target), target, export_root)
-    measured_evidence = apply_measured_visibility(page, measured)
+    measured_evidence = apply_measured_visibility(page, measured, measured_route(target, export_root) if export_root else None)
     date_evidence, date_error = None, None
     if expected_modified is None:
         try:

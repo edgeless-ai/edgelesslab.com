@@ -58,14 +58,20 @@ def route_for(target, export_root):
     return '/' + (directory + '/' if directory else '')
 
 
-def verdict(facts, widths=WIDTHS):
-    """Fail-closed verdict for one target's measured facts. Returns (ok, reasons)."""
+def verdict(facts, widths=WIDTHS, route=None):
+    """Fail-closed verdict for one target's measured facts. Returns (ok, reasons).
+
+    `route` binds the facts to the route they must describe: a fact set measured on
+    another route (or a route that was never recorded) is a failed measurement.
+    """
     reasons = []
     if not isinstance(facts, dict):
         return False, ['missing_measurement']
     measured = facts.get('widths')
     if not isinstance(measured, dict):
         return False, ['missing_measurement']
+    if route is not None and facts.get('route') != route:
+        reasons.append('route_mismatch:%s:%s' % (str(facts.get('route'))[:80], str(route)[:80]))
     if facts.get('error'):
         reasons.append('probe_error:' + str(facts['error'])[:160])
     for width in widths:
@@ -73,6 +79,10 @@ def verdict(facts, widths=WIDTHS):
         if not isinstance(item, dict):
             reasons.append('missing_width:%s' % width)
             continue
+        if str(item.get('width')) != str(width):
+            reasons.append('width_label_mismatch:%s:%s' % (width, str(item.get('width'))[:20]))
+        if route is not None and item.get('route') != route:
+            reasons.append('width_route_mismatch:%s:%s' % (width, str(item.get('route'))[:80]))
         if item.get('error'):
             reasons.append('width_error:%s:%s' % (width, str(item['error'])[:160]))
         if item.get('navigated_away'):
@@ -91,6 +101,8 @@ def verdict(facts, widths=WIDTHS):
             reasons.append('page_error:%s:%s' % (width, str(message)[:120]))
         if not item.get('text_nodes'):
             reasons.append('no_text_measured:%s' % width)
+        if not item.get('visible_text_nodes'):
+            reasons.append('no_visible_text:%s' % width)
         if item.get('hidden_count'):
             sample = (item.get('hidden_samples') or [{}])[0]
             reasons.append('hidden_text:%s:%s:%s' % (width, item['hidden_count'], str(sample.get('text', ''))[:60]))
@@ -118,9 +130,9 @@ def measure(export_root, routes, *, timeout=600, node='node'):
     for route in routes:
         item = found.get(route)
         if isinstance(item, dict):
-            out[route] = {'widths': item.get('widths') if isinstance(item.get('widths'), dict) else {}, **({'error': shared} if shared else {})}
+            out[route] = {'route': route, 'widths': item.get('widths') if isinstance(item.get('widths'), dict) else {}, **({'error': shared} if shared else {})}
         else:
-            out[route] = {'error': shared or 'route_not_measured', 'widths': {}}
+            out[route] = {'route': route, 'error': shared or 'route_not_measured', 'widths': {}}
     return out
 
 
@@ -136,7 +148,7 @@ def main():
     facts = measure(args.export_root, routes)
     rows = []
     for route in routes:
-        ok, reasons = verdict(facts.get(route))
+        ok, reasons = verdict(facts.get(route), route=route)
         rows.append({'route': route, 'measured_ok': ok, 'reasons': reasons, 'facts': facts.get(route)})
     print(json.dumps(rows, indent=2))
     return 0 if rows and all(row['measured_ok'] for row in rows) else 1

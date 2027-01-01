@@ -128,11 +128,28 @@ function measureInPage() {
     return name;
   }
 
+  // Alpha of a computed rgb()/rgba()/color() colour string; 1 when unparsable so an
+  // unknown colour syntax never silently counts as transparent.
+  function alphaOf(color) {
+    const match = /^rgba?\((.+)\)$/.exec(String(color || '').trim());
+    if (!match) return 1;
+    const parts = match[1].split(/[,/]/).map((part) => part.trim()).filter((part) => part !== '');
+    if (parts.length < 4) return 1;
+    const raw = parts[3];
+    const alpha = /%$/.test(raw) ? parseFloat(raw) / 100 : parseFloat(raw);
+    return Number.isFinite(alpha) ? alpha : 1;
+  }
+
   // A hidden text node: any ancestor (or the text node's own box) has no box, is
-  // display:none / visibility:hidden / content-visibility:hidden, or opacity 0 —
+  // display:none / visibility:hidden / content-visibility:hidden, is clipped or
+  // clipped away (clip / clip-path), is moved off the horizontal viewport, has
+  // transparent text paint, negative text-indent, or an effective opacity < 0.1 —
   // i.e. the text is not painted at this viewport without JavaScript running.
+  // The 1px + clip-path idiom (visually-hidden / sr-only) is reported separately as
+  // `sr-only-clip@` so it can only ever be exempted as a short control label.
   function hiddenReasons(node, el) {
     const reasons = [];
+    let effectiveOpacity = 1;
     for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
       const cs = getComputedStyle(cur);
       if (cs.display === 'none') {
@@ -141,34 +158,67 @@ function measureInPage() {
       }
       if (cs.visibility === 'hidden' || cs.visibility === 'collapse') reasons.push('visibility:' + cs.visibility + '@' + describe(cur));
       if (cs.contentVisibility === 'hidden') reasons.push('content-visibility:hidden@' + describe(cur));
-      if (Number(cs.opacity) === 0) reasons.push('opacity:0@' + describe(cur));
+      const opacity = Number(cs.opacity);
+      if (Number.isFinite(opacity)) effectiveOpacity *= Math.min(Math.max(opacity, 0), 1);
+      if (cs.clipPath && cs.clipPath !== 'none') {
+        const box = cur.getBoundingClientRect();
+        const srOnly = box.width <= 1 || box.height <= 1;
+        reasons.push((srOnly ? 'sr-only-clip@' : 'clip-path:inset@') + describe(cur));
+      }
+      if (cs.clip && cs.clip !== 'auto') {
+        const box = cur.getBoundingClientRect();
+        const srOnly = box.width <= 1 || box.height <= 1;
+        reasons.push((srOnly ? 'sr-only-clip@' : 'clip:rect@') + describe(cur));
+      }
+      if (cur === el) {
+        if (parseFloat(cs.textIndent) < 0) reasons.push('negative-text-indent@' + describe(cur));
+        const bgClip = String(cs.webkitBackgroundClip || cs.backgroundClip || '');
+        const textPaintedByBackground = /text/.test(bgClip);
+        if (!textPaintedByBackground && alphaOf(cs.color) === 0) reasons.push('transparent-color@' + describe(cur));
+        const fill = cs.webkitTextFillColor;
+        if (!textPaintedByBackground && fill && alphaOf(fill) === 0) reasons.push('transparent-text-fill@' + describe(cur));
+      }
       if (cs.display === 'contents') continue;
       const r = cur.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) reasons.push('zero-box@' + describe(cur));
     }
+    if (effectiveOpacity < 0.1) reasons.push('effective-opacity:' + effectiveOpacity.toFixed(3));
     const range = document.createRange();
     range.selectNodeContents(node);
     const rects = [...range.getClientRects()];
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 0;
     if (!rects.length || rects.every((r) => r.width === 0 || r.height === 0)) reasons.push('zero-text-box');
+    else if (viewportWidth > 0 && rects.every((r) => r.right <= 0 || r.left >= viewportWidth)) reasons.push('offscreen-horizontal');
     return reasons;
   }
 
-  // The single allowed exception: labels of a closed mobile-menu disclosure inside
-  // a <nav>. Matched on structure alone — never on a route, a label or a class:
-  //  * inside a <nav> that has a button[aria-expanded], none of which is open;
-  //  * the text belongs to an interactive label (a link/button/summary), not to
-  //    arbitrary prose that a hidden panel might conceal;
-  //  * it is hidden only by layout (display:none / zero box), not by opacity,
-  //    visibility or content-visibility tricks.
-  // If any disclosure control in that nav is open, the exception is void.
-  function closedMenuChrome(el, reasons) {
-    if (!reasons.every((r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box')) return null;
-    if (!el.closest('a, button, summary')) return null;
+  // Non-article chrome text that may be hidden without failing the measurement. Two
+  // structural classes only — never keyed on a route, a class or a label value:
+  //  * nav-closed-disclosure — a layout-hidden short label of an interactive control
+  //    (a link/button/summary) inside a <nav> whose every button[aria-expanded]
+  //    reads exactly "false"; any other value (missing, "true", "", "mixed") voids
+  //    the exception, and the label may not contain block-level content;
+  //  * a11y-control-label — a short label of an interactive control clipped only by
+  //    the 1px sr-only idiom (clip / clip-path on a 1px box).
+  // Any hidden text that is not a <=40-char label of an interactive control, any
+  // label with block descendants, and any label hidden by opacity, visibility,
+  // off-screen positioning, transparent paint or negative text-indent is never
+  // exempt.
+  function exemptChrome(el, text, reasons) {
+    const label = el.closest('a, button, summary');
+    if (!label) return null;
+    const labelText = (label.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text || text.length > 40 || labelText.length > 40) return null;
+    if (label.querySelector('p, div, article, section, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, pre, td, th, dd, dt, figcaption, main, header, footer, nav')) return null;
+    const isLayout = (r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box';
+    const isSrOnly = (r) => r.startsWith('sr-only-clip@');
+    if (!reasons.every((r) => isLayout(r) || isSrOnly(r))) return null;
+    if (reasons.every(isSrOnly)) return 'a11y-control-label';
     const nav = el.closest('nav');
     if (!nav) return null;
     const controls = [...nav.querySelectorAll('button[aria-expanded]')];
     if (!controls.length) return null;
-    if (controls.some((c) => c.getAttribute('aria-expanded') === 'true')) return null;
+    if (!controls.every((c) => String(c.getAttribute('aria-expanded') || '').trim().toLowerCase() === 'false')) return null;
     return 'nav-closed-disclosure';
   }
 
@@ -206,7 +256,7 @@ function measureInPage() {
       facts.visible_text_nodes += 1;
       continue;
     }
-    const exempt = closedMenuChrome(el, reasons);
+    const exempt = exemptChrome(el, text, reasons);
     if (exempt) {
       facts.exempt_chrome_hidden += 1;
       if (facts.exempt_samples.length < MAX_SAMPLES) facts.exempt_samples.push({ text: text.slice(0, 80), exemption: exempt, element: describe(el) });

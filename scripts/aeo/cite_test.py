@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from content_dates import ContentDateError, resolve_target
 from visibility import evaluate as evaluate_visibility
+from measured_visibility import MEASURED_VISIBILITY, eligible as measured_eligible, measure as measure_visibility, route_for as measured_route, verdict as measured_verdict
 from urllib.request import Request, urlopen
 
 
@@ -151,7 +152,7 @@ def check_page(page, llms, expected_modified=None):
     # Only Markdown catalog entries count, not a coincidental prose/prefix match.
     listed = {normalize_url(u) for u in re.findall(r'\]\((https?://[^\s)]+)\)', llms)}
     return {'schema_identity': identity, 'canonical': canonical_ok,
-            'visibility_verified': page.get('visibility') == 'verified_static_css', 'one_h1': page['h1_count'] == 1,
+            'visibility_verified': page.get('visibility') == 'verified_static_css' or page.get('measured_visibility') == MEASURED_VISIBILITY, 'one_h1': page['h1_count'] == 1,
             'answer_block': bool(page['answer']) and len(page['answer'].split()) <= 60,
             'numbered_sentence': any(re.search(r'\d', s) and re.search(r'[.!?]$', s) for s in page['sentences']),
             'article_modified': modified,
@@ -191,8 +192,42 @@ def read_target(target):
     return Path(target).read_text()
 
 
-def audit_target(target, llms, command=None, expected_modified=None, repo=None, export_root=None):
+def apply_measured_visibility(page, measured):
+    """Measured fallback for generic stylesheet issues only; never for a resolved hide."""
+    if measured is None or not measured_eligible(page['visibility'], page['visibility_issues']):
+        return None
+    ok, reasons = measured_verdict(measured)
+    page['measured_visibility'] = MEASURED_VISIBILITY if ok else 'measured_visibility_failed'
+    return {'verdict': 'passed' if ok else 'failed', 'reasons': reasons, 'facts': measured}
+
+
+def plan_measurement(targets, export_root):
+    """Collect measured visibility facts only for targets whose static issues are generic.
+
+    Targets that fail on an unresolved/remote stylesheet, css_import, malformed CSS or
+    inline dynamic visibility are never measured; targets that already pass the static
+    gate are never measured either. Returns {target: facts}.
+    """
+    wanted = {}
+    for target in targets:
+        route = measured_route(target, export_root)
+        if not route:
+            continue
+        try:
+            page = parse_page(read_target(target), target, export_root)
+        except (OSError, ValueError):
+            continue
+        if measured_eligible(page['visibility'], page['visibility_issues']):
+            wanted[target] = route
+    if not wanted:
+        return {}
+    facts = measure_visibility(export_root, sorted(set(wanted.values())))
+    return {target: facts[route] for target, route in wanted.items() if route in facts}
+
+
+def audit_target(target, llms, command=None, expected_modified=None, repo=None, export_root=None, measured=None):
     page = parse_page(read_target(target), target, export_root)
+    measured_evidence = apply_measured_visibility(page, measured)
     date_evidence, date_error = None, None
     if expected_modified is None:
         try:
@@ -213,7 +248,7 @@ def audit_target(target, llms, command=None, expected_modified=None, repo=None, 
             checks['target_identity'] = urlsplit(page['url']).path.rstrip('/') == expected_path
         except ValueError:
             checks['target_identity'] = False
-    result = {'target': target, 'url': page['url'], 'title': page['title'], 'visibility': page['visibility'], 'visibility_issues': page['visibility_issues'], 'date_evidence': date_evidence, 'date_error': date_error, 'checks': checks, 'structural_pass': all(checks.values()), 'model_attempted': False, 'model_quote': False, 'model_status': 'not_run'}
+    result = {'target': target, 'url': page['url'], 'title': page['title'], 'visibility': page['visibility'], 'visibility_issues': page['visibility_issues'], 'visibility_measured': measured_evidence, 'date_evidence': date_evidence, 'date_error': date_error, 'checks': checks, 'structural_pass': all(checks.values()), 'model_attempted': False, 'model_quote': False, 'model_status': 'not_run'}
     # Measure the model even on structurally failing pages; a quote alone never
     # overrides schema/date/visibility failures. Empty pages are explicit skips.
     if command and page['text'] and page['title']:
@@ -235,6 +270,7 @@ def main():
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--export-root', type=Path, default=Path('out'), help='root for same-origin local CSS and target identity')
     parser.add_argument('--included-model', action='store_true', help='ChatGPT subscription Codex adapter; no API-key/paid fallback')
+    parser.add_argument('--no-measured-visibility', action='store_true', help='diagnostic only: disable the measured fallback for generic stylesheet issues (keeps the static gate)')
     parser.add_argument('--jobs', type=int, default=1, help='bounded independent model subprocesses (1..4)')
     args = parser.parse_args()
     if args.included_model and args.model_command:
@@ -255,9 +291,12 @@ def main():
             targets.append(target)
     rows = []
     llms = read_target(args.llms)
+    measured_facts = {}
+    if not args.no_measured_visibility:
+        measured_facts = plan_measurement(targets, args.export_root)
     def audit(target):
         try:
-            return audit_target(target, llms, command, args.expected_modified, args.repo, args.export_root)
+            return audit_target(target, llms, command, args.expected_modified, args.repo, args.export_root, measured_facts.get(target))
         except (OSError, ValueError) as error:
             return {'target': target, 'passed': False, 'structural_pass': False, 'error': str(error)}
     # map preserves inventory order. Save progress after every completed row.
@@ -267,7 +306,7 @@ def main():
             if args.report:
                 args.report.parent.mkdir(parents=True, exist_ok=True)
                 args.report.write_text(json.dumps({'complete': False, 'expected_targets': len(targets), 'results': rows}, indent=2) + '\n')
-    report = {'complete': True, 'model_attempted': sum(bool(r.get('model_attempted')) for r in rows), 'model_quote_pass': sum(r.get('model_quote', False) for r in rows), 'mode': 'model' if command else 'diagnostic', 'total': len(rows), 'structural_pass': sum(r['structural_pass'] for r in rows), 'passed': sum(r['passed'] for r in rows), 'results': rows}
+    report = {'complete': True, 'model_attempted': sum(bool(r.get('model_attempted')) for r in rows), 'model_quote_pass': sum(r.get('model_quote', False) for r in rows), 'mode': 'model' if command else 'diagnostic', 'measured_visibility_used': sum(bool(r.get('visibility_measured')) for r in rows), 'measured_visibility_passed': sum((r.get('visibility_measured') or {}).get('verdict') == 'passed' for r in rows), 'total': len(rows), 'structural_pass': sum(r['structural_pass'] for r in rows), 'passed': sum(r['passed'] for r in rows), 'results': rows}
     output = json.dumps(report, indent=2)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

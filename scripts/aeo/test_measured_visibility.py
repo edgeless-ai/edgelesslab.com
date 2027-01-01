@@ -1,0 +1,267 @@
+"""Tests for the measured static-visibility fallback (council ruling 2027-01-01 08:15).
+
+The browser controls are the six §2.1 controls from
+docs/projects/lia/openai-dec31-editorial/aeo-css-analysis/README.md (none, reveal,
+dynamic, layered, mq, missingimport) plus the fail-closed extras the ruling lists:
+a remote stylesheet, a 404/ unresolved linked stylesheet, an open disclosure control
+that voids the nav exception, and the untouched static gate for ineligible issues.
+
+Run: python3 -m unittest discover -s scripts/aeo -p 'test_*.py'
+"""
+
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import measured_visibility as mv
+
+
+class EligibilityTest(unittest.TestCase):
+    def test_generic_stylesheet_issues_are_eligible(self):
+        self.assertTrue(mv.eligible('unverified_external_css', [
+            'conditional_hiding_rule', 'dynamic_visibility', 'unsupported_hiding_selector:.reveal[data-reveal=pending]']))
+
+    def test_any_other_issue_blocks_measurement(self):
+        for blocker in ('unresolved_stylesheet:/x.css', 'css_import', 'malformed_css', 'dynamic_inline_visibility'):
+            with self.subTest(blocker=blocker):
+                self.assertFalse(mv.eligible('unverified_external_css', ['conditional_hiding_rule', blocker]))
+
+    def test_only_the_static_failure_state_is_measured(self):
+        for state in ('verified_static_css', 'unsupported_external_css', 'unverified_external_css'):
+            self.assertFalse(mv.eligible(state, []))
+        self.assertFalse(mv.eligible('verified_static_css', ['dynamic_visibility']))
+
+
+class VerdictTest(unittest.TestCase):
+    def facts(self, width=1440):
+        return {'widths': {str(width): {'text_nodes': 10, 'visible_text_nodes': 10, 'hidden_count': 0, 'failed_responses': [],
+                                        'failed_requests': [], 'remote_requests': [], 'sheets_unloaded': [],
+                                        'console_errors': [], 'page_errors': [], 'navigated_away': None, 'error': None}}}
+
+    def test_clean_measurement_passes(self):
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        self.assertEqual(mv.verdict(facts), (True, []))
+
+    def test_missing_width_fails_closed(self):
+        ok, reasons = mv.verdict(self.facts(1440))
+        self.assertFalse(ok)
+        self.assertEqual(reasons, ['missing_width:375'])
+
+    def test_probe_error_and_missing_measurement_fail_closed(self):
+        self.assertFalse(mv.verdict(None)[0])
+        self.assertFalse(mv.verdict({'error': 'probe_failed:x', 'widths': {}})[0])
+        broken = self.facts(1440)
+        broken['widths'].update(self.facts(375)['widths'])
+        broken['widths']['375']['error'] = 'net::ERR_FAILED'
+        self.assertFalse(mv.verdict(broken)[0])
+
+    def test_each_failure_signal_fails(self):
+        signals = {'hidden_count': 2, 'failed_responses': [{'url': '/x.css', 'status': 404}],
+                   'failed_requests': [{'url': '/y.css'}], 'remote_requests': ['https://cdn.example/x.css'],
+                   'sheets_unloaded': [['/z.css']], 'console_errors': ['boom'], 'page_errors': ['boom'],
+                   'navigated_away': 'https://edgelesslab.com/blog/other'}
+        for key, value in signals.items():
+            with self.subTest(signal=key):
+                facts = self.facts(1440)
+                facts['widths'].update(self.facts(375)['widths'])
+                facts['widths']['1440'][key] = value
+                ok, reasons = mv.verdict(facts)
+                self.assertFalse(ok)
+                self.assertTrue(reasons, key)
+
+    def test_no_text_measured_fails(self):
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        facts['widths']['1440']['text_nodes'] = 0
+        self.assertFalse(mv.verdict(facts)[0])
+
+
+class RouteTest(unittest.TestCase):
+    def test_exported_index_maps_to_loopback_route(self):
+        self.assertEqual(mv.route_for('/repo/out/blog/x/index.html', '/repo/out'), '/blog/x/')
+        self.assertEqual(mv.route_for('/repo/out/index.html', '/repo/out'), '/')
+        self.assertIsNone(mv.route_for('/repo/out/llms.txt', '/repo/out'))
+        self.assertIsNone(mv.route_for('https://edgelesslab.com/blog/x/', '/repo/out'))
+        self.assertIsNone(mv.route_for('/tmp/elsewhere/index.html', '/repo/out'))
+
+
+NAV = '''<header><nav><a href="/">Home</a>
+<button type="button" aria-expanded="{expanded}" aria-label="Menu">Menu</button>
+<a class="desk" href="/lia">LIA</a></nav></header>'''
+
+BASE_CSS = '@media (max-width:767px){nav .desk{display:none}}\n'
+
+PAGE = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Visibility control</title>
+<link rel="stylesheet" href="/css/{name}.css">{extra_links}</head>
+<body>{nav}
+<article><h1>Visibility control article</h1>
+<p>Article text stays readable at every width.</p>{body}</article></body></html>'''
+
+
+def route(name):
+    return '/ctl/%s/' % name
+
+
+# The six §2.1 controls plus fail-closed extras. (value: (stylesheet, body, nav expanded, extra links))
+CONTROLS = {
+    'plain': ('body{color:#111}', '<span class="ctl">Visible control text.</span>', 'false', ''),
+    'none': (BASE_CSS, '<span class="ctl">Visible control text.</span>'
+                       '<div hidden><p>Hidden attribute text.</p></div><span aria-hidden="true">Aria hidden text</span>', 'false', ''),
+    'reveal': (BASE_CSS + '[data-reveal="pending"]{opacity:0}', '<span class="ctl" data-reveal="pending">Text hidden by a reveal rule.</span>', 'false', ''),
+    'dynamic': (BASE_CSS + ':root{--spacing:.25rem}\n.ctl{display:inline-block;height:calc(var(--spacing) * 0)}', '<span class="ctl">Text boxed away by a dynamic value.</span>', 'false', ''),
+    'layered': (BASE_CSS + '@layer utilities{.ctl{display:none}}', '<span class="ctl">Text hidden from inside a layer.</span>', 'false', ''),
+    'mq': (BASE_CSS + '@media (max-width:500px){.ctl{display:none}}', '<span class="ctl">Text hidden only under the narrow breakpoint.</span>', 'false', ''),
+    'missingimport': ('@import url("/css/missing-sheet.css");\n' + BASE_CSS, '<span class="ctl">Text served beside a missing import.</span>', 'false', ''),
+    'remote': (BASE_CSS, '<span class="ctl">Text served beside a remote stylesheet.</span>', 'false',
+               '<link rel="stylesheet" href="https://example.invalid/remote.css">'),
+    'missinglink': (BASE_CSS, '<span class="ctl">Text served beside a broken linked stylesheet.</span>', 'false',
+                    '<link rel="stylesheet" href="/css/missing-link.css">'),
+    'openmenu': (BASE_CSS, '<span class="ctl">Text beside an open menu.</span>', 'true', ''),
+    'navprose': (BASE_CSS + ' nav .panel{display:none}', '<nav><button type="button" aria-expanded="false">Menu</button>'
+                 '<div class="panel"><p>Hidden prose inside a closed navigation panel.</p></div></nav>', 'false', ''),
+}
+
+
+def build_export(root):
+    root = Path(root)
+    (root / 'css').mkdir(parents=True, exist_ok=True)
+    for name, (css, body, expanded, extra_links) in CONTROLS.items():
+        directory = root / 'ctl' / name
+        directory.mkdir(parents=True, exist_ok=True)
+        (root / 'css' / ('%s.css' % name)).write_text(css, encoding='utf-8')
+        (directory / 'index.html').write_text(PAGE.format(name=name, body=body, nav=NAV.format(expanded=expanded), extra_links=extra_links), encoding='utf-8')
+    return sorted(route(name) for name in CONTROLS)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is required for the measured visibility probe')
+class BrowserControlTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        cls.routes = build_export(cls.root)
+        cls.facts = mv.measure(cls.root, cls.routes, timeout=300)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def verdict(self, name):
+        return mv.verdict(self.facts[route(name)])
+
+    def width(self, name, width):
+        return self.facts[route(name)]['widths'][str(width)]
+
+    def test_none_control_passes_with_only_the_closed_nav_exemption(self):
+        ok, reasons = self.verdict('none')
+        self.assertEqual((ok, reasons), (True, []))
+        narrow, wide = self.width('none', 375), self.width('none', 1440)
+        self.assertEqual(narrow['hidden_count'], 0)
+        self.assertGreaterEqual(narrow['exempt_chrome_hidden'], 1, 'closed mobile nav label must be the exempt chrome')
+        self.assertEqual(wide['exempt_chrome_hidden'], 0, 'nav label is visible at 1440')
+        self.assertGreaterEqual(narrow['gate_excluded_text_nodes'], 2, 'hidden attribute + aria-hidden text stay gate-excluded')
+        self.assertEqual(narrow['console_errors'], [])
+        self.assertEqual(narrow['failed_responses'], [])
+
+    def test_reveal_control_still_fails(self):
+        for width in (1440, 375):
+            self.assertGreater(self.width('reveal', width)['hidden_count'], 0, width)
+        ok, reasons = self.verdict('reveal')
+        self.assertFalse(ok)
+        self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
+
+    def test_dynamic_control_still_fails(self):
+        for width in (1440, 375):
+            self.assertGreater(self.width('dynamic', width)['hidden_count'], 0, width)
+        self.assertFalse(self.verdict('dynamic')[0])
+
+    def test_layered_control_still_fails(self):
+        for width in (1440, 375):
+            self.assertGreater(self.width('layered', width)['hidden_count'], 0, width)
+        self.assertFalse(self.verdict('layered')[0])
+
+    def test_mq_control_fails_at_the_narrow_width_only(self):
+        self.assertEqual(self.width('mq', 1440)['hidden_count'], 0)
+        self.assertGreater(self.width('mq', 375)['hidden_count'], 0)
+        ok, reasons = self.verdict('mq')
+        self.assertFalse(ok)
+        self.assertIn('hidden_text:375', ' '.join(reasons))
+        self.assertNotIn('hidden_text:1440', ' '.join(reasons))
+
+    def test_missing_import_control_fails_closed(self):
+        narrow = self.width('missingimport', 375)
+        self.assertTrue(narrow['failed_responses'], narrow)
+        self.assertTrue(all(item['status'] == 404 for item in narrow['failed_responses']))
+        ok, reasons = self.verdict('missingimport')
+        self.assertFalse(ok)
+        self.assertTrue(any(reason.startswith('failed_resource:') for reason in reasons), reasons)
+
+    def test_missing_linked_stylesheet_control_fails_closed(self):
+        ok, reasons = self.verdict('missinglink')
+        self.assertFalse(ok)
+        self.assertTrue(any('missing-link.css' in reason for reason in reasons), reasons)
+        self.assertTrue(self.width('missinglink', 1440)['sheets_unloaded'] or self.width('missinglink', 1440)['failed_responses'])
+
+    def test_remote_stylesheet_control_fails_closed(self):
+        narrow = self.width('remote', 1440)
+        self.assertIn('https://example.invalid/remote.css', narrow['remote_requests'])
+        ok, reasons = self.verdict('remote')
+        self.assertFalse(ok)
+        self.assertTrue(any('remote_request' in reason or 'unloaded_stylesheet' in reason for reason in reasons), reasons)
+
+    def test_open_disclosure_voids_the_nav_exemption(self):
+        self.assertEqual(self.width('openmenu', 1440)['hidden_count'], 0)
+        self.assertGreater(self.width('openmenu', 375)['hidden_count'], 0)
+        self.assertEqual(self.width('openmenu', 375)['exempt_chrome_hidden'], 0)
+        self.assertFalse(self.verdict('openmenu')[0])
+
+    def test_hidden_prose_inside_a_closed_nav_is_not_exempt(self):
+        narrow = self.width('navprose', 375)
+        self.assertEqual(narrow['exempt_chrome_hidden'], 1, 'only the closed menu link label is exempt')
+        self.assertEqual(narrow['hidden_count'], 1)
+        self.assertIn('Hidden prose', narrow['hidden_samples'][0]['text'])
+        self.assertFalse(self.verdict('navprose')[0])
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is required for the measured visibility probe')
+class CiteTestIntegrationTest(unittest.TestCase):
+    def test_static_gate_stays_first_and_only_generic_issues_are_measured(self):
+        import cite_test as cite
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_export(root)
+            targets = [str(root / 'ctl' / name / 'index.html') for name in ('plain', 'layered', 'missinglink', 'missingimport')]
+            pages = {target: cite.parse_page(cite.read_target(target), target, str(root)) for target in targets}
+
+            # The static pass already decides the clean page; generic issues keep it unverified.
+            self.assertEqual(pages[targets[0]]['visibility'], 'verified_static_css')
+            self.assertEqual(pages[targets[1]]['visibility'], 'unverified_external_css')
+
+            planned = cite.plan_measurement(targets, str(root))
+            self.assertEqual(set(planned), {targets[1]}, 'only the generic-issue page may be measured')
+            self.assertIn('missinglink', targets[2])
+            self.assertNotIn(targets[2], planned)
+            self.assertNotIn(targets[3], planned)
+
+            shared = {'answer': 'x', 'quote': 'Article text stays readable at every width.', 'answers_title': True}
+            llms = '[Example](https://edgelesslab.com/blog/ctl/)'
+            measured_page = pages[targets[1]]
+            evidence = cite.apply_measured_visibility(measured_page, planned[targets[1]])
+            self.assertEqual(evidence['verdict'], 'failed', 'layered control must still fail after measurement')
+            checks = cite.check_page(measured_page, llms, None)
+            self.assertFalse(checks['visibility_verified'])
+            self.assertTrue(checks['answer_block'])
+
+            # The clean static page is never handed to the measurement verdict.
+            self.assertIsNone(cite.apply_measured_visibility(pages[targets[0]], planned[targets[1]]))
+            self.assertTrue(cite.check_page(pages[targets[0]], llms, None)['visibility_verified'])
+            row = cite.audit_target(targets[1], llms, None, None, None, str(root), planned[targets[1]])
+            self.assertFalse(row['structural_pass'])
+            self.assertEqual(row['visibility_measured']['verdict'], 'failed')
+            self.assertIsNone(cite.audit_target(targets[1], llms, None, None, None, str(root), None)['visibility_measured'])
+
+
+if __name__ == '__main__':
+    unittest.main()

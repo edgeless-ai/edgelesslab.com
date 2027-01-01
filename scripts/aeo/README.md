@@ -37,6 +37,25 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   rejects uncertainty; it is not a browser computed-style or visual-pixel proof.
   Cascade overrides may conservatively hide otherwise visible content. Browser
   checks remain separately mandatory; do not silently waive uncertain CSS.
+- Measured fallback for generic stylesheet issues only (council ruling 2027-01-01
+  08:15). When the static pass yields `unverified_external_css` whose issues are all
+  generic (`conditional_hiding_rule`, `dynamic_visibility`,
+  `unsupported_hiding_selector:*`), `measured_visibility.py` loads the target in
+  headless Chromium with **JavaScript disabled** at 1440 and 375 over a loopback
+  server rooted at `--export-root`. Passing requires zero hidden text nodes at both
+  widths, the only exception being interactive labels (a/button/summary) inside a
+  `<nav>` whose `button[aria-expanded]` controls are all closed, hidden by layout
+  only (`display:none`/zero box) — matched by structure, never per page; the result is `verified_measured_visibility` instead of
+  `visibility_verified`. Any unresolved or remote sheet, `css_import`, malformed CSS
+  or inline dynamic visibility is never measured and still fails. A missing width,
+  probe error, console/page error, failed or remote request, unloaded sheet,
+  navigation away or zero measured text nodes fails closed (the target keeps
+  `unverified_external_css`). `measured_visibility.mjs` collects facts only;
+  `verdict()` in `measured_visibility.py` makes the decision. Node + Playwright
+  chromium are required (Playwright is already a dev dependency);
+  `--no-measured-visibility` disables the fallback for diagnostics only. The six
+  §2.1 controls plus remote/missing-link/open-menu controls are tests in
+  `test_measured_visibility.py`.
 - No model, oversized/empty page, model failure/invalid JSON, false answers_title
   or missing/non-verbatim/incomplete/un-numbered quote cannot authorize publish.
   A matching quote does NOT establish that the underlying factual claim is true.

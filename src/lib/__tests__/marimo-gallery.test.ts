@@ -740,9 +740,9 @@ describe("published marimo gallery", () => {
     // 1990-01 +0.065 m, 2024-07 +0.005 m; index 432 -> 2026-01 No observation),
     // 20 valid GeoJSON downloads, zero page/console errors, zero disallowed hosts.
     const slug = "waterlines";
-    // t_52adb8e2: current HTML title is `Waterlines`, not the required slug.
-    // Preserve approved bytes and historical runtime evidence; do not certify
-    // publication until the strict served-title contract has been resolved.
+    // t_52adb8e2: previous live HTML title `Waterlines` mismatched the slug.
+    // Corrected export is staged with exact `waterlines` title; keep the gallery
+    // hold until reviewer approval and exact production HTTP/browser witnesses.
     expect(publishedMarimoDemos.some(d => d.slug === slug)).toBe(false);
     const entry = marimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
@@ -756,7 +756,7 @@ describe("published marimo gallery", () => {
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
       files: 709, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "3a8477e865a34a5e297d56d34a4a70acef0aa30abc4df466482f700a63d119bc",
+      sha256: "ea605c23943f15a9e477c494a6de2a916a2d6cdc6fd50c94353b4b5cd0d23986",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
   });

@@ -218,15 +218,36 @@ folders are ignored. Existing bundles/fallback slugs cannot be replaced through
   via PR, and repackage using the committed catalog. Keep this update durable
   across every full-project upload; do not reconstruct `_redirects` from only
   the newest notebook. The original rewrite is pinned even on the first run.
-- Preserve the root SPA fallback: unchanged root HTML, no top-level `404.html`,
-  and no materialized unapproved bundle at a pinned fallback slug. Existing
-  fallback behavior is not evidence that the missing notebook itself works.
+- The catalog must explicitly select `"routing": "not-found-v1"`. The packager
+  adds a deterministic top-level `404.html` to disable Cloudflare Pages' implicit
+  SPA fallback. Root HTML and all approved notebook/asset bytes remain unchanged.
+  The generated file is counted, hashed, and checked after copying like every
+  other delivered file. Payload sources cannot supply or shadow `404.html`.
+- `fallbacks` now records **historically missing slugs**, not routes to preserve
+  as HTTP 200. Those URLs must return 404, not the root notebook. Their existing
+  pins still prevent an unreviewed notebook replacement through `--add`.
+- Before promotion, require HTTP **404** for `/bogus-slug-zz/` and a nested
+  `/bogus-slug-zz/assets/missing.js`, with no marimo notebook embedded. Run
+  `verifyMarimoNotFound(previewOrigin)` on the exact preview, then the production
+  host. The publisher suite enforces this whenever notebook publications change
+  or `PUBLICATION_AUDIT_ALL=1` is used; offline CI covers negative fixtures.
+- Require every opted-in `published_url` to serve `<title>` **exactly equal to
+  its registry slug**, not its display title. The existing `verifyMarimoLive`
+  gate also checks notebook payload and same-directory entry JavaScript. A 200
+  status, matching display name, or successful HEAD is not identity evidence.
+  Hold mismatched entries with `published_url: null` until separately reviewed
+  delivery satisfies the contract; never edit approved HTML merely to pass.
+  The 2026-12-31 audit held `waterlines`: the deployed title is `Waterlines`,
+  not `waterlines`. This is a casing/contract mismatch, not the Taylor fallback;
+  the notebook itself is retained unchanged. The three originally mislinked
+  slugs (pass-semantics, directional-side-effects, anytime-valid-referee) were
+  already held on main when this routing migration was prepared.
 
 ### Scoped release gate and rollback
 
 Packaging equivalence is **offline file-delivery evidence**, not Python runtime
 or production evidence. Before a separately authorized upload, compare all
-current published index/fallback hashes and existing rewrite delivery against
+current published index hashes and existing rewrite delivery against
 the immutable last-good release; stop on drift. Archive the original full
 package, `_redirects`, source archives, catalog and manifests. Do not deploy this
 capacity refactor merely because unit tests or a local emulator pass.
@@ -235,7 +256,7 @@ After an authorized full-project upload, retain its immutable deployment URL;
 fetch every logical file URL and compare response bytes with the approved
 manifest (including removed assets served through rewrites). Reject soft-404
 HTML for JS/CSS/WASM; HTTP 200 alone proves nothing. Verify all historical
-indexes/fallbacks, the gallery iframe, and real notebook controls/reactive output
+indexes, explicit 404s for historical missing slugs, the gallery iframe, and real notebook controls/reactive output
 at desktop/mobile widths with console/network evidence. Only then change any
 `published_url`. Website PRs still require independent code review and exact-head
 Frontend/E2E checks; never commit `out/` or a generated upload directory.

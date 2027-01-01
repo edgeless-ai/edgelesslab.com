@@ -16,6 +16,11 @@ from collections.abc import Sequence
 DEFAULT_CATALOG = Path(__file__).with_name("marimo-pages-catalog.json")
 FILE_LIMIT = 20_000
 DYNAMIC_RULE_LIMIT = 100
+NOT_FOUND_HTML = (b'<!doctype html><html lang="en"><meta charset="utf-8">'
+                  b'<meta name="viewport" content="width=device-width,initial-scale=1">'
+                  b'<title>Notebook not found</title><h1>Notebook not found</h1>'
+                  b'<p>This notebook has not been published at this address.</p>'
+                  b'<a href="https://edgelesslab.com/lab/">Return to Edgeless Lab</a></html>\n')
 
 
 class PackagingError(ValueError):
@@ -192,6 +197,8 @@ def package(catalog: dict, roots: dict[str, Path], output: Path, receipt: Path,
             additions: Sequence[tuple[str, str]] = (), file_limit: int = FILE_LIMIT) -> dict:
     if catalog.get("version") != 1 or not 0 < file_limit <= FILE_LIMIT:
         raise PackagingError("Unsupported catalog version or unsafe file limit")
+    if catalog.get("routing") != "not-found-v1":
+        raise PackagingError("Catalog must explicitly select not-found-v1 routing")
     if output.exists() or output.is_symlink():
         raise PackagingError(f"Output must not exist: {output}")
     if receipt.is_symlink():
@@ -228,7 +235,7 @@ def package(catalog: dict, roots: dict[str, Path], output: Path, receipt: Path,
         logical.update(hashes)
         files.update(paths)
     if "index.html" not in logical or "404.html" in logical:
-        raise PackagingError("Legacy root SPA fallback must exist without a top-level 404")
+        raise PackagingError("Root index required; 404.html is generated, not a payload source")
     if "_redirects" in logical or "_worker.js" in logical or "_routes.json" in logical:
         raise PackagingError("Routing files must not arrive through payload sources")
     for slug, sha in next_catalog.get("fallbacks", {}).items():
@@ -236,6 +243,9 @@ def package(catalog: dict, roots: dict[str, Path], output: Path, receipt: Path,
         if any(p == slug or p.startswith(slug + "/") for p in logical) or logical["index.html"] != sha:
             raise PackagingError(f"Legacy fallback changed: {slug}")
     trees, rewrites, redirects = route_plan(logical, catalog["redirects"])
+    # Cloudflare Pages disables implicit SPA fallback with a top-level 404.html.
+    # Preserve every approved notebook byte, including the root index.
+    logical["404.html"] = digest(NOT_FOUND_HTML)
     physical = {p: sha for p, sha in logical.items() if delivered_path(p, rewrites) == p}
     if redirects:
         physical["_redirects"] = digest(redirects.encode())
@@ -277,6 +287,8 @@ def package(catalog: dict, roots: dict[str, Path], output: Path, receipt: Path,
             dest.parent.mkdir(parents=True, exist_ok=True)
             if path == "_redirects":
                 dest.write_bytes(redirects.encode())
+            elif path == "404.html":
+                dest.write_bytes(NOT_FOUND_HTML)
             else:
                 shutil.copyfile(files[path], dest)
         actual, _ = inventory(staged)

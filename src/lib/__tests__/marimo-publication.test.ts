@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { verifyMarimoLive } from "../../../tests/helpers/verify-marimo-live";
+import { verifyMarimoLive, verifyMarimoNotFound } from "../../../tests/helpers/verify-marimo-live";
 import type { PublishedMarimoDemo } from "../marimo-demos";
 
 const demo: PublishedMarimoDemo = {
@@ -16,6 +16,19 @@ const mock = (...responses: Response[]) => vi.fn<typeof fetch>().mockImplementat
 });
 
 describe("publisher live delivery gate", () => {
+  it("requires real 404s for unknown slugs and nested assets on the selected host", async () => {
+    const fetcher = mock(html("Notebook not found", 404), html("Notebook not found", 404));
+    await verifyMarimoNotFound("https://preview.example", fetcher);
+    expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
+      "https://preview.example/bogus-slug-zz/", "https://preview.example/bogus-slug-zz/assets/missing.js",
+    ]);
+    expect(fetcher.mock.calls.every(([, options]) => options?.redirect === "error")).toBe(true);
+  });
+  it("rejects soft-404, redirects and notebooks disguised as 404", async () => {
+    for (const response of [html(), html("redirect", 302), html(notebook, 404)]) {
+      await expect(verifyMarimoNotFound(undefined, mock(response))).rejects.toThrow(/routing failed|fallback served/);
+    }
+  });
   it.each([
     "https://marimo.edgelesslab.com/fixture/",
     "https://edgelesslab.com/marimo/fixture/",

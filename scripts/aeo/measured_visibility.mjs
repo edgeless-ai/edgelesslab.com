@@ -266,19 +266,25 @@ function measureInPage() {
     return reasons;
   }
 
-  // Non-article chrome text that may be hidden without failing the measurement. Two
-  // structural classes only — never keyed on a route, a class or a label value:
-  //  * nav-closed-disclosure — a layout-hidden short label of an interactive control
-  //    (a link/button/summary) inside a <nav> whose every button[aria-expanded]
-  //    reads exactly "false"; any other value (missing, "true", "", "mixed") voids
-  //    the exception, and the label may not contain block-level content;
-  //  * a11y-control-label — a short label of an interactive control clipped only by
-  //    the 1px sr-only idiom (clip / clip-path on a 1px box).
-  // Any hidden text that is not a <=40-char label of an interactive control, any
-  // label with block descendants, and any label hidden by opacity, visibility,
-  // off-screen positioning, transparent paint or negative text-indent is never
-  // exempt.
-  function exemptChrome(el, text, reasons) {
+  // Every hidden text node that is not an a11y label of a control must be
+  // counted in hidden_count, EXCEPT the single allowed exception, which is
+  // structural and never keyed on a route, a class or a label value:
+  //  * nav-closed-disclosure — a layout-hidden short label of an interactive
+  //    control (a link/button/summary) inside a <nav> whose every
+  //    button[aria-expanded] reads exactly "false"; any other value (missing,
+  //    "true", "", "mixed") voids the exception, and the label may not contain
+  //    block-level content.
+  // A screen-reader-only control label is not an exemption and not hidden text:
+  //  * a11y label — the standard visually-hidden (1px box + clip) accessible
+  //    name of ONE interactive control (a/button/summary): a label of <=40 chars
+  //    inside a label whose own text is <=40 chars, with no block-level content,
+  //    hidden ONLY by the 1px clip idiom (no opacity, visibility, off-screen,
+  //    transparent paint or text-indent reason). It is reported as
+  //    `a11y_label_nodes` (never silently dropped) and is NOT hidden text: it is
+  //    the control's accessible name, exposed to assistive technology, not
+  //    article prose. An sr-only clip on non-control text (<p class=sr-only>,
+  //    a long clipped link, a clipped block) is still hidden text and fails.
+  function classifyHidden(el, text, reasons) {
     const label = el.closest('a, button, summary');
     if (!label) return null;
     const labelText = (label.textContent || '').replace(/\s+/g, ' ').trim();
@@ -287,7 +293,7 @@ function measureInPage() {
     const isLayout = (r) => r.startsWith('display:none@') || r.startsWith('zero-box@') || r === 'zero-text-box';
     const isSrOnly = (r) => r.startsWith('sr-only-clip@');
     if (!reasons.every((r) => isLayout(r) || isSrOnly(r))) return null;
-    if (reasons.every(isSrOnly)) return 'a11y-control-label';
+    if (reasons.every(isSrOnly)) return 'a11y-label';
     const nav = el.closest('nav');
     if (!nav) return null;
     const controls = [...nav.querySelectorAll('button[aria-expanded]')];
@@ -295,6 +301,7 @@ function measureInPage() {
     if (!controls.every((c) => String(c.getAttribute('aria-expanded') || '').trim().toLowerCase() === 'false')) return null;
     return 'nav-closed-disclosure';
   }
+
 
   const facts = {
     text_nodes: 0,
@@ -304,6 +311,9 @@ function measureInPage() {
     gate_excluded_text_nodes: 0,
     hidden_samples: [],
     exempt_samples: [],
+    a11y_label_nodes: 0,
+    a11y_label_samples: [],
+    observed_width: window.innerWidth,
     sheets_total: document.styleSheets.length,
     sheets_unloaded: [],
     stylesheet_links: 0,
@@ -323,6 +333,8 @@ function measureInPage() {
       gate_excluded_text_nodes: 0,
       hidden_samples: [],
       exempt_samples: [],
+      a11y_label_nodes: 0,
+      a11y_label_samples: [],
     };
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -340,10 +352,15 @@ function measureInPage() {
         found.visible_text_nodes += 1;
         continue;
       }
-      const exempt = exemptChrome(el, text, reasons);
-      if (exempt) {
+      const kind = classifyHidden(el, text, reasons);
+      if (kind === 'a11y-label') {
+        found.a11y_label_nodes += 1;
+        if (found.a11y_label_samples.length < MAX_SAMPLES) found.a11y_label_samples.push({ text: text.slice(0, 80), element: describe(el) });
+        continue;
+      }
+      if (kind === 'nav-closed-disclosure') {
         found.exempt_chrome_hidden += 1;
-        if (found.exempt_samples.length < MAX_SAMPLES) found.exempt_samples.push({ text: text.slice(0, 80), exemption: exempt, element: describe(el) });
+        if (found.exempt_samples.length < MAX_SAMPLES) found.exempt_samples.push({ text: text.slice(0, 80), exemption: kind, element: describe(el) });
         continue;
       }
       found.hidden_count += 1;
@@ -411,6 +428,9 @@ function measureInPage() {
   const maxExempt = Math.max(...states.map((state) => state.exempt_chrome_hidden));
   facts.exempt_samples = (states.find((state) => state.exempt_chrome_hidden === maxExempt) || states[0]).exempt_samples;
   facts.gate_excluded_text_nodes = Math.max(...states.map((state) => state.gate_excluded_text_nodes));
+  facts.a11y_label_nodes = Math.max(...states.map((state) => state.a11y_label_nodes));
+  const maxA11y = facts.a11y_label_nodes;
+  facts.a11y_label_samples = (states.find((state) => state.a11y_label_nodes === maxA11y) || states[0]).a11y_label_samples;
   return facts;
 }
 
@@ -426,8 +446,11 @@ function blankFacts(route, width) {
     hidden_count: 0,
     exempt_chrome_hidden: 0,
     gate_excluded_text_nodes: 0,
+    a11y_label_nodes: 0,
+    observed_width: null,
     hidden_samples: [],
     exempt_samples: [],
+    a11y_label_samples: [],
     sheets_total: 0,
     stylesheet_links: 0,
     sheets_unloaded: [],
@@ -451,6 +474,9 @@ function mergeFacts(light, dark) {
     gate_excluded_text_nodes: Math.max(light.gate_excluded_text_nodes, dark.gate_excluded_text_nodes),
     hidden_samples: pick.hidden_samples,
     exempt_samples: dark.exempt_chrome_hidden > light.exempt_chrome_hidden ? dark.exempt_samples : light.exempt_samples,
+    a11y_label_nodes: Math.max(light.a11y_label_nodes || 0, dark.a11y_label_nodes || 0),
+    a11y_label_samples: (dark.a11y_label_nodes || 0) > (light.a11y_label_nodes || 0) ? (dark.a11y_label_samples || []) : (light.a11y_label_samples || []),
+    observed_width: light.observed_width === dark.observed_width ? light.observed_width : -1,
     sheets_total: Math.min(light.sheets_total, dark.sheets_total),
     stylesheet_links: Math.max(light.stylesheet_links, dark.stylesheet_links),
     sheets_unloaded: [...new Set([...(light.sheets_unloaded || []), ...(dark.sheets_unloaded || [])])],

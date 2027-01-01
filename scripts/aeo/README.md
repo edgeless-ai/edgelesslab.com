@@ -55,24 +55,31 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   lands, so a slow transition triggered by the scheme switch is never caught
   mid-flight). CSS keyframe animations are sampled at phases — after the delay,
   mid first iteration, last millisecond of the first iteration and the finite
-  end time, capped at 24 samples per snapshot — and any keyframe whose body
+  end time, capped at 64 samples per snapshot — and any keyframe whose body
   touches a visibility-affecting property (opacity, visibility, display,
   clip/clip-path, transform/translate/scale/rotate, width/height/min/max,
-  overflow, line-height, font-size, colour/text-fill, filter, position offsets
-  or margin/padding/zoom) flags its animated text conservatively at every
+  overflow, line-height, font-size, colour/text-fill, filter, position offsets,
+  margin/padding/zoom, `content-visibility`, `mask*`, `grid-template-rows`/
+  `-columns` or `background-clip`) flags its animated text conservatively at every
   phase, so a hide narrower than a sampled instant still fails. Modern colour
   syntaxes (`oklch(... / 0)`, `color-mix()`, `#rrggbbaa`, `transparent`) are read
-  for alpha. Two structural exceptions
-  only (never keyed on route, class or label value): (1) `nav-closed-disclosure` —
-  a short (<=40 chars) interactive label (a/button/summary) with no block
-  descendants, hidden only by layout (`display:none`/zero box), inside a `<nav>`
-  whose every `button[aria-expanded]` reads exactly `false`; (2) `a11y-control-label`
-  — a short interactive label hidden only by the 1px `sr-only` clip idiom.
-  Hidden prose in a closed panel, a long label, a label containing block content or
-  any open/odd disclosure control is never exempt. The result is
+  for alpha (`rgb(0 0 0 / none)` counts as transparent). ONE structural exception
+  only (never keyed on route, class or label value): `nav-closed-disclosure` — a
+  short (<=40 chars) interactive label (a/button/summary) with no block descendants,
+  hidden only by layout (`display:none`/zero box), inside a `<nav>` whose every
+  `button[aria-expanded]` reads exactly `false`. Hidden prose in a closed panel, a
+  long label, a label containing block content or any open/odd disclosure control is
+  never exempt. Separately, a screen-reader-only control label — the standard 1px
+  clip idiom carrying the accessible name of ONE interactive control (a/button/
+  summary), <=40 chars, no block descendants, hidden by the clip alone (no
+  opacity/visibility/off-screen/transparent reason) — is NOT an exemption and NOT
+  hidden text: it is recorded (text + element) as `a11y_label_nodes` and never
+  silently dropped. An sr-only clip on prose, a long link label or block content is
+  still hidden text and fails. The result is
   `verified_measured_visibility` instead of `visibility_verified`. Any unresolved or
   remote sheet, `css_import`, malformed CSS or inline dynamic visibility is never
-  measured and still fails. A missing width, mislabelled width, route mismatch,
+  measured and still fails. A missing width, mislabelled width, an observed
+  `window.innerWidth` that differs from the declared width, route mismatch,
   probe error, console/page error, failed or remote request, unloaded sheet,
   navigation away, zero measured text nodes, zero visible text nodes or a missing
   or mistyped fact field fails closed (the target keeps
@@ -90,8 +97,9 @@ python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo
   animation ending at `opacity:0`, a delayed keyframe collapsing `max-height:0`, a delayed
 off-screen slide, an infinite `left` cycle, a 10 s opacity transition under a dark-scheme media query, `oklch(... / 0)` and
   `color-mix()` transparent text, and a dark-scheme display rule), the exemption
-  limits, JavaScript-off measurement, route/width binding, missing-field failures
-  and probe failure.
+  limits, a clipped long link label (fails) vs a clipped control label (reported as
+  `a11y_label_nodes`), JavaScript-off measurement, route/width binding, the
+  observed-width check, missing-field failures and probe failure.
 - No model, oversized/empty page, model failure/invalid JSON, false answers_title
   or missing/non-verbatim/incomplete/un-numbered quote cannot authorize publish.
   A matching quote does NOT establish that the underlying factual claim is true.

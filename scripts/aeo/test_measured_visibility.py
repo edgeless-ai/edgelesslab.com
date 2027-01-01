@@ -55,8 +55,9 @@ class VerdictTest(unittest.TestCase):
     ROUTE = '/ctl/plain/'
 
     def facts(self, width=1440, route=ROUTE):
-        return {'route': route, 'widths': {str(width): {'route': route, 'width': width, 'text_nodes': 10, 'visible_text_nodes': 10,
-                                                        'hidden_count': 0, 'failed_responses': [],
+        return {'route': route, 'widths': {str(width): {'route': route, 'width': width, 'observed_width': width,
+                                                        'text_nodes': 10, 'visible_text_nodes': 10,
+                                                        'hidden_count': 0, 'a11y_label_nodes': 0, 'failed_responses': [],
                                                         'failed_requests': [], 'remote_requests': [], 'sheets_unloaded': [],
                                                         'console_errors': [], 'page_errors': [], 'navigated_away': None, 'error': None}}}
 
@@ -77,7 +78,7 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(mv.verdict(facts, route='')[0])
 
     def test_missing_measurement_fields_fail_closed(self):
-        for key in ('hidden_count', 'text_nodes', 'visible_text_nodes'):
+        for key in ('hidden_count', 'text_nodes', 'visible_text_nodes', 'observed_width', 'a11y_label_nodes'):
             with self.subTest(missing=key):
                 facts = self.facts(1440)
                 facts['widths'].update(self.facts(375)['widths'])
@@ -96,6 +97,28 @@ class VerdictTest(unittest.TestCase):
         facts = self.facts(1440)
         facts['widths'].update(self.facts(375)['widths'])
         facts['widths']['1440']['hidden_count'] = None
+        self.assertFalse(self.verdict(facts)[0])
+
+    def test_observed_width_must_match_the_measured_tier(self):
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        facts['widths']['375']['observed_width'] = 376
+        ok, reasons = self.verdict(facts)
+        self.assertFalse(ok)
+        self.assertIn('observed_width_mismatch:375:376', reasons)
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        facts['widths']['1440']['observed_width'] = -1
+        ok, reasons = self.verdict(facts)
+        self.assertFalse(ok)
+        self.assertIn('missing_field:1440:observed_width', reasons)
+
+    def test_a11y_label_nodes_does_not_count_as_hidden_nor_as_exemption(self):
+        facts = self.facts(1440)
+        facts['widths'].update(self.facts(375)['widths'])
+        facts['widths']['1440']['a11y_label_nodes'] = 2
+        self.assertEqual(self.verdict(facts), (True, []))
+        facts['widths']['1440']['hidden_count'] = 1
         self.assertFalse(self.verdict(facts)[0])
 
     def test_missing_width_fails_closed(self):
@@ -257,7 +280,10 @@ _CLOSED_NAV = '<span class="ctl">Visible control text.</span><nav><button type="
 CONTROLS.update({
     # sr-only idiom: exempt only as a short interactive control label, never as prose.
     'srprose': (BASE_CSS + SR_ONLY_CSS, '<span class="sr">Article prose clipped to a single pixel.</span>', 'false', ''),
-    'srlabel': (BASE_CSS + SR_ONLY_CSS, '<a class="sr" href="/skip">Skip link label</a>', 'false', ''),
+    'srlabel': (BASE_CSS + SR_ONLY_CSS, '<button type="button"><span class="sr">Toggle theme</span></button>', 'false', ''),
+    # An sr-only clip on a long link label is hidden text, not a control's accessible name.
+    'srlonglink': (BASE_CSS + SR_ONLY_CSS,
+                   '<a class="sr" href="/x">A clipped link label long enough to read as prose rather than an accessible name</a>', 'false', ''),
     # JavaScript is disabled during measurement: a script that hides text and throws
     # must neither run nor contribute a page error.
     'jsoff': (BASE_CSS, '<span class="ctl">Visible control text.</span>'
@@ -309,6 +335,7 @@ class BrowserControlTest(unittest.TestCase):
         self.assertEqual((ok, reasons), (True, []))
         narrow, wide = self.width('none', 375), self.width('none', 1440)
         self.assertEqual(narrow['hidden_count'], 0)
+        self.assertEqual({s['exemption'] for s in narrow['exempt_samples']}, {'nav-closed-disclosure'})
         self.assertGreaterEqual(narrow['exempt_chrome_hidden'], 1, 'closed mobile nav label must be the exempt chrome')
         self.assertEqual(wide['exempt_chrome_hidden'], 0, 'nav label is visible at 1440')
         self.assertGreaterEqual(narrow['gate_excluded_text_nodes'], 2, 'hidden attribute + aria-hidden text stay gate-excluded')
@@ -386,14 +413,24 @@ class BrowserControlTest(unittest.TestCase):
                 self.assertFalse(ok, name)
                 self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
 
-    def test_sr_only_prose_is_not_exempt_but_a_control_label_is(self):
-        narrow, wide = self.width('srprose', 375), self.width('srprose', 1440)
-        self.assertGreater(narrow['hidden_count'], 0)
-        self.assertGreater(wide['hidden_count'], 0)
-        self.assertFalse(self.verdict('srprose')[0])
-        self.assertEqual(self.width('srlabel', 1440)['hidden_count'], 0)
-        self.assertGreaterEqual(self.width('srlabel', 1440)['exempt_chrome_hidden'], 1)
-        self.assertEqual(self.width('srlabel', 1440)['exempt_samples'][0]['exemption'], 'a11y-control-label')
+    def test_sr_only_prose_and_a_long_link_are_hidden_text_but_a_control_label_is_not(self):
+        for name in ('srprose', 'srlonglink'):
+            with self.subTest(control=name):
+                for width in (1440, 375):
+                    self.assertGreater(self.width(name, width)['hidden_count'], 0, (name, width))
+                    self.assertEqual(self.width(name, width)['a11y_label_nodes'], 0, (name, width))
+                ok, reasons = self.verdict(name)
+                self.assertFalse(ok, name)
+                self.assertTrue(any(reason.startswith('hidden_text:') for reason in reasons), reasons)
+        # A screen-reader-only accessible name is reported separately: it is neither
+        # hidden text nor an exemption.
+        for width in (1440, 375):
+            item = self.width('srlabel', width)
+            self.assertEqual(item['hidden_count'], 0, width)
+            self.assertFalse(any('Toggle theme' in str(s.get('text')) for s in item['exempt_samples']), width)
+            self.assertEqual({s['exemption'] for s in item['exempt_samples']} - {'nav-closed-disclosure'}, set(), width)
+            self.assertGreaterEqual(item['a11y_label_nodes'], 1, width)
+            self.assertEqual(item['a11y_label_samples'][0]['text'], 'Toggle theme')
         self.assertEqual(self.verdict('srlabel'), (True, []))
 
     def test_closed_nav_exemption_needs_every_aria_expanded_exactly_false(self):

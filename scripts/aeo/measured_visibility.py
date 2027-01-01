@@ -7,9 +7,13 @@ fallback agreed for *generic* stylesheet issues only:
 
     measured visibility: headless Chromium, JavaScript DISABLED, at 1440 and 375,
     zero hidden text nodes except chrome labels withheld by a closed-by-default
-    nav disclosure control, failing closed on any missing tier, remote request,
-    404/failed stylesheet or document, unloaded stylesheet, console error or
-    page error.
+    nav disclosure control (the single exemption, matched by structure), failing
+    closed on any missing tier, remote request, 404/failed stylesheet or document,
+    unloaded stylesheet, console error or page error. A screen-reader-only label
+    of an interactive control (the 1px clip idiom carrying the control's
+    accessible name) is reported separately as `a11y_label_nodes`; it is not
+    hidden text and not an exemption, and an sr-only clip on anything else
+    (prose, a long link, block content) is still counted as hidden text.
 
 `measured_visibility.mjs` only collects facts. Every pass/fail decision lives in
 `verdict()` here, so a crashed probe, a missing width or unparsable output is a
@@ -40,7 +44,7 @@ SMUGGLE_TOKENS = ('css_import', 'unresolved_stylesheet', 'malformed_css', 'dynam
 
 # Every measured width must carry these fields with the right type; a missing
 # key is a failed measurement, never an assumed-empty list or zero count.
-REQUIRED_WIDTH_INTS = ('width', 'text_nodes', 'visible_text_nodes', 'hidden_count')
+REQUIRED_WIDTH_INTS = ('width', 'observed_width', 'text_nodes', 'visible_text_nodes', 'hidden_count', 'a11y_label_nodes')
 REQUIRED_WIDTH_LISTS = ('failed_responses', 'failed_requests', 'remote_requests', 'sheets_unloaded',
                         'console_errors', 'page_errors')
 
@@ -147,6 +151,8 @@ def verdict(facts, widths=WIDTHS, route=None):
         for message in item.get('page_errors') if isinstance(item.get('page_errors'), list) else []:
             reasons.append('page_error:%s:%s' % (width, str(message)[:120]))
         if not missing_fields:
+            if item['observed_width'] != width:
+                reasons.append('observed_width_mismatch:%s:%s' % (width, item['observed_width']))
             if item['text_nodes'] == 0:
                 reasons.append('no_text_measured:%s' % width)
             if item['visible_text_nodes'] == 0:

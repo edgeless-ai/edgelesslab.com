@@ -456,7 +456,9 @@ function renderMarkdown(content: string): string {
       continue;
     }
     if (line.startsWith("# ")) {
-      blocks.push(`<h1>${inlineFormat(line.slice(2))}</h1>`);
+      // The article header owns h1; retain body titles as addressable sections.
+      const text = line.slice(2);
+      blocks.push(`<h2 id="${slugify(text)}">${inlineFormat(text)}</h2>`);
       i++;
       continue;
     }

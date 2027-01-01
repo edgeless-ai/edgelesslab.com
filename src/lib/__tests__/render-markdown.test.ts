@@ -17,6 +17,12 @@ const renderMarkdown = runInNewContext(`${outputText}\nrenderMarkdown`, {
 }) as (input: string) => string;
 
 describe("blog markdown", () => {
+  it("keeps the route title as the only h1 without dropping body heading text", () => {
+    expect(renderMarkdown("# Body title\n\nParagraph.\n\n## Section\n\n### Detail\n\n# Another title"))
+      .toBe('<h2 id="body-title">Body title</h2>\n<p>Paragraph.</p>\n<h2 id="section">Section</h2>\n<h3>Detail</h3>\n<h2 id="another-title">Another title</h2>');
+    expect(renderMarkdown("```\n# Not a heading\n```"))
+      .toBe('<pre><code># Not a heading</code></pre>');
+  });
   it("renders trusted figures through the route's imported renderer", () => {
     const figure = '![Example figure](/images/blog/example/chart.svg)';
     expect(renderMarkdown(figure)).toBe(renderBlogFigureBlock(figure));

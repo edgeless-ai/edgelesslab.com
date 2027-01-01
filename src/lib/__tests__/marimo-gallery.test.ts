@@ -730,33 +730,37 @@ describe("published marimo gallery", () => {
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
   });
 
-  it("retains the approved Waterlines payload but holds its non-slug title from the gallery", () => {
-    // Critic card t_a5169038 approved source 936c20cc..., index 80601d19...
-    // Verifier publication (t_5606cb27) witnessed canonical deployment
-    // 68947e01-5a25-4229-a435-d3a40a5a6816 (source 45e7994, 2026-12-29): 200 with
-    // byte-identical index, 198/198 referenced files matching the package
-    // manifest, and Station / Month controls driven through 20 states at
-    // 1440 and 375 px (Astoria 1990-01 +0.138 m, 2024-07 -0.155 m; Seattle
-    // 1990-01 +0.065 m, 2024-07 +0.005 m; index 432 -> 2026-01 No observation),
-    // 20 valid GeoJSON downloads, zero page/console errors, zero disallowed hosts.
+  it("admits the corrected Waterlines payload to the gallery after exact-title live witnesses", () => {
+    // Critic card t_ecf9bda0 approved the casing-only title correction
+    // (source d56f1a50..., index 1697fd62..., export tree ea605c23...).
+    // Verifier promotion t_ffc0901c re-packaged the complete 4,167-file
+    // aggregate (manifest 44d6bbb3..., only waterlines/index.html changed from
+    // the retained baseline), deployed production de24804b-95b2-4576-b7dd-42562802b661
+    // (source 658e3fe0062cc809aba898032991c450cc44dc16) at 2027-01-01T08:1xZ,
+    // and witnessed the immutable preview and custom domain: HTTP 200 with exact
+    // <title>waterlines</title>, index sha 1697fd62..., sampled rewritten asset
+    // sha 0c2d74fc..., 66/66 catalog mounts, 4,940/4,940 payload responses
+    // byte-identical (the only 308 is /404.html -> /404), unknown slug and
+    // missing asset 404. Headless 1440/375: Station {Astoria, Seattle}, Month
+    // index slider; Astoria 1990-01 +0.138 m, Seattle +0.065 m, ArrowRight x2
+    // 1990-03 -0.048 m, End 2026-01 No observation, Home, Astoria +0.138 m,
+    // track drag 2008-01 +0.130 m; 4 SVGs / 33 texts in bounds, overflow 0,
+    // zero page/console/request errors; screenshots byte-identical to the
+    // critic-reviewed corrected export shots.
     const slug = "waterlines";
-    // t_52adb8e2: current HTML title is `Waterlines`, not the required slug.
-    // Preserve approved bytes and historical runtime evidence; do not certify
-    // publication until the strict served-title contract has been resolved.
-    expect(publishedMarimoDemos.some(d => d.slug === slug)).toBe(false);
-    const entry = marimoDemos.find(d => d.slug === slug);
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
     expect(entry).toMatchObject({
       title: "Waterlines",
       category: "Research",
       tags: ["noaa", "tide-gauge", "time-series", "geojson", "data-story"],
-      published_url: null,
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
     });
     expect(entry?.description).toContain("local mean sea level");
     const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
     expect(catalog.fallbacks).not.toHaveProperty(slug);
     expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
       files: 709, mount: slug, path: `${slug}/site`, root: "outputs",
-      sha256: "3a8477e865a34a5e297d56d34a4a70acef0aa30abc4df466482f700a63d119bc",
+      sha256: "ea605c23943f15a9e477c494a6de2a916a2d6cdc6fd50c94353b4b5cd0d23986",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
   });

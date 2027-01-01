@@ -15,6 +15,33 @@ npm run verify:publication
 python3 scripts/aeo/cite_test.py out/blog --structural-only --report reports/aeo/diagnostic.json
 ```
 
+## Source-backed target applicability
+
+The inventory is unchanged: every requested target retains a row. `kind` is
+`article`, `redirect_alias`, or `collection`; `checks: null` means not applicable,
+never passed. `not_applicable` lists those predicates and `applicability` counts
+applicable/NA/failed checks and targets separately by kind.
+
+`target_contracts.py` pins the whole reviewed producer tree at `f0d7b08b6` (not a
+route allowlist). Non-article producers must match that tree, HEAD and the working
+source. Advancing this manifest is a reviewed inventory-kind change; merely
+committing a new redirect or adding CollectionPage markup cannot exempt an Article.
+Static `public/<route>/index.html` producers declare aliases; dedicated tracked
+`src/app/<route>/page.tsx` producers declare collections. Unknown producers retain
+the strict Article gate. Collection list support is deliberately bounded to literal
+slug records and one mapped route Link; unsupported/computed lists fail closed.
+
+Aliases require unique agreeing noindex/zero-delay refresh/absolute canonical and
+accessible fallback declarations. Ambiguous/encoded/external URLs, missing files,
+self redirects, cycles, chains and producer drift fail. Terminals are recursively
+audited across the entire local export, including outside `/blog`; an unverified
+terminal cannot pass the alias. Only measurement work expands, not report rows;
+measured facts remain bound to each terminal route. Collections require bound
+CollectionPage identity, source/visible/schema list parity, existing destinations,
+exact tracked route Git `dateModified`, canonical/H1/target identity and CSS checks.
+Neither contract authorizes publication without model quotation; aliases inherit
+only their terminal's actual model verdict. Diagnostic runs remain nonpublishable.
+
 ## Fail-closed citation contract
 
 - One visible H1, immediate ≤60-word answer and complete numbered sentence.

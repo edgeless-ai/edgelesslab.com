@@ -11,6 +11,7 @@ import subprocess
 from urllib.parse import urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
 
+import target_contracts as contracts
 from content_dates import ContentDateError, resolve_target
 from visibility import evaluate as evaluate_visibility
 from measured_visibility import MEASURED_VISIBILITY, eligible as measured_eligible, measure as measure_visibility, route_for as measured_route, verdict as measured_verdict
@@ -33,8 +34,11 @@ class Parser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.root = Node('root')
         self.stack = [self.root]
+        self.duplicate_attributes = False
 
     def handle_starttag(self, tag, attrs):
+        if len(attrs) != len(dict(attrs)):
+            self.duplicate_attributes = True
         node = Node(tag, dict(attrs), parent=self.stack[-1])
         self.stack[-1].children.append(node)
         if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
@@ -94,10 +98,13 @@ def parse_page(html, target=None, export_root=None):
     hidden_css, visibility, visibility_issues = evaluate_visibility(all_nodes, canonical, target, export_root)
     headings = [n for n in all_nodes if n.tag == 'h1' and visible(n, hidden_css)]
     articles = []
+    schema_objects = []
     for n in all_nodes:
         if n.tag == 'script' and n.attrs.get('type') == 'application/ld+json':
             try:
-                articles.extend(x for x in json_objects(json.loads(n.text())) if set([x.get('@type')] if isinstance(x.get('@type'), str) else (x.get('@type') or [])) & {'Article', 'BlogPosting'})
+                objects = list(json_objects(json.loads(n.text())))
+                schema_objects.extend(objects)
+                articles.extend(x for x in objects if set([x.get('@type')] if isinstance(x.get('@type'), str) else (x.get('@type') or [])) & {'Article', 'BlogPosting'})
             except (ValueError, TypeError):
                 pass
     scope = next((n for n in all_nodes if n.tag == 'article'), next((n for n in all_nodes if n.tag == 'main'), parser.root))
@@ -118,7 +125,7 @@ def parse_page(html, target=None, export_root=None):
         following = [n for n in siblings[siblings.index(h) + 1:] if isinstance(n, Node) or str(n).strip()]
         if following and isinstance(following[0], Node) and following[0].tag == 'p' and visible(following[0], hidden_css):
             answer = ' '.join(text(following[0]).split())
-    return {'title': ' '.join(text(headings[0]).split()) if headings else '', 'h1_count': len(headings), 'url': canonical, 'answer': answer, 'text': body, 'sentences': sentences, 'articles': articles, 'canonical_count': sum(n.tag == 'link' and 'canonical' in n.attrs.get('rel', '').split() for n in all_nodes), 'visibility': visibility, 'visibility_issues': visibility_issues}
+    return {'title': ' '.join(text(headings[0]).split()) if headings else '', 'h1_count': len(headings), 'url': canonical, 'answer': answer, 'text': body, 'sentences': sentences, 'articles': articles, 'schema_objects': schema_objects, 'canonical_count': sum(n.tag == 'link' and 'canonical' in n.attrs.get('rel', '').split() for n in all_nodes), 'visibility': visibility, 'visibility_issues': visibility_issues}
 
 
 def iso_date(value):
@@ -233,17 +240,132 @@ def plan_measurement(targets, export_root):
     return {target: facts[route] for target, route in wanted.items() if route in facts}
 
 
-def audit_target(target, llms, command=None, expected_modified=None, repo=None, export_root=None, measured=None):
-    page = parse_page(read_target(target), target, export_root)
+def applicable_pass(checks):
+    return bool(checks) and all(v is True for v in checks.values() if v is not None)
+
+
+def redirects_or_noindex(parser):
+    return any(n.tag == 'meta' and
+        (n.attrs.get('http-equiv', '').lower() == 'refresh' or
+         (n.attrs.get('name', '').lower() in {'robots', 'googlebot', 'bingbot'} and
+          'noindex' in n.attrs.get('content', '').lower())) for n in nodes(parser.root))
+
+
+def check_collection(page, raw, contract, repo, export_root, target):
+    checks = {key: None for key in contracts.ARTICLE_ONLY}
+    checks.update(canonical=False, target_identity=False, collection_identity=False,
+                  collection_items=False, collection_modified=False, collection_not_redirect=False,
+                  content_date_resolved=False, one_h1=page['h1_count'] == 1,
+                  visibility_verified=page.get('visibility') == 'verified_static_css' or
+                  page.get('measured_visibility') == MEASURED_VISIBILITY)
+    evidence, error = None, None
+    try:
+        route = contracts.destination(page['url'], absolute=True)
+        checks['canonical'] = page['canonical_count'] == 1
+        checks['target_identity'] = route == contract['route']
+        collections = [o for o in page['schema_objects'] if o.get('@type') == 'CollectionPage']
+        if len(collections) != 1 or page['articles']:
+            raise ValueError('expected one CollectionPage and no Article')
+        c = collections[0]
+        checks['collection_identity'] = (all(contracts.destination(c.get(k), absolute=True) == route for k in ('url', '@id'))
+                                         and c.get('name') == page['title'] and page['h1_count'] == 1)
+        evidence = contracts.collection_date(contract, repo)
+        checks['content_date_resolved'] = True
+        checks['collection_modified'] = iso_date(c.get('dateModified')) == iso_date(evidence['dateModified']) <= datetime.now(timezone.utc)
+        expected = contracts.collection_destinations(contract)
+        listing = c.get('mainEntity', {})
+        items = listing.get('itemListElement', [])
+        actual = [contracts.destination(item.get('url'), absolute=True) for item in items]
+        parser = Parser(); parser.feed(raw)
+        checks['collection_not_redirect'] = not redirects_or_noindex(parser) and not parser.duplicate_attributes
+        hidden, _, _ = evaluate_visibility(list(nodes(parser.root)), page['url'], target, export_root)
+        # Only essay links within rendered article cards count, not navbar links.
+        card_nodes = {id(n) for card in nodes(parser.root) if card.tag == 'article' for n in nodes(card)}
+        links = [contracts.destination(n.attrs['href']) for n in nodes(parser.root)
+                 if n.tag == 'a' and 'href' in n.attrs and visible(n, hidden)
+                 and id(n) in card_nodes]
+        checks['collection_items'] = (listing.get('@type') == 'ItemList' and
+            type(listing.get('numberOfItems')) is int and listing['numberOfItems'] == len(expected) and
+            actual == expected == links and all(item.get('@type') == 'ListItem' and
+                type(item.get('position')) is int and item['position'] == i for i, item in enumerate(items, 1)) and
+            all(contracts.export_file(dest, export_root) for dest in actual))
+    except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
+        error = str(exc)
+    return checks, evidence, error
+
+
+def audit_alias(target, raw, page, contract, llms, command, repo, export_root, measured_evidence, trail, measured_routes):
+    checks = {key: None for key in (*contracts.ARTICLE_ONLY, 'one_h1', 'content_date_resolved')}
+    checks.update(target_identity=False, canonical=False, alias_declarations=False, alias_destination=False,
+                  alias_direct_terminal=False, terminal_structural=False, terminal_verified=False,
+                  visibility_verified=page['visibility'] == 'verified_static_css' or
+                  page.get('measured_visibility') == MEASURED_VISIBILITY)
+    terminal, error, dest = None, None, None
+    try:
+        route = contracts.target_route(target, export_root)
+        checks['target_identity'] = route == contract['route']
+        if route in trail or len(trail) >= 16:
+            raise ValueError('redirect cycle or chain limit')
+        parser = Parser(); parser.feed(raw)
+        hidden, _, _ = evaluate_visibility(list(nodes(parser.root)), page['url'], target, export_root)
+        dest = contracts.alias_destination(parser, nodes, visible, hidden)
+        source_parser = Parser(); source_parser.feed(contract['source_text'])
+        source_dest = contracts.alias_destination(source_parser, nodes, visible, frozenset())
+        if dest != source_dest:
+            raise ValueError('export redirect disagrees with tracked producer')
+        checks['alias_declarations'] = True
+        checks['canonical'] = True
+        if dest == route:
+            raise ValueError('self redirect')
+        file = contracts.export_file(dest, export_root)
+        checks['alias_destination'] = True
+        terminal = audit_target(str(file), llms, command, repo=repo, export_root=export_root,
+                                measured=(measured_routes or {}).get(dest),
+                                _trail=(*trail, route), _measured_routes=measured_routes)
+        checks['alias_direct_terminal'] = terminal.get('kind') != 'redirect_alias'
+        checks['terminal_structural'] = terminal['structural_pass']
+        checks['terminal_verified'] = terminal['passed']
+    except (ValueError, OSError) as exc:
+        error = str(exc)
+    # Model verification remains a separate publication predicate, not structural.
+    structural = applicable_pass({k: v for k, v in checks.items() if k != 'terminal_verified'})
+    return {'target': target, 'kind': 'redirect_alias', 'source_identity': contract['route'],
+            'kind_evidence': {k: v for k, v in contract.items() if k != 'source_text'},
+            'url': page['url'], 'destination': dest, 'title': page['title'],
+            'visibility': page['visibility'], 'visibility_issues': page['visibility_issues'],
+            'visibility_measured': measured_evidence, 'checks': checks,
+            'not_applicable': [k for k, v in checks.items() if v is None],
+            'terminal': terminal, 'contract_error': error, 'structural_pass': structural,
+            'model_attempted': bool(terminal and terminal.get('model_attempted')),
+            'model_quote': bool(terminal and terminal.get('model_quote')),
+            'model_status': 'terminal:' + terminal.get('model_status', 'not_run') if terminal else 'not_run',
+            'passed': structural and checks['terminal_verified']}
+
+
+def audit_target(target, llms, command=None, expected_modified=None, repo=None, export_root=None, measured=None, _trail=(), _measured_routes=None):
+    raw = read_target(target)
+    page = parse_page(raw, target, export_root)
+    repo = repo or Path(__file__).resolve().parents[2]
+    try:
+        route = contracts.target_route(target, export_root)
+    except ValueError:
+        route = None
+    contract = contracts.classify(route, repo, Parser, nodes)
+    kind = contract['kind']
     measured_evidence = apply_measured_visibility(page, measured, measured_route(target, export_root) if export_root else None)
+    if kind == 'redirect_alias':
+        return audit_alias(target, raw, page, contract, llms, command, repo, export_root, measured_evidence, _trail, _measured_routes)
     date_evidence, date_error = None, None
-    if expected_modified is None:
+    if expected_modified is None and kind == 'article':
         try:
             date_evidence = resolve_target(page['url'], repo or Path(__file__).resolve().parents[2])
             expected_modified = date_evidence['dateModified']
         except ContentDateError as error:
             date_error = str(error)
     checks = check_page(page, llms, expected_modified)
+    if kind == 'article':
+        parser = Parser(); parser.feed(raw)
+        checks['article_not_redirect'] = not redirects_or_noindex(parser)
     checks['content_date_resolved'] = expected_modified is not None
     if date_evidence:
         checks['published_matches_source'] = all(iso_date(a.get('datePublished')) == iso_date(date_evidence['datePublished']) for a in page['articles'])
@@ -256,7 +378,12 @@ def audit_target(target, llms, command=None, expected_modified=None, repo=None, 
             checks['target_identity'] = urlsplit(page['url']).path.rstrip('/') == expected_path
         except ValueError:
             checks['target_identity'] = False
-    result = {'target': target, 'url': page['url'], 'title': page['title'], 'visibility': page['visibility'], 'visibility_issues': page['visibility_issues'], 'visibility_measured': measured_evidence, 'date_evidence': date_evidence, 'date_error': date_error, 'checks': checks, 'structural_pass': all(checks.values()), 'model_attempted': False, 'model_quote': False, 'model_status': 'not_run'}
+    if kind == 'collection':
+        checks, date_evidence, date_error = check_collection(page, raw, contract, repo, export_root, target)
+    result = {'target': target, 'url': page['url'], 'title': page['title'], 'visibility': page['visibility'], 'visibility_issues': page['visibility_issues'], 'visibility_measured': measured_evidence, 'date_evidence': date_evidence, 'date_error': date_error, 'checks': checks, 'structural_pass': applicable_pass(checks), 'model_attempted': False, 'model_quote': False, 'model_status': 'not_run'}
+    result.update(kind=kind, source_identity=route,
+                  kind_evidence={k: v for k, v in contract.items() if k != 'source_text'},
+                  not_applicable=[k for k, v in checks.items() if v is None])
     # Measure the model even on structurally failing pages; a quote alone never
     # overrides schema/date/visibility failures. Empty pages are explicit skips.
     if command and page['text'] and page['title']:
@@ -265,6 +392,39 @@ def audit_target(target, llms, command=None, expected_modified=None, repo=None, 
         result['model_status'] = 'missing_title_or_text'
     result['passed'] = result['structural_pass'] and result['model_quote']
     return result
+
+
+def measurement_targets(targets, repo, export_root):
+    """Expand only measurement work, never the fixed report inventory.
+
+    Follow reviewed producers through the complete export graph (including routes
+    outside /blog). Invalid producers are left to the audit's explicit failures.
+    """
+    expanded, seen = list(targets), set()
+    frontier = list(targets)
+    for _ in range(16):
+        following = []
+        for target in frontier:
+            try:
+                route = contracts.target_route(target, export_root)
+                if route in seen:
+                    continue
+                seen.add(route)
+                contract = contracts.classify(route, repo, Parser, nodes)
+                if contract['kind'] != 'redirect_alias':
+                    continue
+                parser = Parser(); parser.feed(contract['source_text'])
+                dest = contracts.alias_destination(parser, nodes, visible, frozenset())
+                file = str(contracts.export_file(dest, export_root))
+                if dest not in seen:
+                    expanded.append(file)
+                    following.append(file)
+            except (ValueError, OSError):
+                continue
+        frontier = following
+        if not frontier:
+            break
+    return list(dict.fromkeys(expanded))
 
 
 def main():
@@ -301,10 +461,11 @@ def main():
     llms = read_target(args.llms)
     measured_facts = {}
     if not args.no_measured_visibility:
-        measured_facts = plan_measurement(targets, args.export_root)
+        measured_facts = plan_measurement(measurement_targets(targets, args.repo, args.export_root), args.export_root)
+    measured_routes = {contracts.target_route(t, args.export_root): facts for t, facts in measured_facts.items()}
     def audit(target):
         try:
-            return audit_target(target, llms, command, args.expected_modified, args.repo, args.export_root, measured_facts.get(target))
+            return audit_target(target, llms, command, args.expected_modified, args.repo, args.export_root, measured_facts.get(target), _measured_routes=measured_routes)
         except (OSError, ValueError) as error:
             return {'target': target, 'passed': False, 'structural_pass': False, 'error': str(error)}
     # map preserves inventory order. Save progress after every completed row.
@@ -315,6 +476,7 @@ def main():
                 args.report.parent.mkdir(parents=True, exist_ok=True)
                 args.report.write_text(json.dumps({'complete': False, 'expected_targets': len(targets), 'results': rows}, indent=2) + '\n')
     report = {'complete': True, 'model_attempted': sum(bool(r.get('model_attempted')) for r in rows), 'model_quote_pass': sum(r.get('model_quote', False) for r in rows), 'mode': 'model' if command else 'diagnostic', 'measured_visibility_used': sum(bool(r.get('visibility_measured')) for r in rows), 'measured_visibility_passed': sum((r.get('visibility_measured') or {}).get('verdict') == 'passed' for r in rows), 'total': len(rows), 'structural_pass': sum(r['structural_pass'] for r in rows), 'passed': sum(r['passed'] for r in rows), 'results': rows}
+    report['applicability'] = contracts.accounting(rows)
     output = json.dumps(report, indent=2)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

@@ -12,6 +12,72 @@ import {
   existingFieldNoteDescriptions,
   routeFor,
 } from "./launch-readiness.mjs";
+function exportFixture(t, route = "/study/") {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "launch-integrity-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, route.endsWith("/") ? route + "index.html" : route);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, repairMetadata(html, route).html);
+  fs.writeFileSync(path.join(dir, "sitemap.xml"), `<urlset><url><loc>https://edgelesslab.com${route}</loc></url></urlset>`);
+  fs.writeFileSync(path.join(dir, "og-image.webp"), "test");
+  fs.writeFileSync(path.join(dir, "favicon.svg"), "test");
+  return { dir, file };
+}
+for (const canonical of ["https://edgelesslab.com/", "https://foreign.example/study/", "https://edgelesslab.com/study/?query=1", null]) {
+  test(`sitemap gate rejects canonical ${canonical} and repair preserves wrong values`, (t) => {
+    const { dir, file } = exportFixture(t);
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/<link rel="canonical"[^>]*>/, canonical ? `<link rel="canonical" href="${canonical}">` : ""));
+    assert.equal(auditExport(dir).summary.sitemapCanonicalFailures, 1);
+    assert.ok(auditExport(dir).failures.some((x) => x.kind === "sitemap-canonical"));
+    if (canonical) assert.equal(auditExport(dir, { repair: true }).summary.sitemapCanonicalFailures, 1);
+    fs.writeFileSync(file, repairMetadata(html, "/study/").html);
+    assert.deepEqual(auditExport(dir).failures, []);
+  });
+}
+for (const route of ["/study/", "/total-serialism/field-notes/index.html"]) {
+  test(`sitemap gate accepts exact and optional trailing slash: ${route}`, (t) => {
+    const { dir, file } = exportFixture(t, route);
+    assert.deepEqual(auditExport(dir).failures, []);
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(`href="https://edgelesslab.com${route}"`, `href="https://edgelesslab.com${route.replace(/\/$/, "")}"`));
+    assert.deepEqual(auditExport(dir).failures, []);
+  });
+}
+test("sitemap gate rejects a missing document", (t) => {
+  const { dir, file } = exportFixture(t);
+  fs.rmSync(file);
+  assert.ok(auditExport(dir).failures.some((x) => x.kind === "missing-sitemap-target"));
+  fs.writeFileSync(file, repairMetadata(html, "/study/").html);
+  assert.deepEqual(auditExport(dir).failures, []);
+});
+for (const src of ["/study/", "/study", "/study/index.html?x=1#part", "/missing/"]) {
+  test(`iframe gate rejects ${src}`, (t) => {
+    const { dir, file } = exportFixture(t);
+    const original = fs.readFileSync(file, "utf8");
+    fs.writeFileSync(file, original.replace("</body>", `<iframe src="${src}"></iframe></body>`));
+    const kind = src === "/missing/" ? "iframe-missing-target" : "iframe-self-embed";
+    assert.ok(auditExport(dir).failures.some((x) => x.kind === kind));
+    assert.equal(auditExport(dir).summary.iframeIntegrityFailures, 1);
+    fs.writeFileSync(file, original);
+    assert.deepEqual(auditExport(dir).failures, []);
+  });
+}
+test("iframe gate ignores external, relative, blank, no-src, srcdoc and fixture elements", (t) => {
+  const { dir, file } = exportFixture(t);
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<iframe src="https://external.example/"></iframe><iframe src="//external.example/"></iframe><iframe src="relative.html"></iframe><iframe src="about:blank"></iframe><iframe></iframe><iframe srcdoc="inline" src="/missing/"></iframe><!-- <iframe src="/study/"> --><script>const example=`<iframe src="/study/">`</script></body>'));
+  fs.writeFileSync(path.join(dir, "404.html"), '<head><meta name="robots" content="noindex"></head><iframe src="/404.html"></iframe>');
+  assert.equal(auditExport(dir).summary.iframeIntegrityFailures, 0);
+});
+test("iframe gate accepts five legitimate blog/chladni embeds", (t) => {
+  const { dir, file } = exportFixture(t);
+  const targets = ["/blog/embed-one/", "/blog/embed-two/", "/blog/embed-three/", "/blog/embed-four/", "/chladni-visualizer/"];
+  for (const route of targets) {
+    const target = path.join(dir, route, "index.html");
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, repairMetadata(html, route).html);
+  }
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", targets.map((src) => `<iframe src="${src}"></iframe>`).join("") + "</body>"));
+  assert.deepEqual(auditExport(dir).failures, []);
+});
 const html =
   '<!doctype html><html><head><title>Study &amp; Evidence</title></head><body><h1>Study</h1><p>A published description of a system responding to deliberate input.</p><script>window.keep="unchanged"</script></body></html>';
 test("export audit rejects stripped Maison interactive state styles", (t) => {

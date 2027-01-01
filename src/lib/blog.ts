@@ -12,7 +12,10 @@ import type { BlogPost } from "./blog-types";
 // Re-exported so existing `@/lib/blog` consumers keep importing the type from here.
 export type { BlogPost };
 
+import { openaiDec31PhysicsPost } from "./openai-dec31-physics-post";
+
 const allPosts: BlogPost[] = [
+  openaiDec31PhysicsPost,
   theCensusThatCancelledTheBuildPost,
   right51PercentAndStillBrokePost,
   whatAProofDoesNotCheckPost,

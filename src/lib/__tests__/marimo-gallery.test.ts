@@ -22,7 +22,7 @@ describe("published marimo gallery", () => {
     expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
     expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
     for (const slug of [
-      "2606.04781-pass-semantics", "2608.11227-directional-side-effects",
+      "2606.04781-pass-semantics",
       "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
     ]) {
       expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();
@@ -755,6 +755,32 @@ describe("published marimo gallery", () => {
       sha256: "3a8477e865a34a5e297d56d34a4a70acef0aa30abc4df466482f700a63d119bc",
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /assets/:splat 200\n`);
+  });
+
+  it("migrates the 2608.11227-directional-side-effects fallback to its critic-approved bundle after live witnesses", () => {
+    // Verifier publication (t_607eaf12) witnessed canonical deployment
+    // 160471d1-7c46-4585-999f-1eb2625d1257 (2027-01-01T05:25Z): 200 with
+    // byte-identical index f7e4bcf4..., 525/525 logical payload files matching
+    // the package manifest, 66/66 catalog mounts and 4/4 remaining fallbacks
+    // matching, slider 25 -> 100 at both widths with the exact operating-point
+    // heading change, data-share and SVG hash changing, zero page/console/HTTP
+    // errors, and the synthetic-mechanism Evidence boundary still visible.
+    const slug = "2608.11227-directional-side-effects";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Direction Has an Arrow: Why Cosine Misses Steering Side Effects",
+      category: "Research",
+      tags: ["activation steering", "side effects", "representation geometry", "forecasting", "AI safety"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("opposite-sign steering effects");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 525, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "b032b00e9636de312c18b61f4d578ef57c9e70ec170e627789fe12375991bab3",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2608.15127-cache-binding-regimes/assets/:splat 200\n`);
   });
 });
 

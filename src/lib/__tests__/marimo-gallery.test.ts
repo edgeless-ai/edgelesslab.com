@@ -782,6 +782,37 @@ describe("published marimo gallery", () => {
     }]);
     expect(catalog.redirects).toContain(`/${slug}/assets/* /2608.15127-cache-binding-regimes/assets/:splat 200\n`);
   });
+
+  it("registers the live-witnessed Feigenbaum bundle at its exact approved payload", () => {
+    // Critic card t_7e17858f approved source f8c70947..., index 122c6363...
+    // (759 files / 47,488,220 bytes). Verifier publication (t_71b37573) witnessed
+    // canonical deployment 160471d1-7c46-4585-999f-1eb2625d1257 (source 2249664,
+    // 2027-01-01T05:25Z; union catalog carrying this mount) and its own first
+    // deployment e9cf2ace-e1f4-4b60-966d-0e33c0efcc20 (source 3956e9730,
+    // 2027-01-01T05:03Z): 200 with byte-identical index 122c6363..., 759/759
+    // logical files matching the approved manifest, and
+    // the 3 -> 6 "Ratios to reveal" slider control (heading
+    // "3 ratios revealed - latest 4.668403926" -> "6 ratios revealed -
+    // latest 4.669191002", SVG data-levels 3 -> 6, 3 -> 6 circles, chart hash
+    // 747ed26b -> de650b4d) at 1440x1000 and 390x844 with zero page/console/
+    // request/HTTP errors and zero overflow.
+    const slug = "emergence-logistic-feigenbaum-ca";
+    const entry = publishedMarimoDemos.find(d => d.slug === slug);
+    expect(entry).toMatchObject({
+      title: "Feigenbaum's convergence ladder",
+      category: "Research",
+      tags: ["chaos theory", "logistic map", "period doubling", "numerical methods"],
+      published_url: `https://marimo.edgelesslab.com/${slug}/`,
+    });
+    expect(entry?.description).toContain("logistic-map spacing ratios");
+    const catalog = JSON.parse(readFileSync(join(process.cwd(), "scripts/marimo-pages-catalog.json"), "utf8"));
+    expect(catalog.fallbacks).not.toHaveProperty(slug);
+    expect(catalog.sources.filter((s: { mount: string }) => s.mount === slug)).toEqual([{
+      files: 759, mount: slug, path: `${slug}/site`, root: "outputs",
+      sha256: "35f54c0892fff38473a63b9c8f01f52fa1a90f357a65f366bdf10c60991bdc20",
+    }]);
+    expect(catalog.redirects).toContain(`/${slug}/assets/* /2607.06560-vision-unified-generation/assets/:splat 200\n`);
+  });
 });
 
 describe("per-notebook registry files", () => {

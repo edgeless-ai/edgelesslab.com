@@ -22,7 +22,7 @@ describe("published marimo gallery", () => {
     expect(fallbackSlugs.filter(slug => mounted.has(slug))).toEqual([]);
     expect(publishedMarimoDemos.filter(d => fallbackSlugs.includes(d.slug)).map(d => d.slug)).toEqual([]);
     for (const slug of [
-      "2606.04781-pass-semantics", "2608.11227-directional-side-effects",
+      "2606.04781-pass-semantics",
       "2609.04379-tsne-symmetry-sectors", "2609.27051-anytime-valid-referee", "2610.40221-dissipation-plateau",
     ]) {
       expect(publishedMarimoDemos.find(d => d.slug === slug)).toBeUndefined();

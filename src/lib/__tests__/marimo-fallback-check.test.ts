@@ -16,10 +16,6 @@ describe("isKnownMarimoFallback", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2606.04781-pass-semantics/")).toBe(true);
     });
 
-    it("returns true for 2608.11227-directional-side-effects", () => {
-      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2608.11227-directional-side-effects/")).toBe(true);
-    });
-
     it("returns true for 2609.04379-tsne-symmetry-sectors", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2609.04379-tsne-symmetry-sectors/")).toBe(true);
     });
@@ -44,6 +40,10 @@ describe("isKnownMarimoFallback", () => {
   describe("restored-route admission", () => {
     it("admits TASA after the full-catalog deploy serves its approved index", () => {
       expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2607.00908-tasa-knapsack/")).toBe(false);
+    });
+
+    it("admits 2608.11227-directional-side-effects after the fallback migrates to its approved bundle", () => {
+      expect(isKnownMarimoFallback("https://marimo.edgelesslab.com/2608.11227-directional-side-effects/")).toBe(false);
     });
   });
 

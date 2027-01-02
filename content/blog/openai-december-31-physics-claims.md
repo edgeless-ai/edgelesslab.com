@@ -67,4 +67,4 @@ We owe our own work the same discipline. In our separate [switching-cost bibliom
 
 There may be important mathematics here. A receipt does not settle that question. It makes the next conversation less slippery: this version, this claim, these checks, these open questions. That is more useful than either a victory lap or an agent vote.
 
-[Part of Latent Information Archaeology](/lia/).
+[Latent Information Archaeology](https://edgelesslab.com/lia/) is the systematic identification, reconstruction, and validation of previously unrecognized information, relationships, implications, and opportunities latent within existing informational artifacts. [Part of Latent Information Archaeology](/lia/).

@@ -1,0 +1,155 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "The closest IEEE 754 binary64 approximation to 0.1 is slightly larger than one tenth.",
+   "topic": "binary64 approximation"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "The 0.1 example shows how to analyze binary floating-point representation exactly.",
+    "topic": "0.1 example",
+    "reason": "The analysis assumes basic familiarity with binary floating-point representation.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "Representation error arises because most decimal fractions lack exact binary representations.",
+    "topic": "Representation error",
+    "reason": "This explains why Python and many other languages often display a different decimal number than expected.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "IEEE 754 binary64 approximates one tenth using a 53-bit numerator.",
+    "topic": "53-bit numerator",
+    "reason": "Python floats on almost all platforms use this double precision format, whose fractions have powers of two as denominators.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "An equivalent equation puts the numerator on its own.",
+    "topic": "equivalent equation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "result",
+    "takeaway": "The 53-bit requirement fixes the denominator exponent at 56.",
+    "topic": "denominator exponent",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "Rounding the quotient gives the best integer numerator.",
+    "topic": "integer numerator",
+    "reason": "Only a denominator exponent of 56 leaves the numerator with exactly 53 bits.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "method",
+    "takeaway": "Rounding up gives the best approximation because the remainder exceeds half the divisor.",
+    "topic": "best approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "result",
+    "takeaway": "The rounded quotient gives the best IEEE 754 double precision approximation to one tenth.",
+    "topic": "double precision approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "The reduced fraction comes from dividing both numerator and denominator by two.",
+    "topic": "reduced fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "The rounded approximation is slightly larger than one tenth.",
+    "topic": "rounded approximation",
+    "reason": "Rounding down gives a slightly smaller value, so either rounding direction leaves a representation error.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "analysis",
+    "takeaway": "The computer stores an exact fraction for the input 0.1.",
+    "topic": "exact fraction",
+    "reason": "IEEE 754 double precision determines which representable fraction is closest to one tenth.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "method",
+    "takeaway": "Scaling the stored fraction by ten to the 55th power reveals 55 decimal places.",
+    "topic": "decimal places",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "result",
+    "takeaway": "The exact decimal value stored is 0.1000000000000000055511151231257827021181583404541015625.",
+    "topic": "exact decimal value",
+    "reason": "Many languages, including older versions of Python, round the displayed value to 17 significant digits.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U13",
+    "role": "method",
+    "takeaway": "The fractions and decimal modules simplify these exact calculations.",
+    "topic": "exact calculations",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

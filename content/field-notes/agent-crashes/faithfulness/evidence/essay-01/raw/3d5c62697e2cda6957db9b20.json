@@ -1,0 +1,58 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "The execution boundary needs diagnosable failures, credential isolation, and workspace policies that preserve work.",
+   "topic": "execution boundary"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Environment corruption and managed-worker loss belong primarily to the execution boundary.",
+    "topic": "execution boundary",
+    "reason": "Different failures can produce the same symptom, so an end-of-stream message leaves the underlying cause unresolved.",
+    "evidence": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "A structured status should distinguish launch failure from failure after a process starts.",
+    "topic": "structured status",
+    "reason": "Provisioning must establish a known environment or fail visibly, and interrupted commands need separate status for output and partial files.",
+    "evidence": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "claim",
+    "takeaway": "Sensitive credentials should stay outside worker environments, with authorized operations mediated through narrow interfaces.",
+    "topic": "Sensitive credentials",
+    "reason": "The service must enforce scope, workers must be unable to extract reusable authority, and the design still requires executable verification.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "claim",
+    "takeaway": "Workspace policy should identify the revision and preserve intended artifacts during recovery.",
+    "topic": "Workspace policy",
+    "reason": "Scratch directories can disappear and shared checkouts can retain partial changes, so recovery must inspect existing changes before editing.",
+    "evidence": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

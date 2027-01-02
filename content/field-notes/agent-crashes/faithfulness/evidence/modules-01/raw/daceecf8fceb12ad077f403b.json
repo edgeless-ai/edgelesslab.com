@@ -1,0 +1,99 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Package wildcard imports follow __all__ when defined and otherwise import names already in the package.",
+   "topic": "Package wildcard imports"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "gap",
+    "takeaway": "Discovering and importing all submodules can be slow and cause unwanted side effects.",
+    "topic": "submodules",
+    "reason": "Those side effects should occur only when a submodule is explicitly imported.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "The package author defines __all__ to list the module names for wildcard imports.",
+    "topic": "__all__",
+    "reason": "The list is optional, and package authors who provide it must keep it current across releases.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "The example wildcard import loads the three named submodules of sound.effects.",
+    "topic": "three named submodules",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "Locally defined names can shadow submodules during wildcard imports.",
+    "topic": "Locally defined names",
+    "reason": "A local reverse function shadows the reverse submodule, leaving echo and surround as the two imported submodules.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "method",
+    "takeaway": "Without __all__, wildcard imports use names already defined in the package.",
+    "topic": "wildcard imports",
+    "reason": "Importing the package can run __init__.py, and submodules explicitly loaded there or by earlier imports are available.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "analysis",
+    "takeaway": "The wildcard import brings echo and surround into the current namespace.",
+    "topic": "current namespace",
+    "reason": "Both are already defined in sound.effects when the statement runs, and the example also works with __all__ defined.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "claim",
+    "takeaway": "Wildcard imports are bad practice in production code.",
+    "topic": "Wildcard imports",
+    "reason": "The advice applies even to modules designed to export only names that match specific patterns.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "claim",
+    "takeaway": "Explicit submodule imports using from package import specific_submodule are recommended.",
+    "topic": "Explicit submodule imports",
+    "reason": "An exception arises when the importing module needs same-named submodules from different packages.",
+    "evidence": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

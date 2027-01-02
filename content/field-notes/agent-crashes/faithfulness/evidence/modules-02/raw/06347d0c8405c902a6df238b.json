@@ -1,0 +1,54 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "dir() lists names from a module or the current scope, and builtins defines built-in names.",
+   "topic": "dir()"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "dir() lists the names a module defines.",
+    "topic": "dir()",
+    "reason": "It returns a sorted list of strings.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Without arguments, dir() lists currently defined names.",
+    "topic": "currently defined names",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "dir() lists all types of names, including variables, modules, and functions.",
+    "topic": "types of names",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "dir() omits built-in names for functions and variables.",
+    "topic": "built-in names",
+    "reason": "The standard module builtins defines those names.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

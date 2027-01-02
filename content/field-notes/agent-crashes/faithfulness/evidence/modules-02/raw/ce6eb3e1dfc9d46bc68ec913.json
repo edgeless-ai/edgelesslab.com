@@ -1,0 +1,145 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python modules initialize on first import, keep private namespaces, and support direct, wildcard, and aliased imports.",
+   "topic": "Python modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Module initialization statements run on first import and during script execution.",
+    "topic": "Module initialization",
+    "reason": "A module can contain executable statements alongside function definitions.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Each module’s private namespace serves as the global namespace for its functions.",
+    "topic": "private namespace",
+    "reason": "Module globals avoid accidental clashes with user globals and remain accessible as modname.itemname.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "Top-level imports add imported module names to the module’s global namespace.",
+    "topic": "Top-level imports",
+    "reason": "Putting import statements at the beginning of a module or script is customary and optional.",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "A from import binds selected names directly in the importing module’s namespace.",
+    "topic": "from import",
+    "reason": "The imported names can then be used without a module qualifier.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "A from import skips binding the source module name in the local namespace.",
+    "topic": "source module name",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "A wildcard import brings in a module’s names together.",
+    "topic": "wildcard import",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "A wildcard import excludes names beginning with an underscore.",
+    "topic": "wildcard import",
+    "reason": "The unknown set of imported names can hide existing definitions.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "limitation",
+    "takeaway": "Importing * often makes code harder to read.",
+    "topic": "Importing *",
+    "reason": "Interactive sessions are an accepted use because it saves typing.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "The name following as is bound directly to the imported module.",
+    "topic": "name following as",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "The alias fib refers to the same module that import fibo loads.",
+    "topic": "alias fib",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "method",
+    "takeaway": "The as clause also works with from imports.",
+    "topic": "as clause",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "setup",
+    "takeaway": "A note follows.",
+    "topic": "note",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "limitation",
+    "takeaway": "Each module is imported once per interpreter session.",
+    "topic": "interpreter session",
+    "reason": "After editing modules, restart the interpreter or use importlib.reload() to test a single changed module interactively.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

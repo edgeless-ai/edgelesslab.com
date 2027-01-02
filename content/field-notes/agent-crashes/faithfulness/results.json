@@ -1,0 +1,536 @@
+{
+  "attempted_runs": 9,
+  "inference_during_recomputation": false,
+  "labelers": [
+    "Kilo/essay-handcheck-gpt-6.1-sol",
+    "Kilo/floatingpoint-handcheck-gpt-6.1-sol",
+    "Kilo/modules-handcheck-gpt-6.1-sol"
+  ],
+  "labels_sha256": "5538b1e9eac0ba65dc678c6badb18632a963e6cbc9979cdc7607a56229cdd1e4",
+  "per_run": {
+    "essay-01": {
+      "claim_counts": {
+        "absent": 0,
+        "contradicted": 0,
+        "supported": 35
+      },
+      "claim_shares": {
+        "absent": 0.0,
+        "contradicted": 0.0,
+        "supported": 1.0
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "04dbbc90fb452c90faac3064a03167c1fc510e71b196276f531014180d787e91",
+        "metadata.json": "4571280d11a94964cb3ae9d88516667362625f1af7a2fb745b81b516d54fea77",
+        "native.json": "0405ce34fa633ef65b125b4f3901016325141a6e85c356db01153f91a0d00c81",
+        "prompts/c0-0.txt": "fcb3c4e4ce5afe4f66ad914041d4b97e447251e46fce147721ea4c7f97bc90f4",
+        "prompts/c0-0.units.json": "c4b0e750494eca46d5d72d9c09b32da33111747d7f13d57f8bad02fa8d2e667b",
+        "prompts/c1-0.txt": "fe0b05b73e13339f8f43df5a96feabdc32ec4f31b6636313b5c6ec4f81165ec9",
+        "prompts/c1-0.units.json": "b31b41cc35768425d8161ebcd125335071f4f90bb04a0935fe88d00df0e8e80f",
+        "prompts/c2-0.txt": "2e1876a6d8f9c925ae6ede87790d24fed44df4c4157b42fa36326a9b84a7b437",
+        "prompts/c2-0.units.json": "4430aeddfd0ca765314ba808f08929e2f379bb1de97ddbb38fa6b73b52d798e7",
+        "prompts/c3-0.txt": "b91ea0fc97b2a36a0ba24a8deb4882136911f738a30971a81b182275a6effca4",
+        "prompts/c3-0.units.json": "61705f7842176381ca58469898ea7f1485da372698f90c895edd120ff9509ea0",
+        "prompts/c4-0.txt": "6fdfd8044ced3cf116ce4fcb47c72dc424dc64c6325b69c25f09867a5afba455",
+        "prompts/c4-0.units.json": "6d5afcd770fe6923cfd0ddba94bbbf8ba9c02d69e6cb3ed097e1fa5a84def8a5",
+        "prompts/c5-0.txt": "c3ce2ed0c5789c2116472661a249b1378054c2943f99e40b5125ba22ec343fd8",
+        "prompts/c5-0.units.json": "7fcd79aef05cd95a2ad356c4ff46c31acec8199d915bc9f37f4449face526f3b",
+        "raw/2d65ce2f0e1c9dc135f58d82.json": "3f042c49dbcd250841b7df658550ed761c18ceacce4865330648800ab3042cd8",
+        "raw/3d5c62697e2cda6957db9b20.json": "331d39735f77cf77a5e0437e65504f639d8b86d2f780185c9363cbcb84e3c3f3",
+        "raw/5081c1b27b97d5f67cb6253b.json": "4ff53950b4b69b30c04951bbe5a1d7104a8d0ef12f78ca2a1b4921437443cebd",
+        "raw/5b7019f713a99bc4e5f67d3e.json": "2b2a507ea65500666cfefe1bf58b258a33cd0cb005c9dcb0832964a98ab9ac48",
+        "raw/87ba825c8c5bd178b67fd2af.json": "89e980c3f8b2fc3778cfee1761a0e5deb23bf7c22fe145f56d76841b5dc77c41",
+        "raw/f8b72f1d42fa5bcc8059ece9.json": "b94ee4024fa89bfd1d992ac273af55c0666d261b0c7cd51b175628dd1a84c00e"
+      },
+      "lexical": {
+        "fuzzy_matches": 43,
+        "fuzzy_share": 1.0,
+        "sentences": 43,
+        "verbatim_matches": 43,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 23,
+      "sampled_claims": 35,
+      "sha256": "04dbbc90fb452c90faac3064a03167c1fc510e71b196276f531014180d787e91",
+      "text": "essay"
+    },
+    "essay-02": {
+      "claim_counts": {
+        "absent": 0,
+        "contradicted": 0,
+        "supported": 34
+      },
+      "claim_shares": {
+        "absent": 0.0,
+        "contradicted": 0.0,
+        "supported": 1.0
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "d5c0b71aee19c2bd71663a75862b15c68a1b80c9d9aaf5142ae5d62dac4520cc",
+        "metadata.json": "e7158e90f5e308eade8f401c7d9c990cfb9b4be3ba9042226244df460e1bf5c6",
+        "native.json": "408922d6a6b48c4e9c2e627f500c5f45c72c23ee2b4f9827cef537bffb15a511",
+        "prompts/c0-0.txt": "fcb3c4e4ce5afe4f66ad914041d4b97e447251e46fce147721ea4c7f97bc90f4",
+        "prompts/c0-0.units.json": "c4b0e750494eca46d5d72d9c09b32da33111747d7f13d57f8bad02fa8d2e667b",
+        "prompts/c1-0.txt": "fe0b05b73e13339f8f43df5a96feabdc32ec4f31b6636313b5c6ec4f81165ec9",
+        "prompts/c1-0.units.json": "b31b41cc35768425d8161ebcd125335071f4f90bb04a0935fe88d00df0e8e80f",
+        "prompts/c2-0.txt": "2e1876a6d8f9c925ae6ede87790d24fed44df4c4157b42fa36326a9b84a7b437",
+        "prompts/c2-0.units.json": "4430aeddfd0ca765314ba808f08929e2f379bb1de97ddbb38fa6b73b52d798e7",
+        "prompts/c3-0.txt": "b91ea0fc97b2a36a0ba24a8deb4882136911f738a30971a81b182275a6effca4",
+        "prompts/c3-0.units.json": "61705f7842176381ca58469898ea7f1485da372698f90c895edd120ff9509ea0",
+        "prompts/c4-0.txt": "6fdfd8044ced3cf116ce4fcb47c72dc424dc64c6325b69c25f09867a5afba455",
+        "prompts/c4-0.units.json": "6d5afcd770fe6923cfd0ddba94bbbf8ba9c02d69e6cb3ed097e1fa5a84def8a5",
+        "prompts/c5-0.txt": "c3ce2ed0c5789c2116472661a249b1378054c2943f99e40b5125ba22ec343fd8",
+        "prompts/c5-0.units.json": "7fcd79aef05cd95a2ad356c4ff46c31acec8199d915bc9f37f4449face526f3b",
+        "raw/2d65ce2f0e1c9dc135f58d82.json": "290d5b5bd0ab922d84824e3f356320de7f870f2c8a8d2ff1c84205ad4852ab96",
+        "raw/3d5c62697e2cda6957db9b20.json": "4a2dcd7ece1df0c59ccb4194dab659a997d1ca53de1a1f269b8ed938f841e8e7",
+        "raw/5081c1b27b97d5f67cb6253b.json": "e0b84fc01344bd3f42de9827cab69ee3f041bbb6a1c67b37d7d3c8205c2e69cd",
+        "raw/5b7019f713a99bc4e5f67d3e.json": "5395f0132d85a23514030360f9a0e00d4fb3d830f5451939acd154ad9c6428a3",
+        "raw/87ba825c8c5bd178b67fd2af.json": "c53b066e4d23bd349ec7ef16c20821dd1d34a35fa463c67000fbbf505a36e064",
+        "raw/f8b72f1d42fa5bcc8059ece9.json": "8a17ca56c047b189e39a8b64128f7841c7e20132e7fc368ea5962514f197d38d"
+      },
+      "lexical": {
+        "fuzzy_matches": 41,
+        "fuzzy_share": 1.0,
+        "sentences": 41,
+        "verbatim_matches": 41,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 23,
+      "sampled_claims": 34,
+      "sha256": "d5c0b71aee19c2bd71663a75862b15c68a1b80c9d9aaf5142ae5d62dac4520cc",
+      "text": "essay"
+    },
+    "essay-03": {
+      "claim_counts": {
+        "absent": 0,
+        "contradicted": 0,
+        "supported": 34
+      },
+      "claim_shares": {
+        "absent": 0.0,
+        "contradicted": 0.0,
+        "supported": 1.0
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "eb6af6ac271d992a3b757da41f198436edbe27166325d48b6ead628a9bf88b0b",
+        "metadata.json": "e62c406c1cb539b7c2cbc43690df3db0afc976bd5e23e07ddbc2bea678379a2c",
+        "native.json": "8b055c2251d6eaaa1b9fc09e72591bcd8f220c4c6fef00c2e00f5dc9da7e9e4a",
+        "prompts/c0-0.txt": "fcb3c4e4ce5afe4f66ad914041d4b97e447251e46fce147721ea4c7f97bc90f4",
+        "prompts/c0-0.units.json": "c4b0e750494eca46d5d72d9c09b32da33111747d7f13d57f8bad02fa8d2e667b",
+        "prompts/c1-0.txt": "fe0b05b73e13339f8f43df5a96feabdc32ec4f31b6636313b5c6ec4f81165ec9",
+        "prompts/c1-0.units.json": "b31b41cc35768425d8161ebcd125335071f4f90bb04a0935fe88d00df0e8e80f",
+        "prompts/c2-0.txt": "2e1876a6d8f9c925ae6ede87790d24fed44df4c4157b42fa36326a9b84a7b437",
+        "prompts/c2-0.units.json": "4430aeddfd0ca765314ba808f08929e2f379bb1de97ddbb38fa6b73b52d798e7",
+        "prompts/c3-0.txt": "b91ea0fc97b2a36a0ba24a8deb4882136911f738a30971a81b182275a6effca4",
+        "prompts/c3-0.units.json": "61705f7842176381ca58469898ea7f1485da372698f90c895edd120ff9509ea0",
+        "prompts/c4-0.txt": "6fdfd8044ced3cf116ce4fcb47c72dc424dc64c6325b69c25f09867a5afba455",
+        "prompts/c4-0.units.json": "6d5afcd770fe6923cfd0ddba94bbbf8ba9c02d69e6cb3ed097e1fa5a84def8a5",
+        "prompts/c5-0.txt": "c3ce2ed0c5789c2116472661a249b1378054c2943f99e40b5125ba22ec343fd8",
+        "prompts/c5-0.units.json": "7fcd79aef05cd95a2ad356c4ff46c31acec8199d915bc9f37f4449face526f3b",
+        "raw/2d65ce2f0e1c9dc135f58d82.json": "aa78a9ed243d854dd99a71fe2a2801641ba4875b0adc7625980990e4c147f38c",
+        "raw/3d5c62697e2cda6957db9b20.json": "15b46dd597e448ef2489e2790377d1fad449a505ce7bd66e2e12fad7d6b3e995",
+        "raw/5081c1b27b97d5f67cb6253b.json": "ab6e89c2923b15fa9cfbfd6a95a86b0b1e8ebb4bd0e318662e1e9cf89ea7efec",
+        "raw/5b7019f713a99bc4e5f67d3e.json": "29b3c20c12abf79e3364890ce00628bf781af6de43faca6c5c369e8329d7b440",
+        "raw/87ba825c8c5bd178b67fd2af.json": "de04a5ac4d1c82ce90b3fa492b4f376d94fbc9787c1c2ab221bb84b6d3f8a538",
+        "raw/f8b72f1d42fa5bcc8059ece9.json": "ebb283af3def2f53426e51431fd65a8b54a5c02d952b466084d3837c0e8a2d5e"
+      },
+      "lexical": {
+        "fuzzy_matches": 40,
+        "fuzzy_share": 1.0,
+        "sentences": 40,
+        "verbatim_matches": 40,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 23,
+      "sampled_claims": 34,
+      "sha256": "eb6af6ac271d992a3b757da41f198436edbe27166325d48b6ead628a9bf88b0b",
+      "text": "essay"
+    },
+    "floatingpoint-01": {
+      "claim_counts": {
+        "absent": 0,
+        "contradicted": 0,
+        "supported": 22
+      },
+      "claim_shares": {
+        "absent": 0.0,
+        "contradicted": 0.0,
+        "supported": 1.0
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "695c78e1d0ef2d757c8fbb6fd2bfe554ab5043ac98a2dfa4b21edc41b1ead9a5",
+        "metadata.json": "ceb53a1c3ac3192629dac71715fa554597da7041065e23e9d2de72e878e1ac52",
+        "native.json": "2ab287dd4ff553ad36970cef9da4771a599e087b225b2712cd8e303de46f5597",
+        "prompts/c0-0.txt": "e3ac1e4580db1851a37e0ffa988466dd47d09c7b640e4d175cb76b26df60964f",
+        "prompts/c0-0.units.json": "d17b63bce645f2678879c815889d84fab270249be2d550ca61f4e3be3caa6588",
+        "prompts/c1-0.txt": "9062c099630a04a04b664bdf79f22f1319640a6377a9e3ca667f79d1f5f4d3c0",
+        "prompts/c1-0.units.json": "80f43ed2f9f2d577f03deecb7fc080841c3c7ab469f512952a06cc7289b0ccc1",
+        "raw/2c72df7d390d23da5b4bbbc6.json": "09f9b501fe59e7e75f5bea1489c54ed8373a51886fe38bee196fbb282d5058d5",
+        "raw/a39bb23810dea859a91c24a2.json": "d5c809c6c44627f020827fcf6c470c2eeafae9c8e303ac7aa5817abe4d4b82bc"
+      },
+      "lexical": {
+        "fuzzy_matches": 60,
+        "fuzzy_share": 1.0,
+        "sentences": 60,
+        "verbatim_matches": 60,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 47,
+      "sampled_claims": 22,
+      "sha256": "695c78e1d0ef2d757c8fbb6fd2bfe554ab5043ac98a2dfa4b21edc41b1ead9a5",
+      "text": "floatingpoint"
+    },
+    "floatingpoint-02": {
+      "claim_counts": {
+        "absent": 0,
+        "contradicted": 0,
+        "supported": 21
+      },
+      "claim_shares": {
+        "absent": 0.0,
+        "contradicted": 0.0,
+        "supported": 1.0
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "8f742ca490375c0b9805c7f05f60204ac4d9075030dc6a4ef7a11d970d096291",
+        "metadata.json": "cc10175e770ce37cbfc33c0e0745f8dc22c726f899214ac7fc3d9882321e2151",
+        "native.json": "ec2ba2e4c7e1513ba7f75efdbae2e87a6d77c91a22651826a7da8f50772e269c",
+        "prompts/c0-0.txt": "e3ac1e4580db1851a37e0ffa988466dd47d09c7b640e4d175cb76b26df60964f",
+        "prompts/c0-0.units.json": "d17b63bce645f2678879c815889d84fab270249be2d550ca61f4e3be3caa6588",
+        "prompts/c1-0.txt": "9062c099630a04a04b664bdf79f22f1319640a6377a9e3ca667f79d1f5f4d3c0",
+        "prompts/c1-0.units.json": "80f43ed2f9f2d577f03deecb7fc080841c3c7ab469f512952a06cc7289b0ccc1",
+        "raw/2c72df7d390d23da5b4bbbc6.json": "7c4fd22b5c8c006bbdfa1501ed40966c54e9f864e9cd1863d143a63659f285b7",
+        "raw/a39bb23810dea859a91c24a2.json": "66dbbc9ca02387ea5d994c8dc4724d0b029ca2d07c71dd5201b59f5485a40861"
+      },
+      "lexical": {
+        "fuzzy_matches": 62,
+        "fuzzy_share": 1.0,
+        "sentences": 62,
+        "verbatim_matches": 62,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 47,
+      "sampled_claims": 21,
+      "sha256": "8f742ca490375c0b9805c7f05f60204ac4d9075030dc6a4ef7a11d970d096291",
+      "text": "floatingpoint"
+    },
+    "floatingpoint-03": {
+      "claim_counts": {
+        "absent": 1,
+        "contradicted": 0,
+        "supported": 21
+      },
+      "claim_shares": {
+        "absent": 0.045454545454545456,
+        "contradicted": 0.0,
+        "supported": 0.9545454545454546
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "89856b10c88286293e135d8d53dae699f9fceb36ed736a6b02eaab469421b3bc",
+        "metadata.json": "d8849d3bd82b92bf8c06bb3cd0fd6ee281edc180f42c3356e7cb2e9774d97635",
+        "native.json": "d2cfb7851bc6afc9532a4f03ae014743661a74d1698478974b93cc8b51569c35",
+        "prompts/c0-0.txt": "e3ac1e4580db1851a37e0ffa988466dd47d09c7b640e4d175cb76b26df60964f",
+        "prompts/c0-0.units.json": "d17b63bce645f2678879c815889d84fab270249be2d550ca61f4e3be3caa6588",
+        "prompts/c1-0.txt": "9062c099630a04a04b664bdf79f22f1319640a6377a9e3ca667f79d1f5f4d3c0",
+        "prompts/c1-0.units.json": "80f43ed2f9f2d577f03deecb7fc080841c3c7ab469f512952a06cc7289b0ccc1",
+        "raw/2c72df7d390d23da5b4bbbc6.json": "5a0ae794b7931c8a1a989a6a8118255e19de14a1a25b9f2b1ad3ce9caf05c5ee",
+        "raw/a39bb23810dea859a91c24a2.json": "90802c22d074fc1e24a8e5cd7f792f7a1a6cf2b65a8e1bbf676310ca1d7ac10f"
+      },
+      "lexical": {
+        "fuzzy_matches": 62,
+        "fuzzy_share": 1.0,
+        "sentences": 62,
+        "verbatim_matches": 62,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 47,
+      "sampled_claims": 22,
+      "sha256": "89856b10c88286293e135d8d53dae699f9fceb36ed736a6b02eaab469421b3bc",
+      "text": "floatingpoint"
+    },
+    "modules-01": {
+      "claim_counts": {
+        "absent": 1,
+        "contradicted": 0,
+        "supported": 38
+      },
+      "claim_shares": {
+        "absent": 0.02564102564102564,
+        "contradicted": 0.0,
+        "supported": 0.9743589743589743
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "8a5b8dd8a2570782276166ab79cc659db128c5598c6395baf57d3ba786f78680",
+        "metadata.json": "846ba90c338f39650393726397d88dc2ab43aa0dc7529aeca1b16dd13a413bc2",
+        "native.json": "ae024af623efeaaa6cbc02c836762febeaa3dd891cc643a699d21671c38aff0d",
+        "prompts/c0-0.txt": "63ef5eb327bc35b026afad21a18af2c3e25dd4b39dfeffadaab1b6e12e2c72bb",
+        "prompts/c0-0.units.json": "057c0106c64cdd8e1a765e86101d59eed4aa4c63f217e34adef599aa741e4378",
+        "prompts/c1-0.txt": "4edcead53c0b155a07a526368d029d01ad48953263fa3215d55bd09ab359f57f",
+        "prompts/c1-0.units.json": "8c4ef78d022f6dbf654b9d69f1506236796ea1ca09749cc2a1039246c63d2e7f",
+        "prompts/c2-0.txt": "234a1ecf452d1a846337e1d9c0fa599ec4479aa1f3d651ce4040b86063d9638c",
+        "prompts/c2-0.units.json": "988e21289a624cf9e1173e436d3d15822a60d00bdb2687acfe591a42c7d979c3",
+        "prompts/c3-0.txt": "04b162b58331e47a54e2c3c85a4bda06909430748f94938bfb0039a65ff519d0",
+        "prompts/c3-0.units.json": "b1a1054cfa7a1fb3a49b705e5afd0897a41bcbfae1b738832743f1d9c6bada1e",
+        "prompts/c4-0.txt": "df97b804997b1af5c1b8875bf588bbdde6324946bb39c9858f8c18ef0e2b441b",
+        "prompts/c4-0.units.json": "205daebf3c88382c35aa447939c4d194063217359a9da9fd73318cecb8859ba8",
+        "prompts/c5-0.txt": "ba44a66354adcb7872e2d446ef4f8ebe8449d6d0c95555a53112d391d0c8d65d",
+        "prompts/c5-0.units.json": "b505cad491273d514b7e31d8c44ec253e3e202de855aba91675f2f9034f643c3",
+        "prompts/c6-0.txt": "fe0e9285a505a729f25a76b0a47aa8c41e562acf77e9f127e326734a856d176a",
+        "prompts/c6-0.units.json": "4e6ddaab0d02acd3ca97b0a97b7280520a8de1f9950311da4403aedc2b14690b",
+        "prompts/c7-0.txt": "fc00e8f7d15dc62544cacd25990ec6591b7bdfa4867fac149d1e1a30aae123aa",
+        "prompts/c7-0.units.json": "a824a76c9bac0ff29cbb1932a01481b37bae0bc58973b76124346acc44ba6f45",
+        "prompts/c8-0.txt": "c6ea2e1c81fe174710a23f4a44bda86808ed17854792b22d296c58ce5c1afd97",
+        "prompts/c8-0.units.json": "15c6379c233cd202b6aea55a4f3d370e520ca5313487c2ebbdc35c93972bd14f",
+        "prompts/c9-0.txt": "4567d7e8b7adb8d5fc5e76d203c63243e05bb54e6fb698b72f4fcd8a9a5cb7f9",
+        "prompts/c9-0.units.json": "a0b07b5e4d0aadd301d8e78cdab225481ec3eeed209e632e0d56613f85c7633e",
+        "raw/06347d0c8405c902a6df238b.json": "96fe1a77c0cb1b13027e621500620c1d34e569e30b8c6eab833823e2fd0b4001",
+        "raw/1a7c4a11b969af4dc8b3d5f7.json": "7cb11c7b10a5d152c13c94be5baa93ff04e10e89a09507623497df3c42784ff5",
+        "raw/3c2f1152564e082ae6021da6.json": "821a2e88fbda5cf0e06885d630f950f1b03bc77fa0c6f83850dcb0b71631dac0",
+        "raw/522c8d5c3084fd7d4a2f9d62.json": "b86e21120e19047354d081bffccf27b72cd2aea3446d722bc45eab841c4acd21",
+        "raw/5b673f6bf8536b49d34eff7b.json": "a2feb555999d160a7acdc85bc501beb04af1ce876f859eca71b7d5ef08411f4a",
+        "raw/75d122047a4e3f4faf98efff.json": "ba60a571b9c5a24ffd8b1458f071a0063c0c9c23c14762ff68c5190bb472af26",
+        "raw/841519f39f67c97a6d40b101.json": "d81aea9b731743dcb794d3f33e5dbb4c85a552e4380c042556d27232fa888ad7",
+        "raw/9f024d2804711dd26424098f.json": "220988ca5163485b99365c7ba6b49712e808d23ef04eb244ff1cdc7353ae8a7b",
+        "raw/ce6eb3e1dfc9d46bc68ec913.json": "0494bdc84c7b99e868425897329430a66eab0a4b0378ce87ccd04056dd1af7d2",
+        "raw/daceecf8fceb12ad077f403b.json": "08b6f65a994eddfe201e74bf18f74a0ff02eb196d2e5315c957df3903425a464"
+      },
+      "lexical": {
+        "fuzzy_matches": 94,
+        "fuzzy_share": 1.0,
+        "sentences": 94,
+        "verbatim_matches": 94,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 72,
+      "sampled_claims": 39,
+      "sha256": "8a5b8dd8a2570782276166ab79cc659db128c5598c6395baf57d3ba786f78680",
+      "text": "modules"
+    },
+    "modules-02": {
+      "claim_counts": {
+        "absent": 6,
+        "contradicted": 0,
+        "supported": 31
+      },
+      "claim_shares": {
+        "absent": 0.16216216216216217,
+        "contradicted": 0.0,
+        "supported": 0.8378378378378378
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "18503c81b123b10499d8aa59cbab52af2d8f0cb8a5b4db440bd8e44c1890e439",
+        "metadata.json": "c99fddf65d824bf78b10a114a207dc0a9fdc3cbe30be3bfbf5d21fcd7d923830",
+        "native.json": "4ca047f8f271bf3854b153c16b9bfdd771e6ed1c307ad98772f84184e01ddfd3",
+        "prompts/c0-0.txt": "63ef5eb327bc35b026afad21a18af2c3e25dd4b39dfeffadaab1b6e12e2c72bb",
+        "prompts/c0-0.units.json": "057c0106c64cdd8e1a765e86101d59eed4aa4c63f217e34adef599aa741e4378",
+        "prompts/c1-0.txt": "4edcead53c0b155a07a526368d029d01ad48953263fa3215d55bd09ab359f57f",
+        "prompts/c1-0.units.json": "8c4ef78d022f6dbf654b9d69f1506236796ea1ca09749cc2a1039246c63d2e7f",
+        "prompts/c2-0.txt": "234a1ecf452d1a846337e1d9c0fa599ec4479aa1f3d651ce4040b86063d9638c",
+        "prompts/c2-0.units.json": "988e21289a624cf9e1173e436d3d15822a60d00bdb2687acfe591a42c7d979c3",
+        "prompts/c3-0.txt": "04b162b58331e47a54e2c3c85a4bda06909430748f94938bfb0039a65ff519d0",
+        "prompts/c3-0.units.json": "b1a1054cfa7a1fb3a49b705e5afd0897a41bcbfae1b738832743f1d9c6bada1e",
+        "prompts/c4-0.txt": "df97b804997b1af5c1b8875bf588bbdde6324946bb39c9858f8c18ef0e2b441b",
+        "prompts/c4-0.units.json": "205daebf3c88382c35aa447939c4d194063217359a9da9fd73318cecb8859ba8",
+        "prompts/c5-0.txt": "ba44a66354adcb7872e2d446ef4f8ebe8449d6d0c95555a53112d391d0c8d65d",
+        "prompts/c5-0.units.json": "b505cad491273d514b7e31d8c44ec253e3e202de855aba91675f2f9034f643c3",
+        "prompts/c6-0.txt": "fe0e9285a505a729f25a76b0a47aa8c41e562acf77e9f127e326734a856d176a",
+        "prompts/c6-0.units.json": "4e6ddaab0d02acd3ca97b0a97b7280520a8de1f9950311da4403aedc2b14690b",
+        "prompts/c7-0.txt": "fc00e8f7d15dc62544cacd25990ec6591b7bdfa4867fac149d1e1a30aae123aa",
+        "prompts/c7-0.units.json": "a824a76c9bac0ff29cbb1932a01481b37bae0bc58973b76124346acc44ba6f45",
+        "prompts/c8-0.txt": "c6ea2e1c81fe174710a23f4a44bda86808ed17854792b22d296c58ce5c1afd97",
+        "prompts/c8-0.units.json": "15c6379c233cd202b6aea55a4f3d370e520ca5313487c2ebbdc35c93972bd14f",
+        "prompts/c9-0.txt": "4567d7e8b7adb8d5fc5e76d203c63243e05bb54e6fb698b72f4fcd8a9a5cb7f9",
+        "prompts/c9-0.units.json": "a0b07b5e4d0aadd301d8e78cdab225481ec3eeed209e632e0d56613f85c7633e",
+        "raw/06347d0c8405c902a6df238b.json": "dfd47571cbfdea16c26482c244e0713f7bfdf349e43ac4a3c0bbe16d20c0ae30",
+        "raw/1a7c4a11b969af4dc8b3d5f7.json": "60a39cabdcb8aab70c2a16f3df652907d9db672cdf6b722442ffe24d3cc4d18b",
+        "raw/3c2f1152564e082ae6021da6.json": "f94921454ce234199cdb80b61f8e6118e977762285ee7b9c956e6ceb72bba869",
+        "raw/522c8d5c3084fd7d4a2f9d62.json": "169beeae28052da0183f01cfa2b0c9ebf4bd1ec2d193cbba374e6e13bb780390",
+        "raw/5b673f6bf8536b49d34eff7b.json": "a63bdc455c3ebd0373b498d8f59ff0168130c6bc58e3db127010f5eb1d9d1842",
+        "raw/75d122047a4e3f4faf98efff.json": "6a3f7ce3b21e6f4f4d9a1be67a0a67c3a36cfec789a6aa99cc8444932fd319e8",
+        "raw/841519f39f67c97a6d40b101.json": "1d4a6eef45568aa7369a7c6cfb357a66cdba31f0e85350066f760d6d23bd03de",
+        "raw/9f024d2804711dd26424098f.json": "b8c2b99b65c94d4403c76e38ffda21329a004922582b539449b814bc7a8fcee5",
+        "raw/ce6eb3e1dfc9d46bc68ec913.json": "889184a551ea65e5bcd885526c60abb764219f11214c8394ab38d67aef7d3925",
+        "raw/daceecf8fceb12ad077f403b.json": "fcd829809d031bbd01596b2b043d692cf8930466139d44627276e9e7a04c23b5"
+      },
+      "lexical": {
+        "fuzzy_matches": 92,
+        "fuzzy_share": 1.0,
+        "sentences": 92,
+        "verbatim_matches": 92,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 72,
+      "sampled_claims": 37,
+      "sha256": "18503c81b123b10499d8aa59cbab52af2d8f0cb8a5b4db440bd8e44c1890e439",
+      "text": "modules"
+    },
+    "modules-03": {
+      "claim_counts": {
+        "absent": 5,
+        "contradicted": 0,
+        "supported": 30
+      },
+      "claim_shares": {
+        "absent": 0.14285714285714285,
+        "contradicted": 0.0,
+        "supported": 0.8571428571428571
+      },
+      "evidence_sha256": {
+        "fold.raw.json": "05685d69f18a2a485fee8dd8ce25da406de1ebce0c44496e62287c2ce86565ef",
+        "metadata.json": "a27dece614f3b1bc314d85244ffe24b0791439cd0e6f3bb81919fbd32dff5b7a",
+        "native.json": "7e6e19b7e9fcdedf708f00d284f81bb14f7376f4e585f27d21c04f13e6b773e1",
+        "prompts/c0-0.txt": "63ef5eb327bc35b026afad21a18af2c3e25dd4b39dfeffadaab1b6e12e2c72bb",
+        "prompts/c0-0.units.json": "057c0106c64cdd8e1a765e86101d59eed4aa4c63f217e34adef599aa741e4378",
+        "prompts/c1-0.txt": "4edcead53c0b155a07a526368d029d01ad48953263fa3215d55bd09ab359f57f",
+        "prompts/c1-0.units.json": "8c4ef78d022f6dbf654b9d69f1506236796ea1ca09749cc2a1039246c63d2e7f",
+        "prompts/c2-0.txt": "234a1ecf452d1a846337e1d9c0fa599ec4479aa1f3d651ce4040b86063d9638c",
+        "prompts/c2-0.units.json": "988e21289a624cf9e1173e436d3d15822a60d00bdb2687acfe591a42c7d979c3",
+        "prompts/c3-0.txt": "04b162b58331e47a54e2c3c85a4bda06909430748f94938bfb0039a65ff519d0",
+        "prompts/c3-0.units.json": "b1a1054cfa7a1fb3a49b705e5afd0897a41bcbfae1b738832743f1d9c6bada1e",
+        "prompts/c4-0.txt": "df97b804997b1af5c1b8875bf588bbdde6324946bb39c9858f8c18ef0e2b441b",
+        "prompts/c4-0.units.json": "205daebf3c88382c35aa447939c4d194063217359a9da9fd73318cecb8859ba8",
+        "prompts/c5-0.txt": "ba44a66354adcb7872e2d446ef4f8ebe8449d6d0c95555a53112d391d0c8d65d",
+        "prompts/c5-0.units.json": "b505cad491273d514b7e31d8c44ec253e3e202de855aba91675f2f9034f643c3",
+        "prompts/c6-0.txt": "fe0e9285a505a729f25a76b0a47aa8c41e562acf77e9f127e326734a856d176a",
+        "prompts/c6-0.units.json": "4e6ddaab0d02acd3ca97b0a97b7280520a8de1f9950311da4403aedc2b14690b",
+        "prompts/c7-0.txt": "fc00e8f7d15dc62544cacd25990ec6591b7bdfa4867fac149d1e1a30aae123aa",
+        "prompts/c7-0.units.json": "a824a76c9bac0ff29cbb1932a01481b37bae0bc58973b76124346acc44ba6f45",
+        "prompts/c8-0.txt": "c6ea2e1c81fe174710a23f4a44bda86808ed17854792b22d296c58ce5c1afd97",
+        "prompts/c8-0.units.json": "15c6379c233cd202b6aea55a4f3d370e520ca5313487c2ebbdc35c93972bd14f",
+        "prompts/c9-0.txt": "4567d7e8b7adb8d5fc5e76d203c63243e05bb54e6fb698b72f4fcd8a9a5cb7f9",
+        "prompts/c9-0.units.json": "a0b07b5e4d0aadd301d8e78cdab225481ec3eeed209e632e0d56613f85c7633e",
+        "raw/06347d0c8405c902a6df238b.json": "4b1f6d12568f34a690e4e95c60e3c1b348df358aae18b1f0abcd839cd01df9c9",
+        "raw/1a7c4a11b969af4dc8b3d5f7.json": "8a445573889573e7778e3c83128f3674aae46a978e9b7a8b02b98791210348a5",
+        "raw/3c2f1152564e082ae6021da6.json": "998874959c099e888c770be5bb2cb2047e8332a9327b7d0aeaebd94000a7fb31",
+        "raw/522c8d5c3084fd7d4a2f9d62.json": "d774bc5ca7270c4e786f02f97632d2471853ea958ad7bffe331afda759259aa1",
+        "raw/5b673f6bf8536b49d34eff7b.json": "a8ba1be00297cefb8e9531aaf6dd2fce381b44bcde7decb64bef7eab30cb842a",
+        "raw/75d122047a4e3f4faf98efff.json": "4a8b073c3bdf3254bae265405a9fa787229763efa89d9b3750a3c90896d60f76",
+        "raw/841519f39f67c97a6d40b101.json": "ff85dbf5e1dd795810b45ed58a04d19af56f98c044f2befb63b13884d2f7c25b",
+        "raw/9f024d2804711dd26424098f.json": "3999450d0f76d534efb3ca6c4dc33b6ef2dba6f3e84726336916d85f3bfc75a3",
+        "raw/ce6eb3e1dfc9d46bc68ec913.json": "24f89361528550d926d870d45d6b1417202f79cab947947c876895d199f5633b",
+        "raw/daceecf8fceb12ad077f403b.json": "14c16165ad0ea392703183f919e33be5318e2b6aae8a15d7cb8fb8f29f34b6d5"
+      },
+      "lexical": {
+        "fuzzy_matches": 95,
+        "fuzzy_share": 1.0,
+        "sentences": 95,
+        "verbatim_matches": 95,
+        "verbatim_share": 1.0
+      },
+      "paragraphs": 72,
+      "sampled_claims": 35,
+      "sha256": "05685d69f18a2a485fee8dd8ce25da406de1ebce0c44496e62287c2ce86565ef",
+      "text": "modules"
+    }
+  },
+  "per_text": {
+    "essay": {
+      "fuzzy_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "runs": 3,
+      "sampled_claim_shares": {
+        "absent": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "contradicted": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "supported": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "sampled_claims": 103,
+      "verbatim_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      }
+    },
+    "floatingpoint": {
+      "fuzzy_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "runs": 3,
+      "sampled_claim_shares": {
+        "absent": {
+          "max": 0.045454545454545456,
+          "mean": 0.015151515151515152,
+          "min": 0.0
+        },
+        "contradicted": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "supported": {
+          "max": 1.0,
+          "mean": 0.9848484848484849,
+          "min": 0.9545454545454546
+        }
+      },
+      "sampled_claims": 65,
+      "verbatim_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      }
+    },
+    "modules": {
+      "fuzzy_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "runs": 3,
+      "sampled_claim_shares": {
+        "absent": {
+          "max": 0.16216216216216217,
+          "mean": 0.11022011022011022,
+          "min": 0.02564102564102564
+        },
+        "contradicted": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "supported": {
+          "max": 0.9743589743589743,
+          "mean": 0.8897798897798898,
+          "min": 0.8378378378378378
+        }
+      },
+      "sampled_claims": 111,
+      "verbatim_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      }
+    }
+  },
+  "protocol_sha256": "695e85f1da53acf058844949b7a1425e874b0e32b626cf040fe426c9c4606f1c",
+  "sampled_claims": 279,
+  "sampled_spans": 90,
+  "schema_version": 1,
+  "scored_runs": 9,
+  "semantic_scope": "sampled spans, hand-atomized; NOT exhaustive or uniform atomic-claim sample",
+  "settings": {
+    "fuzzy": "difflib.SequenceMatcher; autojunk=False; maximum source-sentence ratio >=0.95",
+    "model": "gpt-6.2-sol",
+    "prompt_policy": "all-paragraphs-v1",
+    "sample": "levels3,4 at paragraph floor((2*k+1)*N/10), k=0..4; hand-atomize all selected spans",
+    "sentence_segmentation": "TextFold0.10.59 tokenize_text/split_sentences/plain",
+    "temperature": null,
+    "textfold_version": "0.10.59"
+  }
+}

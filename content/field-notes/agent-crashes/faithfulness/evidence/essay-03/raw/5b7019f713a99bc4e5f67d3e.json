@@ -1,0 +1,46 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Kanban crash records count “execution unknown” errors and leave prior actions uncertain, complicating recovery decisions.",
+   "topic": "Kanban crash records"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "A replacement’s decision to continue, retry, or stop depends on what happened before failure.",
+    "topic": "replacement’s decision",
+    "reason": "The worker may have edited a file, sent a request, or merely planned its next action before disappearing.",
+    "evidence": [
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "result",
+    "takeaway": "Kanban recorded 555 crashed runs (91 with “execution unknown”) and 546 completed runs.",
+    "topic": "crashed runs",
+    "reason": "The seven-day snapshot counts runs started in that interval, so a retried task can appear repeatedly.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "limitation",
+    "takeaway": "Unreconciled bucket totals and denominators limit the symptom classes to a diagnostic vocabulary.",
+    "topic": "diagnostic vocabulary",
+    "reason": "The records count appearances of the message and leave action execution, crash causes, and lost work unresolved.",
+    "evidence": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

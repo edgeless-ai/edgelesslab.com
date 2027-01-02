@@ -1,0 +1,46 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Kanban run records count crashes and “execution unknown” errors, leaving replacements unsure which actions executed.",
+   "topic": "Kanban run records"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "claim",
+    "takeaway": "A worker can disappear after useful work, leaving its replacement unsure how to proceed.",
+    "topic": "worker",
+    "reason": "What happened immediately before failure determines whether the replacement should continue, retry, or stop.",
+    "evidence": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "result",
+    "takeaway": "Kanban recorded 555 crashed runs (91 with “execution unknown”) and 546 completions.",
+    "topic": "crashed runs",
+    "reason": "The seven-day snapshot counts runs by start time, so a task can appear repeatedly if retried.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "limitation",
+    "takeaway": "Run records leave action execution, crash causes, and work lost unresolved.",
+    "topic": "crash causes",
+    "reason": "The investigation uses failure classes as a diagnostic vocabulary because the bucket totals and denominators fail to reconcile.",
+    "evidence": [
+     1
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

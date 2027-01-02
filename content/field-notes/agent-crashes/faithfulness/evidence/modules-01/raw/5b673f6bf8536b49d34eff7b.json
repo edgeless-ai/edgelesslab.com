@@ -1,0 +1,46 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python’s standard modules include sys, which exposes interactive prompt settings and the module search path.",
+   "topic": "standard modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "The standard module sys defines primary and secondary prompts through sys.ps1 and sys.ps2.",
+    "topic": "standard module",
+    "reason": "Every Python interpreter includes sys, and configuration and platform determine which other built-in modules are available.",
+    "evidence": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "limitation",
+    "takeaway": "The prompt variables are defined only in interactive mode.",
+    "topic": "prompt variables",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "The modifiable list sys.path determines the interpreter’s search path for modules.",
+    "topic": "sys.path",
+    "reason": "Python initializes it from PYTHONPATH when set and uses a built-in default otherwise.",
+    "evidence": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

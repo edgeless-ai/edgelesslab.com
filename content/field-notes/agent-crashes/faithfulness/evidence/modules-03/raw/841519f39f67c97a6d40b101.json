@@ -1,0 +1,97 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python checks built-in modules first, then searches sys.path, where the script directory precedes standard library directories.",
+   "topic": "sys.path"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Python checks built-in modules before searching sys.path for a matching .py file.",
+    "topic": "built-in modules",
+    "reason": "The names of built-in modules are listed in sys.builtin_module_names.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "setup",
+    "takeaway": "The input script directory or, without a script, the current directory enters sys.path.",
+    "topic": "script directory",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "PYTHONPATH supplies directories using the same syntax as the shell variable PATH.",
+    "topic": "PYTHONPATH",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "setup",
+    "takeaway": "The installation-dependent default conventionally includes a site-packages directory handled by the site module.",
+    "topic": "installation-dependent default",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "context",
+    "takeaway": "The linked documentation gives more detail on sys.path initialization.",
+    "topic": "sys.path initialization",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "context",
+    "takeaway": "A note introduces a qualification about the script directory.",
+    "topic": "script directory",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "Python follows symlinks before determining the input script directory.",
+    "topic": "symlinks",
+    "reason": "Only the resolved script's directory supplies this search path entry.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "analysis",
+    "takeaway": "Scripts in the script directory take precedence over same-named standard library modules.",
+    "topic": "script directory",
+    "reason": "Python puts the script directory first, programs can modify sys.path after initialization, and unintended replacements are errors.",
+    "evidence": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

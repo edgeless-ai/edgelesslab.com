@@ -1,0 +1,56 @@
+Text: essay
+
+Its opening, for context:
+
+
+Outline (▶ marks this section):
+The run that vanished
+▶ A useful split, with a translation
+When the brain or its owner goes away
+When the hands fail
+Session: history is not a summary
+Provider failures, protocol failures and a better receipt
+
+This section: A useful split, with a translation
+
+Its units in reading order. A unit is a paragraph, a list item, or a figure or table caption; each unit's sentences are numbered from 0.
+
+[U0] paragraph
+  0: Anthropic's Managed Agents design separates a session, a harness and a sandbox.
+  1: The session is a durable event log; the harness runs the model loop and routes tool calls; the sandbox is an execution environment.
+  2: Anthropic describes the model and harness together as the brain, tools and sandboxes as the hands, and the durable log as the session.
+  3: That vocabulary is useful because it makes us ask what survives when each piece fails.
+[U1] paragraph
+  0: Our rough mapping is different in its details.
+  1: The model proposes actions; the gateway and worker machinery carry the loop and ownership responsibilities; tool processes and task workspaces perform the actions; Kanban task and event records preserve some history.
+  2: The model is not the whole harness, and a workspace is not automatically an isolated sandbox.
+  3: Kanban events provide durable operational history, but their existence alone does not establish that they contain a complete, replayable transcript of every model turn and tool result.
+[U2] paragraph
+  0: Think of a worker preparing a patch.
+  1: Its brain reads the assignment, decides what to inspect, and asks for an edit.
+  2: Its hands read and modify files and run tests.
+  3: Its session should preserve enough evidence to say what was requested, what was observed, and where to resume.
+  4: A local test report is useful only if the next worker can find it and determine which revision it tested.
+  5: A log of a test request without the result is an unresolved operation, not evidence that the test passed.
+[U3] paragraph
+  0: The boundary is an engineering contract rather than a diagram.
+  1: The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown.
+  2: The session needs a durable append and a way to retrieve relevant history.
+  3: The hands need a provisioning recipe and a clear description of what state persists.
+  4: All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.
+
+A reader zooms out of this text level by level: full text, then key sentences, then brief, then takeaway, then topic. Write the short levels for every unit, and one takeaway for the whole section.
+
+For each unit:
+- role: the unit's job in the text's argument, one of: context (background, prior work), gap (what prior work lacks or gets wrong), claim (a thesis or hypothesis the text puts forward), method (what the authors built or how it works), setup (data, parameters, protocol), result (a measured finding), analysis (an interpretation, mechanism or theory), limitation (a caveat or future work).
+- takeaway: ONE English sentence of at most 14 words stating what this unit establishes: the claim, design choice, number or finding itself, conclusion first, packed like a headline. Name the thing itself, not the activity ("this paragraph describes", "the authors discuss", "details of"). Keep the text's own terms. Someone reading only the takeaways of the whole text in order should be able to follow its argument.
+- topic: the unit's subject as a bare noun phrase of at most 3 words, copied VERBATIM from inside the takeaway.
+- reason: ONE more English sentence of at most 22 words that reads on from the takeaway and gives its main reason, mechanism, condition or consequence; do not restate the takeaway. Use "" when the unit is a single short sentence.
+- evidence: the numbers of the 1 or 2 sentences (3 only when the unit has 7 or more) whose verbatim text best backs the takeaway, ascending; prefer sentences that state a result, a definition or a decision over sentences that only set up or list.
+- Experiment policy: EVERY unit is a source prose paragraph. Supply a nonempty AI-written takeaway and topic even for short paragraphs or lead-ins; do not add facts from omitted code. Reason may be empty for a short sentence. Never suppress a unit.
+
+For the section: takeaway, ONE sentence of at most 16 words stating what this section establishes in the text; topic, at most 3 words copied verbatim from that takeaway.
+
+Style: no em or en dashes as punctuation, use commas or colons (hyphenated terms such as "zero-shot" are fine). Units show math as $...$; when a symbol is essential to a takeaway or reason, copy its $...$ exactly as it appears in the unit, otherwise avoid math. No citations; no figure or table numbers except in a caption's own lines.
+
+Return JSON: {"section": {"takeaway": "...", "topic": "..."}, "units": [{"id": "U0", "role": "...", "takeaway": "...", "topic": "...", "reason": "...", "evidence": [0]}, ...]} with exactly one entry per unit, in order.

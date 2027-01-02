@@ -1,0 +1,21 @@
+{
+  "text": "floatingpoint",
+  "run_id": "floatingpoint-02",
+  "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+  "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+  "command": [
+    "/Users/djm/tools/textfold/bin/python",
+    "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/floatingpoint.md",
+    "floatingpoint-02",
+    "--model",
+    "gpt-6.2-sol",
+    "--output-dir",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/floatingpoint-02"
+  ],
+  "started_at": "2026-12-08T10:36:35.990154+00:00",
+  "ended_at": "2026-12-08T10:39:08.234549+00:00",
+  "exit_code": 0,
+  "error": null,
+  "retained_export_sha256": "8f742ca490375c0b9805c7f05f60204ac4d9075030dc6a4ef7a11d970d096291"
+}

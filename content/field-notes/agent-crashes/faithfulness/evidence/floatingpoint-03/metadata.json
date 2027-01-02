@@ -1,0 +1,27 @@
+{
+  "run_id": "floatingpoint-03",
+  "model": "gpt-6.2-sol",
+  "provider": "OpenAI via local authenticated Codex CLI",
+  "temperature": null,
+  "temperature_policy": "provider-default; CLI offers no control",
+  "textfold_version": "0.10.59",
+  "source_file": "floatingpoint.md",
+  "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+  "created_at": "2026-12-08T10:39:15.702272+00:00",
+  "cache_policy": "force=True; fresh directory per run",
+  "schema": "[{section, paragraph_index, levels:{1,2,3,4,5}}]",
+  "author_levels": [
+    "1",
+    "2"
+  ],
+  "ai_levels": [
+    "3",
+    "4",
+    "5"
+  ],
+  "parsing": "CommonMark prose only; inline markup flattened; global zero-based paragraph_index",
+  "prompt_policy": "all-paragraphs-v1: native TextFold suppression rule replaced; prompts retained",
+  "status": "complete",
+  "paragraphs": 47,
+  "fold_sha256": "89856b10c88286293e135d8d53dae699f9fceb36ed736a6b02eaab469421b3bc"
+}

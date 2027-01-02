@@ -1,0 +1,794 @@
+[
+  {
+    "section": "6. Modules",
+    "paragraph_index": 0,
+    "levels": {
+      "1": "If you quit from the Python interpreter and enter it again, the definitions you have made (functions and variables) are lost. Therefore, if you want to write a somewhat longer program, you are better off using a text editor to prepare the input for the interpreter and running it with that file as input instead. This is known as creating a script . As your program gets longer, you may want to split it into several files for easier maintenance. You may also want to use a handy function that you’ve written in several programs without copying its definition into each program.",
+      "2": "Therefore, if you want to write a somewhat longer program, you are better off using a text editor to prepare the input for the interpreter and running it with that file as input instead. As your program gets longer, you may want to split it into several files for easier maintenance.",
+      "3": "Scripts store interpreter input in files, and longer programs can span several files. Interpreter definitions disappear on exit, and separate files make programs easier to maintain and functions easier to reuse.",
+      "4": "Scripts store interpreter input in files, and longer programs can span several files",
+      "5": "Scripts"
+    }
+  },
+  {
+    "section": "6. Modules",
+    "paragraph_index": 1,
+    "levels": {
+      "1": "To support this, Python has a way to put definitions in a file and use them in a script or in an interactive instance of the interpreter. Such a file is called a module ; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access to in a script executed at the top level and in calculator mode).",
+      "2": "Such a file is called a module ; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access to in a script executed at the top level and in calculator mode).",
+      "3": "Module definitions can be imported into other modules or into the main module. The main module contains variables accessible in a top-level script or in calculator mode.",
+      "4": "Module definitions can be imported into other modules or into the main module",
+      "5": "Module definitions"
+    }
+  },
+  {
+    "section": "6. Modules",
+    "paragraph_index": 2,
+    "levels": {
+      "1": "A module is a file containing Python definitions and statements. The file name is the module name with the suffix .py appended. Within a module, the module’s name (as a string) is available as the value of the global variable name . For instance, use your favorite text editor to create a file called fibo.py in the current directory with the following contents:",
+      "2": "A module is a file containing Python definitions and statements. The file name is the module name with the suffix .py appended.",
+      "3": "A module is a .py file containing Python definitions and statements. The filename uses the module name, which is also available inside the module as a global string.",
+      "4": "A module is a .py file containing Python definitions and statements",
+      "5": "module"
+    }
+  },
+  {
+    "section": "6. Modules",
+    "paragraph_index": 3,
+    "levels": {
+      "1": "Now enter the Python interpreter and import this module with the following command:",
+      "2": "Now enter the Python interpreter and import this module with the following command:",
+      "3": "The Python interpreter can import fibo.",
+      "4": "The Python interpreter can import fibo",
+      "5": "Python interpreter"
+    }
+  },
+  {
+    "section": "6. Modules",
+    "paragraph_index": 4,
+    "levels": {
+      "1": "This does not add the names of the functions defined in fibo directly to the current namespace (see Python Scopes and Namespaces for more details); it only adds the module name fibo there. Using the module name you can access the functions:",
+      "2": "This does not add the names of the functions defined in fibo directly to the current namespace (see Python Scopes and Namespaces for more details); it only adds the module name fibo there.",
+      "3": "Importing fibo adds only the module name to the current namespace. You can access the functions through the module name.",
+      "4": "Importing fibo adds only the module name to the current namespace",
+      "5": "module name"
+    }
+  },
+  {
+    "section": "6. Modules",
+    "paragraph_index": 5,
+    "levels": {
+      "1": "If you intend to use a function often you can assign it to a local name:",
+      "2": "If you intend to use a function often you can assign it to a local name:",
+      "3": "A frequently used function can be assigned to a local name.",
+      "4": "A frequently used function can be assigned to a local name",
+      "5": "local name"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 6,
+    "levels": {
+      "1": "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement. [ 1 ] (They are also run if the file is executed as a script.)",
+      "2": "These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement.",
+      "3": "Executable statements initialize a module the first time it is imported. These statements can appear alongside function definitions and also run when the file is executed as a script.",
+      "4": "Executable statements initialize a module the first time it is imported",
+      "5": "Executable statements"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 7,
+    "levels": {
+      "1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+      "2": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module.",
+      "3": "Each module’s private namespace serves as the global namespace for its functions. This keeps module globals separate from a user’s globals, while modname.itemname still provides access to them.",
+      "4": "Each module’s private namespace serves as the global namespace for its functions",
+      "5": "private namespace"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 8,
+    "levels": {
+      "1": "Modules can import other modules. It is customary but not required to place all import statements at the beginning of a module (or script, for that matter). The imported module names, if placed at the top level of a module (outside any functions or classes), are added to the module’s global namespace.",
+      "2": "The imported module names, if placed at the top level of a module (outside any functions or classes), are added to the module’s global namespace.",
+      "3": "Top-level imports add imported module names to the module’s global namespace. Placing import statements at the beginning of a module or script is customary.",
+      "4": "Top-level imports add imported module names to the module’s global namespace",
+      "5": "Top-level imports"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 9,
+    "levels": {
+      "1": "There is a variant of the import statement that imports names from a module directly into the importing module’s namespace. For example:",
+      "2": "There is a variant of the import statement that imports names from a module directly into the importing module’s namespace.",
+      "3": "An import variant adds names directly to the importing module’s namespace.",
+      "4": "An import variant adds names directly to the importing module’s namespace",
+      "5": "import variant"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 10,
+    "levels": {
+      "1": "This does not introduce the module name from which the imports are taken in the local namespace (so in the example, fibo is not defined).",
+      "2": "This does not introduce the module name from which the imports are taken in the local namespace (so in the example, fibo is not defined).",
+      "3": "Importing names directly leaves the source module name unbound in the local namespace.",
+      "4": "Importing names directly leaves the source module name unbound in the local namespace",
+      "5": "source module name"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 11,
+    "levels": {
+      "1": "There is even a variant to import all names that a module defines:",
+      "2": "There is even a variant to import all names that a module defines:",
+      "3": "An import variant requests all names defined by a module.",
+      "4": "An import variant requests all names defined by a module",
+      "5": "import variant"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 12,
+    "levels": {
+      "1": "This imports all names except those beginning with an underscore ( _ ). In most cases Python programmers do not use this facility since it introduces an unknown set of names into the interpreter, possibly hiding some things you have already defined.",
+      "2": "This imports all names except those beginning with an underscore ( _ ).",
+      "3": "The * import excludes names beginning with an underscore. It brings in an unknown set of names that may hide names already defined.",
+      "4": "The * import excludes names beginning with an underscore",
+      "5": "import"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 13,
+    "levels": {
+      "1": "Note that in general the practice of importing * from a module or package is frowned upon, since it often causes poorly readable code. However, it is okay to use it to save typing in interactive sessions.",
+      "2": "Note that in general the practice of importing * from a module or package is frowned upon, since it often causes poorly readable code.",
+      "3": "The * import is generally discouraged because it often makes code harder to read. It can save typing in interactive sessions.",
+      "4": "The * import is generally discouraged because it often makes code harder to read",
+      "5": "import"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 14,
+    "levels": {
+      "1": "If the module name is followed by as , then the name following as is bound directly to the imported module.",
+      "2": "If the module name is followed by as , then the name following as is bound directly to the imported module.",
+      "3": "An as alias binds directly to the imported module.",
+      "4": "An as alias binds directly to the imported module",
+      "5": "as alias"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 15,
+    "levels": {
+      "1": "This is effectively importing the module in the same way that import fibo will do, with the only difference of it being available as fib .",
+      "2": "This is effectively importing the module in the same way that import fibo will do, with the only difference of it being available as fib .",
+      "3": "The alias fib names the same module that import fibo loads.",
+      "4": "The alias fib names the same module that import fibo loads",
+      "5": "alias fib"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 16,
+    "levels": {
+      "1": "It can also be used when utilising from with similar effects:",
+      "2": "It can also be used when utilising from with similar effects:",
+      "3": "The as clause also works with from imports.",
+      "4": "The as clause also works with from imports",
+      "5": "from imports"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 17,
+    "levels": {
+      "1": "Note",
+      "2": "Note",
+      "3": "A note follows.",
+      "4": "A note follows",
+      "5": "note"
+    }
+  },
+  {
+    "section": "6.1. More on Modules",
+    "paragraph_index": 18,
+    "levels": {
+      "1": "For efficiency reasons, each module is only imported once per interpreter session. Therefore, if you change your modules, you must restart the interpreter – or, if it’s just one module you want to test interactively, use importlib.reload() , e.g. import importlib; importlib.reload(modulename) .",
+      "2": "For efficiency reasons, each module is only imported once per interpreter session.",
+      "3": "Each module is imported once per interpreter session for efficiency. To test changes, restart the interpreter or use importlib.reload() to test a single module interactively.",
+      "4": "Each module is imported once per interpreter session for efficiency",
+      "5": "interpreter session"
+    }
+  },
+  {
+    "section": "6.1.1. Executing modules as scripts",
+    "paragraph_index": 19,
+    "levels": {
+      "1": "When you run a Python module with",
+      "2": "When you run a Python module with",
+      "3": "A Python module can be run as a script.",
+      "4": "A Python module can be run as a script",
+      "5": "Python module"
+    }
+  },
+  {
+    "section": "6.1.1. Executing modules as scripts",
+    "paragraph_index": 20,
+    "levels": {
+      "1": "the code in the module will be executed, just as if you imported it, but with the name set to \"main\" . That means that by adding this code at the end of your module:",
+      "2": "the code in the module will be executed, just as if you imported it, but with the name set to \"main\" .",
+      "3": "Running a module executes its code with the name set to \"main\". Importing the module also executes its code.",
+      "4": "Running a module executes its code with the name set to \"main\"",
+      "5": "name"
+    }
+  },
+  {
+    "section": "6.1.1. Executing modules as scripts",
+    "paragraph_index": 21,
+    "levels": {
+      "1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+      "2": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+      "3": "The same file can serve as a script and an importable module. The command-line parsing code runs only when the module is executed as the “main” file.",
+      "4": "The same file can serve as a script and an importable module",
+      "5": "importable module"
+    }
+  },
+  {
+    "section": "6.1.1. Executing modules as scripts",
+    "paragraph_index": 22,
+    "levels": {
+      "1": "If the module is imported, the code is not run:",
+      "2": "If the module is imported, the code is not run:",
+      "3": "Importing the module skips its command-line parsing code.",
+      "4": "Importing the module skips its command-line parsing code",
+      "5": "command-line parsing code"
+    }
+  },
+  {
+    "section": "6.1.1. Executing modules as scripts",
+    "paragraph_index": 23,
+    "levels": {
+      "1": "This is often used either to provide a convenient user interface to a module, or for testing purposes (running the module as a script executes a test suite).",
+      "2": "This is often used either to provide a convenient user interface to a module, or for testing purposes (running the module as a script executes a test suite).",
+      "3": "Modules often run as scripts to provide a convenient user interface or support testing. For testing, running the module as a script executes a test suite.",
+      "4": "Modules often run as scripts to provide a convenient user interface or support testing",
+      "5": "user interface"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 24,
+    "levels": {
+      "1": "When a module named spam is imported, the interpreter first searches for a built-in module with that name. These module names are listed in sys.builtin_module_names . If not found, it then searches for a file named spam.py in a list of directories given by the variable sys.path . sys.path is initialized from these locations:",
+      "2": "When a module named spam is imported, the interpreter first searches for a built-in module with that name. If not found, it then searches for a file named spam.py in a list of directories given by the variable sys.path . sys.path is initialized from these locations:",
+      "3": "Python checks built-in modules before searching sys.path for a matching .py file. The names of built-in modules are listed in sys.builtin_module_names.",
+      "4": "Python checks built-in modules before searching sys.path for a matching .py file",
+      "5": "built-in modules"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 25,
+    "levels": {
+      "1": "The directory containing the input script (or the current directory when no file is specified).",
+      "2": "The directory containing the input script (or the current directory when no file is specified).",
+      "3": "The input script directory or, without a script, the current directory enters sys.path.",
+      "4": "The input script directory or, without a script, the current directory enters sys.path",
+      "5": "script directory"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 26,
+    "levels": {
+      "1": "PYTHONPATH (a list of directory names, with the same syntax as the shell variable PATH ).",
+      "2": "PYTHONPATH (a list of directory names, with the same syntax as the shell variable PATH ).",
+      "3": "PYTHONPATH supplies directories using the same syntax as the shell variable PATH.",
+      "4": "PYTHONPATH supplies directories using the same syntax as the shell variable PATH",
+      "5": "PYTHONPATH"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 27,
+    "levels": {
+      "1": "The installation-dependent default (by convention including a site-packages directory, handled by the site module).",
+      "2": "The installation-dependent default (by convention including a site-packages directory, handled by the site module).",
+      "3": "The installation-dependent default conventionally includes a site-packages directory handled by the site module.",
+      "4": "The installation-dependent default conventionally includes a site-packages directory handled by the site module",
+      "5": "installation-dependent default"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 28,
+    "levels": {
+      "1": "More details are at The initialization of the sys.path module search path .",
+      "2": "More details are at The initialization of the sys.path module search path .",
+      "3": "The linked documentation gives more detail on sys.path initialization.",
+      "4": "The linked documentation gives more detail on sys.path initialization",
+      "5": "sys.path initialization"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 29,
+    "levels": {
+      "1": "Note",
+      "2": "Note",
+      "3": "A note introduces a qualification about the script directory.",
+      "4": "A note introduces a qualification about the script directory",
+      "5": "script directory"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 30,
+    "levels": {
+      "1": "On file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path.",
+      "2": "On file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path.",
+      "3": "Python follows symlinks before determining the input script directory. Only the resolved script's directory supplies this search path entry.",
+      "4": "Python follows symlinks before determining the input script directory",
+      "5": "symlinks"
+    }
+  },
+  {
+    "section": "6.1.2. The Module Search Path",
+    "paragraph_index": 31,
+    "levels": {
+      "1": "After initialization, Python programs can modify sys.path . The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended. See section Standard Modules for more information.",
+      "2": "The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory.",
+      "3": "Scripts in the script directory take precedence over same-named standard library modules. Python puts the script directory first, programs can modify sys.path after initialization, and unintended replacements are errors.",
+      "4": "Scripts in the script directory take precedence over same-named standard library modules",
+      "5": "script directory"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 32,
+    "levels": {
+      "1": "To speed up loading modules, Python caches the compiled version of each module in the pycache directory under the name module. version .pyc , where the version encodes the format of the compiled file; it generally contains the Python version number. For example, in CPython release 3.3 the compiled version of spam.py would be cached as pycache/spam.cpython-33.pyc . This naming convention allows compiled modules from different releases and different versions of Python to coexist.",
+      "2": "To speed up loading modules, Python caches the compiled version of each module in the pycache directory under the name module. version .pyc , where the version encodes the format of the compiled file; it generally contains the Python version number. This naming convention allows compiled modules from different releases and different versions of Python to coexist.",
+      "3": "Python caches compiled modules in versioned .pyc files in pycache. The version encodes the compiled file format, allowing compiled modules from different releases and Python versions to coexist.",
+      "4": "Python caches compiled modules in versioned .pyc files in pycache",
+      "5": "compiled modules"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 33,
+    "levels": {
+      "1": "Python checks the modification date of the source against the compiled version to see if it’s out of date and needs to be recompiled. This is a completely automatic process. Also, the compiled modules are platform-independent, so the same library can be shared among systems with different architectures.",
+      "2": "Python checks the modification date of the source against the compiled version to see if it’s out of date and needs to be recompiled. This is a completely automatic process.",
+      "3": "Python automatically checks cached modules against source modification dates and recompiles outdated versions. Compiled modules are platform-independent, so systems with different architectures can share the same library.",
+      "4": "Python automatically checks cached modules against source modification dates and recompiles outdated versions",
+      "5": "cached modules"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 34,
+    "levels": {
+      "1": "Python does not check the cache in two circumstances. First, it always recompiles and does not store the result for the module that’s loaded directly from the command line. Second, it does not check the cache if there is no source module. To support a non-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module.",
+      "2": "First, it always recompiles and does not store the result for the module that’s loaded directly from the command line. Second, it does not check the cache if there is no source module.",
+      "3": "Python skips the cache for modules run directly from the command line and sourceless modules. Python recompiles command-line modules without caching, and compiled-only distributions must place the compiled module in the source directory.",
+      "4": "Python skips the cache for modules run directly from the command line and sourceless modules",
+      "5": "the cache"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 35,
+    "levels": {
+      "1": "Some tips for experts:",
+      "2": "Some tips for experts:",
+      "3": "Tips for experts follow on working with compiled modules.",
+      "4": "Tips for experts follow on working with compiled modules",
+      "5": "Tips for experts"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 36,
+    "levels": {
+      "1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+      "2": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings.",
+      "3": "The -O and -OO switches can reduce the size of compiled modules. Both remove assert statements, and -OO also removes doc strings.",
+      "4": "The -O and -OO switches can reduce the size of compiled modules",
+      "5": "O and -OO"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 37,
+    "levels": {
+      "1": "A program doesn’t run any faster when it is read from a .pyc file than when it is read from a .py file; the only thing that’s faster about .pyc files is the speed with which they are loaded.",
+      "2": "A program doesn’t run any faster when it is read from a .pyc file than when it is read from a .py file; the only thing that’s faster about .pyc files is the speed with which they are loaded.",
+      "3": "A .pyc file loads faster than a .py file, with identical execution speed.",
+      "4": "A .pyc file loads faster than a .py file, with identical execution speed",
+      "5": "pyc file"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 38,
+    "levels": {
+      "1": "The module compileall can create .pyc files for all modules in a directory.",
+      "2": "The module compileall can create .pyc files for all modules in a directory.",
+      "3": "The compileall module can create .pyc files for every module in a directory.",
+      "4": "The compileall module can create .pyc files for every module in a directory",
+      "5": "compileall module"
+    }
+  },
+  {
+    "section": "6.1.3. “Compiled” Python files",
+    "paragraph_index": 39,
+    "levels": {
+      "1": "There is more detail on this process, including a flow chart of the decisions, in PEP 3147 .",
+      "2": "There is more detail on this process, including a flow chart of the decisions, in PEP 3147 .",
+      "3": "PEP 3147 details the caching process and includes a decision flow chart.",
+      "4": "PEP 3147 details the caching process and includes a decision flow chart",
+      "5": "caching process"
+    }
+  },
+  {
+    "section": "6.2. Standard Modules",
+    "paragraph_index": 40,
+    "levels": {
+      "1": "Python comes with a library of standard modules, described in a separate document, the Python Library Reference (“Library Reference” hereafter). Some modules are built into the interpreter; these provide access to operations that are not part of the core of the language but are nevertheless built in, either for efficiency or to provide access to operating system primitives such as system calls. The set of such modules is a configuration option which also depends on the underlying platform. For example, the winreg module is only provided on Windows systems. One particular module deserves some attention: sys , which is built into every Python interpreter. The variables sys.ps1 and sys.ps2 define the strings used as primary and secondary prompts:",
+      "2": "One particular module deserves some attention: sys , which is built into every Python interpreter. The variables sys.ps1 and sys.ps2 define the strings used as primary and secondary prompts:",
+      "3": "Python’s standard modules include sys, whose variables sys.ps1 and sys.ps2 define the interpreter’s prompts. Built-in modules vary by configuration and platform, with winreg available only on Windows and sys built into every Python interpreter.",
+      "4": "Python’s standard modules include sys, whose variables sys.ps1 and sys.ps2 define the interpreter’s prompts",
+      "5": "standard modules"
+    }
+  },
+  {
+    "section": "6.2. Standard Modules",
+    "paragraph_index": 41,
+    "levels": {
+      "1": "These two variables are only defined if the interpreter is in interactive mode.",
+      "2": "These two variables are only defined if the interpreter is in interactive mode.",
+      "3": "The prompt variables sys.ps1 and sys.ps2 are defined only in interactive mode.",
+      "4": "The prompt variables sys.ps1 and sys.ps2 are defined only in interactive mode",
+      "5": "prompt variables"
+    }
+  },
+  {
+    "section": "6.2. Standard Modules",
+    "paragraph_index": 42,
+    "levels": {
+      "1": "The variable sys.path is a list of strings that determines the interpreter’s search path for modules. It is initialized to a default path taken from the environment variable PYTHONPATH , or from a built-in default if PYTHONPATH is not set. You can modify it using standard list operations:",
+      "2": "The variable sys.path is a list of strings that determines the interpreter’s search path for modules.",
+      "3": "sys.path is a list of strings that determines the interpreter’s module search path. It starts from PYTHONPATH if set or a built-in default otherwise, and standard list operations can modify it.",
+      "4": "sys.path is a list of strings that determines the interpreter’s module search path",
+      "5": "module search path"
+    }
+  },
+  {
+    "section": "6.3. The dir() Function",
+    "paragraph_index": 43,
+    "levels": {
+      "1": "The built-in function dir() is used to find out which names a module defines. It returns a sorted list of strings:",
+      "2": "The built-in function dir() is used to find out which names a module defines.",
+      "3": "The dir() function lists the names a module defines. It returns them as a sorted list of strings.",
+      "4": "The dir() function lists the names a module defines",
+      "5": "dir() function"
+    }
+  },
+  {
+    "section": "6.3. The dir() Function",
+    "paragraph_index": 44,
+    "levels": {
+      "1": "Without arguments, dir() lists the names you have defined currently:",
+      "2": "Without arguments, dir() lists the names you have defined currently:",
+      "3": "dir() lists currently defined names when called without arguments.",
+      "4": "dir() lists currently defined names when called without arguments",
+      "5": "currently defined names"
+    }
+  },
+  {
+    "section": "6.3. The dir() Function",
+    "paragraph_index": 45,
+    "levels": {
+      "1": "Note that it lists all types of names: variables, modules, functions, etc.",
+      "2": "Note that it lists all types of names: variables, modules, functions, etc.",
+      "3": "dir() lists all types of names, including variables, modules, and functions.",
+      "4": "dir() lists all types of names, including variables, modules, and functions",
+      "5": "types of names"
+    }
+  },
+  {
+    "section": "6.3. The dir() Function",
+    "paragraph_index": 46,
+    "levels": {
+      "1": "dir() does not list the names of built-in functions and variables. If you want a list of those, they are defined in the standard module builtins :",
+      "2": "dir() does not list the names of built-in functions and variables.",
+      "3": "dir() excludes the names of built-in functions and variables. The standard module builtins defines those names.",
+      "4": "dir() excludes the names of built-in functions and variables",
+      "5": "built-in functions"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 47,
+    "levels": {
+      "1": "Packages are a way of structuring Python’s module namespace by using “dotted module names”. For example, the module name A.B designates a submodule named B in a package named A . Just like the use of modules saves the authors of different modules from having to worry about each other’s global variable names, the use of dotted module names saves the authors of multi-module packages like NumPy or Pillow from having to worry about each other’s module names.",
+      "2": "Packages are a way of structuring Python’s module namespace by using “dotted module names”. For example, the module name A.B designates a submodule named B in a package named A . Just like the use of modules saves the authors of different modules from having to worry about each other’s global variable names, the use of dotted module names saves the authors of multi-module packages like NumPy or Pillow from having to worry about each other’s module names.",
+      "3": "Packages structure Python’s module namespace with dotted module names. A.B designates submodule B in package A, so different packages can reuse module names independently.",
+      "4": "Packages structure Python’s module namespace with dotted module names",
+      "5": "dotted module names"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 48,
+    "levels": {
+      "1": "Suppose you want to design a collection of modules (a “package”) for the uniform handling of sound files and sound data. There are many different sound file formats (usually recognized by their extension, for example: .wav , .aiff , .au ), so you may need to create and maintain a growing collection of modules for the conversion between the various file formats. There are also many different operations you might want to perform on sound data (such as mixing, adding echo, applying an equalizer function, creating an artificial stereo effect), so in addition you will be writing a never-ending stream of modules to perform these operations. Here’s a possible structure for your package (expressed in terms of a hierarchical filesystem):",
+      "2": "There are many different sound file formats (usually recognized by their extension, for example: .wav , .aiff , .au ), so you may need to create and maintain a growing collection of modules for the conversion between the various file formats. There are also many different operations you might want to perform on sound data (such as mixing, adding echo, applying an equalizer function, creating an artificial stereo effect), so in addition you will be writing a never-ending stream of modules to perform these operations.",
+      "3": "A sound package can group modules for file format conversion and sound data operations. A hierarchical filesystem can organize the growing collection as formats and operations multiply.",
+      "4": "A sound package can group modules for file format conversion and sound data operations",
+      "5": "sound package"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 49,
+    "levels": {
+      "1": "When importing the package, Python searches through the directories on sys.path looking for the package subdirectory.",
+      "2": "When importing the package, Python searches through the directories on sys.path looking for the package subdirectory.",
+      "3": "Python searches sys.path for the package subdirectory.",
+      "4": "Python searches sys.path for the package subdirectory",
+      "5": "package subdirectory"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 50,
+    "levels": {
+      "1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+      "2": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path.",
+      "3": "Package directories require init.py unless they are namespace packages. The requirement prevents common directory names from hiding modules farther down the search path.",
+      "4": "Package directories require init.py unless they are namespace packages",
+      "5": "Package directories"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 51,
+    "levels": {
+      "1": "Users of the package can import individual modules from the package, for example:",
+      "2": "Users of the package can import individual modules from the package, for example:",
+      "3": "Users can import individual modules from a package.",
+      "4": "Users can import individual modules from a package",
+      "5": "individual modules"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 52,
+    "levels": {
+      "1": "This loads the submodule sound.effects.echo . It must be referenced with its full name.",
+      "2": "This loads the submodule sound.effects.echo . It must be referenced with its full name.",
+      "3": "The import loads the submodule sound.effects.echo. References to the submodule must use its full name.",
+      "4": "The import loads the submodule sound.effects.echo",
+      "5": "sound.effects.echo"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 53,
+    "levels": {
+      "1": "An alternative way of importing the submodule is:",
+      "2": "An alternative way of importing the submodule is:",
+      "3": "An alternative import loads the same submodule.",
+      "4": "An alternative import loads the same submodule",
+      "5": "alternative import"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 54,
+    "levels": {
+      "1": "This also loads the submodule echo , and makes it available without its package prefix, so it can be used as follows:",
+      "2": "This also loads the submodule echo , and makes it available without its package prefix, so it can be used as follows:",
+      "3": "The alternative import makes echo available without its package prefix.",
+      "4": "The alternative import makes echo available without its package prefix",
+      "5": "alternative import"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 55,
+    "levels": {
+      "1": "Yet another variation is to import the desired function or variable directly:",
+      "2": "Yet another variation is to import the desired function or variable directly:",
+      "3": "A direct import can target a function or variable.",
+      "4": "A direct import can target a function or variable",
+      "5": "direct import"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 56,
+    "levels": {
+      "1": "Again, this loads the submodule echo , but this makes its function echofilter() directly available:",
+      "2": "Again, this loads the submodule echo , but this makes its function echofilter() directly available:",
+      "3": "The direct import makes echofilter() available by name. It also loads the echo submodule.",
+      "4": "The direct import makes echofilter() available by name",
+      "5": "echofilter"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 57,
+    "levels": {
+      "1": "Note that when using from package import item , the item can be either a submodule (or subpackage) of the package, or some other name defined in the package, like a function, class or variable. The import statement first tests whether the item is defined in the package; if not, it assumes it is a module and attempts to load it. If it fails to find it, an ImportError exception is raised.",
+      "2": "Note that when using from package import item , the item can be either a submodule (or subpackage) of the package, or some other name defined in the package, like a function, class or variable. The import statement first tests whether the item is defined in the package; if not, it assumes it is a module and attempts to load it.",
+      "3": "A from import accepts package-defined names, submodules, and subpackages. Python checks the package for the name first, then tries loading it as a module and raises ImportError if unsuccessful.",
+      "4": "A from import accepts package-defined names, submodules, and subpackages",
+      "5": "from import"
+    }
+  },
+  {
+    "section": "6.4. Packages",
+    "paragraph_index": 58,
+    "levels": {
+      "1": "Contrarily, when using syntax like import item.subitem.subsubitem , each item except for the last must be a package; the last item can be a module or a package but can’t be a class or function or variable defined in the previous item.",
+      "2": "Contrarily, when using syntax like import item.subitem.subsubitem , each item except for the last must be a package; the last item can be a module or a package but can’t be a class or function or variable defined in the previous item.",
+      "3": "A dotted import statement ends in a module or package. Every preceding component must be a package.",
+      "4": "A dotted import statement ends in a module or package",
+      "5": "dotted import statement"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 59,
+    "levels": {
+      "1": "Now what happens when the user writes from sound.effects import * ? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.",
+      "2": "Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.",
+      "3": "Automatically importing every submodule can take time and cause unwanted side effects. Those side effects should occur only when the affected submodule is explicitly imported.",
+      "4": "Automatically importing every submodule can take time and cause unwanted side effects",
+      "5": "side effects"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 60,
+    "levels": {
+      "1": "The only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package’s init.py code defines a list named all , it is taken to be the list of module names that should be imported when from package import * is encountered. It is up to the package author to keep this list up-to-date when a new version of the package is released. Package authors may also decide not to support it, if they don’t see a use for importing * from their package. For example, the file sound/effects/init.py could contain the following code:",
+      "2": "The import statement uses the following convention: if a package’s init.py code defines a list named all , it is taken to be the list of module names that should be imported when from package import * is encountered.",
+      "3": "A package’s __all__ list specifies the module names for import *. Package authors may omit the list or maintain it across releases.",
+      "4": "A package’s __all__ list specifies the module names for import *",
+      "5": "__all__ list"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 61,
+    "levels": {
+      "1": "This would mean that from sound.effects import * would import the three named submodules of the sound.effects package.",
+      "2": "This would mean that from sound.effects import * would import the three named submodules of the sound.effects package.",
+      "3": "The sound.effects index makes import * load three named submodules.",
+      "4": "The sound.effects index makes import * load three named submodules",
+      "5": "sound.effects index"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 62,
+    "levels": {
+      "1": "Be aware that submodules might become shadowed by locally defined names. For example, if you added a reverse function to the sound/effects/init.py file, the from sound.effects import * would only import the two submodules echo and surround , but not the reverse submodule, because it is shadowed by the locally defined reverse function:",
+      "2": "Be aware that submodules might become shadowed by locally defined names. For example, if you added a reverse function to the sound/effects/init.py file, the from sound.effects import * would only import the two submodules echo and surround , but not the reverse submodule, because it is shadowed by the locally defined reverse function:",
+      "3": "Locally defined names can shadow submodules during import *. With a local reverse function, import * brings in that function alongside the echo and surround submodules.",
+      "4": "Locally defined names can shadow submodules during import *",
+      "5": "Locally defined names"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 63,
+    "levels": {
+      "1": "If all is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in init.py ) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by init.py . It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code:",
+      "2": "If all is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in init.py ) and then imports whatever names are defined in the package. It also includes any submodules of the package that were explicitly loaded by previous import statements.",
+      "3": "Without __all__, import * imports names in the package namespace after initialization. The namespace can include submodules loaded by __init__.py or by earlier import statements.",
+      "4": "Without __all__, import * imports names in the package namespace after initialization",
+      "5": "package namespace"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 64,
+    "levels": {
+      "1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+      "2": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed.",
+      "3": "Previously loaded echo and surround enter the current namespace through import *. Both are already defined in sound.effects when the statement runs, and the example also works with __all__ defined.",
+      "4": "Previously loaded echo and surround enter the current namespace through import *",
+      "5": "echo and surround"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 65,
+    "levels": {
+      "1": "Although certain modules are designed to export only names that follow certain patterns when you use import * , it is still considered bad practice in production code.",
+      "2": "Although certain modules are designed to export only names that follow certain patterns when you use import * , it is still considered bad practice in production code.",
+      "3": "Wildcard imports are considered bad practice in production code. Some modules limit their wildcard exports to names that follow specific patterns.",
+      "4": "Wildcard imports are considered bad practice in production code",
+      "5": "Wildcard imports"
+    }
+  },
+  {
+    "section": "6.4.1. Importing * From a Package",
+    "paragraph_index": 66,
+    "levels": {
+      "1": "Remember, there is nothing wrong with using from package import specific_submodule ! In fact, this is the recommended notation unless the importing module needs to use submodules with the same name from different packages.",
+      "2": "Remember, there is nothing wrong with using from package import specific_submodule ! In fact, this is the recommended notation unless the importing module needs to use submodules with the same name from different packages.",
+      "3": "Explicit submodule imports are recommended using from package import specific_submodule. The recommendation makes an exception when the importing module needs same-named submodules from different packages.",
+      "4": "Explicit submodule imports are recommended using from package import specific_submodule",
+      "5": "Explicit submodule imports"
+    }
+  },
+  {
+    "section": "6.4.2. Intra-package References",
+    "paragraph_index": 67,
+    "levels": {
+      "1": "When packages are structured into subpackages (as with the sound package in the example), you can use absolute imports to refer to submodules of siblings packages. For example, if the module sound.filters.vocoder needs to use the echo module in the sound.effects package, it can use from sound.effects import echo .",
+      "2": "When packages are structured into subpackages (as with the sound package in the example), you can use absolute imports to refer to submodules of siblings packages. For example, if the module sound.filters.vocoder needs to use the echo module in the sound.effects package, it can use from sound.effects import echo .",
+      "3": "Absolute imports can reference submodules in sibling packages. For example, sound.filters.vocoder can import echo from sound.effects.",
+      "4": "Absolute imports can reference submodules in sibling packages",
+      "5": "Absolute imports"
+    }
+  },
+  {
+    "section": "6.4.2. Intra-package References",
+    "paragraph_index": 68,
+    "levels": {
+      "1": "You can also write relative imports, with the from module import name form of import statement. These imports use leading dots to indicate the current and parent packages involved in the relative import. From the surround module for example, you might use:",
+      "2": "You can also write relative imports, with the from module import name form of import statement. These imports use leading dots to indicate the current and parent packages involved in the relative import.",
+      "3": "Relative imports use leading dots to indicate the current and parent packages. They use the `from module import name` form of the import statement.",
+      "4": "Relative imports use leading dots to indicate the current and parent packages",
+      "5": "Relative imports"
+    }
+  },
+  {
+    "section": "6.4.2. Intra-package References",
+    "paragraph_index": 69,
+    "levels": {
+      "1": "Note that relative imports are based on the name of the current module’s package. Since the main module does not have a package, modules intended for use as the main module of a Python application must always use absolute imports.",
+      "2": "Note that relative imports are based on the name of the current module’s package. Since the main module does not have a package, modules intended for use as the main module of a Python application must always use absolute imports.",
+      "3": "Modules intended for use as the main module must use absolute imports. Relative imports depend on the current module’s package name, and the main module has no package.",
+      "4": "Modules intended for use as the main module must use absolute imports",
+      "5": "main module"
+    }
+  },
+  {
+    "section": "6.4.2. Intra-package References",
+    "paragraph_index": 70,
+    "levels": {
+      "1": "Footnotes",
+      "2": "Footnotes",
+      "3": "Footnotes follow.",
+      "4": "Footnotes follow",
+      "5": "Footnotes"
+    }
+  },
+  {
+    "section": "6.4.2. Intra-package References",
+    "paragraph_index": 71,
+    "levels": {
+      "1": "In fact function definitions are also ‘statements’ that are ‘executed’; the execution of a module-level function definition adds the function name to the module’s global namespace.",
+      "2": "In fact function definitions are also ‘statements’ that are ‘executed’; the execution of a module-level function definition adds the function name to the module’s global namespace.",
+      "3": "Executing a module-level function definition adds its name to the module’s global namespace. Function definitions are statements that are executed.",
+      "4": "Executing a module-level function definition adds its name to the module’s global namespace",
+      "5": "module-level function definition"
+    }
+  }
+]

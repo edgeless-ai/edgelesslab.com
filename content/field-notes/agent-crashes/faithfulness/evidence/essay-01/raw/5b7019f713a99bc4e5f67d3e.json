@@ -1,0 +1,47 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Kanban crash records leave execution uncertain, complicating decisions about whether to continue, retry, or stop.",
+   "topic": "Kanban crash records"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "claim",
+    "takeaway": "A worker failure leaves the dispatcher uncertain whether to continue, retry, or stop.",
+    "topic": "worker failure",
+    "reason": "Before the process died, the worker may have edited a file, sent a request, or merely planned its next action.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "result",
+    "takeaway": "Kanban recorded 555 crashed runs, including 91 with “execution unknown”, and 546 completed runs.",
+    "topic": "crashed runs",
+    "reason": "The seven-day snapshot counts runs started from November 19 to 26, 2026, and can count the same task repeatedly.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "limitation",
+    "takeaway": "Run records leave action execution, crash causes, and the amount of lost work uncertain.",
+    "topic": "Run records",
+    "reason": "The design investigation uses symptom classes as a diagnostic vocabulary because their bucket totals and denominators fail to reconcile.",
+    "evidence": [
+     1,
+     4
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

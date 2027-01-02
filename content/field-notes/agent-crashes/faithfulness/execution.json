@@ -1,0 +1,191 @@
+[
+  {
+    "text": "essay",
+    "run_id": "essay-01",
+    "source": "content/field-notes/agent-crashes/essay.md",
+    "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/essay.md",
+      "essay-01",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/essay-01"
+    ],
+    "started_at": "2026-12-08T10:33:26.917921+00:00",
+    "ended_at": "2026-12-08T10:36:35.986789+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "04dbbc90fb452c90faac3064a03167c1fc510e71b196276f531014180d787e91"
+  },
+  {
+    "text": "floatingpoint",
+    "run_id": "floatingpoint-01",
+    "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+    "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "floatingpoint-01",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/floatingpoint-01"
+    ],
+    "started_at": "2026-12-08T10:33:26.920042+00:00",
+    "ended_at": "2026-12-08T10:36:09.116662+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "695c78e1d0ef2d757c8fbb6fd2bfe554ab5043ac98a2dfa4b21edc41b1ead9a5"
+  },
+  {
+    "text": "modules",
+    "run_id": "modules-01",
+    "source": "content/field-notes/agent-crashes/corpus/modules.md",
+    "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/modules.md",
+      "modules-01",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/modules-01"
+    ],
+    "started_at": "2026-12-08T10:33:26.920205+00:00",
+    "ended_at": "2026-12-08T10:38:54.777519+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "8a5b8dd8a2570782276166ab79cc659db128c5598c6395baf57d3ba786f78680"
+  },
+  {
+    "text": "essay",
+    "run_id": "essay-02",
+    "source": "content/field-notes/agent-crashes/essay.md",
+    "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/essay.md",
+      "essay-02",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/essay-02"
+    ],
+    "started_at": "2026-12-08T10:36:09.148724+00:00",
+    "ended_at": "2026-12-08T10:39:14.141850+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "d5c0b71aee19c2bd71663a75862b15c68a1b80c9d9aaf5142ae5d62dac4520cc"
+  },
+  {
+    "text": "floatingpoint",
+    "run_id": "floatingpoint-02",
+    "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+    "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "floatingpoint-02",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/floatingpoint-02"
+    ],
+    "started_at": "2026-12-08T10:36:35.990154+00:00",
+    "ended_at": "2026-12-08T10:39:08.234549+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "8f742ca490375c0b9805c7f05f60204ac4d9075030dc6a4ef7a11d970d096291"
+  },
+  {
+    "text": "modules",
+    "run_id": "modules-02",
+    "source": "content/field-notes/agent-crashes/corpus/modules.md",
+    "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/modules.md",
+      "modules-02",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/modules-02"
+    ],
+    "started_at": "2026-12-08T10:38:54.779755+00:00",
+    "ended_at": "2026-12-08T10:44:29.570655+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "18503c81b123b10499d8aa59cbab52af2d8f0cb8a5b4db440bd8e44c1890e439"
+  },
+  {
+    "text": "essay",
+    "run_id": "essay-03",
+    "source": "content/field-notes/agent-crashes/essay.md",
+    "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/essay.md",
+      "essay-03",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/essay-03"
+    ],
+    "started_at": "2026-12-08T10:39:08.237483+00:00",
+    "ended_at": "2026-12-08T10:41:58.356949+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "eb6af6ac271d992a3b757da41f198436edbe27166325d48b6ead628a9bf88b0b"
+  },
+  {
+    "text": "floatingpoint",
+    "run_id": "floatingpoint-03",
+    "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+    "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "floatingpoint-03",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/floatingpoint-03"
+    ],
+    "started_at": "2026-12-08T10:39:14.153297+00:00",
+    "ended_at": "2026-12-08T10:41:38.280208+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "89856b10c88286293e135d8d53dae699f9fceb36ed736a6b02eaab469421b3bc"
+  },
+  {
+    "text": "modules",
+    "run_id": "modules-03",
+    "source": "content/field-notes/agent-crashes/corpus/modules.md",
+    "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17",
+    "command": [
+      "/Users/djm/tools/textfold/bin/python",
+      "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/modules.md",
+      "modules-03",
+      "--model",
+      "gpt-6.2-sol",
+      "--output-dir",
+      "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/modules-03"
+    ],
+    "started_at": "2026-12-08T10:41:38.286963+00:00",
+    "ended_at": "2026-12-08T10:47:09.295525+00:00",
+    "exit_code": 0,
+    "error": null,
+    "retained_export_sha256": "05685d69f18a2a485fee8dd8ce25da406de1ebce0c44496e62287c2ce86565ef"
+  }
+]

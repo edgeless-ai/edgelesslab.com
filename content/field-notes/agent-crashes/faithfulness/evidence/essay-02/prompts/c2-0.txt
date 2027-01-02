@@ -1,0 +1,55 @@
+Text: essay
+
+Its opening, for context:
+
+
+Outline (▶ marks this section):
+The run that vanished
+A useful split, with a translation
+▶ When the brain or its owner goes away
+When the hands fail
+Session: history is not a summary
+Provider failures, protocol failures and a better receipt
+
+This section: When the brain or its owner goes away
+
+Its units in reading order. A unit is a paragraph, a list item, or a figure or table caption; each unit's sentences are numbered from 0.
+
+[U0] paragraph
+  0: Update drain, liveness and owner-admission failures belong chiefly to the harness and ownership boundary.
+  1: During a drain, a gateway may refuse new work or stop responding while a dispatcher still has work to assign.
+  2: An admission failure tells us the handoff did not proceed as expected; it does not by itself prove whether a worker ever performed an external action.
+  3: Similarly, a dead process tells us something about that process, not necessarily the state of every child or remote operation it initiated.
+[U1] paragraph
+  0: A stable admission contract would distinguish refused before acceptance, accepted and owned, draining, and outcome unknown.
+  1: It would give an attempt a durable identity and record the transition before execution.
+  2: If an owner fails after acceptance, a replacement should consult the recorded ownership and progress rather than infer safety from a missing heartbeat alone.
+  3: A lease can make abandoned work eligible for inspection, but lease expiry is not proof that an old worker has stopped or that a remote side effect did not land.
+[U2] paragraph
+  0: That distinction matters during recovery.
+  1: Suppose a worker submits a change to an external service and loses its connection before receiving a reply.
+  2: Retrying may repeat the change.
+  3: The appropriate next step is to reconcile the target state using the operation identifier or another service-specific receipt.
+  4: If no such check exists, the honest state remains unknown; a person or a specialized recovery path may need to decide what happens next.
+  5: A model should not turn uncertainty into a confident success message merely to finish the card.
+[U3] paragraph
+  0: A drain interface can reduce ambiguity by stopping admission, reporting in-flight work, and allowing work to settle or be checkpointed before shutdown.
+  1: It cannot guarantee graceful completion when a machine loses power.
+  2: A crash-safe protocol still needs persistent transitions and ownership fencing, where the receiver rejects stale owners.
+  3: Those are design requirements for our runtime, not a claim that the proposed mechanisms have already been deployed or tested.
+
+A reader zooms out of this text level by level: full text, then key sentences, then brief, then takeaway, then topic. Write the short levels for every unit, and one takeaway for the whole section.
+
+For each unit:
+- role: the unit's job in the text's argument, one of: context (background, prior work), gap (what prior work lacks or gets wrong), claim (a thesis or hypothesis the text puts forward), method (what the authors built or how it works), setup (data, parameters, protocol), result (a measured finding), analysis (an interpretation, mechanism or theory), limitation (a caveat or future work).
+- takeaway: ONE English sentence of at most 14 words stating what this unit establishes: the claim, design choice, number or finding itself, conclusion first, packed like a headline. Name the thing itself, not the activity ("this paragraph describes", "the authors discuss", "details of"). Keep the text's own terms. Someone reading only the takeaways of the whole text in order should be able to follow its argument.
+- topic: the unit's subject as a bare noun phrase of at most 3 words, copied VERBATIM from inside the takeaway.
+- reason: ONE more English sentence of at most 22 words that reads on from the takeaway and gives its main reason, mechanism, condition or consequence; do not restate the takeaway. Use "" when the unit is a single short sentence.
+- evidence: the numbers of the 1 or 2 sentences (3 only when the unit has 7 or more) whose verbatim text best backs the takeaway, ascending; prefer sentences that state a result, a definition or a decision over sentences that only set up or list.
+- Experiment policy: EVERY unit is a source prose paragraph. Supply a nonempty AI-written takeaway and topic even for short paragraphs or lead-ins; do not add facts from omitted code. Reason may be empty for a short sentence. Never suppress a unit.
+
+For the section: takeaway, ONE sentence of at most 16 words stating what this section establishes in the text; topic, at most 3 words copied verbatim from that takeaway.
+
+Style: no em or en dashes as punctuation, use commas or colons (hyphenated terms such as "zero-shot" are fine). Units show math as $...$; when a symbol is essential to a takeaway or reason, copy its $...$ exactly as it appears in the unit, otherwise avoid math. No citations; no figure or table numbers except in a caption's own lines.
+
+Return JSON: {"section": {"takeaway": "...", "topic": "..."}, "units": [{"id": "U0", "role": "...", "takeaway": "...", "topic": "...", "reason": "...", "evidence": [0]}, ...]} with exactly one entry per unit, in order.

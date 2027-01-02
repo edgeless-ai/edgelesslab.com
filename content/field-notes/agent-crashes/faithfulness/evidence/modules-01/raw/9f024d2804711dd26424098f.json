@@ -1,0 +1,76 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python modules let scripts and interactive sessions import and reuse definitions stored in files.",
+   "topic": "Python modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "Scripts store Python definitions in files for later use.",
+    "topic": "Scripts",
+    "reason": "Splitting longer programs across files eases maintenance, and sharing functions across programs avoids copying their definitions.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "Modules make definitions importable into other modules or the main module.",
+    "topic": "Modules",
+    "reason": "The main module holds the variables accessible in a top-level script or in calculator mode.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "context",
+    "takeaway": "A module is a file containing Python definitions and statements.",
+    "topic": "module",
+    "reason": "The filename appends .py to the module name, which is also available inside the module as a global string.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "setup",
+    "takeaway": "Import the module in the Python interpreter.",
+    "topic": "Python interpreter",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "Importing fibo adds only the module name to the current namespace.",
+    "topic": "current namespace",
+    "reason": "Use the name fibo to access the functions defined in the module.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "You can assign a frequently used function to a local name.",
+    "topic": "local name",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

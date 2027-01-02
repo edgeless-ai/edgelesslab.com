@@ -1,0 +1,45 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python’s standard modules include sys, which provides interactive prompt variables and the module search path.",
+   "topic": "standard modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "Python’s standard modules include sys, whose variables sys.ps1 and sys.ps2 define the interpreter’s prompts.",
+    "topic": "standard modules",
+    "reason": "Built-in modules vary by configuration and platform, with winreg available only on Windows and sys built into every Python interpreter.",
+    "evidence": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "limitation",
+    "takeaway": "The prompt variables sys.ps1 and sys.ps2 are defined only in interactive mode.",
+    "topic": "prompt variables",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "sys.path is a list of strings that determines the interpreter’s module search path.",
+    "topic": "module search path",
+    "reason": "It starts from PYTHONPATH if set or a built-in default otherwise, and standard list operations can modify it.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

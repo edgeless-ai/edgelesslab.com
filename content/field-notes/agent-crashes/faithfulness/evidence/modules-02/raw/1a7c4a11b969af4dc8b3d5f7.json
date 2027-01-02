@@ -1,0 +1,67 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Intra-package imports can be absolute or relative, and main modules require absolute imports.",
+   "topic": "Intra-package imports"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Absolute imports can reach submodules in sibling packages.",
+    "topic": "Absolute imports",
+    "reason": "The module sound.filters.vocoder can load echo with `from sound.effects import echo`.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Relative imports use leading dots to indicate the current and parent packages.",
+    "topic": "Relative imports",
+    "reason": "They use the `from module import name` form.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "limitation",
+    "takeaway": "Modules intended as the main module must use absolute imports.",
+    "topic": "main module",
+    "reason": "Relative imports depend on the current module’s package name, which the main module lacks.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "context",
+    "takeaway": "Footnotes follow.",
+    "topic": "Footnotes",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "Executing a module-level function definition adds its name to the module’s global namespace.",
+    "topic": "module-level function definition",
+    "reason": "Function definitions are executable statements.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

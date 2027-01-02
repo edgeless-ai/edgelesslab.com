@@ -1,0 +1,57 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Durable session history preserves the evidence needed to resume work and verify progress after a restart.",
+   "topic": "session history"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "An append-only session log preserves history outside the harness for rebuilding model context.",
+    "topic": "session log",
+    "reason": "The proposed wake path and existing task records leave end-to-end replay unverified.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "An event record links the operation, attempt, owner, outcome or uncertainty, and versioned artifact.",
+    "topic": "event record",
+    "reason": "The next worker can receive compact context as long as the test command, its result, and the tested revision remain accessible.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "Recovery reconciles atomic checkpoints tied to the correct task and attempt with later changes.",
+    "topic": "atomic checkpoints",
+    "reason": "An event may record only intent, and an external system may accept an action before the local result is recorded.",
+    "evidence": [
+     2,
+     5
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "claim",
+    "takeaway": "Verified progress depends on evidence tied to the artifact, target, and revision it covers.",
+    "topic": "Verified progress",
+    "reason": "A durable session lets a replacement check whether earlier test results and deployment receipts still establish the current state.",
+    "evidence": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

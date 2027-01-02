@@ -63,6 +63,8 @@ with tempfile.TemporaryDirectory() as folder:
   for (const [query, suffix] of [
     ['', ''], ['?view=submit', '/issues/new?template=submit-excavation.yml'],
     ['?view=record', '/tree/main/record'],
+    ['?view=switching-results', '/blob/main/record/evidence/switching-cost-results.md'],
+    ['?view=https://example.test/', ''],
     ['?commit=' + manifest.public_commit, '/commit/' + manifest.public_commit],
   ]) {
     let target;
@@ -79,6 +81,23 @@ with tempfile.TemporaryDirectory() as folder:
     assert.equal(target, repository + suffix);
     assert.equal(link.href, target);
   }
+});
+
+test('switching evidence routes without changing the pinned source or historical entries', () => {
+  run(['-c', `import importlib.util, json
+s=importlib.util.spec_from_file_location('builder', 'scripts/build-lia-record.py')
+m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+p=json.load(open('public/lia/data/provenance.json'))
+url=p['repository']+'/blob/main/record/evidence/switching-cost-results.md'
+assert m.reference_html(url) == '<a href="/lia/source/?view=switching-results">Switching-cost study report (public source)</a>'
+assert 'view=switching-results' not in m.reference_html(url+'?spoof=1')
+e=json.load(open('public/lia/data/entries.json'))
+r=next(x for x in e if x['id']=='lia-near-field-switching-cost-result-001')
+assert r['sources'][0]['reference'] == url
+h=m.render_record([r])
+assert '392 matched' in h and 'penalty not established' in h
+assert 'murray' not in h.lower()
+`]);
 });
 
 const read = path => readFileSync(path, 'utf8');

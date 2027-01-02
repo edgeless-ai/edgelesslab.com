@@ -643,5 +643,42 @@
     "type": "example",
     "title": "Claude Conjectures: excavating public biology archives",
     "note": "Intake #17; a finding claim with status candidate, not a practice example. In-house experimental support is attributed to the paper, not counted as independent corroboration. Future evidence or status changes require a new appended ID."
+  },
+  {
+    "lia_version": "0.1",
+    "id": "lia-near-field-switching-cost-result-001",
+    "claim": "In 392 matched sleeping-beauty/control pairs across 11 fields, this operationalization did not establish the hypothesized adjacent-field penalty. Nonsignificance is not evidence that the true penalty is zero.",
+    "corpus": "Cached OpenAlex matched study: 392 pairs across 11 fields; exploratory author arm: 250 pairs.",
+    "cutoff": "Existing cached study reproduced offline in this batch; not a frozen historical replay.",
+    "latency_class": "relational, contextual",
+    "sources": [
+      {
+        "reference": "https://github.com/thedavidmurray/latent-information-archaeology/blob/main/record/evidence/switching-cost-results.md",
+        "evidence": "Complete offline study report: 392 matched pairs, 11 fields, primary distance test and separate exploratory 250-pair author arm. Report reproduced byte-identically from the existing cache; SHA256 b8517059488fdcc7fdeefda3bb9041c433b07c6e2b1a7ef2535b4d252a839b26.",
+        "available_at": "2026-12-31 public result publication; original source report predates this append."
+      }
+    ],
+    "inference": "The adjacent-field mean sleep difference was -1.29 years (permutation p=0.773, 2000 permutations). Adjacent citation share difference was +2.6 percentage points, bootstrap 95% CI [-0.9, 5.7]. Neither establishes the predicted penalty.",
+    "alternatives": [
+      "The receiving field did not exist yet when the work was published, so the delay reflects absence rather than friction.",
+      "Later recognition reflects new instruments or data rather than the cost of reading across fields.",
+      "Citation is attention, not proof that a discovery was prevented or delayed."
+    ],
+    "contradictory_evidence": [
+      "The tested adjacent-field penalty was not established under this operationalization."
+    ],
+    "novelty_check": "No discovery or priority claim. This is an operational test of an existing candidate.",
+    "status": "unresolved",
+    "validation": "Original offline report reproduced byte-identically. Exploratory author arm: bridging-author share 67.4% versus 78.5%; difference -11.1 percentage points, cluster-bootstrap 95% CI [-16.5,-6.2]. The exploratory arm is not the primary result and does not identify a causal switching cost.",
+    "limitations": [
+      "OpenAlex topic misclassification and observational confounding remain.",
+      "Missingness, a capped citer window and incomplete author-arm coverage limit interpretation.",
+      "A nonsignificant result is not shown, not no effect."
+    ],
+    "next_test": "Audit primary-topic misclassification, missingness and citer-window sensitivity before stronger interpretation. Retain this null result regardless of subsequent tests.",
+    "date_added": "2026-12-31",
+    "type": "example",
+    "title": "Near-field switching-cost study: adjacent-field penalty not established",
+    "note": "Supersedes lia-near-field-switching-cost-001 for result evidence/status. The historical hypothesis remains unchanged. No adjacent-field penalty established; exploratory author arm is not confirmatory."
   }
 ]

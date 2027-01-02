@@ -1,5 +1,58 @@
 # AEO citation gate and report-only decay audit
 
+## Current publication policy — council 2027-01-01 evening, t_f383a142
+
+This section supersedes the historical all-target model requirement below.
+Every one of the 109 blog targets is still built, structurally checked and
+reported; alias terminals expand the work, never the inventory. The new
+`publication_authorized` / `publication_pass` fields, not the historical `passed`
+counter (structure AND quotation), control the CLI exit status. No publication
+permission is granted by a local check alone.
+
+`base-content.json` is a SHA256-pinned semantic snapshot of the isolated build of
+`71947e0121f1828ab666f051c3e288d49f0ee340`: 109 inventory routes and the additional
+`/lab/flow-viz` terminal. It includes visible and hidden prose, ordered headings,
+HTML title, canonical, JSON-LD, metadata, dates, links, media and accessibility
+labels. Script/hydration bundles and stylesheet filenames are excluded; actual
+CSS visibility is evaluated, so renaming an asset alone does not mark content
+changed. Shared site header/navigation/footer is compared separately; a change
+there is an explicit `shared_content_changed` hold, not a silent exclusion.
+Article-local headers/footers remain article content. Missing/unreadable/uncertain
+snapshots mean changed and block (`snapshot_error`), never an inherited allowance.
+
+`structural-baseline.json` names each inherited failing page, the exact checks
+and a one-line explanation. Ten inventory rows have exceptions; the experiment
+terminal is also named explicitly (eleven entries total). No new experiment kind
+or prose rewrite is introduced. A changed/new page must pass every structural
+check. An unchanged page can excuse ONLY its listed checks; alias allowances
+include exact `terminal.<check>` names as well as `terminal_structural` and are
+invalidated by a changed terminal. Date-error prose explains its existing
+`content_date_resolved` failure; transport/parser errors cannot be baselined.
+
+Missing, malformed, duplicate, unknown, symlinked or widened baseline/reference
+data fails closed. The pinned reference is the initial ceiling. Baseline edits
+must also shrink against every baseline-changing ancestor in complete Git history,
+using one canonical filename, so renaming the file or adding unrelated commits
+after a widening cannot self-authorize it. Any expansion needs a separately
+reviewed policy/reference
+change; there is deliberately no CLI accept/update-baseline flag. Reference
+regeneration is not part of normal builds.
+
+Model quotation remains recorded on every row (aliases propagate their terminal
+result), including errors, missing content and explicit budget exhaustion, but
+never enters the publication predicate. Four bounded workers default to a
+120-second advisory budget, with at most 30 seconds per adapter process group;
+a timeout kills the group including its Codex child. No paid or alternate model
+route is added. Diagnostic/no-measurement modes still cannot authorize publication.
+
+All 170 prior tests are retained with identical assertions/expectations. Three
+test doubles now patch `run_model_command` rather than `subprocess.run` to exercise
+the process-group wrapper boundary. Added tests cover baseline failure controls,
+semantic changes, shared chrome, alias terminals, committed widening and real
+synthetic adapter timeout/error CLI exits. Build, frontend, browser and consent
+commands/configuration are unchanged. `/lab/flow-viz` animation-hidden text repair
+is tracked separately as t_662ad7c8; no article/science text changed here.
+
 Run from repository root with Python 3.11+ (stdlib only). Implementation lane:
 `t_f33b2982`, branch `aeo/cite-gate`; integration/review/deploy are separate phases.
 This is NOT evidence of the original ≥2/7 category-citation goal at ≥7 days.

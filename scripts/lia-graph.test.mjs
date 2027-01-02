@@ -96,8 +96,8 @@ test('intakes #10-#11 are practice examples with no status', () => {
   assert.doesNotMatch(text, /Morozov|Evgeny|byornoste|Orellana|Carvajal|David|Murray/i);
 });
 
-test('intakes #14-#17 are the only new records: appended without renumbering', () => {
-  assert.equal(entries.length, 15);
+test('intakes #14-#17 and switching result append without renumbering', () => {
+  assert.equal(entries.length, 16);
   const r11 = JSON.stringify(entries.slice(0, 11), null, 2) + '\n';
   assert.ok(read('public/lia/data/entries.json').startsWith(r11.trimEnd().slice(0, -1).trimEnd()));
   const added = entries.slice(11);
@@ -106,6 +106,7 @@ test('intakes #14-#17 are the only new records: appended without renumbering', (
     ['lia-medicaid-fraud-bounty-001', 'practice', '', 'archival, relational'],
     ['lia-overlay-ocr-proofing-practice-001', 'practice', '', 'archival, representational'],
     ['lia-claude-conjectures-genome-gazing-001', 'example', 'candidate', 'archival, relational'],
+    ['lia-near-field-switching-cost-result-001', 'example', 'unresolved', 'relational, contextual'],
   ]);
   const n14 = added[0];
   assert.match(n14.note, /^Intake #14; #12\/#13 reserved\./);
@@ -118,7 +119,7 @@ test('intakes #14-#17 are the only new records: appended without renumbering', (
     'https://doi.org/10.1073/pnas.1424329112',
   ]);
   for (const page of ['public/lia/index.html', 'public/lia/record/index.html']) {
-    assert.match(read(page), /15 record entries, 24 class links/);
+    assert.match(read(page), /16 record entries, 26 class links/);
   }
   const record = read('public/lia/record/index.html');
   assert.ok(record.includes('<span class="label">2026-12-18 / practice example</span><br><a href="#lia-medicaid-fraud-bounty-001">'));
@@ -135,7 +136,7 @@ test('candidate #17 preserves the prior raw record and the primary-paper limits'
   const raw = read('public/lia/data/entries.json');
   const prefix = raw.slice(0, raw.indexOf(',\n  {\n    "lia_version": "0.1",\n    "id": "lia-claude-conjectures-genome-gazing-001"'));
   assert.equal(createHash('sha256').update(prefix + '\n]\n').digest('hex'), '01024f4ee7e329334261ab4e2f1c8c114eec36750604fc196a72a7cc4f0b80a7');
-  const entry = entries.at(-1);
+  const entry = entries.find(entry => entry.id === 'lia-claude-conjectures-genome-gazing-001');
   assert.equal(entry.id, 'lia-claude-conjectures-genome-gazing-001');
   assert.match(entry.validation, /in-house, not independent corroboration/);
   assert.match(entry.validation, /three of the four came from older models/);

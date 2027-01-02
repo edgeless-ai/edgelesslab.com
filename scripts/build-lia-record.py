@@ -54,11 +54,21 @@ def record_ld(title, path, description):
     })
 
 
+def reference_html(value):
+    # Keep the source snapshot exact; route repository-owned evidence via the
+    # fixed same-origin helper without exposing contributor metadata.
+    provenance = json.loads((DATA / 'provenance.json').read_text())
+    evidence = provenance['repository'] + '/blob/main/record/evidence/switching-cost-results.md'
+    if value == evidence:
+        return '<a href="/lia/source/?view=switching-results">Switching-cost study report (public source)</a>'
+    return f'<a href="{text(value)}" rel="noopener noreferrer">{text(value)}</a>'
+
+
 def value_html(value):
     if isinstance(value, list):
         if not value:
             return '<p>None recorded.</p>'
-        return '<ul>' + ''.join('<li>' + (''.join('<p><span class="label">' + text(k) + '</span><br>' + (f'<a href="{text(v)}" rel="noopener noreferrer">{text(v)}</a>' if k == 'reference' else text(v)) + '</p>' for k, v in item.items()) if isinstance(item, dict) else text(item)) + '</li>' for item in value) + '</ul>'
+        return '<ul>' + ''.join('<li>' + (''.join('<p><span class="label">' + text(k) + '</span><br>' + (reference_html(v) if k == 'reference' else text(v)) + '</p>' for k, v in item.items()) if isinstance(item, dict) else text(item)) + '</li>' for item in value) + '</ul>'
     return '<p>' + text(value) + '</p>'
 
 

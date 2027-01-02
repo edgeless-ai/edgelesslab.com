@@ -49,7 +49,7 @@ def run_build(root: Path, args: list[str], lock_path: Path = LOCK_PATH) -> int:
         if child is not None:
             try:
                 os.killpg(child.pid, signal.SIGTERM)
-            except ProcessLookupError:
+            except (ProcessLookupError, PermissionError):
                 pass
 
     previous = {sig: signal.signal(sig, cancel) for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
@@ -72,7 +72,11 @@ def run_build(root: Path, args: list[str], lock_path: Path = LOCK_PATH) -> int:
                     try:
                         code = child.wait(timeout=10)
                     except subprocess.TimeoutExpired:
-                        os.killpg(child.pid, signal.SIGKILL)
+                        try:
+                            os.killpg(child.pid, signal.SIGKILL)
+                        except (ProcessLookupError, PermissionError):
+                            # macOS can report EPERM for a zombie-only group.
+                            pass
                         code = child.wait()
                     break
         if cancelled:
@@ -80,7 +84,7 @@ def run_build(root: Path, args: list[str], lock_path: Path = LOCK_PATH) -> int:
             # dropping our copy of the lock. This also covers stubborn children.
             try:
                 os.killpg(child.pid, signal.SIGKILL)
-            except ProcessLookupError:
+            except (ProcessLookupError, PermissionError):
                 pass
         return 128 + cancelled if cancelled else (128 - code if code < 0 else code)
     finally:

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 SCRIPT = Path(__file__).with_name("local-build.py")
 spec = importlib.util.spec_from_file_location("local_build", SCRIPT)
@@ -124,6 +125,50 @@ sys.exit(m.run_build(pathlib.Path(sys.argv[1]), sys.argv[3:], pathlib.Path(sys.a
         self.assertEqual(second.returncode, 0, output)
         self.assertEqual((waiting + output).count('[build] Waiting'), 1)
         self.assertEqual([r['id'] for r in self.records()], ['a', 'a', 'a', 'b', 'b', 'b'])
+
+    def test_permission_error_during_cancellation_returns_signal_status(self):
+        # macOS returns EPERM for process groups containing only zombies.
+        # Inject it separately at forwarding, timeout escalation and final cleanup.
+        for failing_call in (1, 2, 3):
+            with self.subTest(killpg_call=failing_call):
+                handlers = {}
+                child = mock.Mock(pid=12345)
+                waits = 0
+
+                def install_handler(sig, handler):
+                    handlers[sig] = handler
+                    return signal.SIG_DFL
+
+                def wait(timeout=None):
+                    nonlocal waits
+                    waits += 1
+                    if waits == 1:
+                        handlers[signal.SIGTERM](signal.SIGTERM, None)
+                        raise subprocess.TimeoutExpired('fixture', timeout)
+                    if waits == 2:
+                        raise subprocess.TimeoutExpired('fixture', timeout)
+                    return -signal.SIGTERM
+
+                child.wait.side_effect = wait
+                failures = [None, None, None]
+                failures[failing_call - 1] = PermissionError('zombie-only process group')
+                fd = build.acquire_lock(self.lock)
+                with mock.patch.object(build, 'acquire_lock', return_value=fd), \
+                     mock.patch.dict(os.environ, {'CI': ''}), \
+                     mock.patch.object(build.signal, 'signal', side_effect=install_handler), \
+                     mock.patch.object(build.subprocess, 'Popen', return_value=child), \
+                     mock.patch.object(build.os, 'killpg', side_effect=failures) as killpg:
+                    self.assertEqual(build.run_build(self.root, [], self.lock), 143)
+                self.assertEqual(killpg.call_args_list, [
+                    mock.call(child.pid, signal.SIGTERM),
+                    mock.call(child.pid, signal.SIGKILL),
+                    mock.call(child.pid, signal.SIGKILL),
+                ])
+                with self.assertRaises(OSError):
+                    os.fstat(fd)
+                # The closed descriptor must also have released the queue lock.
+                fd = build.acquire_lock(self.lock)
+                os.close(fd)
 
     def test_ci_does_not_touch_lock(self):
         fd = build.acquire_lock(self.lock)

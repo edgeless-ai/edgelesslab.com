@@ -1,0 +1,58 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Crash-safe recovery requires durable admission records, ownership fencing, and reconciliation of uncertain external actions.",
+   "topic": "Crash-safe recovery"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Admission and liveness failures can leave external outcomes unknown.",
+    "topic": "external outcomes",
+    "reason": "At the harness and ownership boundary, a draining gateway may refuse work while the dispatcher still has work to assign.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "A stable admission contract would distinguish four states and record transitions before execution.",
+    "topic": "stable admission contract",
+    "reason": "A replacement owner should consult recorded ownership and progress, since lease expiry leaves worker activity and remote side effects uncertain.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "Recovery should reconcile target state before retrying an external change with an uncertain outcome.",
+    "topic": "target state",
+    "reason": "An operation identifier or service-specific receipt may resolve uncertainty, which otherwise may require a person or specialized recovery path.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "claim",
+    "takeaway": "A crash-safe protocol needs persistent transitions and ownership fencing alongside a drain interface.",
+    "topic": "crash-safe protocol",
+    "reason": "The proposed drain can stop admission and allow checkpointing before shutdown, and fencing requires the receiver to reject stale owners.",
+    "evidence": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

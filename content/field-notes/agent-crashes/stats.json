@@ -1,0 +1,14 @@
+{
+  "window_start_utc": "2026-11-19T05:50:02Z",
+  "window_end_utc": "2026-11-26T05:50:02Z",
+  "window_start_epoch": 1795067402,
+  "window_end_epoch": 1795672202,
+  "window_days": 7,
+  "cohort": "task_runs started_at >= start and < end",
+  "total_runs": 1643,
+  "crashed": 555,
+  "completed": 546,
+  "execution_unknown": 91,
+  "execution_unknown_definition": "subset of crashed runs whose error contains 'execution unknown' (case-insensitive)",
+  "note": "Runs, not distinct tasks; outcomes may change after this snapshot."
+}

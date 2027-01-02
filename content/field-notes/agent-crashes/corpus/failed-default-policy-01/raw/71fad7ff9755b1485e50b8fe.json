@@ -1,0 +1,156 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Representation error leaves Python storing 0.1 as the nearest binary64 fraction, slightly above one tenth.",
+   "topic": "Representation error"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "The 0.1 example shows how to analyze representation error exactly.",
+    "topic": "representation error",
+    "reason": "The analysis assumes basic familiarity with binary floating-point representation.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "analysis",
+    "takeaway": "Representation error occurs because most decimal fractions lack exact binary representations.",
+    "topic": "Representation error",
+    "reason": "This is the chief reason Python and other languages often display an unexpected decimal value.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "Python floats usually use IEEE 754 binary64, with 53 bits of precision.",
+    "topic": "IEEE 754 binary64",
+    "reason": "One tenth has no exact binary representation, so input conversion selects the closest fraction with a 53-bit numerator.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "",
+    "topic": "",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "A 53-bit numerator requires a denominator of two to the 56th power.",
+    "topic": "53-bit numerator",
+    "reason": "The numerator must be at least two to the 52nd power and below two to the 53rd power.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "Rounding the quotient gives the best numerator.",
+    "topic": "best numerator",
+    "reason": "The exponent of 56 is the only one that gives the quotient exactly 53 bits.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "analysis",
+    "takeaway": "The quotient rounds up because the remainder exceeds half of ten.",
+    "topic": "quotient",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "result",
+    "takeaway": "Rounding yields the closest double precision approximation to one tenth.",
+    "topic": "approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "Halving the numerator and denominator reduces the fraction.",
+    "topic": "fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "Rounding up makes the approximation slightly larger than one tenth.",
+    "topic": "approximation",
+    "reason": "Rounding down would put the fraction slightly below one tenth.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "result",
+    "takeaway": "The computer stores the exact fraction that approximates one tenth most closely.",
+    "topic": "exact fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "method",
+    "takeaway": "Multiplying the exact fraction by ten to the 55th power reveals 55 decimal digits.",
+    "topic": "decimal digits",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "result",
+    "takeaway": "The exact stored value is 0.1000000000000000055511151231257827021181583404541015625.",
+    "topic": "exact stored value",
+    "reason": "Many languages, including older versions of Python, round the displayed value to 17 significant digits.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U13",
+    "role": "method",
+    "takeaway": "",
+    "topic": "",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

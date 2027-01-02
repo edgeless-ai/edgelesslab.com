@@ -1,0 +1,54 @@
+Text: essay
+
+Its opening, for context:
+
+
+Outline (▶ marks this section):
+The run that vanished
+A useful split, with a translation
+When the brain or its owner goes away
+When the hands fail
+Session: history is not a summary
+▶ Provider failures, protocol failures and a better receipt
+
+This section: Provider failures, protocol failures and a better receipt
+
+Its units in reading order. A unit is a paragraph, a list item, or a figure or table caption; each unit's sentences are numbered from 0.
+
+[U0] paragraph
+  0: Provider and quota failures sit at the model-service boundary.
+  1: The harness may receive an explicit refusal, a rate limit, a timeout, or an incomplete stream.
+  2: The resulting retry policy should preserve which attempt produced which output and distinguish a complete answer from a partial response.
+  3: A provider error should not be reported as a verified model judgment, and a successful transport should not be mistaken for a correct artifact.
+  4: A fallback is a routing choice with its own costs and authorization, not proof that the original request succeeded.
+[U1] paragraph
+  0: Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message.
+  1: A versioned schema and validation at both ends make these failures visible.
+  2: Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received.
+  3: The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.
+[U2] paragraph
+  0: The receipt we want after a crash is boring and specific: which attempt held ownership, which operation it requested, what the receiving system confirms, what remains uncertain, and where the resulting artifact can be inspected.
+  1: That receipt helps a replacement decide whether to proceed.
+  2: It also gives an operator something better than a stack of retries to investigate.
+  3: For operations that can safely be repeated, an idempotency key or equivalent can help; for operations without that support, reconciliation or explicit intervention remains necessary.
+[U3] paragraph
+  0: Our measurements do not prove that the Managed Agents split would have prevented the recorded crashes.
+  1: They show why interfaces deserve investigation: a worker's failure status leaves unanswered questions about ownership, execution and evidence.
+  2: The next experiment is to exercise those boundaries under controlled interruption, preserve the receipts, and measure both successful recovery and duplicate effects.
+  3: Until then, a proposed wake path is a design, and an unknown result stays unknown.
+
+A reader zooms out of this text level by level: full text, then key sentences, then brief, then takeaway, then topic. Write the short levels for every unit, and one takeaway for the whole section.
+
+For each unit:
+- role: the unit's job in the text's argument, one of: context (background, prior work), gap (what prior work lacks or gets wrong), claim (a thesis or hypothesis the text puts forward), method (what the authors built or how it works), setup (data, parameters, protocol), result (a measured finding), analysis (an interpretation, mechanism or theory), limitation (a caveat or future work).
+- takeaway: ONE English sentence of at most 14 words stating what this unit establishes: the claim, design choice, number or finding itself, conclusion first, packed like a headline. Name the thing itself, not the activity ("this paragraph describes", "the authors discuss", "details of"). Keep the text's own terms. Someone reading only the takeaways of the whole text in order should be able to follow its argument.
+- topic: the unit's subject as a bare noun phrase of at most 3 words, copied VERBATIM from inside the takeaway.
+- reason: ONE more English sentence of at most 22 words that reads on from the takeaway and gives its main reason, mechanism, condition or consequence; do not restate the takeaway. Use "" when the unit is a single short sentence.
+- evidence: the numbers of the 1 or 2 sentences (3 only when the unit has 7 or more) whose verbatim text best backs the takeaway, ascending; prefer sentences that state a result, a definition or a decision over sentences that only set up or list.
+- Experiment policy: EVERY unit is a source prose paragraph. Supply a nonempty AI-written takeaway and topic even for short paragraphs or lead-ins; do not add facts from omitted code. Reason may be empty for a short sentence. Never suppress a unit.
+
+For the section: takeaway, ONE sentence of at most 16 words stating what this section establishes in the text; topic, at most 3 words copied verbatim from that takeaway.
+
+Style: no em or en dashes as punctuation, use commas or colons (hyphenated terms such as "zero-shot" are fine). Units show math as $...$; when a symbol is essential to a takeaway or reason, copy its $...$ exactly as it appears in the unit, otherwise avoid math. No citations; no figure or table numbers except in a caption's own lines.
+
+Return JSON: {"section": {"takeaway": "...", "topic": "..."}, "units": [{"id": "U0", "role": "...", "takeaway": "...", "topic": "...", "reason": "...", "evidence": [0]}, ...]} with exactly one entry per unit, in order.

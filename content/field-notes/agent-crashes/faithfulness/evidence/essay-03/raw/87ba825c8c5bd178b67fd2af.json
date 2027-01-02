@@ -1,0 +1,55 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Traceable provider retries, protocol validation, and crash receipts support recovery tests that measure duplicate effects.",
+   "topic": "recovery tests"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "claim",
+    "takeaway": "Provider retries should track which attempt produced each complete or partial response.",
+    "topic": "Provider retries",
+    "reason": "Transport success alone cannot verify artifact correctness, and fallback routing carries its own costs and authorization.",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "A versioned schema and validation at both ends make protocol failures visible.",
+    "topic": "protocol failures",
+    "reason": "Compatibility tests should cover rejected inputs and interrupted calls to see how replacements handle missing events.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "Crash receipts record ownership, requested operations, confirmations, uncertainty, and where to inspect artifacts.",
+    "topic": "Crash receipts",
+    "reason": "Replacements use receipts to decide whether to proceed, and operations without idempotency support require reconciliation or explicit intervention.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "Whether the Managed Agents split would have prevented the recorded crashes remains unknown.",
+    "topic": "Managed Agents split",
+    "reason": "Controlled interruption tests should preserve receipts and measure both successful recovery and duplicate effects.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

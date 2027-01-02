@@ -1,0 +1,239 @@
+[
+  {
+    "section": "The run that vanished",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "A worker can disappear after doing useful work. It may have edited a file, sent a request, or merely planned its next action. When the process dies, the dispatcher sees a failure. The harder question is what happened immediately before the failure, because the answer determines whether a replacement should continue, retry, or stop. A fresh process with the same assignment is not necessarily a continuation of the same work.",
+          "2": "A worker can disappear after doing useful work. The harder question is what happened immediately before the failure, because the answer determines whether a replacement should continue, retry, or stop.",
+          "3": "A worker can disappear after useful work, leaving its replacement to reconstruct what happened. What happened immediately before the failure determines whether the replacement should continue, retry, or stop.",
+          "4": "A worker can disappear after useful work, leaving its replacement to reconstruct what happened",
+          "5": "worker"
+        }
+      },
+      {
+        "levels": {
+          "1": "Our Kanban run records give the problem a measurable shape. In the seven-day window from 2026-11-19T05:50:02Z up to 2026-11-26T05:50:02Z, the snapshot recorded 555 crashed runs and 546 completed runs. Of the crashed runs, 91 had the phrase “execution unknown” in the recorded error. The counts describe runs started in that interval, not unique tasks; a task retried repeatedly can appear repeatedly. Execution unknown overlaps with crashed, so it must not be added as another outcome. Other outcomes exist as well. The accompanying stats.json records the query boundary and definitions; the counts are a snapshot, not a claim about today's failure rate.",
+          "2": "In the seven-day window from 2026-11-19T05:50:02Z up to 2026-11-26T05:50:02Z, the snapshot recorded 555 crashed runs and 546 completed runs. Of the crashed runs, 91 had the phrase “execution unknown” in the recorded error.",
+          "3": "In the seven-day snapshot, 546 runs completed and 555 crashed; 91 crashed runs included “execution unknown” in the recorded error. These are run counts by start time, not unique tasks.",
+          "4": "In the seven-day snapshot, 546 runs completed and 555 crashed; 91 crashed runs included “execution unknown” in the recorded error.",
+          "5": "execution unknown"
+        }
+      },
+      {
+        "levels": {
+          "1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+          "2": "They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost.",
+          "3": "Run records leave action execution, crash causes, and the amount of work lost uncertain. Unreconciled bucket totals and denominators limit the failure classes to use as a diagnostic vocabulary.",
+          "4": "Run records leave action execution, crash causes, and the amount of work lost uncertain",
+          "5": "Run records"
+        }
+      }
+    ]
+  },
+  {
+    "section": "A useful split, with a translation",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "Anthropic's Managed Agents design separates a session, a harness and a sandbox. The session is a durable event log; the harness runs the model loop and routes tool calls; the sandbox is an execution environment. Anthropic describes the model and harness together as the brain, tools and sandboxes as the hands, and the durable log as the session. That vocabulary is useful because it makes us ask what survives when each piece fails.",
+          "2": "Anthropic's Managed Agents design separates a session, a harness and a sandbox. Anthropic describes the model and harness together as the brain, tools and sandboxes as the hands, and the durable log as the session.",
+          "3": "Anthropic’s Managed Agents separate the brain, hands and durable session. The split makes it possible to ask what survives when each piece fails.",
+          "4": "Anthropic’s Managed Agents separate the brain, hands and durable session",
+          "5": "Managed Agents"
+        }
+      },
+      {
+        "levels": {
+          "1": "Our rough mapping is different in its details. The model proposes actions; the gateway and worker machinery carry the loop and ownership responsibilities; tool processes and task workspaces perform the actions; Kanban task and event records preserve some history. The model is not the whole harness, and a workspace is not automatically an isolated sandbox. Kanban events provide durable operational history, but their existence alone does not establish that they contain a complete, replayable transcript of every model turn and tool result.",
+          "2": "The model proposes actions; the gateway and worker machinery carry the loop and ownership responsibilities; tool processes and task workspaces perform the actions; Kanban task and event records preserve some history. Kanban events provide durable operational history, but their existence alone does not establish that they contain a complete, replayable transcript of every model turn and tool result.",
+          "3": "The local mapping spans gateway and worker machinery, tool processes, workspaces and Kanban records. Gateway and worker machinery carry the loop and ownership, while workspace isolation and complete transcript replay require separate evidence.",
+          "4": "The local mapping spans gateway and worker machinery, tool processes, workspaces and Kanban records",
+          "5": "local mapping"
+        }
+      },
+      {
+        "levels": {
+          "1": "Think of a worker preparing a patch. Its brain reads the assignment, decides what to inspect, and asks for an edit. Its hands read and modify files and run tests. Its session should preserve enough evidence to say what was requested, what was observed, and where to resume. A local test report is useful only if the next worker can find it and determine which revision it tested. A log of a test request without the result is an unresolved operation, not evidence that the test passed.",
+          "2": "Its session should preserve enough evidence to say what was requested, what was observed, and where to resume. A log of a test request without the result is an unresolved operation, not evidence that the test passed.",
+          "3": "The session should preserve evidence of requests, observations and where to resume. A test report must be findable and tied to the tested revision, and a request alone leaves the outcome unresolved.",
+          "4": "The session should preserve evidence of requests, observations and where to resume",
+          "5": "session"
+        }
+      },
+      {
+        "levels": {
+          "1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+          "2": "The boundary is an engineering contract rather than a diagram. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+          "3": "Execution, history and provisioning need ownership boundaries. Execution needs an explicit unknown; a worker that loses its claim should not quietly write alongside its replacement.",
+          "4": "The engineering contract ties execution outcomes, durable history and provisioning to ownership",
+          "5": "engineering contract"
+        }
+      }
+    ]
+  },
+  {
+    "section": "When the brain or its owner goes away",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "Update drain, liveness and owner-admission failures belong chiefly to the harness and ownership boundary. During a drain, a gateway may refuse new work or stop responding while a dispatcher still has work to assign. An admission failure tells us the handoff did not proceed as expected; it does not by itself prove whether a worker ever performed an external action. Similarly, a dead process tells us something about that process, not necessarily the state of every child or remote operation it initiated.",
+          "2": "Update drain, liveness and owner-admission failures belong chiefly to the harness and ownership boundary. An admission failure tells us the handoff did not proceed as expected; it does not by itself prove whether a worker ever performed an external action.",
+          "3": "Update drain, liveness and owner-admission failures chiefly belong to the harness and ownership boundary. A failed handoff leaves open whether a worker acted externally, and child or remote operations may outlive a dead process.",
+          "4": "Update drain, liveness and owner-admission failures chiefly belong to the harness and ownership boundary",
+          "5": "ownership boundary"
+        }
+      },
+      {
+        "levels": {
+          "1": "A stable admission contract would distinguish refused before acceptance, accepted and owned, draining, and outcome unknown. It would give an attempt a durable identity and record the transition before execution. If an owner fails after acceptance, a replacement should consult the recorded ownership and progress rather than infer safety from a missing heartbeat alone. A lease can make abandoned work eligible for inspection, but lease expiry is not proof that an old worker has stopped or that a remote side effect did not land.",
+          "2": "A stable admission contract would distinguish refused before acceptance, accepted and owned, draining, and outcome unknown. It would give an attempt a durable identity and record the transition before execution.",
+          "3": "An admission contract should distinguish states and record transitions against durable attempt identities. A replacement owner should consult recorded ownership and progress because the old worker may still run after lease expiry.",
+          "4": "An admission contract should distinguish states and record transitions against durable attempt identities",
+          "5": "admission contract"
+        }
+      },
+      {
+        "levels": {
+          "1": "That distinction matters during recovery. Suppose a worker submits a change to an external service and loses its connection before receiving a reply. Retrying may repeat the change. The appropriate next step is to reconcile the target state using the operation identifier or another service-specific receipt. If no such check exists, the honest state remains unknown; a person or a specialized recovery path may need to decide what happens next. A model should not turn uncertainty into a confident success message merely to finish the card.",
+          "2": "Retrying may repeat the change. The appropriate next step is to reconcile the target state using the operation identifier or another service-specific receipt.",
+          "3": "Recovery should reconcile target state before retrying an external change with an unknown outcome. Retrying may repeat the change, so recovery uses an operation identifier or service-specific receipt and preserves uncertainty if verification is unavailable.",
+          "4": "Recovery should reconcile target state before retrying an external change with an unknown outcome",
+          "5": "target state"
+        }
+      },
+      {
+        "levels": {
+          "1": "A drain interface can reduce ambiguity by stopping admission, reporting in-flight work, and allowing work to settle or be checkpointed before shutdown. It cannot guarantee graceful completion when a machine loses power. A crash-safe protocol still needs persistent transitions and ownership fencing, where the receiver rejects stale owners. Those are design requirements for our runtime, not a claim that the proposed mechanisms have already been deployed or tested.",
+          "2": "A drain interface can reduce ambiguity by stopping admission, reporting in-flight work, and allowing work to settle or be checkpointed before shutdown. A crash-safe protocol still needs persistent transitions and ownership fencing, where the receiver rejects stale owners.",
+          "3": "A proposed drain can reduce ambiguity: stop admission, report in-flight work, then settle or checkpoint it. Crash safety still needs persistent transitions and fencing that rejects stale owners.",
+          "4": "A drain interface can reduce ambiguity; a crash-safe protocol needs persistent transitions and ownership fencing.",
+          "5": "crash safety"
+        }
+      }
+    ]
+  },
+  {
+    "section": "When the hands fail",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+          "2": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it.",
+          "3": "Environment corruption and managed-worker loss belong primarily to the execution boundary. An end-of-stream message can reflect several underlying failures, leaving the cause of process loss unresolved.",
+          "4": "Environment corruption and managed-worker loss belong primarily to the execution boundary",
+          "5": "execution boundary"
+        }
+      },
+      {
+        "levels": {
+          "1": "A well-defined execution request would name the intended workspace, operation and input, then return a structured status with enough detail to distinguish launch failure from a process that began and later failed. Provisioning should either produce a known environment or fail visibly before the worker relies on it. Tests should exercise the actual entry point, not merely check that an executable exists. If a command is interrupted, its output and any partial files need their own status; an exit code alone does not explain whether a useful artifact was written.",
+          "2": "A well-defined execution request would name the intended workspace, operation and input, then return a structured status with enough detail to distinguish launch failure from a process that began and later failed. If a command is interrupted, its output and any partial files need their own status; an exit code alone does not explain whether a useful artifact was written.",
+          "3": "An execution request should name its workspace, operation, and input and return structured status. The status should distinguish launch failure from later failure and report interrupted commands’ output and partial files separately.",
+          "4": "An execution request should name its workspace, operation, and input and return structured status",
+          "5": "execution request"
+        }
+      },
+      {
+        "levels": {
+          "1": "Isolation also has a security dimension. Our design investigation identified cases where worker environments could reach broad authentication material. The proposed direction is to keep sensitive credentials out of the execution environment and mediate authorized operations through narrow interfaces. Scoping permission is useful, but a credential helper or proxy is safe only if the worker cannot extract reusable authority from it and the service enforces the intended scope. The design still requires threat review and executable verification; a cleaner architecture drawing is not a security test.",
+          "2": "The proposed direction is to keep sensitive credentials out of the execution environment and mediate authorized operations through narrow interfaces. Scoping permission is useful, but a credential helper or proxy is safe only if the worker cannot extract reusable authority from it and the service enforces the intended scope.",
+          "3": "The proposal keeps credentials outside workers and uses narrow interfaces. Safety still needs threat review, executable verification, enforced scope and no extractable reusable authority.",
+          "4": "The proposed direction keeps sensitive credentials outside worker environments and mediates authorized operations through narrow interfaces.",
+          "5": "narrow interfaces"
+        }
+      },
+      {
+        "levels": {
+          "1": "A workspace can also survive in the wrong form. A scratch directory may be removed after a run, while a shared checkout may retain partial changes. Recovery therefore needs an explicit workspace policy: identify the revision, retain or attach intended artifacts, distinguish temporary output from durable deliverables, and inspect existing changes before attempting an edit. Reprovisioning hands should not silently erase work or inherit a different task's unfinished mutation.",
+          "2": "Recovery therefore needs an explicit workspace policy: identify the revision, retain or attach intended artifacts, distinguish temporary output from durable deliverables, and inspect existing changes before attempting an edit.",
+          "3": "Recovery needs an explicit workspace policy for revisions, intended artifacts, and existing changes. Scratch directories may disappear and shared checkouts may retain partial changes, so reprovisioning can erase work or inherit another task’s changes.",
+          "4": "Recovery needs an explicit workspace policy for revisions, intended artifacts, and existing changes",
+          "5": "workspace policy"
+        }
+      }
+    ]
+  },
+  {
+    "section": "Session: history is not a summary",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "The session boundary is where a restart becomes either a continuation or a reenactment. Anthropic describes an append-only session log outside the harness, with interfaces for emitting and retrieving events. The harness can construct a useful model context from that history without making its summary the sole surviving record. Our task records and comments are valuable, but the design document's proposed wake path should not be confused with a verified end-to-end replay implementation.",
+          "2": "Anthropic describes an append-only session log outside the harness, with interfaces for emitting and retrieving events. The harness can construct a useful model context from that history without making its summary the sole surviving record.",
+          "3": "Anthropic describes an append-only session log outside the harness. The harness can build context from history; our proposed wake path should not be confused with verified end-to-end replay.",
+          "4": "Anthropic describes an append-only session log outside the harness.",
+          "5": "append-only session log"
+        }
+      },
+      {
+        "levels": {
+          "1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+          "2": "For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted.",
+          "3": "An event record should connect attempts and owners to operations, outcomes or uncertainty, and versioned artifacts. Compact context needs accessible evidence: test command, result and revision.",
+          "4": "For consequential work, an event record should link attempts and owners to operations, results or uncertainty, and versioned artifacts.",
+          "5": "event record"
+        }
+      },
+      {
+        "levels": {
+          "1": "The proposed wake interface would locate the latest durable state, assemble a resume point and return pending events with worker context. That is a good direction, but a checkpoint is not magic. It must be written atomically, tied to the correct task and attempt, and reconciled with changes that may have occurred after it was saved. The event log may record intent without proving completion. Conversely, an external system may have accepted an action before the local result was recorded. Recovery must handle both gaps.",
+          "2": "It must be written atomically, tied to the correct task and attempt, and reconciled with changes that may have occurred after it was saved.",
+          "3": "The proposed wake path assembles a resume point from durable state. Checkpoints need atomic writes, task/attempt identity and reconciliation; recovery must handle unproven completion and externally accepted actions not yet recorded locally.",
+          "4": "A checkpoint must be atomic, tied to the correct task and attempt, and reconciled with later changes.",
+          "5": "atomic checkpoints"
+        }
+      },
+      {
+        "levels": {
+          "1": "This is also why progress should be expressed in terms of verified work, rather than the model's last sentence. A test result refers to a particular artifact. A deployment receipt refers to a particular target and revision. If either changes, the old evidence may no longer establish the new state. A durable session lets a replacement inspect those relationships; it does not remove the need to check them.",
+          "2": "This is also why progress should be expressed in terms of verified work, rather than the model's last sentence. If either changes, the old evidence may no longer establish the new state.",
+          "3": "Progress should be expressed as verified work. Test results and deployment receipts refer to particular artifacts, targets or revisions, and old evidence may no longer establish the new state after changes.",
+          "4": "Progress should be expressed in terms of verified work, with evidence checked against the relevant artifact, target and revision.",
+          "5": "Verified work"
+        }
+      }
+    ]
+  },
+  {
+    "section": "Provider failures, protocol failures and a better receipt",
+    "paragraphs": [
+      {
+        "levels": {
+          "1": "Provider and quota failures sit at the model-service boundary. The harness may receive an explicit refusal, a rate limit, a timeout, or an incomplete stream. The resulting retry policy should preserve which attempt produced which output and distinguish a complete answer from a partial response. A provider error should not be reported as a verified model judgment, and a successful transport should not be mistaken for a correct artifact. A fallback is a routing choice with its own costs and authorization, not proof that the original request succeeded.",
+          "2": "The resulting retry policy should preserve which attempt produced which output and distinguish a complete answer from a partial response.",
+          "3": "Retry policy should attribute outputs to attempts and distinguish complete from partial responses. Artifact correctness requires separate verification, and fallbacks carry their own costs and authorization.",
+          "4": "Retry policy should attribute outputs to attempts and distinguish complete from partial responses",
+          "5": "Retry policy"
+        }
+      },
+      {
+        "levels": {
+          "1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+          "2": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible.",
+          "3": "Versioned schemas and validation at both ends make protocol failures visible. Compatibility tests should cover rejected inputs and interrupted calls to show how replacements handle missing events.",
+          "4": "Versioned schemas and validation at both ends make protocol failures visible",
+          "5": "protocol failures"
+        }
+      },
+      {
+        "levels": {
+          "1": "The receipt we want after a crash is boring and specific: which attempt held ownership, which operation it requested, what the receiving system confirms, what remains uncertain, and where the resulting artifact can be inspected. That receipt helps a replacement decide whether to proceed. It also gives an operator something better than a stack of retries to investigate. For operations that can safely be repeated, an idempotency key or equivalent can help; for operations without that support, reconciliation or explicit intervention remains necessary.",
+          "2": "The receipt we want after a crash is boring and specific: which attempt held ownership, which operation it requested, what the receiving system confirms, what remains uncertain, and where the resulting artifact can be inspected. That receipt helps a replacement decide whether to proceed.",
+          "3": "The desired receipt links ownership, requested operation, confirmed or uncertain outcome and artifact, helping replacements decide. Where safe, idempotency keys help; otherwise reconciliation or intervention remains necessary.",
+          "4": "The desired crash receipt identifies ownership, the requested operation, confirmed and uncertain outcomes, and the artifact location.",
+          "5": "Crash receipts"
+        }
+      },
+      {
+        "levels": {
+          "1": "Our measurements do not prove that the Managed Agents split would have prevented the recorded crashes. They show why interfaces deserve investigation: a worker's failure status leaves unanswered questions about ownership, execution and evidence. The next experiment is to exercise those boundaries under controlled interruption, preserve the receipts, and measure both successful recovery and duplicate effects. Until then, a proposed wake path is a design, and an unknown result stays unknown.",
+          "2": "Our measurements do not prove that the Managed Agents split would have prevented the recorded crashes. The next experiment is to exercise those boundaries under controlled interruption, preserve the receipts, and measure both successful recovery and duplicate effects.",
+          "3": "Controlled interruption tests should preserve receipts and measure successful recovery and duplicate effects. The measurements leave open whether the Managed Agents split would have prevented the recorded crashes.",
+          "4": "Controlled interruption tests should preserve receipts and measure successful recovery and duplicate effects",
+          "5": "Controlled interruption tests"
+        }
+      }
+    ]
+  }
+]

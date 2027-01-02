@@ -1,0 +1,21 @@
+{
+  "text": "modules",
+  "run_id": "modules-01",
+  "source": "content/field-notes/agent-crashes/corpus/modules.md",
+  "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17",
+  "command": [
+    "/Users/djm/tools/textfold/bin/python",
+    "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/corpus/modules.md",
+    "modules-01",
+    "--model",
+    "gpt-6.2-sol",
+    "--output-dir",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/modules-01"
+  ],
+  "started_at": "2026-12-08T10:33:26.920205+00:00",
+  "ended_at": "2026-12-08T10:38:54.777519+00:00",
+  "exit_code": 0,
+  "error": null,
+  "retained_export_sha256": "8a5b8dd8a2570782276166ab79cc659db128c5598c6395baf57d3ba786f78680"
+}

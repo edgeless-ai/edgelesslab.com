@@ -1,0 +1,97 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python checks built-in modules before the module search path, where local scripts can shadow library modules.",
+   "topic": "module search path"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Python checks built-in modules before searching sys.path directories for spam.py.",
+    "topic": "built-in modules",
+    "reason": "The variable sys.builtin_module_names lists the names of built-in modules.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "setup",
+    "takeaway": "sys.path starts with the script directory or, with no file specified, the current directory.",
+    "topic": "script directory",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "PYTHONPATH supplies directory names using the same syntax as the shell variable PATH.",
+    "topic": "PYTHONPATH",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "setup",
+    "takeaway": "The installation-dependent default typically includes a site-packages directory handled by the site module.",
+    "topic": "installation-dependent default",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "context",
+    "takeaway": "The sys.path initialization reference provides more detail on how Python sets the search path.",
+    "topic": "sys.path initialization",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "context",
+    "takeaway": "A note flags a caveat about the script directory.",
+    "topic": "note",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "On file systems supporting symlinks, Python follows them before determining the script directory.",
+    "topic": "symlinks",
+    "reason": "Python omits the directory containing the symlink from the module search path.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "analysis",
+    "takeaway": "Scripts in the script directory shadow standard library modules with the same name.",
+    "topic": "standard library modules",
+    "reason": "Python puts the script directory first by default, programs can modify sys.path after initialization, and unintended replacements are errors.",
+    "evidence": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

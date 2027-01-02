@@ -1,0 +1,56 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Provider and protocol failures show why crash recovery needs receipts and controlled interruption tests.",
+   "topic": "crash recovery"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Provider failures require retry policies that link outputs to attempts and distinguish partial responses.",
+    "topic": "Provider failures",
+    "reason": "A fallback has its own costs and authorization, and artifact correctness requires evidence beyond successful transport.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "analysis",
+    "takeaway": "Versioned schemas and validation at both ends expose protocol failures.",
+    "topic": "protocol failures",
+    "reason": "Compatibility tests should include rejected inputs and interrupted calls to assess how a replacement handles missing events.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "claim",
+    "takeaway": "A crash receipt records attempt ownership, the requested operation, confirmations, uncertainty and artifact location.",
+    "topic": "crash receipt",
+    "reason": "It guides replacement decisions, with idempotency keys helping safe repeats and reconciliation or explicit intervention required where repeat support is absent.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "The Managed Agents split remains unproven as a way to prevent the recorded crashes.",
+    "topic": "Managed Agents split",
+    "reason": "Controlled interruption tests should preserve receipts and measure successful recovery and duplicate effects.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

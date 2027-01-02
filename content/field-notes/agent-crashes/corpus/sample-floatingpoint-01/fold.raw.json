@@ -1,0 +1,519 @@
+[
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 0,
+    "levels": {
+      "1": "Floating-point numbers are represented in computer hardware as base 2 (binary) fractions. For example, the decimal fraction 0.625 has value 6/10 + 2/100 + 5/1000, and in the same way the binary fraction 0.101 has value 1/2 + 0/4 + 1/8. These two fractions have identical values, the only real difference being that the first is written in base 10 fractional notation, and the second in base 2.",
+      "2": "Floating-point numbers are represented in computer hardware as base 2 (binary) fractions. For example, the decimal fraction 0.625 has value 6/10 + 2/100 + 5/1000, and in the same way the binary fraction 0.101 has value 1/2 + 0/4 + 1/8.",
+      "3": "Computer hardware represents floating-point numbers as binary fractions. Decimal 0.625 and binary 0.101 express the same value using different place values.",
+      "4": "Computer hardware represents floating-point numbers as binary fractions",
+      "5": "binary fractions"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 1,
+    "levels": {
+      "1": "Unfortunately, most decimal fractions cannot be represented exactly as binary fractions. A consequence is that, in general, the decimal floating-point numbers you enter are only approximated by the binary floating-point numbers actually stored in the machine.",
+      "2": "Unfortunately, most decimal fractions cannot be represented exactly as binary fractions. A consequence is that, in general, the decimal floating-point numbers you enter are only approximated by the binary floating-point numbers actually stored in the machine.",
+      "3": "Most decimal fractions lack an exact binary representation. The machine therefore generally stores an approximation of the decimal floating-point number entered.",
+      "4": "Most decimal fractions lack an exact binary representation",
+      "5": "decimal fractions"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 2,
+    "levels": {
+      "1": "The problem is easier to understand at first in base 10. Consider the fraction 1/3. You can approximate that as a base 10 fraction:",
+      "2": "Consider the fraction 1/3. You can approximate that as a base 10 fraction:",
+      "3": "The fraction 1/3 introduces approximation in base 10. Familiar decimal notation makes the representation problem easier to understand.",
+      "4": "The fraction 1/3 introduces approximation in base 10",
+      "5": "approximation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 3,
+    "levels": {
+      "1": "or, better,",
+      "2": "or, better,",
+      "3": "The next approximation improves on the first.",
+      "4": "The next approximation improves on the first",
+      "5": "next approximation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 4,
+    "levels": {
+      "1": "or, better,",
+      "2": "or, better,",
+      "3": "A further approximation improves on the previous one.",
+      "4": "A further approximation improves on the previous one",
+      "5": "further approximation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 5,
+    "levels": {
+      "1": "and so on. No matter how many digits you’re willing to write down, the result will never be exactly 1/3, but will be an increasingly better approximation of 1/3.",
+      "2": "No matter how many digits you’re willing to write down, the result will never be exactly 1/3, but will be an increasingly better approximation of 1/3.",
+      "3": "Finite decimal approximations of 1/3 remain inexact. Writing more digits brings the result closer to 1/3.",
+      "4": "Finite decimal approximations of 1/3 remain inexact",
+      "5": "decimal approximations"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 6,
+    "levels": {
+      "1": "In the same way, no matter how many base 2 digits you’re willing to use, the decimal value 0.1 cannot be represented exactly as a base 2 fraction. In base 2, 1/10 is the infinitely repeating fraction",
+      "2": "In the same way, no matter how many base 2 digits you’re willing to use, the decimal value 0.1 cannot be represented exactly as a base 2 fraction. In base 2, 1/10 is the infinitely repeating fraction",
+      "3": "The decimal value 0.1 repeats infinitely as a binary fraction. Any finite number of base 2 digits leaves its representation inexact.",
+      "4": "The decimal value 0.1 repeats infinitely as a binary fraction",
+      "5": "binary fraction"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 7,
+    "levels": {
+      "1": "Stop at any finite number of bits, and you get an approximation. On most machines today, floats are approximated using a binary fraction with the numerator using the first 53 bits starting with the most significant bit and with the denominator as a power of two. In the case of 1/10, the binary fraction is 3602879701896397 / 2 ** 55 which is close to but not exactly equal to the true value of 1/10.",
+      "2": "On most machines today, floats are approximated using a binary fraction with the numerator using the first 53 bits starting with the most significant bit and with the denominator as a power of two. In the case of 1/10, the binary fraction is 3602879701896397 / 2 ** 55 which is close to but not exactly equal to the true value of 1/10.",
+      "3": "Most machines store 0.1 as the binary fraction 3602879701896397 / 2 ** 55. The numerator uses 53 significant bits, and the denominator is a power of two.",
+      "4": "Most machines store 0.1 as the binary fraction 3602879701896397 / 2 ** 55",
+      "5": "binary fraction"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 8,
+    "levels": {
+      "1": "Many users are not aware of the approximation because of the way values are displayed. Python only prints a decimal approximation to the true decimal value of the binary approximation stored by the machine. On most machines, if Python were to print the true decimal value of the binary approximation stored for 0.1, it would have to display:",
+      "2": "Many users are not aware of the approximation because of the way values are displayed. Python only prints a decimal approximation to the true decimal value of the binary approximation stored by the machine.",
+      "3": "Python displays a decimal approximation of the stored binary value. The display can hide the underlying approximation from users.",
+      "4": "Python displays a decimal approximation of the stored binary value",
+      "5": "decimal approximation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 9,
+    "levels": {
+      "1": "That is more digits than most people find useful, so Python keeps the number of digits manageable by displaying a rounded value instead:",
+      "2": "That is more digits than most people find useful, so Python keeps the number of digits manageable by displaying a rounded value instead:",
+      "3": "Python displays a rounded value. The exact decimal value contains more digits than most people find useful.",
+      "4": "Python displays a rounded value",
+      "5": "rounded value"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 10,
+    "levels": {
+      "1": "Just remember, even though the printed result looks like the exact value of 1/10, the actual stored value is the nearest representable binary fraction.",
+      "2": "Just remember, even though the printed result looks like the exact value of 1/10, the actual stored value is the nearest representable binary fraction.",
+      "3": "The stored value is the nearest representable binary fraction. The printed result can look exactly like 1/10.",
+      "4": "The stored value is the nearest representable binary fraction",
+      "5": "stored value"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 11,
+    "levels": {
+      "1": "Interestingly, there are many different decimal numbers that share the same nearest approximate binary fraction. For example, the numbers 0.1 and 0.10000000000000001 and 0.1000000000000000055511151231257827021181583404541015625 are all approximated by 3602879701896397 / 2 ** 55 . Since all of these decimal values share the same approximation, any one of them could be displayed while still preserving the invariant eval(repr(x)) == x .",
+      "2": "Interestingly, there are many different decimal numbers that share the same nearest approximate binary fraction. Since all of these decimal values share the same approximation, any one of them could be displayed while still preserving the invariant eval(repr(x)) == x .",
+      "3": "Different decimal numbers can share the same nearest binary fraction. Python can display any of those decimals while preserving eval(repr(x)) == x.",
+      "4": "Different decimal numbers can share the same nearest binary fraction",
+      "5": "decimal numbers"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 12,
+    "levels": {
+      "1": "Historically, the Python prompt and built-in repr() function would choose the one with 17 significant digits, 0.10000000000000001 . Starting with Python 3.1, Python (on most systems) is now able to choose the shortest of these and simply display 0.1 .",
+      "2": "Historically, the Python prompt and built-in repr() function would choose the one with 17 significant digits, 0.10000000000000001 . Starting with Python 3.1, Python (on most systems) is now able to choose the shortest of these and simply display 0.1 .",
+      "3": "Python 3.1 could display the shortest decimal representation, 0.1, on most systems. The prompt and repr() previously used 17 significant digits, displaying 0.10000000000000001 for that value.",
+      "4": "Python 3.1 could display the shortest decimal representation, 0.1, on most systems",
+      "5": "shortest decimal representation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 13,
+    "levels": {
+      "1": "Note that this is in the very nature of binary floating point: this is not a bug in Python, and it is not a bug in your code either. You’ll see the same kind of thing in all languages that support your hardware’s floating-point arithmetic (although some languages may not display the difference by default, or in all output modes).",
+      "2": "Note that this is in the very nature of binary floating point: this is not a bug in Python, and it is not a bug in your code either. You’ll see the same kind of thing in all languages that support your hardware’s floating-point arithmetic (although some languages may not display the difference by default, or in all output modes).",
+      "3": "Representation error is inherent in binary floating point. Languages using the same floating-point hardware inherit the same behavior, though their output modes may display it differently.",
+      "4": "Representation error is inherent in binary floating point",
+      "5": "binary floating point"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 14,
+    "levels": {
+      "1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+      "2": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+      "3": "String formatting limits how many significant digits appear in the output.",
+      "4": "String formatting limits how many significant digits appear in the output",
+      "5": "significant digits"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 15,
+    "levels": {
+      "1": "It’s important to realize that this is, in a real sense, an illusion: you’re simply rounding the display of the true machine value.",
+      "2": "It’s important to realize that this is, in a real sense, an illusion: you’re simply rounding the display of the true machine value.",
+      "3": "Display rounding changes only how the true machine value appears.",
+      "4": "Display rounding changes only how the true machine value appears",
+      "5": "machine value"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 16,
+    "levels": {
+      "1": "One illusion may beget another. For example, since 0.1 is not exactly 1/10, summing three values of 0.1 may not yield exactly 0.3, either:",
+      "2": "For example, since 0.1 is not exactly 1/10, summing three values of 0.1 may not yield exactly 0.3, either:",
+      "3": "Adding three values of 0.1 may produce a sum unequal to 0.3. The stored value of 0.1 approximates 1/10.",
+      "4": "Adding three values of 0.1 may produce a sum unequal to 0.3",
+      "5": "sum"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 17,
+    "levels": {
+      "1": "Also, since the 0.1 cannot get any closer to the exact value of 1/10 and 0.3 cannot get any closer to the exact value of 3/10, then pre-rounding with round() function cannot help:",
+      "2": "Also, since the 0.1 cannot get any closer to the exact value of 1/10 and 0.3 cannot get any closer to the exact value of 3/10, then pre-rounding with round() function cannot help:",
+      "3": "Pre-rounding with round() leaves the comparison problem unresolved. The stored values for 0.1 and 0.3 are already the closest representable values to their intended fractions.",
+      "4": "Pre-rounding with round() leaves the comparison problem unresolved",
+      "5": "Pre-rounding"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 18,
+    "levels": {
+      "1": "Though the numbers cannot be made closer to their intended exact values, the math.isclose() function can be useful for comparing inexact values:",
+      "2": "Though the numbers cannot be made closer to their intended exact values, the math.isclose() function can be useful for comparing inexact values:",
+      "3": "The math.isclose() function can compare inexact values. The comparison is useful even when the stored values are already as close to the intended values as possible.",
+      "4": "The math.isclose() function can compare inexact values",
+      "5": "inexact values"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 19,
+    "levels": {
+      "1": "Alternatively, the round() function can be used to compare rough approximations:",
+      "2": "Alternatively, the round() function can be used to compare rough approximations:",
+      "3": "The round() function can compare rough approximations.",
+      "4": "The round() function can compare rough approximations",
+      "5": "rough approximations"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 20,
+    "levels": {
+      "1": "Binary floating-point arithmetic holds many surprises like this. The problem with “0.1” is explained in precise detail below, in the “Representation Error” section. See Examples of Floating Point Problems for a pleasant summary of how binary floating point works and the kinds of problems commonly encountered in practice. Also see The Perils of Floating Point for a more complete account of other common surprises.",
+      "2": "The problem with “0.1” is explained in precise detail below, in the “Representation Error” section.",
+      "3": "The Representation Error section explains the problem with 0.1 in detail. Examples of Floating Point Problems and The Perils of Floating Point cover other common surprises.",
+      "4": "The Representation Error section explains the problem with 0.1 in detail",
+      "5": "Representation Error"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 21,
+    "levels": {
+      "1": "As that says near the end, “there are no easy answers.” Still, don’t be unduly wary of floating point! The errors in Python float operations are inherited from the floating-point hardware, and on most machines are on the order of no more than 1 part in 2**53 per operation. That’s more than adequate for most tasks, but you do need to keep in mind that it’s not decimal arithmetic and that every float operation can suffer a new rounding error.",
+      "2": "The errors in Python float operations are inherited from the floating-point hardware, and on most machines are on the order of no more than 1 part in 2**53 per operation. That’s more than adequate for most tasks, but you do need to keep in mind that it’s not decimal arithmetic and that every float operation can suffer a new rounding error.",
+      "3": "On most machines, float errors are roughly within 1 part in 2**53 per operation. These hardware rounding errors are small enough for most tasks, and each operation can introduce a new one.",
+      "4": "On most machines, float errors are roughly within 1 part in 2**53 per operation",
+      "5": "float errors"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 22,
+    "levels": {
+      "1": "While pathological cases do exist, for most casual use of floating-point arithmetic you’ll see the result you expect in the end if you simply round the display of your final results to the number of decimal digits you expect. str() usually suffices, and for finer control see the str.format() method’s format specifiers in Format string syntax .",
+      "2": "While pathological cases do exist, for most casual use of floating-point arithmetic you’ll see the result you expect in the end if you simply round the display of your final results to the number of decimal digits you expect. str() usually suffices, and for finer control see the str.format() method’s format specifiers in Format string syntax .",
+      "3": "Rounding the display of final results usually suffices for casual floating-point use. The str() function usually suffices, and str.format() format specifiers offer finer control.",
+      "4": "Rounding the display of final results usually suffices for casual floating-point use",
+      "5": "final results"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 23,
+    "levels": {
+      "1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+      "2": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+      "3": "The decimal module supports exact decimal representation. Its decimal arithmetic suits accounting and high-precision applications.",
+      "4": "The decimal module supports exact decimal representation",
+      "5": "decimal module"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 24,
+    "levels": {
+      "1": "Another form of exact arithmetic is supported by the fractions module which implements arithmetic based on rational numbers (so the numbers like 1/3 can be represented exactly).",
+      "2": "Another form of exact arithmetic is supported by the fractions module which implements arithmetic based on rational numbers (so the numbers like 1/3 can be represented exactly).",
+      "3": "The fractions module provides exact arithmetic with rational numbers. It can represent 1/3 exactly.",
+      "4": "The fractions module provides exact arithmetic with rational numbers",
+      "5": "fractions module"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 25,
+    "levels": {
+      "1": "If you are a heavy user of floating-point operations you should take a look at the NumPy package and many other packages for mathematical and statistical operations supplied by the SciPy project. See < https://scipy.org >.",
+      "2": "If you are a heavy user of floating-point operations you should take a look at the NumPy package and many other packages for mathematical and statistical operations supplied by the SciPy project.",
+      "3": "NumPy and other packages from the SciPy project support heavy floating-point use. These packages support mathematical and statistical operations.",
+      "4": "NumPy and other packages from the SciPy project support heavy floating-point use",
+      "5": "NumPy"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 26,
+    "levels": {
+      "1": "Python provides tools that may help on those rare occasions when you really do want to know the exact value of a float. The float.as_integer_ratio() method expresses the value of a float as a fraction:",
+      "2": "Python provides tools that may help on those rare occasions when you really do want to know the exact value of a float. The float.as_integer_ratio() method expresses the value of a float as a fraction:",
+      "3": "The float.as_integer_ratio() method expresses a float as an exact fraction. It lets you inspect the precise value behind the rounded display.",
+      "4": "The float.as_integer_ratio() method expresses a float as an exact fraction",
+      "5": "float.as_integer_ratio() method"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 27,
+    "levels": {
+      "1": "Since the ratio is exact, it can be used to losslessly recreate the original value:",
+      "2": "Since the ratio is exact, it can be used to losslessly recreate the original value:",
+      "3": "The exact ratio can recreate the original float losslessly.",
+      "4": "The exact ratio can recreate the original float losslessly",
+      "5": "exact ratio"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 28,
+    "levels": {
+      "1": "The float.hex() method expresses a float in hexadecimal (base 16), again giving the exact value stored by your computer:",
+      "2": "The float.hex() method expresses a float in hexadecimal (base 16), again giving the exact value stored by your computer:",
+      "3": "The float.hex() method gives the exact stored value in hexadecimal.",
+      "4": "The float.hex() method gives the exact stored value in hexadecimal",
+      "5": "float.hex() method"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 29,
+    "levels": {
+      "1": "This precise hexadecimal representation can be used to reconstruct the float value exactly:",
+      "2": "This precise hexadecimal representation can be used to reconstruct the float value exactly:",
+      "3": "The hexadecimal representation can reconstruct the original float exactly.",
+      "4": "The hexadecimal representation can reconstruct the original float exactly",
+      "5": "hexadecimal representation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 30,
+    "levels": {
+      "1": "Since the representation is exact, it is useful for reliably porting values across different versions of Python (platform independence) and exchanging data with other languages that support the same format (such as Java and C99).",
+      "2": "Since the representation is exact, it is useful for reliably porting values across different versions of Python (platform independence) and exchanging data with other languages that support the same format (such as Java and C99).",
+      "3": "The exact hexadecimal representation supports portability and data exchange. Values can move across Python versions and into languages that support the format, including Java and C99.",
+      "4": "The exact hexadecimal representation supports portability and data exchange",
+      "5": "hexadecimal representation"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 31,
+    "levels": {
+      "1": "Another helpful tool is the sum() function which helps mitigate loss-of-precision during summation. It uses extended precision for intermediate rounding steps as values are added onto a running total. That can make a difference in overall accuracy so that the errors do not accumulate to the point where they affect the final total:",
+      "2": "Another helpful tool is the sum() function which helps mitigate loss-of-precision during summation. It uses extended precision for intermediate rounding steps as values are added onto a running total.",
+      "3": "The sum() function mitigates loss of precision during summation. It uses extended precision for intermediate rounding, reducing the chance that accumulated errors affect the final total.",
+      "4": "The sum() function mitigates loss of precision during summation",
+      "5": "sum() function"
+    }
+  },
+  {
+    "section": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "paragraph_index": 32,
+    "levels": {
+      "1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+      "2": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+      "3": "The math.fsum() function tracks lost digits so the result is rounded only once. It is slower than sum() and can improve accuracy when large inputs mostly cancel, leaving a sum near zero.",
+      "4": "The math.fsum() function tracks lost digits so the result is rounded only once",
+      "5": "math.fsum() function"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 33,
+    "levels": {
+      "1": "This section explains the “0.1” example in detail, and shows how you can perform an exact analysis of cases like this yourself. Basic familiarity with binary floating-point representation is assumed.",
+      "2": "This section explains the “0.1” example in detail, and shows how you can perform an exact analysis of cases like this yourself.",
+      "3": "The 0.1 example shows how to analyze representation error exactly. The analysis assumes basic familiarity with binary floating-point representation.",
+      "4": "The 0.1 example shows how to analyze representation error exactly",
+      "5": "0.1 example"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 34,
+    "levels": {
+      "1": "Representation error refers to the fact that some (most, actually) decimal fractions cannot be represented exactly as binary (base 2) fractions. This is the chief reason why Python (or Perl, C, C++, Java, Fortran, and many others) often won’t display the exact decimal number you expect.",
+      "2": "Representation error refers to the fact that some (most, actually) decimal fractions cannot be represented exactly as binary (base 2) fractions. This is the chief reason why Python (or Perl, C, C++, Java, Fortran, and many others) often won’t display the exact decimal number you expect.",
+      "3": "Representation error occurs because most decimal fractions lack exact binary representations. This is the chief reason Python and many other languages can display a different decimal number than expected.",
+      "4": "Representation error occurs because most decimal fractions lack exact binary representations",
+      "5": "Representation error"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 35,
+    "levels": {
+      "1": "Why is that? 1/10 is not exactly representable as a binary fraction. Since at least 2000, almost all machines use IEEE 754 binary floating-point arithmetic, and almost all platforms map Python floats to IEEE 754 binary64 “double precision” values. IEEE 754 binary64 values contain 53 bits of precision, so on input the computer strives to convert 0.1 to the closest fraction it can of the form J /2** N where J is an integer containing exactly 53 bits. Rewriting",
+      "2": "1/10 is not exactly representable as a binary fraction. IEEE 754 binary64 values contain 53 bits of precision, so on input the computer strives to convert 0.1 to the closest fraction it can of the form J /2** N where J is an integer containing exactly 53 bits.",
+      "3": "IEEE 754 binary64 approximates 0.1 using 53 bits of precision. Because one tenth has no exact binary representation, the computer seeks the closest binary fraction it can represent.",
+      "4": "IEEE 754 binary64 approximates 0.1 using 53 bits of precision",
+      "5": "IEEE 754 binary64"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 36,
+    "levels": {
+      "1": "as",
+      "2": "as",
+      "3": "An equivalent form sets up the choice of exponent.",
+      "4": "An equivalent form sets up the choice of exponent",
+      "5": "equivalent form"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 37,
+    "levels": {
+      "1": "and recalling that J has exactly 53 bits (is >= 252 but < 253 ), the best value for N is 56:",
+      "2": "and recalling that J has exactly 53 bits (is >= 252 but < 253 ), the best value for N is 56:",
+      "3": "An exponent of 56 gives the numerator the required 53 bits.",
+      "4": "An exponent of 56 gives the numerator the required 53 bits",
+      "5": "exponent"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 38,
+    "levels": {
+      "1": "That is, 56 is the only value for N that leaves J with exactly 53 bits. The best possible value for J is then that quotient rounded:",
+      "2": "That is, 56 is the only value for N that leaves J with exactly 53 bits. The best possible value for J is then that quotient rounded:",
+      "3": "The rounded quotient supplies the best integer numerator. The exponent is already fixed at 56 by the 53-bit requirement.",
+      "4": "The rounded quotient supplies the best integer numerator",
+      "5": "rounded quotient"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 39,
+    "levels": {
+      "1": "Since the remainder is more than half of 10, the best approximation is obtained by rounding up:",
+      "2": "Since the remainder is more than half of 10, the best approximation is obtained by rounding up:",
+      "3": "The quotient rounds up to give the closest approximation. The remainder exceeds half of 10.",
+      "4": "The quotient rounds up to give the closest approximation",
+      "5": "quotient"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 40,
+    "levels": {
+      "1": "Therefore the best possible approximation to 1/10 in IEEE 754 double precision is:",
+      "2": "Therefore the best possible approximation to 1/10 in IEEE 754 double precision is:",
+      "3": "The rounded fraction is the closest double-precision approximation to one tenth.",
+      "4": "The rounded fraction is the closest double-precision approximation to one tenth",
+      "5": "double-precision approximation"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 41,
+    "levels": {
+      "1": "Dividing both the numerator and denominator by two reduces the fraction to:",
+      "2": "Dividing both the numerator and denominator by two reduces the fraction to:",
+      "3": "The fraction reduces by dividing its numerator and denominator by two.",
+      "4": "The fraction reduces by dividing its numerator and denominator by two",
+      "5": "fraction"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 42,
+    "levels": {
+      "1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+      "2": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10.",
+      "3": "Rounding up puts the approximation slightly above one tenth. Rounding down would put it slightly below one tenth.",
+      "4": "Rounding up puts the approximation slightly above one tenth",
+      "5": "approximation"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 43,
+    "levels": {
+      "1": "So the computer never “sees” 1/10: what it sees is the exact fraction given above, the best IEEE 754 double approximation it can get:",
+      "2": "So the computer never “sees” 1/10: what it sees is the exact fraction given above, the best IEEE 754 double approximation it can get:",
+      "3": "The computer stores the closest IEEE 754 double approximation to one tenth.",
+      "4": "The computer stores the closest IEEE 754 double approximation to one tenth",
+      "5": "double approximation"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 44,
+    "levels": {
+      "1": "If we multiply that fraction by 10**55, we can see the value out to 55 decimal digits:",
+      "2": "If we multiply that fraction by 10**55, we can see the value out to 55 decimal digits:",
+      "3": "Scaling the fraction reveals its value to 55 decimal digits. The multiplier is ten raised to the 55th power.",
+      "4": "Scaling the fraction reveals its value to 55 decimal digits",
+      "5": "decimal digits"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 45,
+    "levels": {
+      "1": "meaning that the exact number stored in the computer is equal to the decimal value 0.1000000000000000055511151231257827021181583404541015625. Instead of displaying the full decimal value, many languages (including older versions of Python), round the result to 17 significant digits:",
+      "2": "meaning that the exact number stored in the computer is equal to the decimal value 0.1000000000000000055511151231257827021181583404541015625. Instead of displaying the full decimal value, many languages (including older versions of Python), round the result to 17 significant digits:",
+      "3": "The stored value is exactly 0.1000000000000000055511151231257827021181583404541015625. Many languages, including older versions of Python, round the display to 17 significant digits.",
+      "4": "The stored value is exactly 0.1000000000000000055511151231257827021181583404541015625",
+      "5": "stored value"
+    }
+  },
+  {
+    "section": "15.1. Representation Error",
+    "paragraph_index": 46,
+    "levels": {
+      "1": "The fractions and decimal modules make these calculations easy:",
+      "2": "The fractions and decimal modules make these calculations easy:",
+      "3": "Python’s fractions and decimal modules simplify these exact calculations.",
+      "4": "Python’s fractions and decimal modules simplify these exact calculations",
+      "5": "decimal modules"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+  ✓ c0-0: 3 AI paragraph ladders
+  ✓ c1-0: 4 AI paragraph ladders
+  ✓ c2-0: 4 AI paragraph ladders
+  ✓ c3-0: 4 AI paragraph ladders
+  ✓ c4-0: 4 AI paragraph ladders
+  ✓ c5-0: 4 AI paragraph ladders

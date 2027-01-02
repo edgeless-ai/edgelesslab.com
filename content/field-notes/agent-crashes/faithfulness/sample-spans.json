@@ -1,0 +1,722 @@
+[
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 3,
+    "paragraph_index": 2,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p2:L3",
+    "span_text": "Run records leave action execution, crash causes, and the amount of lost work uncertain. The design investigation uses symptom classes as a diagnostic vocabulary because their bucket totals and denominators fail to reconcile."
+  },
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 4,
+    "paragraph_index": 2,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p2:L4",
+    "span_text": "Run records leave action execution, crash causes, and the amount of lost work uncertain"
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 3,
+    "paragraph_index": 6,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p6:L3",
+    "span_text": "The engineering contract ties execution outcomes, durable history, and provisioning to worker ownership. The execution interface must report unknown outcomes explicitly, and workers must stop writing when they lose their claim."
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 4,
+    "paragraph_index": 6,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p6:L4",
+    "span_text": "The engineering contract ties execution outcomes, durable history, and provisioning to worker ownership"
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 3,
+    "paragraph_index": 11,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p11:L3",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary. Different failures can produce the same symptom, so an end-of-stream message leaves the underlying cause unresolved."
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 4,
+    "paragraph_index": 11,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p11:L4",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary"
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 3,
+    "paragraph_index": 16,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p16:L3",
+    "span_text": "An event record links operations to attempts, owners, results or uncertainty, and versioned artifacts. The next worker can receive compact context if evidence such as the test command, result, and revision remains accessible."
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 4,
+    "paragraph_index": 16,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p16:L4",
+    "span_text": "An event record links operations to attempts, owners, results or uncertainty, and versioned artifacts"
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 3,
+    "paragraph_index": 20,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p20:L3",
+    "span_text": "A versioned schema and validation at both ends make protocol failures visible. Compatibility tests should include rejected inputs and interrupted calls, and the historical design’s empty protocol bucket leaves test coverage unverified."
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 4,
+    "paragraph_index": 20,
+    "run_id": "essay-01",
+    "span_id": "essay-01:p20:L4",
+    "span_text": "A versioned schema and validation at both ends make protocol failures visible"
+  },
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 3,
+    "paragraph_index": 2,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p2:L3",
+    "span_text": "Run records leave action execution, crash causes, and work lost unresolved. The investigation uses failure classes as a diagnostic vocabulary because the bucket totals and denominators fail to reconcile."
+  },
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 4,
+    "paragraph_index": 2,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p2:L4",
+    "span_text": "Run records leave action execution, crash causes, and work lost unresolved"
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 3,
+    "paragraph_index": 6,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p6:L3",
+    "span_text": "The brain, hands, and session need an engineering contract tied to task ownership. It requires explicit execution outcomes, retrievable history, documented provisioning and persistence, and an end to writes after claim loss."
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 4,
+    "paragraph_index": 6,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p6:L4",
+    "span_text": "The brain, hands, and session need an engineering contract tied to task ownership"
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 3,
+    "paragraph_index": 11,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p11:L3",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary. Different failures can produce the same symptom, so an end-of-stream message alone leaves the cause unresolved."
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 4,
+    "paragraph_index": 11,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p11:L4",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary"
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 3,
+    "paragraph_index": 16,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p16:L3",
+    "span_text": "An event record links the operation, attempt, owner, outcome or uncertainty, and versioned artifact. The next worker can receive compact context as long as the test command, its result, and the tested revision remain accessible."
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 4,
+    "paragraph_index": 16,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p16:L4",
+    "span_text": "An event record links the operation, attempt, owner, outcome or uncertainty, and versioned artifact"
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 3,
+    "paragraph_index": 20,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p20:L3",
+    "span_text": "Versioned schemas and validation at both ends expose protocol failures. Compatibility tests should include rejected inputs and interrupted calls to assess how a replacement handles missing events."
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 4,
+    "paragraph_index": 20,
+    "run_id": "essay-02",
+    "span_id": "essay-02:p20:L4",
+    "span_text": "Versioned schemas and validation at both ends expose protocol failures"
+  },
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 3,
+    "paragraph_index": 2,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p2:L3",
+    "span_text": "Unreconciled bucket totals and denominators limit the symptom classes to a diagnostic vocabulary. The records count appearances of the message and leave action execution, crash causes, and lost work unresolved."
+  },
+  {
+    "corresponding_level1": "Those records tell us how often a particular message appeared. They do not tell us whether each action behind that message executed, whether every reported crash had the same cause, or how much work was lost. Our design investigation grouped symptoms into update drain, owner liveness, admission, environment, lost worker, provider, quota, and protocol classes. Its bucket totals and denominators do not reconcile, so we use those classes as a diagnostic vocabulary, not as a quantitative causal breakdown. Treating a label as a root cause would turn the incident log into a story it cannot support.",
+    "level": 4,
+    "paragraph_index": 2,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p2:L4",
+    "span_text": "Unreconciled bucket totals and denominators limit the symptom classes to a diagnostic vocabulary"
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 3,
+    "paragraph_index": 6,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p6:L3",
+    "span_text": "The engineering contract ties execution, durable history and provisioning to worker ownership. Execution must report a result, definite failure or explicit unknown, and a worker that loses its claim must stop writing."
+  },
+  {
+    "corresponding_level1": "The boundary is an engineering contract rather than a diagram. The brain needs an execution interface that can return a result, a definite failure, or an explicit unknown. The session needs a durable append and a way to retrieve relevant history. The hands need a provisioning recipe and a clear description of what state persists. All of that must be tied to ownership: a worker that lost its claim should not quietly keep writing while its replacement acts on the same task.",
+    "level": 4,
+    "paragraph_index": 6,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p6:L4",
+    "span_text": "The engineering contract ties execution, durable history and provisioning to worker ownership"
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 3,
+    "paragraph_index": 11,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p11:L3",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary. An end-of-stream message can arise from different underlying failures and leaves the cause of process loss unresolved."
+  },
+  {
+    "corresponding_level1": "Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it. A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands. The same symptom can arise from different underlying failures. An end-of-stream message, for example, is not a diagnosis of why the process disappeared.",
+    "level": 4,
+    "paragraph_index": 11,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p11:L4",
+    "span_text": "Environment corruption and managed-worker loss belong primarily to the execution boundary"
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 3,
+    "paragraph_index": 16,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p16:L3",
+    "span_text": "Event records link consequential operations to attempts, owners, results or uncertainty, and versioned artifacts. The next worker can receive compact context as long as evidence like the test command, result, and tested revision remains accessible."
+  },
+  {
+    "corresponding_level1": "A useful event record needs more than “started” and “finished.” For consequential work, it should associate an attempt and owner with the requested operation, record the operation's result or uncertainty, and point to the versioned artifact that resulted. The context sent to the next worker can be compact, provided that the underlying evidence remains accessible. A summary saying “tests passed” is not a substitute for the test command, its result, and the revision that was tested.",
+    "level": 4,
+    "paragraph_index": 16,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p16:L4",
+    "span_text": "Event records link consequential operations to attempts, owners, results or uncertainty, and versioned artifacts"
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 3,
+    "paragraph_index": 20,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p20:L3",
+    "span_text": "A versioned schema and validation at both ends make protocol failures visible. Compatibility tests should cover rejected inputs and interrupted calls to see how replacements handle missing events."
+  },
+  {
+    "corresponding_level1": "Protocol failures can occur at any interface: malformed tool arguments, inconsistent event versions, an unrecognized result, or an incompatible completion message. A versioned schema and validation at both ends make these failures visible. Compatibility tests should include rejected inputs and interrupted calls, because a happy-path demonstration cannot show how a replacement handles the event it never received. The historical design's empty protocol bucket is not evidence that all protocol behavior was tested or correct.",
+    "level": 4,
+    "paragraph_index": 20,
+    "run_id": "essay-03",
+    "span_id": "essay-03:p20:L4",
+    "span_text": "A versioned schema and validation at both ends make protocol failures visible"
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 3,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p4:L3",
+    "span_text": "A still better approximation follows."
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 4,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p4:L4",
+    "span_text": "A still better approximation follows"
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 3,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p14:L3",
+    "span_text": "String formatting can limit the number of significant digits displayed."
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 4,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p14:L4",
+    "span_text": "String formatting can limit the number of significant digits displayed"
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 3,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p23:L3",
+    "span_text": "The decimal module provides exact decimal representation. Its decimal arithmetic suits accounting and high-precision applications."
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 4,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p23:L4",
+    "span_text": "The decimal module provides exact decimal representation"
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 3,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p32:L3",
+    "span_text": "The math.fsum() function tracks lost digits to round the result only once. It is slower than sum() and more accurate when large inputs mostly cancel, leaving a sum near zero."
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 4,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p32:L4",
+    "span_text": "The math.fsum() function tracks lost digits to round the result only once"
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 3,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p42:L3",
+    "span_text": "The rounded approximation is slightly larger than one tenth. Rounding down gives a slightly smaller value, so either rounding direction leaves a representation error."
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 4,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-01",
+    "span_id": "floatingpoint-01:p42:L4",
+    "span_text": "The rounded approximation is slightly larger than one tenth"
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 3,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p4:L3",
+    "span_text": "A further decimal approximation gets closer still to one-third."
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 4,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p4:L4",
+    "span_text": "A further decimal approximation gets closer still to one-third"
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 3,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p14:L3",
+    "span_text": "String formatting limits the number of significant digits displayed."
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 4,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p14:L4",
+    "span_text": "String formatting limits the number of significant digits displayed"
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 3,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p23:L3",
+    "span_text": "The decimal module provides exact decimal representation. Its decimal arithmetic suits accounting and high-precision applications."
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 4,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p23:L4",
+    "span_text": "The decimal module provides exact decimal representation"
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 3,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p32:L3",
+    "span_text": "The math.fsum() function tracks lost digits so the result rounds only once. It takes longer than sum() and improves accuracy when large-magnitude inputs mostly cancel, leaving a result near zero."
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 4,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p32:L4",
+    "span_text": "The math.fsum() function tracks lost digits so the result rounds only once"
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 3,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p42:L3",
+    "span_text": "The rounded fraction is slightly larger than one tenth. Rounding down would give a slightly smaller fraction, and exact binary representation of one tenth is impossible."
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 4,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-02",
+    "span_id": "floatingpoint-02:p42:L4",
+    "span_text": "The rounded fraction is slightly larger than one tenth"
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 3,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p4:L3",
+    "span_text": "A further decimal approximation gets closer still to 1/3."
+  },
+  {
+    "corresponding_level1": "or, better,",
+    "level": 4,
+    "paragraph_index": 4,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p4:L4",
+    "span_text": "A further decimal approximation gets closer still to 1/3"
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 3,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p14:L3",
+    "span_text": "String formatting can limit the number of significant digits displayed."
+  },
+  {
+    "corresponding_level1": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "level": 4,
+    "paragraph_index": 14,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p14:L4",
+    "span_text": "String formatting can limit the number of significant digits displayed"
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 3,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p23:L3",
+    "span_text": "The decimal module supports exact decimal representation. Its decimal arithmetic suits accounting and high-precision applications."
+  },
+  {
+    "corresponding_level1": "For use cases which require exact decimal representation, try using the decimal module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "level": 4,
+    "paragraph_index": 23,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p23:L4",
+    "span_text": "The decimal module supports exact decimal representation"
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 3,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p32:L3",
+    "span_text": "The math.fsum() function tracks lost digits so the result has a single rounding. It is slower than sum() but more accurate in uncommon cases where large inputs mostly cancel, leaving a sum near zero."
+  },
+  {
+    "corresponding_level1": "The math.fsum() goes further and tracks all of the “lost digits” as values are added onto a running total so that the result has only a single rounding. This is slower than sum() but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "level": 4,
+    "paragraph_index": 32,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p32:L4",
+    "span_text": "The math.fsum() function tracks lost digits so the result has a single rounding"
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 3,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p42:L3",
+    "span_text": "Rounding up makes the stored fraction slightly larger than one tenth. Rounding down gives a value slightly below one tenth, which lies between the two representable values."
+  },
+  {
+    "corresponding_level1": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10. But in no case can it be exactly 1/10!",
+    "level": 4,
+    "paragraph_index": 42,
+    "run_id": "floatingpoint-03",
+    "span_id": "floatingpoint-03:p42:L4",
+    "span_text": "Rounding up makes the stored fraction slightly larger than one tenth"
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 3,
+    "paragraph_index": 7,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p7:L3",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions. Module globals avoid clashes with users’ globals and remain accessible as modname.itemname."
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 4,
+    "paragraph_index": 7,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p7:L4",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions"
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 3,
+    "paragraph_index": 21,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p21:L3",
+    "span_text": "The same file can serve as a script and an importable module. The code that parses the command line runs only when the module is executed as the “main” file."
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 4,
+    "paragraph_index": 21,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p21:L4",
+    "span_text": "The same file can serve as a script and an importable module"
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 3,
+    "paragraph_index": 36,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p36:L3",
+    "span_text": "The -O and -OO switches usually produce smaller compiled modules with opt- tags. Both switches remove assert statements, and -OO also removes doc strings, so programs that rely on either may be affected."
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 4,
+    "paragraph_index": 36,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p36:L4",
+    "span_text": "The -O and -OO switches usually produce smaller compiled modules with opt- tags"
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 3,
+    "paragraph_index": 50,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p50:L3",
+    "span_text": "Directories require init.py to be treated as packages, except for namespace packages. The requirement prevents common directory names from hiding valid modules, and init.py can be empty, run initialization code, or set all."
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 4,
+    "paragraph_index": 50,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p50:L4",
+    "span_text": "Directories require init.py to be treated as packages, except for namespace packages"
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 3,
+    "paragraph_index": 64,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p64:L3",
+    "span_text": "The wildcard import brings echo and surround into the current namespace. Both are already defined in sound.effects when the statement runs, and the example also works with __all__ defined."
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 4,
+    "paragraph_index": 64,
+    "run_id": "modules-01",
+    "span_id": "modules-01:p64:L4",
+    "span_text": "The wildcard import brings echo and surround into the current namespace"
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 3,
+    "paragraph_index": 7,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p7:L3",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions. Module globals avoid accidental clashes with user globals and remain accessible as modname.itemname."
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 4,
+    "paragraph_index": 7,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p7:L4",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions"
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 3,
+    "paragraph_index": 21,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p21:L3",
+    "span_text": "A file can serve as both a script and an importable module. The code that parses the command line runs only when the module is executed as the “main” file."
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 4,
+    "paragraph_index": 21,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p21:L4",
+    "span_text": "A file can serve as both a script and an importable module"
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 3,
+    "paragraph_index": 36,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p36:L3",
+    "span_text": "Optimization switches -O and -OO remove assert statements, and -OO also removes doc strings. Optimized modules carry an opt- tag and are usually smaller, though some programs rely on the features these switches remove."
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 4,
+    "paragraph_index": 36,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p36:L4",
+    "span_text": "Optimization switches -O and -OO remove assert statements, and -OO also removes doc strings"
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 3,
+    "paragraph_index": 50,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p50:L3",
+    "span_text": "Packages require init.py files unless they are namespace packages. The file prevents accidental module hiding and can be empty, run initialization code, or set the all variable."
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 4,
+    "paragraph_index": 50,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p50:L4",
+    "span_text": "Packages require init.py files unless they are namespace packages"
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 3,
+    "paragraph_index": 64,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p64:L3",
+    "span_text": "Previously loaded `echo` and `surround` enter the current namespace through the star import. The example also works with `__all__` defined."
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 4,
+    "paragraph_index": 64,
+    "run_id": "modules-02",
+    "span_id": "modules-02:p64:L4",
+    "span_text": "Previously loaded `echo` and `surround` enter the current namespace through the star import"
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 3,
+    "paragraph_index": 7,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p7:L3",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions. This keeps module globals separate from a user’s globals, while modname.itemname still provides access to them."
+  },
+  {
+    "corresponding_level1": "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname .",
+    "level": 4,
+    "paragraph_index": 7,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p7:L4",
+    "span_text": "Each module’s private namespace serves as the global namespace for its functions"
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 3,
+    "paragraph_index": 21,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p21:L3",
+    "span_text": "The same file can serve as a script and an importable module. The command-line parsing code runs only when the module is executed as the “main” file."
+  },
+  {
+    "corresponding_level1": "you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the “main” file:",
+    "level": 4,
+    "paragraph_index": 21,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p21:L4",
+    "span_text": "The same file can serve as a script and an importable module"
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 3,
+    "paragraph_index": 36,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p36:L3",
+    "span_text": "The -O and -OO switches can reduce the size of compiled modules. Both remove assert statements, and -OO also removes doc strings."
+  },
+  {
+    "corresponding_level1": "You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and doc strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.",
+    "level": 4,
+    "paragraph_index": 36,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p36:L4",
+    "span_text": "The -O and -OO switches can reduce the size of compiled modules"
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 3,
+    "paragraph_index": 50,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p50:L3",
+    "span_text": "Package directories require init.py unless they are namespace packages. The requirement prevents common directory names from hiding modules farther down the search path."
+  },
+  {
+    "corresponding_level1": "The init.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature). This prevents directories with a common name, such as string , from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, init.py can just be an empty file, but it can also execute initialization code for the package or set the all variable, described later.",
+    "level": 4,
+    "paragraph_index": 50,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p50:L4",
+    "span_text": "Package directories require init.py unless they are namespace packages"
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 3,
+    "paragraph_index": 64,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p64:L3",
+    "span_text": "Previously loaded echo and surround enter the current namespace through import *. Both are already defined in sound.effects when the statement runs, and the example also works with __all__ defined."
+  },
+  {
+    "corresponding_level1": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when all is defined.)",
+    "level": 4,
+    "paragraph_index": 64,
+    "run_id": "modules-03",
+    "span_id": "modules-03:p64:L4",
+    "span_text": "Previously loaded echo and surround enter the current namespace through import *"
+  }
+]

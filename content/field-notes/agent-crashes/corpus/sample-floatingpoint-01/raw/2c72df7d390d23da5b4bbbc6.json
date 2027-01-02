@@ -1,0 +1,158 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Representation error leaves the nearest IEEE 754 binary64 approximation to 0.1 slightly above one tenth.",
+   "topic": "Representation error"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "setup",
+    "takeaway": "The 0.1 example shows how to analyze representation error exactly.",
+    "topic": "0.1 example",
+    "reason": "The analysis assumes basic familiarity with binary floating-point representation.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "Representation error occurs because most decimal fractions lack exact binary representations.",
+    "topic": "Representation error",
+    "reason": "This is the chief reason Python and many other languages can display a different decimal number than expected.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "IEEE 754 binary64 approximates 0.1 using 53 bits of precision.",
+    "topic": "IEEE 754 binary64",
+    "reason": "Because one tenth has no exact binary representation, the computer seeks the closest binary fraction it can represent.",
+    "evidence": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "analysis",
+    "takeaway": "An equivalent form sets up the choice of exponent.",
+    "topic": "equivalent form",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "An exponent of 56 gives the numerator the required 53 bits.",
+    "topic": "exponent",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "analysis",
+    "takeaway": "The rounded quotient supplies the best integer numerator.",
+    "topic": "rounded quotient",
+    "reason": "The exponent is already fixed at 56 by the 53-bit requirement.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "analysis",
+    "takeaway": "The quotient rounds up to give the closest approximation.",
+    "topic": "quotient",
+    "reason": "The remainder exceeds half of 10.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "result",
+    "takeaway": "The rounded fraction is the closest double-precision approximation to one tenth.",
+    "topic": "double-precision approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "analysis",
+    "takeaway": "The fraction reduces by dividing its numerator and denominator by two.",
+    "topic": "fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "Rounding up puts the approximation slightly above one tenth.",
+    "topic": "approximation",
+    "reason": "Rounding down would put it slightly below one tenth.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "claim",
+    "takeaway": "The computer stores the closest IEEE 754 double approximation to one tenth.",
+    "topic": "double approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "method",
+    "takeaway": "Scaling the fraction reveals its value to 55 decimal digits.",
+    "topic": "decimal digits",
+    "reason": "The multiplier is ten raised to the 55th power.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "result",
+    "takeaway": "The stored value is exactly 0.1000000000000000055511151231257827021181583404541015625.",
+    "topic": "stored value",
+    "reason": "Many languages, including older versions of Python, round the display to 17 significant digits.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U13",
+    "role": "method",
+    "takeaway": "Python’s fractions and decimal modules simplify these exact calculations.",
+    "topic": "decimal modules",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

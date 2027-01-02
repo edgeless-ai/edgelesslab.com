@@ -1,0 +1,21 @@
+{
+  "text": "essay",
+  "run_id": "essay-01",
+  "source": "content/field-notes/agent-crashes/essay.md",
+  "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41",
+  "command": [
+    "/Users/djm/tools/textfold/bin/python",
+    "/Users/djm/claude-projects/edgelesslab.com/scripts/field-notes/textfold-wrapper.py",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/essay.md",
+    "essay-01",
+    "--model",
+    "gpt-6.2-sol",
+    "--output-dir",
+    "/Users/djm/claude-projects/edgelesslab.com/content/field-notes/agent-crashes/faithfulness/evidence/essay-01"
+  ],
+  "started_at": "2026-12-08T10:33:26.917921+00:00",
+  "ended_at": "2026-12-08T10:36:35.986789+00:00",
+  "exit_code": 0,
+  "error": null,
+  "retained_export_sha256": "04dbbc90fb452c90faac3064a03167c1fc510e71b196276f531014180d787e91"
+}

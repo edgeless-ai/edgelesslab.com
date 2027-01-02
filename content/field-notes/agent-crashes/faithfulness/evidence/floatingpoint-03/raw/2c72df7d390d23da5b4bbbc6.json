@@ -1,0 +1,155 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Representation error means binary64 stores 0.1 as the closest representable fraction, slightly above one tenth.",
+   "topic": "Representation error"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "The 0.1 example shows how to analyze representation error exactly.",
+    "topic": "0.1 example",
+    "reason": "The analysis assumes basic familiarity with binary floating-point representation.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "Representation error arises because most decimal fractions have no exact binary representation.",
+    "topic": "Representation error",
+    "reason": "Python and many other languages can therefore display values that differ from the expected decimal numbers.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "Binary64 approximates 0.1 with the closest binary fraction whose numerator has 53 bits.",
+    "topic": "Binary64",
+    "reason": "Almost all Python platforms use IEEE 754 binary64 double precision for floats.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "The derivation rewrites the approximation condition in an equivalent form.",
+    "topic": "equivalent form",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "analysis",
+    "takeaway": "A 53-bit numerator sets the denominator exponent at 56.",
+    "topic": "denominator exponent",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "The best numerator is the quotient rounded to the nearest integer.",
+    "topic": "best numerator",
+    "reason": "An exponent of 56 is the only one that gives the quotient exactly 53 bits.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "analysis",
+    "takeaway": "Rounding up gives the best approximation because the remainder exceeds half of 10.",
+    "topic": "best approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "result",
+    "takeaway": "The rounded fraction is the best double precision approximation to one tenth.",
+    "topic": "double precision approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "Halving the numerator and denominator gives a reduced fraction.",
+    "topic": "reduced fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "Rounding up makes the stored fraction slightly larger than one tenth.",
+    "topic": "stored fraction",
+    "reason": "Rounding down gives a value slightly below one tenth, which lies between the two representable values.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "analysis",
+    "takeaway": "The computer stores the exact binary fraction that best approximates one tenth.",
+    "topic": "exact binary fraction",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "method",
+    "takeaway": "Scaling the fraction by ten to the 55th power reveals 55 decimal digits.",
+    "topic": "decimal digits",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "result",
+    "takeaway": "The exact stored value is 0.1000000000000000055511151231257827021181583404541015625.",
+    "topic": "exact stored value",
+    "reason": "Many languages, including older versions of Python, round the displayed result to 17 significant digits.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U13",
+    "role": "method",
+    "takeaway": "The fractions and decimal modules simplify exact analysis of floating-point values.",
+    "topic": "exact analysis",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "The execution boundary needs failure diagnostics, credential isolation, and workspace policies that preserve intended artifacts.",
+   "topic": "execution boundary"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Environment corruption and managed-worker loss belong primarily to the execution boundary.",
+    "topic": "execution boundary",
+    "reason": "An end-of-stream message can arise from different underlying failures and leaves the cause of process loss unresolved.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Execution requests need structured status that distinguishes launch failures, later failures, and partial output.",
+    "topic": "structured status",
+    "reason": "Provisioning should produce a known environment or fail visibly, and tests should exercise the actual entry point.",
+    "evidence": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "claim",
+    "takeaway": "Sensitive credentials should stay outside worker environments, with authorized operations mediated through narrow interfaces.",
+    "topic": "Sensitive credentials",
+    "reason": "Services must enforce scope and prevent workers from extracting reusable authority, with threat review and executable verification still needed.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "claim",
+    "takeaway": "Recovery needs an explicit workspace policy for revisions, intended artifacts, and existing changes.",
+    "topic": "workspace policy",
+    "reason": "A scratch directory may disappear after a run, while a shared checkout may retain another task's unfinished changes.",
+    "evidence": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

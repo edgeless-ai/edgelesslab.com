@@ -1,0 +1,145 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Modules have private namespaces, run initialization on first import, and support several import forms.",
+   "topic": "Modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "A module’s executable statements initialize it on first import.",
+    "topic": "executable statements",
+    "reason": "These statements also run when the file is executed as a script.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Each module’s private namespace serves as the global namespace for its functions.",
+    "topic": "private namespace",
+    "reason": "Module globals avoid clashes with users’ globals and remain accessible as modname.itemname.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "Top-level imports add imported module names to the module’s global namespace.",
+    "topic": "Top-level imports",
+    "reason": "Placing import statements at the beginning of a module or script is customary.",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "Direct name imports add names to the importing module’s namespace.",
+    "topic": "Direct name imports",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "limitation",
+    "takeaway": "Direct name imports omit the source module name from the local namespace.",
+    "topic": "source module name",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "An import variant brings in all names a module defines.",
+    "topic": "all names",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "Importing * skips names beginning with an underscore.",
+    "topic": "Importing *",
+    "reason": "The names it brings into the interpreter can hide names you already defined.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "limitation",
+    "takeaway": "Importing * often makes code hard to read.",
+    "topic": "Importing *",
+    "reason": "The practice is acceptable in interactive sessions when it saves typing.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "The name after as is bound directly to the imported module.",
+    "topic": "imported module",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "method",
+    "takeaway": "The imported module fibo is available under the name fib.",
+    "topic": "imported module",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "method",
+    "takeaway": "The as clause also works with from imports.",
+    "topic": "from imports",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "context",
+    "takeaway": "A note follows.",
+    "topic": "note",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "limitation",
+    "takeaway": "Python imports each module once per interpreter session.",
+    "topic": "interpreter session",
+    "reason": "To test changes, restart the interpreter or use importlib.reload() to test a single module interactively.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

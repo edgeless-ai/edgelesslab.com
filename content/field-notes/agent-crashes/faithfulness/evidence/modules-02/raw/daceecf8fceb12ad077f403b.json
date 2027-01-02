@@ -1,0 +1,97 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Package star imports follow `__all__` when defined and otherwise use names in the package namespace.",
+   "topic": "Package star imports"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "gap",
+    "takeaway": "Automatic submodule discovery and import can be slow and have unwanted side effects.",
+    "topic": "submodule discovery",
+    "reason": "Those side effects should occur only when a submodule is explicitly imported.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "The `__all__` list in `__init__.py` specifies which module names a package’s star import uses.",
+    "topic": "`__all__` list",
+    "reason": "Package authors can omit the list or maintain it across releases.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "The star import from `sound.effects` imports the three named submodules.",
+    "topic": "named submodules",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "Locally defined names can shadow submodules during a package star import.",
+    "topic": "Locally defined names",
+    "reason": "A locally defined `reverse` function is imported alongside `echo` and `surround`, taking the `reverse` submodule’s place.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "method",
+    "takeaway": "Without `__all__`, a star import loads the package and imports names from its namespace.",
+    "topic": "star import",
+    "reason": "The namespace includes names defined or loaded by `__init__.py` and submodules loaded by earlier imports.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "analysis",
+    "takeaway": "Previously loaded `echo` and `surround` enter the current namespace through the star import.",
+    "topic": "current namespace",
+    "reason": "The example also works with `__all__` defined.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "claim",
+    "takeaway": "Star imports are considered bad practice in production code.",
+    "topic": "Star imports",
+    "reason": "Some modules are designed to limit these exports to names that follow certain patterns.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "claim",
+    "takeaway": "Explicit submodule imports using `from package import specific_submodule` are recommended.",
+    "topic": "Explicit submodule imports",
+    "reason": "The recommendation has an exception when the importing module needs submodules with the same name from different packages.",
+    "evidence": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

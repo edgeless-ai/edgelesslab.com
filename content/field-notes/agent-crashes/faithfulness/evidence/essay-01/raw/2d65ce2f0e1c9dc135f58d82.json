@@ -1,0 +1,58 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "The engineering contract for brain, hands, and session ties failure recovery to worker ownership.",
+   "topic": "engineering contract"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "Managed Agents separates brain, hands, and session to clarify what survives failures.",
+    "topic": "Managed Agents",
+    "reason": "The brain combines model and harness, the hands include tools and sandboxes, and the session is a durable event log.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "analysis",
+    "takeaway": "The gateway and worker carry the loop and ownership, while Kanban preserves some history.",
+    "topic": "gateway and worker",
+    "reason": "The model proposes actions, tool processes and workspaces execute them, and Kanban events alone cannot establish a complete replayable transcript.",
+    "evidence": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "A patch worker’s session should preserve requests and observations so another worker can resume.",
+    "topic": "session",
+    "reason": "The next worker needs a retrievable test result tied to the revision, since a recorded request leaves the operation unresolved.",
+    "evidence": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "claim",
+    "takeaway": "The engineering contract ties execution outcomes, durable history, and provisioning to worker ownership.",
+    "topic": "engineering contract",
+    "reason": "The execution interface must report unknown outcomes explicitly, and workers must stop writing when they lose their claim.",
+    "evidence": [
+     0,
+     4
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

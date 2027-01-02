@@ -1,0 +1,145 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python modules initialize on first import, have private namespaces, and support several forms of import.",
+   "topic": "Python modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Executable statements initialize a module the first time it is imported.",
+    "topic": "Executable statements",
+    "reason": "These statements can appear alongside function definitions and also run when the file is executed as a script.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Each module’s private namespace serves as the global namespace for its functions.",
+    "topic": "private namespace",
+    "reason": "This keeps module globals separate from a user’s globals, while modname.itemname still provides access to them.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "Top-level imports add imported module names to the module’s global namespace.",
+    "topic": "Top-level imports",
+    "reason": "Placing import statements at the beginning of a module or script is customary.",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "method",
+    "takeaway": "An import variant adds names directly to the importing module’s namespace.",
+    "topic": "import variant",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "method",
+    "takeaway": "Importing names directly leaves the source module name unbound in the local namespace.",
+    "topic": "source module name",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "method",
+    "takeaway": "An import variant requests all names defined by a module.",
+    "topic": "import variant",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "The * import excludes names beginning with an underscore.",
+    "topic": "* import",
+    "reason": "It brings in an unknown set of names that may hide names already defined.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "limitation",
+    "takeaway": "The * import is generally discouraged because it often makes code harder to read.",
+    "topic": "* import",
+    "reason": "It can save typing in interactive sessions.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "method",
+    "takeaway": "An as alias binds directly to the imported module.",
+    "topic": "as alias",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "analysis",
+    "takeaway": "The alias fib names the same module that import fibo loads.",
+    "topic": "alias fib",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "method",
+    "takeaway": "The as clause also works with from imports.",
+    "topic": "from imports",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "setup",
+    "takeaway": "A note follows.",
+    "topic": "note",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "limitation",
+    "takeaway": "Each module is imported once per interpreter session for efficiency.",
+    "topic": "interpreter session",
+    "reason": "To test changes, restart the interpreter or use importlib.reload() to test a single module interactively.",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

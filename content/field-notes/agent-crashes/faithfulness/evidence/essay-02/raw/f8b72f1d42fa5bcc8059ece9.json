@@ -1,0 +1,58 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Recovery from owner failure depends on durable ownership records, reconciliation of external actions and ownership fencing.",
+   "topic": "owner failure"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Harness and ownership boundary failures can leave the outcome of external actions unknown.",
+    "topic": "ownership boundary",
+    "reason": "A draining gateway may refuse work, and a dead process may leave child or remote operations running.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "A stable admission contract gives attempts durable identities and records ownership transitions before execution.",
+    "topic": "admission contract",
+    "reason": "A replacement should consult recorded ownership and progress because lease expiry leaves the old worker’s status and side effects uncertain.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "Recovery should reconcile target state before retrying an external change with an unknown outcome.",
+    "topic": "target state",
+    "reason": "An operation identifier or service-specific receipt can establish whether the change landed, and the outcome remains unknown when reconciliation is unavailable.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "A crash-safe protocol needs persistent transitions and ownership fencing to handle abrupt shutdown.",
+    "topic": "crash-safe protocol",
+    "reason": "A drain interface can report in-flight work and allow checkpointing, while fencing makes the receiver reject stale owners.",
+    "evidence": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

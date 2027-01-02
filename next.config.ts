@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
     },
   },
   experimental: {
+    // Next 16.3 getNumberOfWorkers honors this explicit local override.
+    // Do not change the runner's existing worker policy in CI.
+    ...(!process.env.CI ? { cpus: 3 } : {}),
     optimizePackageImports: ["lucide-react", "@chenglou/pretext"],
   },
 };

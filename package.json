@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
 
-    "prebuild": "node scripts/prepare-pen-plotter-fonts.mjs && ./scripts/preserve-standalone.sh save",
+    "build:prepare": "node scripts/prepare-pen-plotter-fonts.mjs && ./scripts/preserve-standalone.sh save",
     "test:bug": "node --test src/app/play/move-like-a-bug/engine.test.mjs",
-    "build": "npm run test:bug && npm run test:lia && npm run test:marimo && npm run check:design-system && npm run test:font-preloads && npm run test:launch && npm run test:plotter && next build",
+    "build": "python3 scripts/local-build.py",
+    "test:local-build": "python3 -m unittest discover -s scripts -p test_local_build.py -v && node --test scripts/local-build-config.test.mjs",
+    "build:core": "npm run test:bug && npm run test:lia && npm run test:marimo && npm run check:design-system && npm run test:font-preloads && npm run test:launch && npm run test:plotter && next build",
     "test:lia": "node --test scripts/lia-audio.test.mjs scripts/build-lia.test.mjs scripts/lia-definition.test.mjs scripts/lia-plates.test.mjs scripts/lia-record.test.mjs scripts/lia-graph.test.mjs",
     "build:lia-figures": "uv run --python 3.11 --with fonttools==4.61.1 --with brotli==1.2.0 --with playwright==1.56.0 python scripts/lia-graph/record/build_record_graph.py --output-dir public/lia/figures && uv run --python 3.11 --with fonttools==4.61.1 --with brotli==1.2.0 python scripts/lia-graph/record/verify_record_graph.py --output-dir public/lia/figures",
     "test:lia-probe": "node --test scripts/lia-probe-contract.test.mjs",
@@ -23,7 +25,7 @@
     "audit:publication-live": "PUBLICATION_AUDIT_ALL=1 playwright test --config tests/publication.config.ts",
     "test:plotter": "node --test scripts/pen-plotter-performance.test.mjs scripts/pen-plotter-accessibility.test.mjs",
     "test:plotter:export": "PLOTTER_TEST_EXPORT=1 node --test scripts/pen-plotter-performance.test.mjs scripts/pen-plotter-accessibility.test.mjs",
-    "postbuild": "node scripts/build-lia-longform.mjs && node scripts/run-critters.mjs && find out -name '*.js.map' -delete && find out -name '*.css.map' -delete && ./scripts/preserve-standalone.sh restore && mkdir -p out/pen-plotter/assets && rsync -a --exclude=medium --exclude=mediums-all pen-plotter/assets/ out/pen-plotter/assets/ && ([ -d pen-plotter/fxhash ] && cp -r pen-plotter/fxhash out/pen-plotter/ || true) && ([ -d pen-plotter/kandinsky-to-canvas ] && cp -r pen-plotter/kandinsky-to-canvas out/pen-plotter/ || true) && node scripts/enhance-demo-citability.mjs out && npm run repair:launch && npm run check:launch && npm run check:agent-readiness && npx pagefind --site out && npm run test:plotter:export",
+    "build:finish": "node scripts/build-lia-longform.mjs && node scripts/run-critters.mjs && find out -name '*.js.map' -delete && find out -name '*.css.map' -delete && ./scripts/preserve-standalone.sh restore && mkdir -p out/pen-plotter/assets && rsync -a --exclude=medium --exclude=mediums-all pen-plotter/assets/ out/pen-plotter/assets/ && ([ -d pen-plotter/fxhash ] && cp -r pen-plotter/fxhash out/pen-plotter/ || true) && ([ -d pen-plotter/kandinsky-to-canvas ] && cp -r pen-plotter/kandinsky-to-canvas out/pen-plotter/ || true) && node scripts/enhance-demo-citability.mjs out && npm run repair:launch && npm run check:launch && npm run check:agent-readiness && npx pagefind --site out && npm run test:plotter:export",
     "analyze": "ANALYZE=true npm run build -- --webpack",
     "start": "next start",
     "lint": "npm run check:design-system && eslint && node scripts/lint-experiments.mjs && npm run lint:voice",

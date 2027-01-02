@@ -57,7 +57,7 @@ has zero matches. Local screenshots are previews, not live evidence.
 
 ## Browsable hub and SEO verification
 
-The hub's nine cards cover five section documents and all four published blog
+The hub's ten cards cover five section documents and all five published blog
 bodies naming LIA. `tests/lia.spec.ts` derives the blog inventory from `posts`,
 checks each card, filters, sitemap order/coverage, and section backlinks.
 

@@ -66,3 +66,5 @@ A model-generated manuscript is not automatically an excavation of latent knowle
 We owe our own work the same discipline. In our separate [switching-cost bibliometric study](https://github.com/thedavidmurray/latent-information-archaeology/blob/7489e8cc2229772ac7ea61ae875753aaa862af1d/record/evidence/switching-cost-results.md), 392 matched pairs did not establish the proposed adjacent-field penalty. That means **not shown**, not “no effect.” It provides no evidence for or against OpenAI's PDE claims; the connection is how we report uncertainty, not a shared scientific result.
 
 There may be important mathematics here. A receipt does not settle that question. It makes the next conversation less slippery: this version, this claim, these checks, these open questions. That is more useful than either a victory lap or an agent vote.
+
+[Part of Latent Information Archaeology](/lia/).

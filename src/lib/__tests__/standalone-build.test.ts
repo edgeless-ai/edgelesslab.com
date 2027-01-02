@@ -28,8 +28,8 @@ function fixture() {
   writeFileSync(join(root, article), "Design study — NOT BUILT");
   const { scripts } = JSON.parse(readFileSync("package.json", "utf8"));
   const restore = "./scripts/preserve-standalone.sh restore";
-  expect(scripts.postbuild.indexOf(restore)).toBeGreaterThan(scripts.postbuild.indexOf("run-critters.mjs"));
-  expect(scripts.postbuild.indexOf("pagefind --site out")).toBeGreaterThan(scripts.postbuild.indexOf(restore));
+  expect(scripts["build:finish"].indexOf(restore)).toBeGreaterThan(scripts["build:finish"].indexOf("run-critters.mjs"));
+  expect(scripts["build:finish"].indexOf("pagefind --site out")).toBeGreaterThan(scripts["build:finish"].indexOf(restore));
   const result = spawnSync("bash", ["scripts/preserve-standalone.sh", "restore"], { cwd: root, encoding: "utf8" });
   expect(result.status, result.stderr).toBe(0);
   for (const file of ["index.html", "01.html"])

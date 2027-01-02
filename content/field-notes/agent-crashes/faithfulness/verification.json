@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "command": "export TMPDIR=/Users/djm/.hermes/profiles/kilo/cache/scratch; ~/tools/textfold/bin/python -m unittest discover -s scripts/field-notes/tests -v",
+      "exit_code": 0,
+      "output": "test_missing_span_duplicate_and_unknown_label (test_fold_faithfulness.LabelValidationTests.test_missing_span_duplicate_and_unknown_label) ... ok\ntest_valid_balanced_sample (test_fold_faithfulness.LabelValidationTests.test_valid_balanced_sample) ... ok\ntest_launch_failure_has_receipt_and_no_replacement (test_fold_faithfulness.LauncherTests.test_launch_failure_has_receipt_and_no_replacement) ... synthetic-01: exit 127\nok\ntest_worker_exception_is_ledgered_and_batch_refuses_rerun (test_fold_faithfulness.LauncherTests.test_worker_exception_is_ledgered_and_batch_refuses_rerun) ... ok\ntest_empty_denominator_rejected (test_fold_faithfulness.MetricTests.test_empty_denominator_rejected) ... ok\ntest_fuzzy_threshold_boundary (test_fold_faithfulness.MetricTests.test_fuzzy_threshold_boundary) ... ok\ntest_no_cross_paragraph_leakage (test_fold_faithfulness.MetricTests.test_no_cross_paragraph_leakage) ... ok\ntest_paraphrase_is_measured_not_filtered (test_fold_faithfulness.MetricTests.test_paraphrase_is_measured_not_filtered) ... ok\ntest_sampling_rule_independent_of_wording (test_fold_faithfulness.MetricTests.test_sampling_rule_independent_of_wording) ... ok\ntest_sentence_weighted_not_paragraph_average (test_fold_faithfulness.MetricTests.test_sentence_weighted_not_paragraph_average) ... ok\ntest_three_run_spread (test_fold_faithfulness.MetricTests.test_three_run_spread) ... ok\ntest_unrelated_and_case_are_not_normalized_away (test_fold_faithfulness.MetricTests.test_unrelated_and_case_are_not_normalized_away) ... ok\ntest_whitespace_only_normalization (test_fold_faithfulness.MetricTests.test_whitespace_only_normalization) ... ok\ntest_frozen_identity_and_declarations (test_fold_faithfulness.ProtocolTests.test_frozen_identity_and_declarations) ... ok\ntest_exact_recompute_with_inference_forbidden (test_fold_faithfulness.RetainedEvidenceTests.test_exact_recompute_with_inference_forbidden) ... ok\ntest_findings_numbers_examples_and_word_limit (test_fold_faithfulness.RetainedEvidenceTests.test_findings_numbers_examples_and_word_limit) ... ok\ntest_missing_or_mutated_retained_evidence_rejected (test_fold_faithfulness.RetainedEvidenceTests.test_missing_or_mutated_retained_evidence_rejected) ... ok\ntest_real_sample_all_paragraphs_five_levels_verbatim_brief (test_textfold_artifacts.ArtifactTests.test_real_sample_all_paragraphs_five_levels_verbatim_brief) ... ok\ntest_two_licensed_texts_with_matching_hashes_and_counts (test_textfold_artifacts.ArtifactTests.test_two_licensed_texts_with_matching_hashes_and_counts) ... ok\ntest_empty_markdown (test_textfold_wrapper.WrapperTests.test_empty_markdown) ... ok\ntest_invalid_raw_evidence_and_empty_takeaway_fail_without_deletion (test_textfold_wrapper.WrapperTests.test_invalid_raw_evidence_and_empty_takeaway_fail_without_deletion) ... ok\ntest_markdown_order (test_textfold_wrapper.WrapperTests.test_markdown_order) ... ok\ntest_missing_or_empty_level (test_textfold_wrapper.WrapperTests.test_missing_or_empty_level) ... ok\ntest_native_unit_per_paragraph (test_textfold_wrapper.WrapperTests.test_native_unit_per_paragraph) ... ok\ntest_paraphrase_rejected (test_textfold_wrapper.WrapperTests.test_paraphrase_rejected) ... ok\ntest_partial_sentence_rejected (test_textfold_wrapper.WrapperTests.test_partial_sentence_rejected) ... ok\ntest_pipeline_uses_real_export_and_fresh_calls (test_textfold_wrapper.WrapperTests.test_pipeline_uses_real_export_and_fresh_calls) ...   ✓ c0-0: 1 AI paragraph ladders\nok\ntest_reordered_brief_rejected (test_textfold_wrapper.WrapperTests.test_reordered_brief_rejected) ... ok\ntest_run_id_not_path (test_textfold_wrapper.WrapperTests.test_run_id_not_path) ... ok\ntest_temperature_not_faked (test_textfold_wrapper.WrapperTests.test_temperature_not_faked) ... ok\ntest_valid_noncontiguous_brief (test_textfold_wrapper.WrapperTests.test_valid_noncontiguous_brief) ... ok\ntest_whitespace_normalization (test_textfold_wrapper.WrapperTests.test_whitespace_normalization) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 2.448s\n\nOK"
+    },
+    {
+      "command": "export TMPDIR=/Users/djm/.hermes/profiles/kilo/cache/scratch; REPLAY_DIR=$(mktemp -d \"$TMPDIR/textfold-replay.XXXXXX\") && ~/tools/textfold/bin/python scripts/field-notes/fold-faithfulness.py --output \"$REPLAY_DIR/first.json\" && ~/tools/textfold/bin/python scripts/field-notes/fold-faithfulness.py --output \"$REPLAY_DIR/second.json\" && cmp \"$REPLAY_DIR/first.json\" \"$REPLAY_DIR/second.json\" && cmp \"$REPLAY_DIR/first.json\" content/field-notes/agent-crashes/faithfulness/results.json && shasum -a 256 \"$REPLAY_DIR/first.json\" \"$REPLAY_DIR/second.json\" content/field-notes/agent-crashes/faithfulness/results.json",
+      "exit_code": 0,
+      "output": "c4f7d3c645bedec30e86f3dc9d4a1d0931ea81a6640c129cd32e9a41ca780c4a  /Users/djm/.hermes/profiles/kilo/cache/scratch/textfold-replay.eqcLFS/first.json\nc4f7d3c645bedec30e86f3dc9d4a1d0931ea81a6640c129cd32e9a41ca780c4a  /Users/djm/.hermes/profiles/kilo/cache/scratch/textfold-replay.eqcLFS/second.json\nc4f7d3c645bedec30e86f3dc9d4a1d0931ea81a6640c129cd32e9a41ca780c4a  content/field-notes/agent-crashes/faithfulness/results.json"
+    },
+    {
+      "command": "git diff --cached --check && gitleaks git --staged --redact --no-banner",
+      "exit_code": 0,
+      "output": "3:05AM INF 0 commits scanned.\n3:05AM INF scanned ~4352264 bytes (4.35 MB) in 431ms\n3:05AM INF no leaks found"
+    },
+    {
+      "command": "export TMPDIR=/Users/djm/.hermes/profiles/kilo/cache/scratch; git diff --check && git diff --exit-code ce303e8c54204effe20030d579bde19cfbda7385 -- scripts/field-notes/textfold-wrapper.py && git hash-object content/field-notes/agent-crashes/essay.md && git rev-parse d5034eda9:content/field-notes/agent-crashes/essay.md",
+      "exit_code": 0,
+      "output": "263fc32e4d439d757dfa98e07d3dd1e3dd8e4d4e\n263fc32e4d439d757dfa98e07d3dd1e3dd8e4d4e"
+    },
+    {
+      "command": "export TMPDIR=/Users/djm/.hermes/profiles/kilo/cache/scratch; ~/tools/textfold/bin/python scripts/field-notes/fold-faithfulness.py --summary",
+      "exit_code": 0,
+      "output": "| Text | Claims | Verbatim % | Fuzzy % | Supported % | Absent % | Contradicted % |\n|---|---:|---|---|---|---|---|\n| Essay | 103 | 100.000 [100.000–100.000] | 100.000 [100.000–100.000] | 100.000 [100.000–100.000] | 0.000 [0.000–0.000] | 0.000 [0.000–0.000] |\n| Floating point | 65 | 100.000 [100.000–100.000] | 100.000 [100.000–100.000] | 98.485 [95.455–100.000] | 1.515 [0.000–4.545] | 0.000 [0.000–0.000] |\n| Modules | 111 | 100.000 [100.000–100.000] | 100.000 [100.000–100.000] | 88.978 [83.784–97.436] | 11.022 [2.564–16.216] | 0.000 [0.000–0.000] |"
+    }
+  ],
+  "component_label_rows_match": 279,
+  "findings_word_count": 493,
+  "limitations": [
+    "Agent hand-checks are semantic judgments, not validated by deterministic replay.",
+    "Exact __all__/all and rounding entailment judgments are interpretation-sensitive."
+  ],
+  "phase": "local-only implementation; independent review remains downstream",
+  "precommit_corrections": [
+    "Initial staged whitespace check failed on README EOF and CRLF component CSV; normalized text formatting only, preserving parsed labels; repeated tests, replay and staged whitespace/secret checks passed."
+  ],
+  "production_activated": false,
+  "result_sha256": "c4f7d3c645bedec30e86f3dc9d4a1d0931ea81a6640c129cd32e9a41ca780c4a",
+  "schema_version": 1,
+  "tests_passed": 32
+}

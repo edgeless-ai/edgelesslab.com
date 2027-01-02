@@ -1,0 +1,97 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Python caches compiled modules in versioned .pyc files to speed loading and automatically refreshes stale entries.",
+   "topic": "compiled modules"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "method",
+    "takeaway": "Python caches compiled modules in pycache under versioned .pyc names to speed loading.",
+    "topic": "compiled modules",
+    "reason": "The version encodes the compiled file format, allowing compiled modules from different Python releases to coexist.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "Python automatically checks whether platform-independent compiled modules need recompilation.",
+    "topic": "compiled modules",
+    "reason": "The check compares the source modification date with the compiled version, which can be shared across architectures.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "limitation",
+    "takeaway": "Python skips the cache for direct command-line execution and modules without source.",
+    "topic": "cache",
+    "reason": "Direct execution recompiles without saving, and compiled-only distributions must place the compiled module in the source directory without a source module.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "setup",
+    "takeaway": "Expert tips follow.",
+    "topic": "Expert tips",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "method",
+    "takeaway": "The -O and -OO switches usually produce smaller compiled modules with opt- tags.",
+    "topic": "compiled modules",
+    "reason": "Both switches remove assert statements, and -OO also removes doc strings, so programs that rely on either may be affected.",
+    "evidence": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "limitation",
+    "takeaway": "The speed advantage of .pyc files is limited to module loading.",
+    "topic": "module loading",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "method",
+    "takeaway": "The compileall module can create .pyc files for all modules in a directory.",
+    "topic": "compileall module",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "context",
+    "takeaway": "PEP 3147 explains the caching process in detail and includes a decision flow chart.",
+    "topic": "caching process",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

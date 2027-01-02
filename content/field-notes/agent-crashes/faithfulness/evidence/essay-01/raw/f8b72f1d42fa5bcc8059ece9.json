@@ -1,0 +1,58 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Crash-safe recovery requires durable ownership records, reconciliation of uncertain outcomes, and fencing against stale owners.",
+   "topic": "Crash-safe recovery"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "analysis",
+    "takeaway": "Admission and liveness failures leave external actions uncertain at the harness and ownership boundary.",
+    "topic": "ownership boundary",
+    "reason": "During a drain, a gateway may refuse new work while the dispatcher still has work to assign.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "An admission contract should distinguish four states and give each attempt a durable identity.",
+    "topic": "admission contract",
+    "reason": "Recording transitions before execution lets a replacement check ownership and progress when the original owner's heartbeat disappears.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "Recovery should reconcile uncertain external actions before retrying.",
+    "topic": "uncertain external actions",
+    "reason": "Check the target state using an operation identifier or service-specific receipt, and keep the outcome unknown if reconciliation is impossible.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "A drain interface reduces ambiguity, and crash safety requires persistent transitions and ownership fencing.",
+    "topic": "drain interface",
+    "reason": "Graceful completion remains uncertain during power loss, and ownership fencing requires receivers to reject stale owners.",
+    "evidence": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

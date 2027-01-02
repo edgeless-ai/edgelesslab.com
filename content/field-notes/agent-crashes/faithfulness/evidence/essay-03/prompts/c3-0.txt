@@ -1,0 +1,54 @@
+Text: essay
+
+Its opening, for context:
+
+
+Outline (▶ marks this section):
+The run that vanished
+A useful split, with a translation
+When the brain or its owner goes away
+▶ When the hands fail
+Session: history is not a summary
+Provider failures, protocol failures and a better receipt
+
+This section: When the hands fail
+
+Its units in reading order. A unit is a paragraph, a list item, or a figure or table caption; each unit's sentences are numbered from 0.
+
+[U0] paragraph
+  0: Environment corruption and managed-worker loss belong primarily to the execution boundary, although their causes can cross it.
+  1: A broken dependency, missing executable, full disk, killed subprocess or severed stream can all leave the brain unable to use its hands.
+  2: The same symptom can arise from different underlying failures.
+  3: An end-of-stream message, for example, is not a diagnosis of why the process disappeared.
+[U1] paragraph
+  0: A well-defined execution request would name the intended workspace, operation and input, then return a structured status with enough detail to distinguish launch failure from a process that began and later failed.
+  1: Provisioning should either produce a known environment or fail visibly before the worker relies on it.
+  2: Tests should exercise the actual entry point, not merely check that an executable exists.
+  3: If a command is interrupted, its output and any partial files need their own status; an exit code alone does not explain whether a useful artifact was written.
+[U2] paragraph
+  0: Isolation also has a security dimension.
+  1: Our design investigation identified cases where worker environments could reach broad authentication material.
+  2: The proposed direction is to keep sensitive credentials out of the execution environment and mediate authorized operations through narrow interfaces.
+  3: Scoping permission is useful, but a credential helper or proxy is safe only if the worker cannot extract reusable authority from it and the service enforces the intended scope.
+  4: The design still requires threat review and executable verification; a cleaner architecture drawing is not a security test.
+[U3] paragraph
+  0: A workspace can also survive in the wrong form.
+  1: A scratch directory may be removed after a run, while a shared checkout may retain partial changes.
+  2: Recovery therefore needs an explicit workspace policy: identify the revision, retain or attach intended artifacts, distinguish temporary output from durable deliverables, and inspect existing changes before attempting an edit.
+  3: Reprovisioning hands should not silently erase work or inherit a different task's unfinished mutation.
+
+A reader zooms out of this text level by level: full text, then key sentences, then brief, then takeaway, then topic. Write the short levels for every unit, and one takeaway for the whole section.
+
+For each unit:
+- role: the unit's job in the text's argument, one of: context (background, prior work), gap (what prior work lacks or gets wrong), claim (a thesis or hypothesis the text puts forward), method (what the authors built or how it works), setup (data, parameters, protocol), result (a measured finding), analysis (an interpretation, mechanism or theory), limitation (a caveat or future work).
+- takeaway: ONE English sentence of at most 14 words stating what this unit establishes: the claim, design choice, number or finding itself, conclusion first, packed like a headline. Name the thing itself, not the activity ("this paragraph describes", "the authors discuss", "details of"). Keep the text's own terms. Someone reading only the takeaways of the whole text in order should be able to follow its argument.
+- topic: the unit's subject as a bare noun phrase of at most 3 words, copied VERBATIM from inside the takeaway.
+- reason: ONE more English sentence of at most 22 words that reads on from the takeaway and gives its main reason, mechanism, condition or consequence; do not restate the takeaway. Use "" when the unit is a single short sentence.
+- evidence: the numbers of the 1 or 2 sentences (3 only when the unit has 7 or more) whose verbatim text best backs the takeaway, ascending; prefer sentences that state a result, a definition or a decision over sentences that only set up or list.
+- Experiment policy: EVERY unit is a source prose paragraph. Supply a nonempty AI-written takeaway and topic even for short paragraphs or lead-ins; do not add facts from omitted code. Reason may be empty for a short sentence. Never suppress a unit.
+
+For the section: takeaway, ONE sentence of at most 16 words stating what this section establishes in the text; topic, at most 3 words copied verbatim from that takeaway.
+
+Style: no em or en dashes as punctuation, use commas or colons (hyphenated terms such as "zero-shot" are fine). Units show math as $...$; when a symbol is essential to a takeaway or reason, copy its $...$ exactly as it appears in the unit, otherwise avoid math. No citations; no figure or table numbers except in a caption's own lines.
+
+Return JSON: {"section": {"takeaway": "...", "topic": "..."}, "units": [{"id": "U0", "role": "...", "takeaway": "...", "topic": "...", "reason": "...", "evidence": [0]}, ...]} with exactly one entry per unit, in order.

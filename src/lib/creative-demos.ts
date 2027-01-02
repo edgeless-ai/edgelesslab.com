@@ -25,6 +25,15 @@ export const creativeDemos: CreativeDemo[] = [
     category: "Anatomy",
   },
   {
+    slug: "agent-crashes-textfold",
+    title: "Why our agents crashed: brain, hands, session",
+    description: "Read six sections at five depths, with author-source extraction distinguished from edited AI folds. Nine retained TextFold runs compare verbatim extraction and sampled claim support; perfect extraction is not semantic fidelity.",
+    tags: ["Systems", "Agents", "TextFold", "Interactive"],
+    date: "2026-11-25",
+    hasControls: true,
+    category: "Systems",
+  },
+  {
     slug: "two-doors",
     title: "Two Doors: a dispatcher game",
     description: "Send forty jobs into six busy lanes and race four bots on the same jobs. Picking the shorter of two random lanes beats round-robin. When the queue board goes stale, always taking the shortest lane falls apart.",

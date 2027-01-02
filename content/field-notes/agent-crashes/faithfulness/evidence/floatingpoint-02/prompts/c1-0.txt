@@ -1,0 +1,66 @@
+Text: floatingpoint
+
+Its opening, for context:
+
+
+Outline (▶ marks this section):
+15. Floating-Point Arithmetic: Issues and Limitations
+▶ 15.1. Representation Error
+
+This section: 15.1. Representation Error
+
+Its units in reading order. A unit is a paragraph, a list item, or a figure or table caption; each unit's sentences are numbered from 0.
+
+[U0] paragraph
+  0: This section explains the “0.1” example in detail, and shows how you can perform an exact analysis of cases like this yourself.
+  1: Basic familiarity with binary floating-point representation is assumed.
+[U1] paragraph
+  0: Representation error refers to the fact that some (most, actually) decimal fractions cannot be represented exactly as binary (base 2) fractions.
+  1: This is the chief reason why Python (or Perl, C, C++, Java, Fortran, and many others) often won’t display the exact decimal number you expect.
+[U2] paragraph
+  0: Why is that?
+  1: 1/10 is not exactly representable as a binary fraction.
+  2: Since at least 2000, almost all machines use IEEE 754 binary floating-point arithmetic, and almost all platforms map Python floats to IEEE 754 binary64 “double precision” values.
+  3: IEEE 754 binary64 values contain 53 bits of precision, so on input the computer strives to convert 0.1 to the closest fraction it can of the form J /2** N where J is an integer containing exactly 53 bits.
+  4: Rewriting
+[U3] paragraph
+  0: as
+[U4] paragraph
+  0: and recalling that J has exactly 53 bits (is >= 252 but < 253 ), the best value for N is 56:
+[U5] paragraph
+  0: That is, 56 is the only value for N that leaves J with exactly 53 bits.
+  1: The best possible value for J is then that quotient rounded:
+[U6] paragraph
+  0: Since the remainder is more than half of 10, the best approximation is obtained by rounding up:
+[U7] paragraph
+  0: Therefore the best possible approximation to 1/10 in IEEE 754 double precision is:
+[U8] paragraph
+  0: Dividing both the numerator and denominator by two reduces the fraction to:
+[U9] paragraph
+  0: Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10.
+  1: But in no case can it be exactly 1/10!
+[U10] paragraph
+  0: So the computer never “sees” 1/10: what it sees is the exact fraction given above, the best IEEE 754 double approximation it can get:
+[U11] paragraph
+  0: If we multiply that fraction by 10**55, we can see the value out to 55 decimal digits:
+[U12] paragraph
+  0: meaning that the exact number stored in the computer is equal to the decimal value 0.1000000000000000055511151231257827021181583404541015625.
+  1: Instead of displaying the full decimal value, many languages (including older versions of Python), round the result to 17 significant digits:
+[U13] paragraph
+  0: The fractions and decimal modules make these calculations easy:
+
+A reader zooms out of this text level by level: full text, then key sentences, then brief, then takeaway, then topic. Write the short levels for every unit, and one takeaway for the whole section.
+
+For each unit:
+- role: the unit's job in the text's argument, one of: context (background, prior work), gap (what prior work lacks or gets wrong), claim (a thesis or hypothesis the text puts forward), method (what the authors built or how it works), setup (data, parameters, protocol), result (a measured finding), analysis (an interpretation, mechanism or theory), limitation (a caveat or future work).
+- takeaway: ONE English sentence of at most 14 words stating what this unit establishes: the claim, design choice, number or finding itself, conclusion first, packed like a headline. Name the thing itself, not the activity ("this paragraph describes", "the authors discuss", "details of"). Keep the text's own terms. Someone reading only the takeaways of the whole text in order should be able to follow its argument.
+- topic: the unit's subject as a bare noun phrase of at most 3 words, copied VERBATIM from inside the takeaway.
+- reason: ONE more English sentence of at most 22 words that reads on from the takeaway and gives its main reason, mechanism, condition or consequence; do not restate the takeaway. Use "" when the unit is a single short sentence.
+- evidence: the numbers of the 1 or 2 sentences (3 only when the unit has 7 or more) whose verbatim text best backs the takeaway, ascending; prefer sentences that state a result, a definition or a decision over sentences that only set up or list.
+- Experiment policy: EVERY unit is a source prose paragraph. Supply a nonempty AI-written takeaway and topic even for short paragraphs or lead-ins; do not add facts from omitted code. Reason may be empty for a short sentence. Never suppress a unit.
+
+For the section: takeaway, ONE sentence of at most 16 words stating what this section establishes in the text; topic, at most 3 words copied verbatim from that takeaway.
+
+Style: no em or en dashes as punctuation, use commas or colons (hyphenated terms such as "zero-shot" are fine). Units show math as $...$; when a symbol is essential to a takeaway or reason, copy its $...$ exactly as it appears in the unit, otherwise avoid math. No citations; no figure or table numbers except in a caption's own lines.
+
+Return JSON: {"section": {"takeaway": "...", "topic": "..."}, "units": [{"id": "U0", "role": "...", "takeaway": "...", "topic": "...", "reason": "...", "evidence": [0]}, ...]} with exactly one entry per unit, in order.

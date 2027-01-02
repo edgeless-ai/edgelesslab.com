@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "task": "t_e82b98c0",
+  "declared_at": "2026-12-08T10:33:26.916808+00:00",
+  "predeclaration_comment": 25396,
+  "model": "gpt-6.2-sol",
+  "temperature": null,
+  "textfold_version": "0.10.59",
+  "prompt_policy": "all-paragraphs-v1",
+  "wrapper_sha256": "fcfff2e94d678ab9ef78a5b9622ecaf00da0069fe40fe2ccc86564b09a6d4d2d",
+  "toolchain_commit": "ce303e8c54204effe20030d579bde19cfbda7385",
+  "sentence_segmentation": "TextFold0.10.59 tokenize_text/split_sentences/plain",
+  "fuzzy": "difflib.SequenceMatcher; autojunk=False; maximum source-sentence ratio >=0.95",
+  "sample": "levels3,4 at paragraph floor((2*k+1)*N/10), k=0..4; hand-atomize all selected spans",
+  "max_concurrent": 3,
+  "attempts": [
+    {
+      "text": "essay",
+      "run_id": "essay-01",
+      "source": "content/field-notes/agent-crashes/essay.md",
+      "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41"
+    },
+    {
+      "text": "floatingpoint",
+      "run_id": "floatingpoint-01",
+      "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9"
+    },
+    {
+      "text": "modules",
+      "run_id": "modules-01",
+      "source": "content/field-notes/agent-crashes/corpus/modules.md",
+      "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17"
+    },
+    {
+      "text": "essay",
+      "run_id": "essay-02",
+      "source": "content/field-notes/agent-crashes/essay.md",
+      "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41"
+    },
+    {
+      "text": "floatingpoint",
+      "run_id": "floatingpoint-02",
+      "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9"
+    },
+    {
+      "text": "modules",
+      "run_id": "modules-02",
+      "source": "content/field-notes/agent-crashes/corpus/modules.md",
+      "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17"
+    },
+    {
+      "text": "essay",
+      "run_id": "essay-03",
+      "source": "content/field-notes/agent-crashes/essay.md",
+      "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41"
+    },
+    {
+      "text": "floatingpoint",
+      "run_id": "floatingpoint-03",
+      "source": "content/field-notes/agent-crashes/corpus/floatingpoint.md",
+      "source_sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9"
+    },
+    {
+      "text": "modules",
+      "run_id": "modules-03",
+      "source": "content/field-notes/agent-crashes/corpus/modules.md",
+      "source_sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17"
+    }
+  ]
+}

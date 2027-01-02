@@ -1,0 +1,27 @@
+{
+  "run_id": "agent-crashes-essay-01",
+  "model": "gpt-6.2-sol",
+  "provider": "OpenAI via local authenticated Codex CLI",
+  "temperature": null,
+  "temperature_policy": "provider-default; CLI offers no control",
+  "textfold_version": "0.10.59",
+  "source_file": "essay.md",
+  "source_sha256": "28d11155a37f4f08743f27a118bbdfddfab1409c3d5342100805281901467a41",
+  "created_at": "2026-12-07T23:44:12.383904+00:00",
+  "cache_policy": "force=True; fresh directory per run",
+  "schema": "[{section, paragraph_index, levels:{1,2,3,4,5}}]",
+  "author_levels": [
+    "1",
+    "2"
+  ],
+  "ai_levels": [
+    "3",
+    "4",
+    "5"
+  ],
+  "parsing": "CommonMark prose only; inline markup flattened; global zero-based paragraph_index",
+  "prompt_policy": "all-paragraphs-v1: native TextFold suppression rule replaced; prompts retained",
+  "status": "complete",
+  "paragraphs": 23,
+  "fold_sha256": "e952b036677dd77b59837f0a55ff86dd300f091432e845e8cb881ffaf24bc550"
+}

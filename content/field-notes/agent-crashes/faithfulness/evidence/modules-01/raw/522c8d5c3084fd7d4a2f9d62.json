@@ -1,0 +1,64 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "A Python module can also run as a script, with command-line parsing reserved for \"main\".",
+   "topic": "Python module"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "setup",
+    "takeaway": "A Python module can be run directly as a script.",
+    "topic": "Python module",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "analysis",
+    "takeaway": "Running a Python module as a script executes it with its name set to \"main\".",
+    "topic": "name",
+    "reason": "Importing the module also executes its code.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "method",
+    "takeaway": "The same file can serve as a script and an importable module.",
+    "topic": "importable module",
+    "reason": "The code that parses the command line runs only when the module is executed as the “main” file.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "analysis",
+    "takeaway": "Importing the module skips the code that parses the command line.",
+    "topic": "command line",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "context",
+    "takeaway": "Running modules as scripts can provide a user interface or execute a test suite.",
+    "topic": "modules as scripts",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "floatingpoint.md",
+    "title": "15. Floating-Point Arithmetic: Issues and Limitations",
+    "source_url": "https://docs.python.org/3.14/tutorial/floatingpoint.html",
+    "author": "Python Software Foundation and Python documentation contributors",
+    "license": "PSF-2.0",
+    "license_url": "https://docs.python.org/3.14/license.html",
+    "copyright": "Copyright © 2001 Python Software Foundation. All rights reserved.",
+    "adaptation": "HTML h1/h2/h3 and p elements recursively, in source order, including p elements nested in lists; code blocks and list-item text not wrapped in p omitted; inline markup flattened and whitespace normalized.",
+    "word_count": 1604,
+    "word_count_method": "regex: \\b\\w+(?:[’'-]\\w+)*\\b",
+    "sha256": "902ff944570ec75f89eff026cdacab45dcc9cd1e7d4277f5cb97c3936fc018a9",
+    "source_html_sha256": "fe7d9ccfaccb3b82e524265239961ed162ef4cd59e876ec78301609464891b85"
+  },
+  {
+    "file": "modules.md",
+    "title": "6. Modules",
+    "source_url": "https://docs.python.org/3.14/tutorial/modules.html",
+    "author": "Python Software Foundation and Python documentation contributors",
+    "license": "PSF-2.0",
+    "license_url": "https://docs.python.org/3.14/license.html",
+    "copyright": "Copyright © 2001 Python Software Foundation. All rights reserved.",
+    "adaptation": "HTML h1/h2/h3 and p elements recursively, in source order, including p elements nested in lists; code blocks and list-item text not wrapped in p omitted; inline markup flattened and whitespace normalized.",
+    "word_count": 2753,
+    "word_count_method": "regex: \\b\\w+(?:[’'-]\\w+)*\\b",
+    "sha256": "319d24920d9ab6e789530e28a483f1e5d3a9c760d95a02b56b5d79d296da9b17",
+    "source_html_sha256": "7c0dc648e515b5d70cc5edcffaf64eb745bc4601954a3485bb85ea6efb9d110d"
+  }
+]

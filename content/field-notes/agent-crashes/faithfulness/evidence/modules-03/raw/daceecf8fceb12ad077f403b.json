@@ -1,0 +1,98 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Wildcard imports use __all__ or the package namespace, with explicit submodule imports recommended.",
+   "topic": "Wildcard imports"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "gap",
+    "takeaway": "Automatically importing every submodule can take time and cause unwanted side effects.",
+    "topic": "side effects",
+    "reason": "Those side effects should occur only when the affected submodule is explicitly imported.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "method",
+    "takeaway": "A package’s __all__ list specifies the module names for import *.",
+    "topic": "__all__ list",
+    "reason": "Package authors may omit the list or maintain it across releases.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "analysis",
+    "takeaway": "The sound.effects index makes import * load three named submodules.",
+    "topic": "sound.effects index",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "Locally defined names can shadow submodules during import *.",
+    "topic": "Locally defined names",
+    "reason": "With a local reverse function, import * brings in that function alongside the echo and surround submodules.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "method",
+    "takeaway": "Without __all__, import * imports names in the package namespace after initialization.",
+    "topic": "package namespace",
+    "reason": "The namespace can include submodules loaded by __init__.py or by earlier import statements.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "analysis",
+    "takeaway": "Previously loaded echo and surround enter the current namespace through import *.",
+    "topic": "echo and surround",
+    "reason": "Both are already defined in sound.effects when the statement runs, and the example also works with __all__ defined.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "limitation",
+    "takeaway": "Wildcard imports are considered bad practice in production code.",
+    "topic": "Wildcard imports",
+    "reason": "Some modules limit their wildcard exports to names that follow specific patterns.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "claim",
+    "takeaway": "Explicit submodule imports are recommended using from package import specific_submodule.",
+    "topic": "Explicit submodule imports",
+    "reason": "The recommendation makes an exception when the importing module needs same-named submodules from different packages.",
+    "evidence": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

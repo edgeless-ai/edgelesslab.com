@@ -1,0 +1,356 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Binary floating-point arithmetic approximates decimal inputs, and Python offers tools to manage rounding errors.",
+   "topic": "Binary floating-point arithmetic"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "context",
+    "takeaway": "Computer hardware represents floating-point numbers as binary fractions.",
+    "topic": "binary fractions",
+    "reason": "The decimal fraction 0.625 and the binary fraction 0.101 have identical values.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "limitation",
+    "takeaway": "Most decimal fractions lack an exact binary representation.",
+    "topic": "decimal fractions",
+    "reason": "The machine generally stores an approximation of the decimal value you enter.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "setup",
+    "takeaway": "One-third can be approximated by a decimal fraction.",
+    "topic": "decimal fraction",
+    "reason": "Base 10 makes the representation problem easier to see.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "setup",
+    "takeaway": "The next decimal approximation is closer to one-third.",
+    "topic": "decimal approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U4",
+    "role": "setup",
+    "takeaway": "A further decimal approximation gets closer still to one-third.",
+    "topic": "decimal approximation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U5",
+    "role": "analysis",
+    "takeaway": "Finite decimal approximations never reach the exact value of one-third.",
+    "topic": "decimal approximations",
+    "reason": "More digits bring each successive approximation closer.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U6",
+    "role": "analysis",
+    "takeaway": "The decimal value 0.1 is an infinitely repeating binary fraction.",
+    "topic": "binary fraction",
+    "reason": "Any finite sequence of base 2 digits gives an approximation.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U7",
+    "role": "method",
+    "takeaway": "Most machines approximate floats with 53 significant bits.",
+    "topic": "significant bits",
+    "reason": "For 0.1, the binary fraction has numerator 3602879701896397 and denominator two to the 55th power.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U8",
+    "role": "analysis",
+    "takeaway": "Python displays a decimal approximation of the stored binary value.",
+    "topic": "decimal approximation",
+    "reason": "Printing the stored value for 0.1 exactly would require many decimal digits.",
+    "evidence": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "U9",
+    "role": "method",
+    "takeaway": "Python displays a rounded value to keep the number of digits manageable.",
+    "topic": "rounded value",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U10",
+    "role": "claim",
+    "takeaway": "The stored value for 0.1 is the nearest representable binary fraction.",
+    "topic": "binary fraction",
+    "reason": "The printed result can look exactly like one-tenth.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U11",
+    "role": "analysis",
+    "takeaway": "Several decimal numbers can share the same nearest binary fraction.",
+    "topic": "decimal numbers",
+    "reason": "Any of those decimals can be displayed and still evaluate to the same float.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U12",
+    "role": "method",
+    "takeaway": "Since Python 3.1, repr() can display the shortest equivalent decimal on most systems.",
+    "topic": "shortest equivalent decimal",
+    "reason": "Python can now display 0.1 where it historically used 17 significant digits.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U13",
+    "role": "analysis",
+    "takeaway": "Binary floating-point approximations are inherent to the hardware arithmetic.",
+    "topic": "floating-point approximations",
+    "reason": "Languages that support the same floating-point hardware exhibit the same behavior, with differences in how they display values.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U14",
+    "role": "method",
+    "takeaway": "String formatting limits the number of significant digits displayed.",
+    "topic": "significant digits",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U15",
+    "role": "limitation",
+    "takeaway": "The rounded display is an approximation of the true machine value.",
+    "topic": "rounded display",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U16",
+    "role": "limitation",
+    "takeaway": "Adding three values of 0.1 can produce a sum unequal to 0.3.",
+    "topic": "sum",
+    "reason": "Each 0.1 is already an approximation of one-tenth.",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "id": "U17",
+    "role": "limitation",
+    "takeaway": "Pre-rounding with round() fails to make the sum equal to 0.3.",
+    "topic": "Pre-rounding",
+    "reason": "Both 0.1 and 0.3 already use the closest representable binary fractions to their intended exact values.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U18",
+    "role": "method",
+    "takeaway": "The math.isclose() function compares inexact values for approximate equality.",
+    "topic": "approximate equality",
+    "reason": "The inputs already use the closest available values to the intended decimals.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U19",
+    "role": "method",
+    "takeaway": "The round() function supports comparison of rough approximations.",
+    "topic": "rough approximations",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U20",
+    "role": "context",
+    "takeaway": "Binary floating-point arithmetic can produce many surprises.",
+    "topic": "Binary floating-point arithmetic",
+    "reason": "Representation Error explains 0.1 in detail, and Examples of Floating Point Problems and The Perils of Floating Point cover other examples.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U21",
+    "role": "analysis",
+    "takeaway": "Float rounding errors are small enough for most tasks.",
+    "topic": "rounding errors",
+    "reason": "On most machines, each operation can introduce a hardware rounding error of about one part in two to the 53rd or less.",
+    "evidence": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "U22",
+    "role": "method",
+    "takeaway": "Rounding the final display usually suffices for casual floating-point use.",
+    "topic": "final display",
+    "reason": "The str() function handles ordinary display, and str.format() format specifiers offer finer control.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U23",
+    "role": "method",
+    "takeaway": "The decimal module provides exact decimal representation.",
+    "topic": "decimal module",
+    "reason": "Its decimal arithmetic suits accounting and high-precision applications.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U24",
+    "role": "method",
+    "takeaway": "The fractions module supports exact rational arithmetic.",
+    "topic": "fractions module",
+    "reason": "It can represent one-third exactly.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U25",
+    "role": "context",
+    "takeaway": "NumPy and the SciPy project support heavy use of floating-point operations.",
+    "topic": "floating-point operations",
+    "reason": "Their packages cover mathematical and statistical operations.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U26",
+    "role": "method",
+    "takeaway": "The float.as_integer_ratio() method expresses a float as a fraction.",
+    "topic": "float.as_integer_ratio() method",
+    "reason": "That fraction lets you inspect the exact value stored by Python.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U27",
+    "role": "method",
+    "takeaway": "The exact ratio can recreate the original float losslessly.",
+    "topic": "exact ratio",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U28",
+    "role": "method",
+    "takeaway": "The float.hex() method gives the exact stored float in hexadecimal.",
+    "topic": "float.hex() method",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U29",
+    "role": "method",
+    "takeaway": "The hexadecimal representation can reconstruct the original float exactly.",
+    "topic": "hexadecimal representation",
+    "reason": "",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U30",
+    "role": "analysis",
+    "takeaway": "Exact hexadecimal representation supports portability and data exchange.",
+    "topic": "hexadecimal representation",
+    "reason": "Values can move across Python versions and to languages that support the same format, including Java and C99.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U31",
+    "role": "method",
+    "takeaway": "The sum() function mitigates loss of precision during summation.",
+    "topic": "sum() function",
+    "reason": "It uses extended precision for intermediate rounding steps, reducing error accumulation in the running total.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U32",
+    "role": "method",
+    "takeaway": "The math.fsum() function tracks lost digits so the result rounds only once.",
+    "topic": "math.fsum() function",
+    "reason": "It takes longer than sum() and improves accuracy when large-magnitude inputs mostly cancel, leaving a result near zero.",
+    "evidence": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

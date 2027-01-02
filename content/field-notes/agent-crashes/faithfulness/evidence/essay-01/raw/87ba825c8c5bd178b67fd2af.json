@@ -1,0 +1,56 @@
+{
+ "out": {
+  "section": {
+   "takeaway": "Provider and protocol failures call for traceable attempts, specific crash receipts, and controlled interruption tests.",
+   "topic": "protocol failures"
+  },
+  "units": [
+   {
+    "id": "U0",
+    "role": "claim",
+    "takeaway": "Provider failures call for retry policies that track output and completeness by attempt.",
+    "topic": "Provider failures",
+    "reason": "A fallback has its own costs and authorization, and a successful transport leaves artifact correctness unverified.",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "U1",
+    "role": "claim",
+    "takeaway": "A versioned schema and validation at both ends make protocol failures visible.",
+    "topic": "protocol failures",
+    "reason": "Compatibility tests should include rejected inputs and interrupted calls, and the historical design’s empty protocol bucket leaves test coverage unverified.",
+    "evidence": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "U2",
+    "role": "claim",
+    "takeaway": "A crash receipt records ownership, the requested operation, receiving-system confirmation, uncertainty, and artifact location.",
+    "topic": "crash receipt",
+    "reason": "It guides a replacement’s decision to proceed, with idempotency keys for safe repetition and reconciliation or explicit intervention where needed.",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "id": "U3",
+    "role": "limitation",
+    "takeaway": "Controlled interruption tests should measure successful recovery and duplicate effects across interfaces.",
+    "topic": "Controlled interruption tests",
+    "reason": "The measurements leave ownership, execution, and evidence unresolved, so the Managed Agents split’s ability to prevent the recorded crashes remains unproven.",
+    "evidence": [
+     2
+    ]
+   }
+  ]
+ },
+ "cost": null,
+ "models": [
+  "codex/openai/gpt-6.2-sol"
+ ]
+}

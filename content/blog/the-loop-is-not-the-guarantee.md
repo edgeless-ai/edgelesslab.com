@@ -16,6 +16,10 @@ ctaHook: 'Watch the five-minute auth video, then add a claim step before your lo
 
 # The Loop Is Not the Guarantee: What Six Old Automation Videos Still Teach
 
+<!-- aeo-answer -->
+A read, act, mark loop does not guarantee exactly-once execution: a crash after acting or overlapping readers can duplicate the action. The article recommends claiming work before acting, carrying an idempotency key, and reconciling recorded outcomes with what actually happened.
+<!-- /aeo-answer -->
+
 My YouTube pipeline clusters videos by theme and files a card when enough of them converge. This week it flagged **Automation: six videos**. It looked like a trend.
 
 It wasn't one. All six come from IndyDevDan, and all six are old. Five belong to his "Notion API in 5 Minutes" series, uploaded between January and February 2023. The sixth is a VS Code macros video from July 2022. The clusterer had re-grouped the same backlog for the third time. A convergence score can't distinguish "six people are talking about this now" from "one person made a playlist years ago."

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "base_commit": "71947e0121f1828ab666f051c3e288d49f0ee340",
+  "entries": [
+    {
+      "page": "/blog/agents-that-improve-themselves",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/creative-coding-tutorials-approach",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/flow-viz-bitcoin-mempool",
+      "checks": [
+        "terminal.article_modified",
+        "terminal.content_date_resolved",
+        "terminal.schema_identity",
+        "terminal.visibility_verified",
+        "terminal_structural"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/generative-art-pen-plotter-process",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/infrastructure-nightmare",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/kinetic-type-physics",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/revenue-ai-dream-cycles",
+      "checks": [
+        "terminal.numbered_sentence",
+        "terminal_structural"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/scroll-chromatic-excavation",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/six-dispatchers-where-one-is-law",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/blog/what-a-proof-does-not-check",
+      "checks": [
+        "numbered_sentence"
+      ],
+      "reason": "Inherited at council base 71947e012; unchanged content only; exact named checks, including terminal obligations for aliases."
+    },
+    {
+      "page": "/lab/flow-viz",
+      "checks": [
+        "article_modified",
+        "content_date_resolved",
+        "schema_identity",
+        "visibility_verified"
+      ],
+      "reason": "Inherited alias terminal at council base 71947e012; animation visibility repair is separate; no experiment exemption."
+    }
+  ]
+}

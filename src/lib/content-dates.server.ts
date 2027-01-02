@@ -20,17 +20,60 @@ export function contentModified(source: string, published?: string, updated?: st
   return dates.length ? new Date(Math.max(...dates.map(Date.parse))).toISOString() : undefined;
 }
 
+type BlogDates = { source: string; datePublished: string; dateModified: string };
+const blogDates = new Map<string, BlogDates | Error>();
+const isoDate = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/;
+
+function dateInstant(value: unknown): number {
+  if (typeof value !== "string" || !isoDate.test(value) || !Number.isFinite(Date.parse(value)) ||
+      new Date(`${value.slice(0, 10)}T00:00:00Z`).toISOString().slice(0, 10) !== value.slice(0, 10)) {
+    throw new Error("Expected an ISO date or timezone-aware timestamp");
+  }
+  return Date.parse(value);
+}
+
+/** Share the audit resolver's actual rendered-source mapping and fail closed. */
+function resolveBlogDates(slug: string): BlogDates {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Invalid blog slug");
+  if (!blogDates.has(slug)) {
+    try {
+      const canonical = `https://edgelesslab.com/blog/${slug}`;
+      const result = JSON.parse(execFileSync("python3", [
+        path.join(process.cwd(), "scripts/aeo/content_dates.py"),
+        "--repo", process.cwd(), "--target", canonical,
+      ], { encoding: "utf8", cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"], timeout: 120_000 }));
+      if (!result || result.canonical_url !== canonical || result.slug !== slug ||
+          typeof result.source !== "string" ||
+          !/^src\/lib\/(?:blog|blog-new-posts|creative-coding-guides|blog-superdark-factory|[a-z0-9]+(?:-[a-z0-9]+)*-post)\.ts$/.test(result.source)) {
+        throw new Error("Invalid rendered-source resolver response");
+      }
+      const published = dateInstant(result.datePublished);
+      const modified = dateInstant(result.dateModified);
+      if (modified < published) throw new Error("Resolved modification precedes publication");
+      blogDates.set(slug, {
+        source: result.source,
+        datePublished: new Date(published).toISOString(),
+        dateModified: new Date(modified).toISOString(),
+      });
+    } catch {
+      blogDates.set(slug, new Error(`Content date resolver failed for blog/${slug}; source-backed dates are required`));
+    }
+  }
+  const result = blogDates.get(slug)!;
+  if (result instanceof Error) throw result;
+  return result;
+}
+
 export function blogContentSource(slug: string): string {
-  const markdown = `content/blog/${slug}.md`;
-  if (existsSync(path.join(process.cwd(), markdown))) return markdown;
-  const newer = readFileSync(path.join(process.cwd(), "src/lib/blog-new-posts.ts"), "utf8");
-  return newer.includes(`slug: "${slug}"`) ? "src/lib/blog-new-posts.ts" : "src/lib/blog.ts";
+  return resolveBlogDates(slug).source;
 }
 
 export function blogModified(slug: string, published: string): string {
-  const source = blogContentSource(slug);
-  const declared = source.endsWith(".md") ? readFileSync(source, "utf8").match(/^updated:\s*['"]?([^'"\n]+)/m)?.[1].trim() : undefined;
-  return contentModified(source, published, declared)!;
+  const result = resolveBlogDates(slug);
+  if (dateInstant(published) !== Date.parse(result.datePublished)) {
+    throw new Error(`Published date disagrees with rendered source for blog/${slug}`);
+  }
+  return result.dateModified;
 }
 
 /** Only the newly added answer is read from Markdown. Existing TS prose is untouched. */

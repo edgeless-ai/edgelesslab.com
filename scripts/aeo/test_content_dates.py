@@ -287,6 +287,190 @@ class ContentDatesTest(unittest.TestCase):
         with self.assertRaisesRegex(dates.ContentDateError, "assembly changed"):
             dates.resolve_target(URL, self.root)
 
+    def imported_layout(self, main=None, body=None):
+        self.layout(main='examplePost,\n' + (main or record()))
+        path = self.root / "src/lib/blog.ts"
+        path.write_text('import { examplePost } from "./example-post";\n' + path.read_text())
+        self.write("src/lib/example-post.ts", body or (
+            'import type { BlogPost } from "./blog-types";\n'
+            'export const examplePost: BlogPost = ' + record(date="2026-01-09").rstrip(",") + ';\n'))
+        route = self.root / "src/app/blog/[slug]/page.tsx"
+        route.write_text(ROUTE.replace('renderMarkdown(post.content)',
+                                      'insertShopPick(renderMarkdown(post.content), post.slug)'))
+        self.commit(BASE)
+
+    def test_shop_wrapper_preserves_inline_source(self):
+        self.layout()
+        path = self.root / "src/app/blog/[slug]/page.tsx"
+        path.write_text(ROUTE.replace('renderMarkdown(post.content)',
+                                     'insertShopPick(renderMarkdown(post.content), post.slug)'))
+        self.assertEqual(dates.resolve_target(URL, self.root)["source"], "src/lib/blog.ts")
+        path.write_text(path.read_text().replace('post.slug)', 'other.slug)'))
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
+    def test_imported_literal_wins_and_uses_its_own_git_time(self):
+        self.imported_layout()
+        path = self.root / "src/lib/blog.ts"
+        path.write_text(path.read_text() + '\n// unrelated registry update\n')
+        self.commit(LATER)
+        result = dates.resolve_target(URL, self.root)
+        self.assertEqual(result["source"], "src/lib/example-post.ts")
+        self.assertEqual(result["datePublished"], "2026-01-09")
+        self.assertInstantEqual(result["dateModified"], BASE)
+        self.assertFalse(result["source_evidence"]["shared_file_history"])
+        path = self.root / "src/lib/example-post.ts"
+        path.write_text(path.read_text().replace('Prose', 'Changed'))
+        self.assertTrue(dates.resolve_target(URL, self.root)["git"]["dirty"])
+        commit = self.commit(LATER)
+        result = dates.resolve_target(URL, self.root)
+        self.assertInstantEqual(result["dateModified"], LATER)
+        self.assertEqual(result["git"]["commit"], commit)
+        self.assertEqual(dates.resolve_dates("src/lib/blog.ts#example", self.root)["source"],
+                         "src/lib/example-post.ts")
+        self.assertEqual(dates.resolve_dates("src/lib/example-post.ts#example", self.root)["source"],
+                         "src/lib/example-post.ts")
+
+    def test_imported_literal_unknown_or_dynamic_assembly_fails_closed(self):
+        bodies = [
+            'export const examplePost: BlogPost = makePost();',
+            'export const examplePost: BlogPost = {...external, slug: "example", date: "2026-01-09"};',
+            'export const differentPost: BlogPost = ' + record().rstrip(',') + ';',
+            'export const examplePost: BlogPost = ' + record().rstrip(',') + '; examplePost.date = "2099-01-01";',
+        ]
+        for body in bodies:
+            with self.subTest(body=body):
+                self.imported_layout(body=body)
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL, self.root)
+
+    def test_imported_array_order_is_first_slug_wins(self):
+        self.imported_layout()
+        path = self.root / "src/lib/blog.ts"
+        # Move the existing inline record before the import without duplicating it.
+        path.write_text(path.read_text().replace('examplePost,\n', '').replace(
+            record(), record() + '\nexamplePost,\n'))
+        result = dates.resolve_target(URL, self.root)
+        self.assertEqual(result["source"], "src/lib/blog.ts")
+        self.assertEqual(result["datePublished"], "2026-01-10")
+
+    def test_imported_missing_path_and_unknown_import_fail_closed(self):
+        self.imported_layout()
+        source = self.root / "src/lib/example-post.ts"
+        source.unlink()
+        with self.assertRaisesRegex(dates.ContentDateError, "Missing source"):
+            dates.resolve_target(URL, self.root)
+        self.write("src/lib/example-post.ts", 'export const examplePost = execute();')
+        path = self.root / "src/lib/blog.ts"
+        path.write_text(path.read_text().replace('./example-post', '../outside-post'))
+        with self.assertRaisesRegex(dates.ContentDateError, "Unsupported literal post import"):
+            dates.resolve_target(URL, self.root)
+
+    def test_imported_literal_requires_tracked_committed_history(self):
+        self.imported_layout()
+        self.git("rm", "--cached", "src/lib/example-post.ts")
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+        self.git("add", "src/lib/example-post.ts")
+        self.git("reset", "--soft", "HEAD~1")
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
+    def nested_layout(self, guides=None):
+        self.layout(main=record("main"), extra='...creativeCodingGuides, superdarkFactoryPost,\n' +
+                    record("example", "2026-01-12") + record("inline"))
+        path = self.root / "src/lib/blog-new-posts.ts"
+        path.write_text('import { creativeCodingGuides } from "./creative-coding-guides";\n'
+                        'import { superdarkFactoryPost } from "./blog-superdark-factory";\n' + path.read_text())
+        self.write("src/lib/creative-coding-guides.ts",
+                   'import type { BlogPost } from "./blog-types";\n'
+                   'export const creativeCodingGuides: BlogPost[] = [\n' +
+                   (guides if guides is not None else record("guide")) + '\n];\n')
+        self.write("src/lib/blog-superdark-factory.ts",
+                   'import type { BlogPost } from "./blog-types";\n'
+                   'export const superdarkFactoryPost: BlogPost = ' +
+                   record("factory").rstrip(',') + ';\n')
+        self.commit(BASE)
+
+    def test_nested_known_imports_preserve_defining_file_history(self):
+        self.nested_layout()
+        path = self.root / "src/lib/blog-new-posts.ts"
+        path.write_text(path.read_text() + '\n// registry-only change\n')
+        self.commit(LATER)
+        for slug, source, shared in [
+            ("guide", "creative-coding-guides.ts", True),
+            ("factory", "blog-superdark-factory.ts", False),
+            ("inline", "blog-new-posts.ts", True),
+        ]:
+            with self.subTest(slug=slug):
+                result = dates.resolve_target(URL.replace('example', slug), self.root)
+                self.assertEqual(result['source'], 'src/lib/' + source)
+                self.assertEqual(result['source_evidence']['shared_file_history'], shared)
+                self.assertInstantEqual(result['dateModified'], LATER if slug == 'inline' else BASE)
+                direct = dates.resolve_dates('src/lib/' + source + '#' + slug, self.root)
+                self.assertEqual(direct['source'], result['source'])
+                via_registry = dates.resolve_dates('src/lib/blog-new-posts.ts#' + slug, self.root)
+                self.assertEqual(via_registry['source'], result['source'])
+
+    def test_new_posts_inline_duplicates_sort_before_first_slug_wins(self):
+        for first, second, expected in [
+            ('2026-01-10', '2026-01-11', '2026-01-11'),
+            ('2026-01-12', '2026-01-11', '2026-01-12'),
+        ]:
+            with self.subTest(first=first):
+                self.layout(main=record('main'), extra=record('example', first) + record('example', second))
+                self.assertEqual(dates.resolve_target(URL, self.root)['datePublished'], expected)
+                self.assertEqual(dates.resolve_dates('src/lib/blog-new-posts.ts#example', self.root)['datePublished'], expected)
+
+    def test_nested_sort_newest_then_stable_first_slug_wins(self):
+        for guide_date, expected_source in [
+            ('2026-01-13', 'creative-coding-guides.ts'),
+            ('2026-01-12', 'creative-coding-guides.ts'),
+            ('2026-01-11', 'blog-new-posts.ts'),
+        ]:
+            with self.subTest(guide_date=guide_date):
+                self.nested_layout(record('example', guide_date))
+                self.assertEqual(dates.resolve_target(URL, self.root)['source'], 'src/lib/' + expected_source)
+        # allPosts precedes even a newer newPosts record.
+        path = self.root / 'src/lib/blog.ts'
+        path.write_text(path.read_text().replace(record('main'), record()))
+        self.assertEqual(dates.resolve_target(URL, self.root)['source'], 'src/lib/blog.ts')
+
+    def test_nested_unknown_dynamic_cyclic_and_mutated_assembly_fail_closed(self):
+        for replacement in [
+            '...unknownGuides', '...creativeCodingGuides.map(transform)',
+            '...newPosts', '...creativeCodingGuides, ...creativeCodingGuides',
+        ]:
+            with self.subTest(replacement=replacement):
+                self.nested_layout()
+                path = self.root / 'src/lib/blog-new-posts.ts'
+                path.write_text(path.read_text().replace('...creativeCodingGuides', replacement))
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL.replace('example', 'main'), self.root)
+        for body in [
+            'export const creativeCodingGuides: BlogPost[] = makeGuides();',
+            'import { newPosts } from "./blog-new-posts";\nexport const creativeCodingGuides: BlogPost[] = [...newPosts];',
+            'export const creativeCodingGuides: BlogPost[] = [' + record('guide') + ']; creativeCodingGuides.reverse();',
+        ]:
+            with self.subTest(body=body):
+                self.nested_layout()
+                self.write('src/lib/creative-coding-guides.ts', body)
+                with self.assertRaises(dates.ContentDateError):
+                    dates.resolve_target(URL, self.root)
+
+    def test_nested_import_paths_and_tracking_fail_closed(self):
+        self.nested_layout()
+        path = self.root / 'src/lib/blog-new-posts.ts'
+        original = path.read_text()
+        for target in ['./other-guides', './blog-new-posts', '../creative-coding-guides']:
+            path.write_text(original.replace('./creative-coding-guides', target))
+            with self.subTest(target=target), self.assertRaises(dates.ContentDateError):
+                dates.resolve_target(URL, self.root)
+        path.write_text(original)
+        self.git('rm', '--cached', 'src/lib/creative-coding-guides.ts')
+        with self.assertRaises(dates.ContentDateError):
+            dates.resolve_target(URL, self.root)
+
     def test_noncanonical_urls_are_rejected(self):
         bad = ["http://edgelesslab.com/blog/example", "https://evil.invalid/blog/example",
                "https://edgelesslab.com:443/blog/example", "https://edgelesslab.com/blog/example?x=1",

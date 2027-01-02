@@ -37,7 +37,7 @@ An independent reviewer then exercised the installed terminal tool with a contro
 
 The controls were useful because they separated the mechanics of redirection from the particular test failure. They showed that the terminal could produce the same empty result under an intentional, observable failure. They did not reproduce every condition of the original test run, and they did not make the test failure disappear.
 
-We also watched the relevant logs for about half an hour and saw no matching warning during the sampled period. There was little logged activity in that window, so the observation is narrow. It cannot establish continuous availability under a full workload. The direct terminal checks were not a new run of the original automated task, and the broader test suite had unresolved failures at the time of the review.
+We also watched the relevant logs for about 30 minutes and saw no matching warning during the sampled period. There was little logged activity in that window, so the observation is narrow. It cannot establish continuous availability under a full workload. The direct terminal checks were not a new run of the original automated task, and the broader test suite had unresolved failures at the time of the review.
 
 ## What we changed in our investigation
 

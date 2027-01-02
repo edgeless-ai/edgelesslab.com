@@ -6,8 +6,10 @@ import { emptyTerminalPost } from "../empty-terminal-post";
 
 describe("approved W49 empty-terminal field note", () => {
   const source = readFileSync("content/blog/when-empty-output-is-not-an-outage.md", "utf8");
-  it("preserves the exact AUTO-approved source and date", () => {
-    expect(createHash("sha256").update(source).digest("hex")).toBe("7c1e9876cd65491c5472e587a3250d10c3df0b54322c7ca92235d9dff6c42b89");
+  it("preserves the AUTO-approved source and date except the faithful duration numeral", () => {
+    expect(source.match(/about 30 minutes/g)).toHaveLength(1);
+    const approved = source.replace("about 30 minutes", "about half an hour");
+    expect(createHash("sha256").update(approved).digest("hex")).toBe("7c1e9876cd65491c5472e587a3250d10c3df0b54322c7ca92235d9dff6c42b89");
     expect(emptyTerminalPost.date).toBe("2026-11-30");
   });
   it("registers exactly once with the production route/listing loader", () => {

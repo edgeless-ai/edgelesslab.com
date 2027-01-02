@@ -6,13 +6,24 @@ import { posts } from '../src/lib/blog';
 test('section hub filters survive static-export CSS pruning and keep the browsing path before figures', async ({ page, request }) => {
   await page.goto('/lia/');
   const cards = page.locator('[data-lia-card]');
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   const liaPosts = posts.filter(post => /Latent Information Archaeology|\bLIA\b/.test(post.content));
-  expect(liaPosts.map(post => post.slug).sort()).toEqual(['latent-information-archaeology', 'modernize-for-excavability', 'the-right-definition', 'the-sky-already-recorded-it']);
+  expect(liaPosts.map(post => post.slug).sort()).toEqual(['latent-information-archaeology', 'modernize-for-excavability', 'openai-december-31-physics-claims', 'the-right-definition', 'the-sky-already-recorded-it']);
+  const postTypes: Record<string, string> = {
+    'latent-information-archaeology': 'intro',
+    'modernize-for-excavability': 'case study',
+    // A bounded source audit is a methods piece, not a confirmed LIA discovery.
+    'openai-december-31-physics-claims': 'methods',
+    'the-right-definition': 'case study',
+    'the-sky-already-recorded-it': 'case study',
+  };
   for (const post of liaPosts) {
-    await expect(page.locator(`[data-lia-card][href="/blog/${post.slug}/"]`)).toHaveCount(1);
+    const card = page.locator(`[data-lia-card][href="/blog/${post.slug}/"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('data-type', postTypes[post.slug]);
+    expect((await request.get(`/blog/${post.slug}/`)).status()).toBe(200);
   }
-  for (const [filter, count] of [['intro', 1], ['field note', 4], ['methods', 1], ['case study', 3], ['all', 9]] as const) {
+  for (const [filter, count] of [['intro', 1], ['field note', 4], ['methods', 2], ['case study', 3], ['all', 10]] as const) {
     await page.locator(`[data-filter="${filter}"]`).click();
     await expect(page.locator('[data-lia-card]:visible')).toHaveCount(count);
     await expect(page.locator(`[data-filter="${filter}"]`)).toHaveAttribute('aria-pressed', 'true');
@@ -21,6 +32,13 @@ test('section hub filters survive static-export CSS pruning and keep the browsin
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   expect(locations[0]).toBe('https://edgelesslab.com/lia/');
+  for (const post of liaPosts) {
+    expect(locations).toContain(`https://edgelesslab.com/blog/${post.slug}/`);
+    await page.locator(`[data-lia-card][href="/blog/${post.slug}/"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/blog/${post.slug}/$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(post.title);
+    await page.goto('/lia/');
+  }
   for (const path of ['read', 'founding-text', 'building-an-instrument-that-can-say-no', 'record', 'changes']) {
     expect(locations).toContain(`https://edgelesslab.com/lia/${path}/`);
     await page.goto(`/lia/${path}/`);
